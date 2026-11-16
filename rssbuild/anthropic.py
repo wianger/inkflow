@@ -14,7 +14,7 @@ from .common import Entry, clean_html, get, session
 from .translate import translate_article
 
 NAME = "anthropic-research"
-TITLE = "Anthropic Research（中文）"
+TITLE = "Anthropic Research"
 SITE = "https://www.anthropic.com/research"
 BASE = "https://www.anthropic.com"
 SITEMAP = "https://www.anthropic.com/sitemap.xml"

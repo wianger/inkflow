@@ -12,7 +12,7 @@ from .common import Entry, clean_html, get, session
 from .mathml import render_math
 
 NAME = "kexue"
-TITLE = "科学空间|Scientific Spaces（全文）"
+TITLE = "科学空间|Scientific Spaces"
 SITE = "https://spaces.ac.cn/"
 FEED_URL = "https://spaces.ac.cn/feed"
 

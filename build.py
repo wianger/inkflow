@@ -15,26 +15,36 @@ from html import escape
 from urllib.parse import quote
 
 from rssbuild import anthropic, kexue
+from rssbuild.rssfeed import ahead_of_ai
 from rssbuild.common import PUBLIC_DIR, ROOT, load_cache, save_cache, write_atom
 
 FEED_LIMIT = 30
+
+SOURCES = {
+    "kexue": kexue,
+    "anthropic": anthropic,
+    "ahead-of-ai": ahead_of_ai,
+}
+
+# name, directory under theme/
+THEMES = [("铅字", "qianzi"), ("墨楷", "mokai")]
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-fetch", action="store_true")
-    ap.add_argument("--only", choices=["kexue", "anthropic"])
+    ap.add_argument("--only", choices=list(SOURCES))
     args = ap.parse_args()
 
     base = os.environ.get("FEED_BASE_URL", "http://localhost:8000").rstrip("/")
     translate = bool(os.environ.get("DEEPSEEK_API_KEY"))
     if not translate:
-        print("DEEPSEEK_API_KEY not set: Anthropic posts will stay in English")
+        print("DEEPSEEK_API_KEY not set: English posts will stay untranslated")
 
     feeds = []
     max_new = int(os.environ.get("MAX_NEW", "40"))
-    for mod, kw in ((kexue, {}), (anthropic, {"translate": translate, "max_new": max_new})):
-        short = "kexue" if mod is kexue else "anthropic"
+    for short, mod in SOURCES.items():
+        kw = {} if mod is kexue else {"translate": translate, "max_new": max_new}
         cache = load_cache(mod.NAME)
         if not args.no_fetch and args.only in (None, short):
             try:
@@ -47,19 +57,24 @@ def main() -> None:
         write_atom(PUBLIC_DIR / fname, title=mod.TITLE, site=mod.SITE, self_url=f"{base}/{fname}", entries=entries)
         feeds.append((mod.TITLE, fname, len(entries)))
 
-    # NetNewsWire theme, installable via netnewswire://theme/add?url=<zip>.
-    # Themes can't ship font files, so fonts are served from this site by absolute URL.
+    # NetNewsWire themes, installable via netnewswire://theme/add?url=<zip>.
+    # Themes can't ship font files, so fonts are served from this site by absolute URL;
+    # each theme = its fonts.css + the shared stylesheet/templates.
     shutil.copytree(ROOT / "fonts", PUBLIC_DIR / "fonts", dirs_exist_ok=True)
-    theme_dir = ROOT / "theme" / "Qianzi.nnwtheme"
-    zip_path = PUBLIC_DIR / "Qianzi.nnwtheme.zip"
-    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(theme_dir.rglob("*")):
-            data = p.read_bytes()
-            if p.name == "stylesheet.css":
-                data = data.replace(b"__FONT_BASE__", f"{base}/fonts".encode())
-            z.writestr(str(p.relative_to(theme_dir.parent)), data)
-    theme_url = f"{base}/{zip_path.name}"
-    install = "netnewswire://theme/add?url=" + quote(theme_url, safe="")
+    common = ROOT / "theme" / "common"
+    theme_links = []
+    for label, d in THEMES:
+        folder = f"{d.capitalize()}.nnwtheme"
+        zip_path = PUBLIC_DIR / f"{folder}.zip"
+        css = (ROOT / "theme" / d / "fonts.css").read_text("utf-8") + "\n" + (common / "stylesheet.css").read_text("utf-8")
+        css = css.replace("__FONT_BASE__", f"{base}/fonts")
+        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr(f"{folder}/Info.plist", (ROOT / "theme" / d / "Info.plist").read_bytes())
+            z.writestr(f"{folder}/stylesheet.css", css)
+            for t in ("template.html", "template7.3.html"):
+                z.writestr(f"{folder}/{t}", (common / t).read_bytes())
+        install = "netnewswire://theme/add?url=" + quote(f"{base}/{zip_path.name}", safe="")
+        theme_links.append(f'<li><a href="{escape(install)}">安装「{label}」</a>（<a href="{escape(zip_path.name)}">zip</a>）</li>')
 
     items = "\n".join(
         f'<li><a href="{escape(f)}">{escape(t)}</a> — {n} 篇<br><code>{escape(base)}/{escape(f)}</code></li>' for t, f, n in feeds
@@ -70,8 +85,7 @@ def main() -> None:
 <style>body{{font:16px/1.7 -apple-system,"PingFang SC",sans-serif;max-width:40rem;margin:2rem auto;padding:0 16px}}code{{word-break:break-all;font-size:.85em}}li{{margin:.6em 0}}</style>
 <h1>全文订阅源</h1><ul>{items}</ul>
 <h2>NetNewsWire 主题</h2>
-<p>在装有 NetNewsWire 的 iPhone / Mac 上点击：<a href="{escape(install)}">安装「铅字」主题</a>，
-然后在 设置 → 文章主题 中选择它。（或下载 <a href="{escape(zip_path.name)}">zip</a> 手动导入）</p>""",
+<p>在装有 NetNewsWire 的 iPhone / Mac 上点击安装，然后在 设置 → 文章主题 中选择：</p><ul>{"".join(theme_links)}</ul>""",
         "utf-8",
     )
     print("wrote", ", ".join(f for _, f, _ in feeds))
