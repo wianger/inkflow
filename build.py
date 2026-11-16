@@ -27,7 +27,7 @@ SOURCES = {
 }
 
 # name, directory under theme/
-THEMES = [("铅字", "qianzi"), ("墨楷", "mokai")]
+THEMES = [("铅字", "qianzi")]
 
 
 def main() -> None:

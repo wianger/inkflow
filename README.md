@@ -41,10 +41,9 @@ uv run build.py --only kexue                 # 只处理一个源
 
 | 主题 | 中文 | 西文 | 公式 |
 |---|---|---|---|
-| 铅字 `qianzi` | 系统宋体 Songti SC，兜底思源宋体（Google Fonts） | Latin Modern Roman | Latin Modern Math |
-| 墨楷 `mokai` | 系统楷体 Kaiti SC / STKaiti，兜底霞鹜文楷（jsDelivr） | Times New Roman（系统自带，`local()`） | STIX Two Math |
+| 铅字 `qianzi` | 苹方（系统自带） | Times New Roman（系统自带，`local()`） | STIX Two Math（自托管） |
 
 西文字体用 `unicode-range` 限定在西文字符，弯引号、破折号等仍由中文字体显示，保持全角。
 在手机上打开 `https://<用户名>.github.io/<仓库名>/`，点「安装」链接（`netnewswire://theme/add?url=…`），然后在 设置 → 文章主题 中选择。
 
-字体许可：Latin Modern — GUST Font License；STIX Two — SIL OFL 1.1（见 `fonts/`）。
+字体许可：STIX Two — SIL OFL 1.1（见 `fonts/`）。
