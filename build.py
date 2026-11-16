@@ -53,7 +53,10 @@ def main() -> None:
             finally:
                 save_cache(mod.NAME, cache)
         limit = getattr(mod, "FEED_LIMIT", FEED_LIMIT)
-        entries = sorted((e for e in cache.values() if e.content), key=lambda e: e.published, reverse=True)[:limit]
+        # For translated sources, hold back entries until they are translated: readers
+        # keep the first version they see, so an English entry would never be replaced.
+        ready = lambda e: e.content and (mod is kexue or not translate or e.translated)
+        entries = sorted(filter(ready, cache.values()), key=lambda e: e.published, reverse=True)[:limit]
         fname = f"{mod.NAME}.xml"
         write_atom(PUBLIC_DIR / fname, title=mod.TITLE, site=mod.SITE, self_url=f"{base}/{fname}", entries=entries)
         feeds.append((mod.TITLE, fname, len(entries)))
