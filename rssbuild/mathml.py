@@ -1,0 +1,153 @@
+"""Turn MathJax-style LaTeX embedded in HTML into static MathML.
+
+RSS readers don't run MathJax, but the WebKit/Chromium views most of them use
+render MathML natively, so we pre-render every formula with KaTeX (via node).
+Equation numbers, \\label and \\eqref are resolved here, because KaTeX's MathML
+output has no auto-numbering.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+_NUMBERED_ENVS = "equation|align|gather|multline|eqnarray|alignat|flalign"
+_MATH_RE = re.compile(
+    r"\\begin\{(?P<env>" + _NUMBERED_ENVS + r")(?P<star>\*?)\}(?P<envbody>.*?)\\end\{(?P=env)(?P=star)\}"
+    r"|\$\$(?P<dd>.+?)\$\$"
+    r"|\\\[(?P<br>.+?)\\\]"
+    r"|\\\((?P<pr>.+?)\\\)"
+    r"|(?<![\\$])\$(?P<d>[^$]+?)(?<!\\)\$",
+    re.S,
+)
+_PROTECT_RE = re.compile(r"<(pre|code|script|style)\b.*?</\1>", re.S | re.I)
+_LABEL_RE = re.compile(r"\\label\{([^}]*)\}")
+_TAG_RE = re.compile(r"\\tag\*?\{([^}]*)\}")
+_NONUM_RE = re.compile(r"\\(nonumber|notag)\b")
+_REF_RE = re.compile(r"\\(eqref|ref)\{([^}]*)\}")
+
+
+def _clean_tex(s: str) -> str:
+    s = re.sub(r"<br\s*/?>", "", s, flags=re.I)
+    s = re.sub(r"</?(p|span|em|strong|i|b)\b[^>]*>", "", s, flags=re.I)
+    return html.unescape(s).replace("\xa0", " ").strip()
+
+
+_NEWCMD_RE = re.compile(r"\\(?:re)?newcommand\s*\{?\s*\\?([A-Za-z]+)\s*\}?\s*(?:\[(\d)\])?\s*\{")
+_REQUIRE_RE = re.compile(r"\\require\{[^}]*\}")
+
+
+def _extract_macros(tex: str, macros: dict[str, str]) -> str:
+    """Pull MathJax-style \\newcommand definitions out of `tex` into `macros`.
+
+    MathJax keeps these page-global (and tolerates `\\newcommand{tr}` without a
+    backslash), so they must be collected once and passed to every formula."""
+    out, pos = [], 0
+    while (m := _NEWCMD_RE.search(tex, pos)) is not None:
+        depth, i = 1, m.end()
+        while i < len(tex) and depth:
+            depth += {"{": 1, "}": -1}.get(tex[i], 0)
+            i += 1
+        macros["\\" + m.group(1)] = tex[m.end() : i - 1]
+        out.append(tex[pos : m.start()])
+        pos = i
+    out.append(tex[pos:])
+    return _REQUIRE_RE.sub("", "".join(out))
+
+
+def _render_batch(items: list[dict], macros: dict[str, str]) -> list[str | None]:
+    if not items:
+        return []
+    proc = subprocess.run(
+        ["node", str(ROOT / "tex2mml.mjs")],
+        input=json.dumps({"items": items, "macros": macros}).encode(),
+        capture_output=True,
+        cwd=ROOT,
+        check=True,
+    )
+    return json.loads(proc.stdout)
+
+
+def render_math(fragment: str) -> str:
+    """Replace every LaTeX formula in an HTML fragment with MathML."""
+    protected: list[str] = []
+
+    def protect(m: re.Match) -> str:
+        protected.append(m.group(0))
+        return f"\x00P{len(protected) - 1}\x00"
+
+    text = _PROTECT_RE.sub(protect, fragment)
+    matches = list(_MATH_RE.finditer(text))
+
+    # Pass 1: assign equation numbers and collect labels.
+    labels: dict[str, str] = {}
+    plans = []  # (match, tex_body, display, tag)
+    counter = 0
+    for m in matches:
+        if m.group("env"):
+            env, star = m.group("env"), m.group("star")
+            body = _clean_tex(m.group("envbody"))
+            tag = None
+            explicit = _TAG_RE.search(body)
+            if explicit:
+                tag = explicit.group(1)
+            elif not star and not _NONUM_RE.search(body if env == "equation" else ""):
+                counter += 1
+                tag = str(counter)
+            for lab in _LABEL_RE.findall(body):
+                if tag:
+                    labels[lab] = tag
+            body = _TAG_RE.sub("", _LABEL_RE.sub("", body))
+            body = _NONUM_RE.sub("", body)
+            if env in ("align", "eqnarray", "alignat", "flalign"):
+                body = r"\begin{aligned}" + body + r"\end{aligned}"
+            elif env in ("gather", "multline"):
+                body = r"\begin{gathered}" + body + r"\end{gathered}"
+            plans.append((m, body, True, tag))
+        elif m.group("dd") is not None or m.group("br") is not None:
+            body = _clean_tex(m.group("dd") if m.group("dd") is not None else m.group("br"))
+            plans.append((m, body, True, None))
+        else:
+            body = _clean_tex(m.group("pr") if m.group("pr") is not None else m.group("d"))
+            plans.append((m, body, False, None))
+
+    def resolve_refs(tex: str) -> str:
+        def rep(r: re.Match) -> str:
+            num = labels.get(r.group(2), "?")
+            return rf"\text{{({num})}}" if r.group(1) == "eqref" else rf"\text{{{num}}}"
+
+        return _REF_RE.sub(rep, tex)
+
+    items = []
+    macros: dict[str, str] = {}
+    for _, body, display, tag in plans:
+        tex = _extract_macros(resolve_refs(body), macros)
+        if display:
+            # Inside KaTeX's tag table, cells default to text style (small ∑ limits).
+            tex = r"\displaystyle " + tex
+        if tag:
+            tex += rf" \tag{{{tag}}}"
+        items.append({"tex": tex, "display": display})
+    rendered = _render_batch(items, macros)
+
+    # Pass 2: splice MathML back in (from the end so offsets stay valid).
+    out = text
+    for (m, body, display, tag), mml in reversed(list(zip(plans, rendered))):
+        if mml is None:
+            repl = html.escape(m.group(0))  # leave the source visible
+        elif display:
+            repl = f'<div class="math-display" style="overflow-x:auto;overflow-y:hidden">{mml}</div>'
+        else:
+            repl = mml
+        out = out[: m.start()] + repl + out[m.end() :]
+
+    # Display math is a block now; the <br> around it only adds blank lines.
+    out = re.sub(r'<br\s*/?>\s*(<div class="math-display")', r"\1", out, flags=re.I)
+    out = re.sub(r'(<div class="math-display"[^>]*><math.*?</math></div>)\s*<br\s*/?>', r"\1", out, flags=re.I | re.S)
+
+    return re.sub(r"\x00P(\d+)\x00", lambda r: protected[int(r.group(1))], out)

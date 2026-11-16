@@ -1,0 +1,8 @@
+{
+  "name": "fulltext-feeds",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "katex": "^0.16.47"
+  }
+}
