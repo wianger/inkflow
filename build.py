@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 import zipfile
 from html import escape
 from urllib.parse import quote
@@ -40,17 +41,23 @@ def main() -> None:
                 cache = mod.update(cache, **kw)
             finally:
                 save_cache(mod.NAME, cache)
-        entries = sorted(cache.values(), key=lambda e: e.published, reverse=True)[:FEED_LIMIT]
+        limit = getattr(mod, "FEED_LIMIT", FEED_LIMIT)
+        entries = sorted((e for e in cache.values() if e.content), key=lambda e: e.published, reverse=True)[:limit]
         fname = f"{mod.NAME}.xml"
         write_atom(PUBLIC_DIR / fname, title=mod.TITLE, site=mod.SITE, self_url=f"{base}/{fname}", entries=entries)
         feeds.append((mod.TITLE, fname, len(entries)))
 
-    # NetNewsWire theme, installable via netnewswire://theme/add?url=<zip>
-    theme_dir = ROOT / "theme" / "Zhongwen.nnwtheme"
-    zip_path = PUBLIC_DIR / "Zhongwen.nnwtheme.zip"
+    # NetNewsWire theme, installable via netnewswire://theme/add?url=<zip>.
+    # Themes can't ship font files, so fonts are served from this site by absolute URL.
+    shutil.copytree(ROOT / "fonts", PUBLIC_DIR / "fonts", dirs_exist_ok=True)
+    theme_dir = ROOT / "theme" / "Qianzi.nnwtheme"
+    zip_path = PUBLIC_DIR / "Qianzi.nnwtheme.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(theme_dir.rglob("*")):
-            z.write(p, p.relative_to(theme_dir.parent))
+            data = p.read_bytes()
+            if p.name == "stylesheet.css":
+                data = data.replace(b"__FONT_BASE__", f"{base}/fonts".encode())
+            z.writestr(str(p.relative_to(theme_dir.parent)), data)
     theme_url = f"{base}/{zip_path.name}"
     install = "netnewswire://theme/add?url=" + quote(theme_url, safe="")
 
@@ -63,7 +70,7 @@ def main() -> None:
 <style>body{{font:16px/1.7 -apple-system,"PingFang SC",sans-serif;max-width:40rem;margin:2rem auto;padding:0 16px}}code{{word-break:break-all;font-size:.85em}}li{{margin:.6em 0}}</style>
 <h1>全文订阅源</h1><ul>{items}</ul>
 <h2>NetNewsWire 主题</h2>
-<p>在装有 NetNewsWire 的 iPhone / Mac 上点击：<a href="{escape(install)}">安装「中文阅读」主题</a>，
+<p>在装有 NetNewsWire 的 iPhone / Mac 上点击：<a href="{escape(install)}">安装「铅字」主题</a>，
 然后在 设置 → 文章主题 中选择它。（或下载 <a href="{escape(zip_path.name)}">zip</a> 手动导入）</p>""",
         "utf-8",
     )

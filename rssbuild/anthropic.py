@@ -1,31 +1,43 @@
-"""Anthropic Engineering blog: scrape (no official feed) + translate to Chinese."""
+"""Anthropic Research (anthropic.com/research, incl. engineering posts):
+no official feed -> scrape + translate to Chinese."""
 
 from __future__ import annotations
 
 import re
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from bs4 import BeautifulSoup
 
 from .common import Entry, clean_html, get, session
 from .translate import translate_article
 
-NAME = "anthropic-engineering"
-TITLE = "Anthropic Engineering（中文）"
-SITE = "https://www.anthropic.com/engineering"
+NAME = "anthropic-research"
+TITLE = "Anthropic Research（中文）"
+SITE = "https://www.anthropic.com/research"
 BASE = "https://www.anthropic.com"
+SITEMAP = "https://www.anthropic.com/sitemap.xml"
+FEED_LIMIT = None  # keep every article in the feed
+PARALLEL_ARTICLES = 3
 
-# Articles listed on /engineering live under /research/<slug>.
-_LINK_RE = re.compile(r'href="(/(?:research|engineering)/(?!team/)[a-z0-9][a-z0-9-]+)"')
+_PATH_RE = re.compile(r"^/research/(?!team/)[a-z0-9][a-z0-9-]*$")
+_HREF_RE = re.compile(r'href="(/research/[a-z0-9][a-z0-9-]*)"')
+_LOC_RE = re.compile(r"<loc>https://www\.anthropic\.com(/research/[^<]+)</loc>\s*(?:<lastmod>([^<]+)</lastmod>)?")
 
 
 def list_articles(s) -> list[str]:
-    html = get(s, SITE).text
-    seen: list[str] = []
-    for path in _LINK_RE.findall(html):
-        if path not in seen:
-            seen.append(path)
-    return [BASE + p for p in seen]
+    """All /research/<slug> pages, newest first as far as we can tell:
+    the index page (newest posts) first, then the sitemap by lastmod."""
+    paths: list[str] = []
+    for p in _HREF_RE.findall(get(s, SITE).text) + _HREF_RE.findall(get(s, BASE + "/engineering").text):
+        if _PATH_RE.match(p) and p not in paths:
+            paths.append(p)
+    locs = sorted(_LOC_RE.findall(get(s, SITEMAP).text), key=lambda x: x[1] or "", reverse=True)
+    for p, _ in locs:
+        if _PATH_RE.match(p) and p not in paths:
+            paths.append(p)
+    return [BASE + p for p in paths]
 
 
 def fetch_article(s, url: str) -> tuple[str, str, str]:
@@ -35,7 +47,7 @@ def fetch_article(s, url: str) -> tuple[str, str, str]:
     published = pub["content"] if pub else soup.find("time")["datetime"]
     body = soup.find(attrs={"data-article-body": True})
     if body is None:
-        raise RuntimeError(f"no article body in {url}")
+        raise LookupError(f"no article body in {url}")
 
     # Authors / acknowledgements live in a sibling section after the body.
     extra = ""
@@ -56,27 +68,36 @@ def fetch_article(s, url: str) -> tuple[str, str, str]:
 
 def update(cache: dict[str, Entry], translate: bool = True, max_new: int = 40, log=print) -> dict[str, Entry]:
     s = session()
-    new = 0
-    for url in list_articles(s):
-        # Re-process entries cached without translation once a key is available.
-        if url in cache and (cache[url].translated or not translate):
-            continue
-        if new >= max_new:
-            break
+    # Re-process entries cached without translation once a key is available.
+    todo = [u for u in list_articles(s) if not (u in cache and (cache[u].translated or not translate))][:max_new]
+    log(f"[anthropic] {len(todo)} articles to process")
+    lock = threading.Lock()
+
+    def work(url: str) -> None:
         try:
             title_en, published, content_en = fetch_article(s, url)
-            log(f"[anthropic] {title_en}")
+        except LookupError as e:  # page without an article body: remember, don't retry
+            log(f"[anthropic] skip: {e}")
+            with lock:
+                cache[url] = Entry(id=url, title="", link=url, published="", content="", translated=True)
+            return
+        except Exception as e:
+            log(f"[anthropic] FAILED {url}: {e}")
+            return
+        try:
             if translate:
-                title_zh, content_zh = translate_article(title_en, content_en, log=log)
+                title_zh, content = translate_article(title_en, content_en, log=lambda *_: None)
                 title = f"{title_zh}｜{title_en}"
-                note = f'<p><em>机器翻译自 <a href="{url}">{title_en}</a>（DeepSeek）</em></p><hr/>'
-                content = note + content_zh
             else:
                 title, content = title_en, content_en
         except Exception as e:
-            log(f"[anthropic] FAILED {url}: {e}")
-            continue
-        cache[url] = Entry(id=url, title=title, link=url, published=published, content=content, translated=translate)
-        new += 1
-        time.sleep(1)
+            log(f"[anthropic] FAILED translating {url}: {e}")
+            return
+        log(f"[anthropic] {published[:10]} {title}")
+        with lock:
+            cache[url] = Entry(id=url, title=title, link=url, published=published, content=content, translated=translate)
+        time.sleep(0.5)
+
+    with ThreadPoolExecutor(PARALLEL_ARTICLES) as pool:
+        list(pool.map(work, todo))
     return cache

@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>Name</key>
-	<string>中文阅读</string>
+	<string>铅字</string>
 	<key>ThemeIdentifier</key>
-	<string>io.github.wianger.zhongwen</string>
+	<string>io.github.wianger.qianzi</string>
 	<key>CreatorHomePage</key>
 	<string>https://wianger.github.io/rss/</string>
 	<key>CreatorName</key>
