@@ -1,6 +1,6 @@
 # 全文 RSS：科学空间、Anthropic Research、Ahead of AI
 
-用 GitHub Actions 每 4 小时生成一次全文 Atom 源，并发布到 GitHub Pages：
+用 GitHub Actions 每天（北京时间 8:17）生成一次全文 Atom 源，并发布到 GitHub Pages：
 
 | 源 | 做了什么 |
 |---|---|
