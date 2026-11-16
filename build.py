@@ -14,7 +14,7 @@ import zipfile
 from html import escape
 from urllib.parse import quote
 
-from rssbuild import anthropic, kexue
+from rssbuild import anthropic, kexue, openai
 from rssbuild.rssfeed import ahead_of_ai
 from rssbuild.common import PUBLIC_DIR, ROOT, load_cache, save_cache, write_atom
 
@@ -23,6 +23,7 @@ FEED_LIMIT = 30
 SOURCES = {
     "kexue": kexue,
     "anthropic": anthropic,
+    "openai": openai,
     "ahead-of-ai": ahead_of_ai,
 }
 

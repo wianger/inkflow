@@ -1,0 +1,174 @@
+from __future__ import annotations
+
+import unittest
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+import requests
+from bs4 import BeautifulSoup
+
+from rssbuild import openai, translate
+
+URL = "https://openai.com/index/example"
+PARAGRAPH = "Complete article text with details absent from the RSS description. " * 5
+ARTICLE = f"""<html><main><article>
+<div><h1>Example</h1><div data-article-hero-copy-region><p>Article introduction.</p></div>
+<a href="/papers/example.pdf">Read the paper</a><div data-read-aloud-ui>Listen to article</div></div>
+<div><nav>Repeated table of contents</nav><p>{PARAGRAPH}</p><h2>Results</h2>
+<p>Pricing is $5 for input and $10 for output.</p><img src="/images/result.png" alt="Result">
+<table><tr><th>Model</th><th>Score</th></tr><tr><td>A</td><td>95</td></tr></table>
+<pre><code>print('$5 &amp; $10')</code></pre>
+<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>x</mi></math></span><span class="katex-html">Duplicate formula</span></span>
+<figure><svg viewBox="0 0 200 100" onclick="alert(1)"><text>Chart result</text></svg><figcaption>Figure caption.</figcaption></figure>
+<p>Final paragraph of the complete article.</p></div>
+<section id="citations"><h3>Footnotes</h3><p>Important footnote.</p></section>
+<div><h2>Keep reading</h2><p>Unrelated recommended article.</p></div>
+</article></main></html>"""
+
+
+def response(status: int, body: str) -> requests.Response:
+    result = requests.Response()
+    result.status_code = status
+    result._content = body.encode()
+    result.encoding = "utf-8"
+    return result
+
+
+class ResearchArticlesTest(unittest.TestCase):
+    def test_urls_exclude_indexes_other_hosts_and_translations(self):
+        self.assertEqual(openai.article_url(URL + "/?utm_source=rss#results"), URL)
+        for url in (openai.SITE, "https://openai.com/zh-Hans-CN/index/example/", "https://example.com/index/example/"):
+            self.assertEqual(openai.article_url(url), "")
+
+    def test_sitemaps_include_every_research_collection_without_duplicates(self):
+        def sitemap(_, url):
+            name = url.rstrip("/").rsplit("/", 1)[-1]
+            xml = f'''<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+            <url><loc>https://openai.com/index/{name}/</loc></url>
+            <url><loc>{URL}/</loc></url><url><loc>{openai.SITE}</loc></url>
+            <url><loc>https://openai.com/zh-Hans-CN/index/{name}/</loc></url></urlset>'''
+            return SimpleNamespace(content=xml.encode())
+
+        with patch.object(openai, "get", side_effect=sitemap):
+            urls = openai.list_article_urls(None)
+        self.assertEqual(len(urls), 6)
+        self.assertIn("https://openai.com/index/release", urls)
+        self.assertIn("https://openai.com/index/publication", urls)
+
+    def test_rss_category_does_not_define_research_membership(self):
+        feed = f'''<rss><channel>
+        <item><title>Unrelated</title><link>https://openai.com/index/company</link><category>Research</category><pubDate>Mon, 16 Nov 2026 09:00:00 GMT</pubDate></item>
+        <item><title>Model release</title><link>{URL}/</link><category>Product</category><pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate></item>
+        <item><title>Duplicate</title><link>{URL}</link><pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate></item>
+        </channel></rss>'''
+        with patch.object(openai, "list_article_urls", return_value={URL}), patch.object(openai, "get", return_value=SimpleNamespace(content=feed.encode())):
+            articles = openai.list_articles(None)
+        self.assertEqual(len(articles), 1)
+        self.assertEqual(articles[0][0], URL)
+        self.assertEqual(articles[0][2], "2026-11-15T09:00:00+00:00")
+
+
+class FullArticleTest(unittest.TestCase):
+    def test_complete_body_figures_code_and_footnotes_survive_cleaning(self):
+        content = openai.parse_article(ARTICLE, URL)
+        soup = BeautifulSoup(content, "html.parser")
+        text = soup.get_text(" ", strip=True)
+        for wanted in (PARAGRAPH.strip(), "Article introduction.", "Final paragraph of the complete article.", "Important footnote.", "$5 for input and $10 for output"):
+            self.assertIn(wanted, text)
+        for unwanted in ("Repeated table of contents", "Listen to article", "Duplicate formula", "Unrelated recommended article"):
+            self.assertNotIn(unwanted, text)
+        self.assertEqual(soup.img["src"], "https://openai.com/images/result.png")
+        self.assertEqual(soup.a["href"], "https://openai.com/papers/example.pdf")
+        self.assertEqual(soup.pre.get_text(), "print('$5 & $10')")
+        self.assertEqual(soup.table.find_all("td")[-1].text, "95")
+        self.assertEqual(soup.math["display"], "block")
+        self.assertIn("viewbox", soup.svg.attrs)
+        self.assertNotIn("onclick", soup.svg.attrs)
+
+    def test_challenges_and_empty_articles_are_rejected(self):
+        for html in ("<html>Enable JavaScript and cookies to continue</html>", "<main><article><p>RSS summary only</p></article></main>"):
+            with self.assertRaises(LookupError):
+                openai.parse_article(html, URL)
+
+    def test_error_pages_padded_by_navigation_are_rejected(self):
+        nav = " ".join(["Research Products Business Developers Company"] * 20)
+        html = f"<main><article><p>Skip to main content {nav}</p><p>Introducing X | OpenAI 500 Internal Server Error.</p><p>{nav}</p></article></main>"
+        with self.assertRaises(LookupError):
+            openai.parse_article(html, URL)
+
+    def test_reader_retries_challenge_html_instead_of_caching_it(self):
+        client = Mock()
+        client.get.side_effect = [response(403, "Blocked"), response(200, "<html>Challenge</html>"), response(200, ARTICLE)]
+        with patch.object(openai.time, "sleep"):
+            content = openai.fetch_article(client, URL)
+        self.assertIn("Final paragraph", content)
+        self.assertEqual(client.get.call_args_list[0].args[0], URL + "/")
+        self.assertEqual(client.get.call_args_list[-1].args[0], "https://r.jina.ai/http://openai.com/index/example/")
+
+    def test_full_markdown_retains_tables_images_code_and_article_ending(self):
+        markdown = f'''Title: Example
+
+URL Source: {URL}/
+
+Markdown Content:
+{PARAGRAPH}
+
+## Results
+
+| Model | Score |
+| --- | --- |
+| A | 95 |
+
+![Result](/images/result.png)
+
+```python
+print("Original code")
+```
+
+Final paragraph of the complete article.
+'''
+        content = openai.parse_reader_markdown(markdown, URL)
+        soup = BeautifulSoup(content, "html.parser")
+        self.assertIn("Final paragraph", soup.get_text())
+        self.assertEqual(soup.table.find_all("td")[-1].text, "95")
+        self.assertEqual(soup.img["src"], "https://openai.com/images/result.png")
+        self.assertEqual(soup.pre.get_text().strip(), 'print("Original code")')
+        for invalid in ("RSS description", markdown.replace(URL, URL + "-other"), markdown.replace(PARAGRAPH, "Enable JavaScript and cookies to continue")):
+            with self.assertRaises(LookupError):
+                openai.parse_reader_markdown(invalid, URL)
+
+    def test_failed_full_text_is_not_cached_and_translation_can_be_retried(self):
+        failed_url = URL + "-failed"
+        jobs = [(URL, "Example", "2026-11-15T09:00:00+00:00"), (failed_url, "Failed", "2026-11-14T09:00:00+00:00")]
+        cache = {}
+        with patch.object(openai, "list_articles", return_value=jobs), patch.object(openai, "fetch_article", side_effect=[ARTICLE, RuntimeError("Blocked")]):
+            openai.update(cache, translate=False, log=lambda *_: None)
+        self.assertEqual(set(cache), {URL})
+        self.assertFalse(cache[URL].translated)
+        with patch.object(openai, "list_articles", return_value=jobs), patch.object(openai, "fetch_article", return_value=ARTICLE), patch.object(openai, "translate_article", return_value=("中文标题", ARTICLE)):
+            openai.update(cache, translate=True, max_new=1, log=lambda *_: None)
+        self.assertTrue(cache[URL].translated)
+        self.assertEqual(cache[URL].title, "中文标题｜Example")
+        self.assertNotIn(failed_url, cache)
+
+
+class TranslationMarkupTest(unittest.TestCase):
+    def test_code_math_and_charts_are_preserved_without_sending_them_to_model(self):
+        protected = ['<pre><code>print("original")</code></pre>', '<math display="block"><mi>x</mi></math>', '<svg viewBox="0 0 10 10"><text>Chart</text></svg>']
+        calls = []
+
+        def chat(content, system=translate.SYSTEM_PROMPT):
+            calls.append(content)
+            return "中文标题" if system == translate.TITLE_PROMPT else content.replace("English prose", "中文正文")
+
+        with patch.object(translate, "_chat", side_effect=chat):
+            title, body = translate.translate_article("Example", "<p>English prose</p>" + "".join(protected), log=lambda *_: None)
+        self.assertEqual(title, "中文标题")
+        self.assertIn("中文正文", body)
+        for markup in protected:
+            self.assertIn(markup, body)
+            self.assertNotIn(markup, calls[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

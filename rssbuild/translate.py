@@ -64,14 +64,14 @@ def _chunks(nodes: list[str]) -> list[list[str]]:
 
 
 def translate_article(title: str, html: str, log=print) -> tuple[str, str]:
-    # Code blocks never go to the model: swap them for placeholders.
+    # Keep code blocks, formulas and chart markup out of the model.
     pres: list[str] = []
 
     def stash(m: re.Match) -> str:
         pres.append(m.group(0))
         return f'<pre-placeholder id="{len(pres) - 1}"/>'
 
-    html = re.sub(r"<pre\b.*?</pre>", stash, html, flags=re.S)
+    html = re.sub(r"<(pre|math|svg)\b.*?</\1>", stash, html, flags=re.S)
     soup = BeautifulSoup(html, "html.parser")
     nodes = [str(n) for n in soup.contents if str(n).strip()]
 
