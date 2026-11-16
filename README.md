@@ -32,3 +32,8 @@ uv run build.py --only kexue                 # 只处理一个源
 ## 添加新的源
 
 参照 `rssbuild/kexue.py` / `rssbuild/anthropic.py` 写一个模块（`NAME`、`TITLE`、`SITE`、`update(cache)`），在 `build.py` 里登记即可。`render_math()` 和 `translate_article()` 可以直接复用。
+
+## NetNewsWire 主题「中文阅读」
+
+`theme/Zhongwen.nnwtheme`：苹方字体、1.85 倍行距、适合中文的段落与标题间距、宽公式可横向滑动，支持深色模式。
+构建时会打包到 `public/Zhongwen.nnwtheme.zip`。在手机上打开 `https://<用户名>.github.io/<仓库名>/`，点「安装」链接（`netnewswire://theme/add?url=…`）即可导入，然后在 设置 → 文章主题 中选择它。

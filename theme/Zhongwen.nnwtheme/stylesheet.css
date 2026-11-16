@@ -1,0 +1,276 @@
+/* 中文阅读：为中文长文与数学公式调整过的 NetNewsWire 主题 */
+
+:root {
+	color-scheme: light dark;
+
+	/* 苹方优先；西文用系统字体，与中文字重更协调 */
+	--body-font: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+	--heading-font: var(--body-font);
+	--mono-font: "SF Mono", ui-monospace, Menlo, monospace;
+	--math-font: "STIX Two Math", "Latin Modern Math", "Cambria Math", math;
+
+	--background-color: #fbfaf7;
+	--text-color: #2b2b2b;
+	--secondary-color: #8a8780;
+	--link-color: #1f5fa8;
+	--title-color: #1a1a1a;
+	--separator-color: #e6e2da;
+	--blockquote-border-color: #d2ccc0;
+	--blockquote-text-color: #5e5b55;
+	--code-background: #f0ede6;
+	--pre-background: #f3f1ec;
+	--table-border-color: #e0dbd1;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--background-color: #1c1c1e;
+		--text-color: #d8d6d1;
+		--secondary-color: #8e8c88;
+		--link-color: #7fb3f0;
+		--title-color: #f0eeea;
+		--separator-color: #333335;
+		--blockquote-border-color: #4a4a4c;
+		--blockquote-text-color: #a8a6a1;
+		--code-background: #2a2a2d;
+		--pre-background: #252528;
+		--table-border-color: #3a3a3c;
+	}
+}
+
+html, body {
+	margin: 0;
+	padding: 0;
+	background-color: var(--background-color);
+	color: var(--text-color);
+}
+
+body {
+	font-family: var(--body-font);
+	-webkit-text-size-adjust: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	/* 中文不需要连字符断词；长英文/URL 允许断开 */
+	-webkit-hyphens: none;
+	hyphens: none;
+	overflow-wrap: break-word;
+	line-break: strict;
+}
+
+a { color: var(--link-color); text-decoration: none; }
+
+.systemMessage {
+	position: absolute;
+	top: 45%;
+	left: 50%;
+	transform: translateX(-50%) translateY(-50%);
+	color: var(--secondary-color);
+	-webkit-user-select: none;
+}
+
+/* ---------- 布局 ---------- */
+
+.articleContent {
+	max-width: 38rem;
+	margin: 0 auto;
+	padding: 1.25em 20px 2em;
+}
+
+/* 顶部来源 + 日期，一行小字 */
+.meta {
+	display: flex;
+	align-items: center;
+	gap: 0.4em;
+	font-size: 0.78em;
+	color: var(--secondary-color);
+	margin-bottom: 0.9em;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.meta a, .meta a:visited { color: var(--secondary-color); }
+.meta .feedlink { overflow: hidden; text-overflow: ellipsis; }
+.avatar {
+	width: 1.2em;
+	height: 1.2em !important;
+	border-radius: 3px;
+	margin: 0;
+	flex-shrink: 0;
+}
+
+.articleTitle {
+	font-size: 1.45em;
+	font-weight: 600;
+	line-height: 1.45;
+	letter-spacing: 0.01em;
+	margin: 0 0 0.4em;
+}
+.articleTitle a, .articleTitle a:visited { color: var(--title-color); }
+
+.byline {
+	font-size: 0.8em;
+	color: var(--secondary-color);
+	margin-bottom: 1.6em;
+}
+.byline:empty { display: none; }
+
+/* ---------- 正文 ---------- */
+
+.articleBody {
+	line-height: 1.85;
+	letter-spacing: 0.02em;
+	/* 不用两端对齐：中英混排、长链接会把字距撑得很开 */
+	text-align: left;
+}
+
+.articleBody p {
+	margin: 0 0 1.1em;
+}
+
+.articleBody a {
+	border-bottom: 1px solid color-mix(in srgb, var(--link-color) 35%, transparent);
+}
+
+.articleBody h1, .articleBody h2, .articleBody h3, .articleBody h4 {
+	color: var(--title-color);
+	font-weight: 600;
+	line-height: 1.5;
+	letter-spacing: 0.01em;
+	text-align: left;
+}
+.articleBody h1 { font-size: 1.3em; margin: 1.8em 0 0.7em; }
+.articleBody h2 { font-size: 1.2em; margin: 1.8em 0 0.7em; padding-bottom: 0.3em; border-bottom: 1px solid var(--separator-color); }
+.articleBody h3 { font-size: 1.08em; margin: 1.5em 0 0.6em; }
+.articleBody h4 { font-size: 1em; margin: 1.3em 0 0.5em; }
+
+strong, b { font-weight: 600; }
+em { font-style: normal; font-weight: 500; text-emphasis: none; }
+.articleBody em { color: var(--title-color); }
+
+.articleBody ul, .articleBody ol { padding-left: 1.4em; margin: 0 0 1.1em; }
+.articleBody li { margin: 0.3em 0; }
+
+hr {
+	border: none;
+	height: 1px;
+	background: var(--separator-color);
+	margin: 1.8em 0;
+}
+
+blockquote {
+	margin: 1.2em 0;
+	padding: 0.1em 0 0.1em 1em;
+	border-left: 3px solid var(--blockquote-border-color);
+	color: var(--blockquote-text-color);
+}
+blockquote > :first-child { margin-top: 0; }
+blockquote > :last-child { margin-bottom: 0; }
+
+/* ---------- 代码 ---------- */
+
+code, pre {
+	font-family: var(--mono-font);
+	letter-spacing: 0;
+	-webkit-hyphens: none;
+}
+:not(pre) > code {
+	font-size: 0.85em;
+	background: var(--code-background);
+	padding: 0.12em 0.35em;
+	border-radius: 4px;
+}
+pre {
+	font-size: 0.8em;
+	line-height: 1.55;
+	background: var(--pre-background);
+	padding: 0.9em 1em;
+	border-radius: 8px;
+	overflow-x: auto;
+	word-wrap: normal;
+	white-space: pre;
+	text-align: left;
+	margin: 0 0 1.2em;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+
+/* ---------- 数学公式（MathML） ---------- */
+
+math {
+	font-family: var(--math-font);
+	font-size: 1.08em;
+	letter-spacing: 0;
+}
+.math-display {
+	margin: 0.6em 0 1em;
+	padding: 0.2em 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+	-webkit-overflow-scrolling: touch;
+	text-align: center;
+}
+.math-display math { margin: 0 auto; }
+
+/* ---------- 图片 / 表格 ---------- */
+
+img, video, figure, object {
+	max-width: 100%;
+	height: auto !important;
+}
+img { display: block; margin: 1em auto; border-radius: 4px; }
+figure { margin: 1.4em 0; }
+figcaption {
+	font-size: 0.8em;
+	line-height: 1.6;
+	color: var(--secondary-color);
+	text-align: center;
+	margin-top: 0.5em;
+}
+iframe { max-width: 100%; }
+
+.nnw-overflow { overflow-x: auto; margin: 0 0 1.2em; }
+.nnw-overflow table {
+	border-collapse: collapse;
+	font-size: 0.88em;
+	line-height: 1.6;
+}
+.nnw-overflow td, .nnw-overflow th {
+	border: 1px solid var(--table-border-color);
+	padding: 0.4em 0.7em;
+	text-align: left;
+}
+.nnw-overflow th { font-weight: 600; }
+
+sup, sub { line-height: 0; font-size: 0.75em; }
+
+/* ---------- 页脚 ---------- */
+
+.footer {
+	margin-top: 2.5em;
+	padding-top: 1em;
+	border-top: 1px solid var(--separator-color);
+	font-size: 0.78em;
+	color: var(--secondary-color);
+}
+.footer a, .footer a:visited { color: var(--secondary-color); }
+.singleLine { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 脚注弹窗 */
+.newsfoot-footnote-popover { background: var(--separator-color); color: var(--text-color); padding: 1px; }
+.newsfoot-footnote-popover-arrow, .newsfoot-footnote-popover-inner { background: var(--background-color); }
+body a.footnote, body a.footnote:visited { background: var(--secondary-color); color: white; }
+
+/* ---------- 字号 ---------- */
+
+/* iOS：跟随系统动态字体（运行时替换） */
+@supports (-webkit-touch-callout: none) {
+	:root, .fontSize { font-size: [[font-size]]px; }
+}
+
+/* macOS */
+@supports not (-webkit-touch-callout: none) {
+	.articleContent { padding-left: 40px; padding-right: 40px; }
+	.smallText { font-size: 15px; }
+	.mediumText { font-size: 17px; }
+	.largeText { font-size: 19px; }
+	.xlargeText { font-size: 21px; }
+	.xxlargeText { font-size: 23px; }
+}

@@ -9,10 +9,12 @@ from __future__ import annotations
 
 import argparse
 import os
+import zipfile
 from html import escape
+from urllib.parse import quote
 
 from rssbuild import anthropic, kexue
-from rssbuild.common import PUBLIC_DIR, load_cache, save_cache, write_atom
+from rssbuild.common import PUBLIC_DIR, ROOT, load_cache, save_cache, write_atom
 
 FEED_LIMIT = 30
 
@@ -43,14 +45,26 @@ def main() -> None:
         write_atom(PUBLIC_DIR / fname, title=mod.TITLE, site=mod.SITE, self_url=f"{base}/{fname}", entries=entries)
         feeds.append((mod.TITLE, fname, len(entries)))
 
+    # NetNewsWire theme, installable via netnewswire://theme/add?url=<zip>
+    theme_dir = ROOT / "theme" / "Zhongwen.nnwtheme"
+    zip_path = PUBLIC_DIR / "Zhongwen.nnwtheme.zip"
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in sorted(theme_dir.rglob("*")):
+            z.write(p, p.relative_to(theme_dir.parent))
+    theme_url = f"{base}/{zip_path.name}"
+    install = "netnewswire://theme/add?url=" + quote(theme_url, safe="")
+
     items = "\n".join(
-        f'<li><a href="{escape(f)}">{escape(t)}</a> — {n} 篇 · <code>{escape(base)}/{escape(f)}</code></li>' for t, f, n in feeds
+        f'<li><a href="{escape(f)}">{escape(t)}</a> — {n} 篇<br><code>{escape(base)}/{escape(f)}</code></li>' for t, f, n in feeds
     )
     (PUBLIC_DIR / "index.html").write_text(
         f"""<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Full-text feeds</title>
-<style>body{{font:16px/1.6 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 16px}}code{{word-break:break-all}}</style>
-<h1>Full-text feeds</h1><ul>{items}</ul>""",
+<style>body{{font:16px/1.7 -apple-system,"PingFang SC",sans-serif;max-width:40rem;margin:2rem auto;padding:0 16px}}code{{word-break:break-all;font-size:.85em}}li{{margin:.6em 0}}</style>
+<h1>全文订阅源</h1><ul>{items}</ul>
+<h2>NetNewsWire 主题</h2>
+<p>在装有 NetNewsWire 的 iPhone / Mac 上点击：<a href="{escape(install)}">安装「中文阅读」主题</a>，
+然后在 设置 → 文章主题 中选择它。（或下载 <a href="{escape(zip_path.name)}">zip</a> 手动导入）</p>""",
         "utf-8",
     )
     print("wrote", ", ".join(f for _, f, _ in feeds))
