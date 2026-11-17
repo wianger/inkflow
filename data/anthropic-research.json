@@ -1,4 +1,13 @@
 {
+ "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines": {
+  "id": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+  "title": "更新我们的协调漏洞披露政策时间表｜Updating our coordinated vulnerability disclosure policy timelines",
+  "link": "https://www.anthropic.com/research/coordinated-vulnerability-disclosure-timelines",
+  "published": "2026-11-16T00:00:00.000Z",
+  "content": "<p>过去几个月里，前沿模型在<a href=\"https://red.anthropic.com/2026/cvd/\">发现漏洞</a>方面的能力大幅提升。我们仍然乐观地认为，这将帮助防御方以前所未有的速度发现并修复漏洞。然而，AI 的进步速度已经改变了我们对自身披露实践的思考方式。</p>\n<p>我们正在缩短<a href=\"https://www.anthropic.com/coordinated-vulnerability-disclosure\">协同漏洞披露（CVD）政策</a>中的披露窗口：高危及严重问题从 90 天缩短至 30 天，其他所有问题缩短至 45 天。新的时间线适用于 2027 年 1 月 1 日及之后向供应商和维护者报告的漏洞。截至该日期仍在进行中的报告将保留原有截止期限。</p>\n<p>除了缩短披露窗口，我们还将做出两项相关调整。第一，如果维护者未对我们最初的漏洞报告作出回应，我们将在 15 天后升级至外部漏洞协调者，而不是原来的 30 天。第二，在补丁可用后，我们将在 30 天后分享完整技术细节，而不是原来的 45 天。政策的其余部分保持不变。</p>\n<p>最后，还有一些我们 90 多天前报告的高危及严重漏洞，现已超出当前 CVD 政策规定的截止期限，但尚未公开披露。我们现正通知这些项目的维护者，我们将额外给予他们 30 天时间，此后我们将按照更新后的政策，从 2027 年 1 月 1 日起<a href=\"https://red.anthropic.com/2026/cvd/\">在我们的看板上发布这些报告</a>。</p>\n<h2>应对 AI 驱动的漏洞发现</h2>\n<p>许多协同披露规范，包括我们自身政策中的规范，都是在 AI 能够发现漏洞之前制定的。这些政策假设修复以人类的速度推进，且同一漏洞被独立重新发现的可能性很低。如今这两个假设都不再成立。模型现在可以帮助开发修复方案，而一个模型能发现的漏洞，越来越可能被另一个模型发现。随着这些能力的提升，我们正看到漏洞被重新发现的比率上升。当漏洞预计可以保持私密数月之久时，90 天的窗口是合理的。我们不再认为它能保持私密，这些调整旨在跟上 AI 能力的进步，并为防御方取得恰当的平衡。</p>\n<p>有些漏洞仍然无法快速修复。难以部署的软件（如关键基础设施）中的缺陷，以及需要修改规范或 RFC 的缺陷，并不总能在 30 天或 45 天内解决。在这些情况下，我们将与供应商共同制定修复时间线。对于任何正在被积极利用的漏洞，我们 7 天的披露窗口保持不变。本次政策更新不适用于尚未经过人工审查的 AI 发现结果，例如由 <a href=\"https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source\">OSS Scanner</a> 发现的结果。</p>\n<p>我们认识到，更短的时间线可能会给软件维护者带来更大压力。为减轻这一负担，我们将继续在每份报告中附上可操作的指导，并在可能的情况下附上补丁或缓解措施，以最大程度帮助维护者确认发现并修复漏洞。在向单个项目发送大量发现结果之前，我们也将继续与维护者商定可持续的节奏。</p>\n<p>我们提供多项计划，帮助维护者和防御方适应这一新节奏。关键开源项目的维护者可以申请 <a href=\"https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source\">OSS Scanner</a>，这是一项免费服务，会定期用我们最强的模型扫描其代码，并直接向其发送发现结果。符合条件的维护者和贡献者可以申请 <a href=\"https://claude.com/contact-sales/claude-for-oss\">Claude for Open Source Program</a>，免费获得六个月的 Claude Ultra。安全专业人员（包括开源维护者）可以申请我们的 <a href=\"https://www.anthropic.com/news/cyber-verification-program\">Cyber Verification Program</a>，该计划会调整 Claude 的安全防护措施，以支持合法的防御性工作。</p>",
+  "summary": "",
+  "translated": true
+ },
  "https://www.anthropic.com/research/building-strong-safety-evaluations": {
   "id": "https://www.anthropic.com/research/building-strong-safety-evaluations",
   "title": "构建强大的安全评估｜Building strong safety evaluations",
