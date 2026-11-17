@@ -1,0 +1,36 @@
+// Render Vega-Lite specs to static SVG (no browser needed).
+// stdin:  {"items": [{"spec": {...}, "width": 600, "height": 400}], "config": {...}}
+// stdout: [svg string | null, ...]  (null when a spec fails to render)
+import * as vega from "vega";
+import { compile } from "vega-lite";
+
+let input = "";
+for await (const chunk of process.stdin) input += chunk;
+const { items, config } = JSON.parse(input);
+
+async function render({ spec, width, height, config: extra }) {
+  spec = { ...spec };
+  if (spec.width === undefined || spec.width === "container") spec.width = width;
+  if (spec.height === undefined || spec.height === "container") spec.height = height;
+  // Default "pad" autosizing: the plot keeps the given size and legends/axes
+  // add to it ("fit" squeezes the plot to nothing next to a wide legend).
+  const attempts = [spec];
+  let last;
+  for (const s of attempts) {
+    try {
+      const { spec: vg } = compile(s, { config: { ...config, ...(extra || {}) } });
+      const view = new vega.View(vega.parse(vg), { renderer: "none", logLevel: vega.Error });
+      const svg = await view.toSVG();
+      view.finalize();
+      return svg;
+    } catch (e) {
+      last = e;
+    }
+  }
+  process.stderr.write(`vega: ${last}\n`);
+  return null;
+}
+
+const out = [];
+for (const item of items) out.push(await render(item));
+process.stdout.write(JSON.stringify(out));

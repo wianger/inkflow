@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+import shutil
 import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -179,6 +181,64 @@ Final paragraph of the complete article.
         self.assertTrue(cache[URL].translated)
         self.assertEqual(cache[URL].title, "中文标题｜Example")
         self.assertNotIn(failed_url, cache)
+
+
+def next_payload(obj) -> str:
+    """Embed an object the way Next.js streams it: a JSON string in a script."""
+    text = '1a:["$","$L1b",null,{"id":"x","data":' + json.dumps(obj) + '}]'
+    return f"<script>self.__next_f.push([1,{json.dumps(text)}])</script>"
+
+
+BAR_SPEC = {
+    "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+    "title": {"text": "Share of messages", "subtitle": "Rounded."},
+    "data": {"values": [{"k": "Reading", "v": 28}, {"k": "Writing", "v": 27}]},
+    "mark": {"type": "bar", "color": "theme1"},
+    "encoding": {"x": {"field": "k", "type": "nominal"}, "y": {"field": "v", "type": "quantitative"}},
+}
+
+
+class VegaChartTest(unittest.TestCase):
+    def test_theme_tokens_map_to_the_site_palette(self):
+        custom = {"light": {"fill": ["#BFE88F", "#78B52D"], "keyline": "#78B52D"}}
+        self.assertEqual(openai.theme_colors(["theme1", "theme2", "theme3"], custom), ["#BFE88F", "#78B52D", "#78B52D"])
+        palette = openai._CHART_COLORS
+        self.assertEqual(openai.theme_colors("theme4_blue", "multi"), palette["--dotcom-chart-theme-blue-4-ink"])
+        self.assertEqual(openai.theme_colors("light_blue", "multi"), palette["--dotcom-chart-theme-blue-4-ink"])
+        self.assertEqual(openai.theme_colors("dark_purple", None), palette["--dotcom-chart-theme-purple-2-ink"])
+        self.assertEqual(openai.theme_colors("theme3", "multi"), palette["--dotcom-chart-theme-multi-3-ink"])
+        self.assertEqual(openai.theme_colors({"field": "theme1x", "value": "transparent"}, None), {"field": "theme1x", "value": "transparent"})
+
+    @unittest.skipUnless(shutil.which("node"), "node is required to render charts")
+    def test_lazy_chart_placeholders_are_rendered_from_the_page_payload(self):
+        chart = {"dotcomConfig": {"linkId": "share", "minWidth": 700, "theme": {"light": {"fill": ["#BFE88F"]}}}, "vegaLiteSpec": BAR_SPEC}
+        html = ARTICLE.replace("<p>Final paragraph", '<figure><div id="share" style="height:400px"></div><figcaption><p>Caption 28.</p></figcaption></figure><p>Final paragraph')
+        soup = BeautifulSoup(openai.parse_article(next_payload(chart) + html, URL), "html.parser")
+        svg = soup.find("svg", attrs={"data-vega": True})
+        self.assertIsNotNone(svg)
+        figure = svg.find_parent("figure")
+        self.assertEqual(figure.p.get_text(), "Share of messages")
+        self.assertIn("Rounded.", figure.get_text())
+        self.assertIn("#bfe88f", str(svg).lower())
+        self.assertIn("overflow-x:auto", svg.parent["style"])
+        self.assertNotIn("Figure not available", figure.get_text())
+
+    def test_rebuilt_charts_are_moved_into_the_translated_article_by_caption(self):
+        cached = ('<p>正文</p><figure><p class="chart-missing"><a href="#">图表未能获取，请在原文中查看 ↗</a></p>'
+                  '<figcaption><p>在 AutomationBench 1.0.6 中，AI 智能体……</p></figcaption></figure>'
+                  '<figure><img src="a.png"><figcaption><p>示意图</p></figcaption></figure>')
+        fresh = ('<p>Body</p><figure><img src="a.png"><figcaption><p>Diagram</p></figcaption></figure>'
+                 '<figure><p><strong>AutomationBench</strong></p><div><svg data-vega="1"><text>x</text></svg></div>'
+                 '<figcaption><p>In AutomationBench 1.0.6, AI agents are tested.</p></figcaption></figure>')
+        with patch.object(openai, "translate_title", return_value="自动化基准"):
+            out = BeautifulSoup(openai.transplant_charts(cached, fresh, translate=True), "html.parser")
+        chart, image = out.find_all("figure")
+        self.assertIsNotNone(chart.find("svg", attrs={"data-vega": True}))
+        self.assertEqual(chart.strong.get_text(), "自动化基准")
+        self.assertNotIn("图表未能获取", chart.get_text())
+        self.assertIn("AutomationBench 1.0.6 中", chart.figcaption.get_text())
+        self.assertEqual(image.img["src"], "a.png")
+        self.assertEqual(out.p.get_text(), "正文")
 
 
 class TranslationMarkupTest(unittest.TestCase):

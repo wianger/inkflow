@@ -39,6 +39,7 @@
   - 用官方 research / publication / conclusion / milestone / release 这几个 sitemap 筛选 News RSS 中的条目。
   - 官网直连受阻时，通过 [Jina Reader](https://github.com/jina-ai/reader) 获取正文。
   - 只收录全文：抓取失败的文章不会用摘要代替，下次运行时重试。
+  - 文中的交互图表（Vega-Lite）在官网由浏览器脚本绘制，抓到的页面里往往只有占位。这里从页面数据中取出图表定义，用 Vega 渲染成静态 SVG，配色还原官网主题。图表保持最小宽度，在手机上可左右滑动；实在无法还原的图会附原文链接。
 - **Ahead of AI**
   - Substack 的 RSS 自带全文，这里去掉订阅框、按钮等页面组件后再翻译。
   - 从现有 RSS 的 20 篇开始，之后持续累积。
@@ -93,7 +94,7 @@ Fluent Reader 不支持自定义主题（见 [issue #335](https://github.com/yan
 ## 🛠 本地开发
 
 ```bash
-npm ci                                       # KaTeX（公式渲染）
+npm ci                                       # KaTeX（公式渲染）、Vega（图表渲染）
 DEEPSEEK_API_KEY=sk-... uv run build.py      # 更新缓存并生成 public/
 uv run build.py --no-fetch                   # 只用缓存重新生成订阅源
 uv run build.py --only kexue                 # 只处理一个源：kexue / anthropic / openai / ahead-of-ai
@@ -129,6 +130,7 @@ rssbuild/
   translate.py        DeepSeek 翻译（分块、并发、占位保护）
   common.py           抓取、HTML 清理、Atom 输出
 tex2mml.mjs           KaTeX 批量渲染（被 mathml.py 调用）
+vega2svg.mjs          Vega-Lite 图表渲染为 SVG（被 openai.py 调用）
 theme/                NetNewsWire 主题：common/ 为公共样式与模板，qianzi/ 为字体定义
 fonts/                自托管字体（随 Pages 发布）
 data/                 文章缓存（Actions 自动提交）

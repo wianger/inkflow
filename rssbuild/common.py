@@ -30,6 +30,7 @@ class Entry:
     content: str  # HTML
     summary: str = ""
     translated: bool = False
+    rev: int = 0  # processing revision, for sources that upgrade cached entries
 
 
 def session() -> requests.Session:

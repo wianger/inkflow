@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import threading
 import time
 import xml.etree.ElementTree as ET
@@ -25,7 +26,7 @@ from markdown_it import MarkdownIt
 
 from .common import Entry, clean_html, get, session
 from .mathml import render_math
-from .translate import translate_article
+from .translate import translate_article, translate_title
 
 NAME = "openai-research"
 TITLE = "OpenAI Research"
@@ -163,6 +164,124 @@ def mark_missing_charts(article, url: str, note: str) -> None:
         figure.insert(0, p)
 
 
+# Vega-Lite charts. The page draws them in the browser (lazily, when scrolled
+# into view), so a fetched page often has only an empty placeholder
+# <div id="linkId">. The full spec and theme are in the Next.js payload; render
+# them to static SVG with Vega in node instead.
+_NEXT_CHUNK = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)')
+_THEME_TOKEN = re.compile(r"theme(\d+)(?:_([a-z]+))?|(light|dark)_([a-z]+)")
+_SHADE = {"light": 4, "dark": 2}  # light_blue == theme4_blue, as the site's charts use them
+VEGA_CONFIG = {
+    "background": None,
+    "font": '-apple-system, "Helvetica Neue", "PingFang SC", sans-serif',
+    "view": {"stroke": None},
+    "axis": {
+        "labelColor": "currentColor", "titleColor": "currentColor", "domainColor": "currentColor",
+        "tickColor": "currentColor", "gridColor": "color-mix(in srgb, currentColor 15%, transparent)",
+        "labelFontSize": 12, "titleFontSize": 12, "titleFontWeight": "normal",
+    },
+    "legend": {"labelColor": "currentColor", "titleColor": "currentColor", "labelFontSize": 12, "orient": "bottom"},
+    "header": {"labelColor": "currentColor", "titleColor": "currentColor"},
+    "text": {"color": "currentColor"},
+    "rule": {"color": "currentColor"},
+}
+
+
+def page_vega_charts(html: str) -> list[dict]:
+    """[{"dotcomConfig": {...linkId, theme, minWidth...}, "vegaLiteSpec": {...}}]"""
+    try:
+        payload = "".join(json.loads(f'"{m}"') for m in _NEXT_CHUNK.findall(html))
+    except ValueError:
+        return []
+    decoder, charts = json.JSONDecoder(), []
+    for m in re.finditer(r'"data":(?=\{"dotcomConfig")', payload):
+        try:
+            chart = decoder.raw_decode(payload, m.end())[0]
+        except ValueError:
+            continue
+        if isinstance(chart.get("vegaLiteSpec"), dict) and chart["dotcomConfig"].get("linkId"):
+            charts.append(chart)
+    return charts
+
+
+def theme_colors(spec, theme) -> object:
+    """Replace the site's colour tokens (theme1, theme4_blue, ...) with colours."""
+    def color(token: str) -> str:
+        m = _THEME_TOKEN.fullmatch(token)
+        if not m:
+            return token
+        n, family = (int(m[1]), m[2]) if m[1] else (_SHADE[m[3]], m[4])
+        if isinstance(theme, dict):
+            light = theme.get("light") or {}
+            if not family and light.get("fill"):
+                fills = light["fill"]
+                return fills[min(n, len(fills)) - 1]
+        if not family:
+            family = theme if isinstance(theme, str) and theme else "multi"
+        return _CHART_COLORS.get(f"--dotcom-chart-theme-{family}-{n}-ink", "currentColor")
+
+    if isinstance(spec, dict):
+        return {k: theme_colors(v, theme) for k, v in spec.items()}
+    if isinstance(spec, list):
+        return [theme_colors(v, theme) for v in spec]
+    return color(spec) if isinstance(spec, str) else spec
+
+
+def render_vega(items: list[dict]) -> list[str | None]:
+    if not items:
+        return []
+    root = Path(__file__).resolve().parent.parent
+    proc = subprocess.run(
+        ["node", str(root / "vega2svg.mjs")],
+        input=json.dumps({"items": items, "config": VEGA_CONFIG}).encode(),
+        capture_output=True, cwd=root, timeout=300,
+    )
+    if proc.returncode:
+        return [None] * len(items)
+    return json.loads(proc.stdout)
+
+
+def rebuild_vega_charts(soup, article, html: str) -> int:
+    jobs = []
+    for chart in page_vega_charts(html):
+        config = chart["dotcomConfig"]
+        slot = article.find(id=config["linkId"])
+        if slot is None:
+            continue
+        spec = theme_colors(dict(chart["vegaLiteSpec"]), config.get("theme"))
+        title = spec.pop("title", None)
+        width = int(config.get("minWidth") or CHART_MIN_WIDTH)
+        height = int(width / config["aspectRatio"]) if config.get("aspectRatio") else int(config.get("minHeight") or 400)
+        job = {"spec": spec, "width": width, "height": height}
+        if config.get("labelCharLimit"):
+            # The site wraps long category labels in script; do it in Vega.
+            n = int(config["labelCharLimit"])
+            job["config"] = {"axisBand": {"labelLimit": 0, "labelExpr": (
+                f"split(trim(replace(datum.label, regexp('(.{{1,{n}}})(\\\\s+|$)', 'g'), '$1\\n')), '\\n')"
+            )}}
+        jobs.append((slot, title, job))
+    svgs = render_vega([job for _, _, job in jobs])
+    done = 0
+    for (slot, title, _), svg in zip(jobs, svgs):
+        if not svg:
+            continue
+        # Keep the title as text outside the SVG, so it gets translated.
+        if isinstance(title, dict):
+            title, subtitle = title.get("text"), title.get("subtitle")
+        else:
+            subtitle = None
+        parts = []
+        for text, tag in ((title, "strong"), (subtitle, "span")):
+            text = " ".join(text) if isinstance(text, list) else text
+            if text:
+                parts.append(f"<p><{tag}>{escape(text)}</{tag}></p>")
+        rendered = BeautifulSoup("".join(parts) + svg, "html.parser")
+        rendered.find("svg")["data-vega"] = "1"
+        slot.replace_with(rendered)
+        done += 1
+    return done
+
+
 def parse_article(html: str, url: str) -> str:
     soup = BeautifulSoup(html, "html.parser")
     chart_colors = page_chart_colors(soup)
@@ -188,6 +307,7 @@ def parse_article(html: str, url: str) -> str:
         headings = child.find_all(["h2", "h3"])
         if any(h.get_text(" ", strip=True) in {"Keep reading", "Related articles"} for h in headings):
             child.decompose()
+    rebuild_vega_charts(soup, article, html)
     for tag in article.select("nav, button, [data-read-aloud-ui], .sr-only, .katex-html"):
         tag.decompose()
 
@@ -293,6 +413,97 @@ def fetch_article(s, url: str) -> str:
     raise RuntimeError(f"could not fetch full article {url}: {last}")
 
 
+# Bump to re-process cached entries' charts (see upgrade_charts).
+CHARTS_REV = 1
+_MISSING_NOTES = ("chart-missing", "图表未能获取", "Figure not available here")
+
+
+def needs_chart_upgrade(e: Entry, translate: bool) -> bool:
+    if e.rev >= CHARTS_REV or not e.content or e.translated != translate:
+        return False
+    return 'class="marks"' in e.content or any(n in e.content for n in _MISSING_NOTES)
+
+
+def _caption_tokens(figure) -> set[str]:
+    caption = figure.find("figcaption")
+    return set(re.findall(r"[A-Za-z][\w.’'-]*|\d[\d.,]*", caption.get_text(" ")) if caption else ())
+
+
+def _match_figures(old_figs, new_figs):
+    """Pair each fresh figure that has a rebuilt chart with its cached
+    (translated) figure. Translated captions keep names and numbers, so match on
+    those first; fall back to position when the figure counts agree."""
+    charts = [n for n in new_figs if n.find("svg", attrs={"data-vega": True})]
+    pairs, used, left = [], set(), []
+    for new in charts:
+        tokens, best, score = _caption_tokens(new), None, 0.0
+        for i, old in enumerate(old_figs):
+            other = _caption_tokens(old)
+            if i in used or not tokens or not other:
+                continue
+            # Share of the translation's names/numbers found in the English caption.
+            s = len(tokens & other) / len(other)
+            if s > score:
+                best, score = i, s
+        if best is not None and score >= 0.6:
+            used.add(best)
+            pairs.append((old_figs[best], new))
+        else:
+            left.append(new)
+    if len(old_figs) == len(new_figs):
+        for new in left:
+            i = new_figs.index(new)
+            if i not in used:
+                used.add(i)
+                pairs.append((old_figs[i], new))
+    return pairs
+
+
+def transplant_charts(cached: str, fresh: str, translate: bool) -> str | None:
+    """Put the rebuilt charts of a freshly parsed (English) article into the
+    cached, already translated one, figure by figure; captions stay as they
+    are. Returns None when no chart could be matched to a cached figure."""
+    old_soup, new_soup = BeautifulSoup(cached, "html.parser"), BeautifulSoup(fresh, "html.parser")
+    old_figs, new_figs = old_soup.find_all("figure"), new_soup.find_all("figure")
+    pairs = _match_figures(old_figs, new_figs)
+    if not pairs:
+        return None
+    changed = False
+    for old, new in pairs:
+        parts = [c for c in new.contents if getattr(c, "name", None) != "figcaption"]
+        if translate:
+            for tag in (t for c in parts if getattr(c, "name", None) == "p" for t in c.find_all(["strong", "span"])):
+                tag.string = translate_title(tag.get_text())
+        for c in [c for c in old.contents if getattr(c, "name", None) != "figcaption"]:
+            c.extract()
+        for i, c in enumerate(parts):
+            old.insert(i, c.extract())
+        changed = True
+    return str(old_soup) if changed else cached
+
+
+def upgrade_charts(s, cache: dict[str, Entry], translate: bool, budget: int, log=print) -> None:
+    urls = [u for u, e in cache.items() if needs_chart_upgrade(e, translate)][:max(0, budget)]
+    if urls:
+        log(f"[openai] {len(urls)} cached articles to upgrade charts")
+    lock = threading.Lock()
+
+    def work(url: str) -> None:
+        try:
+            content = transplant_charts(cache[url].content, fetch_article(s, url), translate)
+        except Exception as e:
+            log(f"[openai] FAILED chart upgrade {url}: {e}")
+            return  # retry on the next run
+        with lock:
+            if content is not None:
+                cache[url].content = content
+            cache[url].rev = CHARTS_REV
+        log(f"[openai] charts {'upgraded' if content else 'unchanged (figures differ)'}: {url}")
+
+    with ThreadPoolExecutor(PARALLEL_ARTICLES) as pool:
+        list(pool.map(work, urls))
+
+
 def update(cache: dict[str, Entry], translate: bool = True, max_new: int = 40, log=print) -> dict[str, Entry]:
     s = session()
     todo = [
@@ -315,9 +526,11 @@ def update(cache: dict[str, Entry], translate: bool = True, max_new: int = 40, l
             log(f"[openai] FAILED {url}: {e}")
             return  # no summary or challenge-page cache; retry on the next run
         with lock:
-            cache[url] = Entry(id=url, title=title, link=url, published=published, content=content, translated=translate)
+            cache[url] = Entry(id=url, title=title, link=url, published=published, content=content, translated=translate, rev=CHARTS_REV)
         log(f"[openai] {published[:10]} {title}")
 
     with ThreadPoolExecutor(PARALLEL_ARTICLES) as pool:
         list(pool.map(work, todo))
+    # Upgrades have their own budget, so they don't wait for the backlog of new articles.
+    upgrade_charts(s, cache, translate, max_new, log)
     return cache
