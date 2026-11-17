@@ -22,6 +22,7 @@ NS = {
     "yt": "http://www.youtube.com/xml/schemas/2015",
     "media": "http://search.yahoo.com/mrss/",
 }
+_CJK = re.compile(r"[\u3400-\u9fff]")
 _URL = re.compile(r"https?://[^\s<>()]+[^\s<>().,;:!?'\"]")
 
 
@@ -56,7 +57,7 @@ class YouTubeSource:
     TITLE: str
     SITE: str
     CHANNELS: dict[str, str]  # channel name -> channel id (the "UC..." id)
-    FEED_LIMIT: int = 50
+    FEED_LIMIT: int = 100
     PARALLEL: int = 3
 
     def update(self, cache: dict[str, Entry], translate: bool = True, max_new: int = 40, log=print) -> dict[str, Entry]:
@@ -85,7 +86,8 @@ class YouTubeSource:
             link = e.find("a:link", NS).get("href")
             desc = description_html(e.findtext("media:group/media:description", "", NS))
             try:
-                if translate:
+                # Channels that already title in Chinese (often bilingual) stay as they are.
+                if translate and not _CJK.search(title_en):
                     title_zh, desc = translate_article(title_en, desc or f"<p>{escape(title_en)}</p>", log=lambda *_: None)
                     title = f"{title_zh}｜{title_en}"
                 else:
@@ -111,5 +113,12 @@ youtube = YouTubeSource(
     SITE="https://www.youtube.com/",
     CHANNELS={
         "3Blue1Brown": "UCYO_jab_esuFRV4b17AJtAw",
+        "Marques Brownlee": "UCBJycsmduvYEL83R_U4JriQ",
+        "Clear English with Eric": "UCK9jE3K7nc5IPNYk-fc_BOw",
+        "Linus Tech Tips": "UCXuqSBlHAE6Xw-yeJA0Tunw",
+        "Foyege": "UC9BOkPw7IAaVO4_bU6tcJTA",
+        "許藍方博士 Dr. Gracie": "UCsc1dZtJfAsWegx-Ri7BElw",
+        "Two Minute Papers": "UCbfYPyITQ-7l4upoX8nvctg",
+        "Dwarkesh Patel": "UCXl4i9dYBrFOabk0xGmbkRA",
     },
 )

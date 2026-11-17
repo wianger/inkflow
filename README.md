@@ -45,9 +45,9 @@
   - Substack 的 RSS 自带全文，这里去掉订阅框、按钮等页面组件后再翻译。
   - 从现有 RSS 的 20 篇开始，之后持续累积。
 - **YouTube**
-  - 多个频道合并在一个订阅源里，频道名显示为作者。目前收录：3Blue1Brown。
+  - 多个频道合并在一个订阅源里，频道名显示为作者。目前收录：3Blue1Brown、Marques Brownlee、Clear English with Eric、Linus Tech Tips、Foyege、許藍方博士 Dr. Gracie、Two Minute Papers、Dwarkesh Patel。标题已含中文的视频不翻译。
   - YouTube 的频道 RSS 只有封面和简介。这里在文章里嵌入播放器（youtube-nocookie），在 NetNewsWire 里可以直接播放；Shorts 按竖屏比例显示。
-  - 每个频道从 RSS 的最近 15 个视频开始，之后持续累积；订阅源里保留最新 50 个。
+  - 每个频道从 RSS 的最近 15 个视频开始，之后持续累积；订阅源里保留最新 100 个。
   - 添加频道：在 `rssbuild/youtube.py` 的 `CHANNELS` 里加一行「频道名: 频道 ID」。
 
 英文文章的标题格式为「中文标题｜English Title」。代码块、公式和图表不会发给翻译模型，原样保留。
