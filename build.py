@@ -16,7 +16,7 @@ from urllib.parse import quote
 
 from rssbuild import anthropic, kexue, openai
 from rssbuild.rssfeed import ahead_of_ai
-from rssbuild.youtube import three_blue_one_brown
+from rssbuild.youtube import youtube
 from rssbuild.common import PUBLIC_DIR, ROOT, load_cache, save_cache, write_atom
 
 FEED_LIMIT = 30
@@ -26,7 +26,7 @@ SOURCES = {
     "anthropic": anthropic,
     "openai": openai,
     "ahead-of-ai": ahead_of_ai,
-    "3blue1brown": three_blue_one_brown,
+    "youtube": youtube,
 }
 
 # name, directory under theme/

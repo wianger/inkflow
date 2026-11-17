@@ -31,6 +31,7 @@ class Entry:
     summary: str = ""
     translated: bool = False
     rev: int = 0  # processing revision, for sources that upgrade cached entries
+    author: str = ""  # shown as the byline; used where one feed mixes several authors
 
 
 def session() -> requests.Session:
@@ -117,6 +118,7 @@ def write_atom(path: Path, *, title: str, site: str, self_url: str, entries: lis
             f"<id>{escape(e.id)}</id>",
             f"<published>{e.published}</published>",
             f"<updated>{e.published}</updated>",
+            f"<author><name>{escape(e.author)}</name></author>" if e.author else "",
             f'<summary type="html">{escape(e.summary)}</summary>' if e.summary else "",
             f'<content type="html">{escape(e.content)}</content>',
             "</entry>",

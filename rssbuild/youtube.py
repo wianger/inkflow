@@ -1,4 +1,5 @@
-"""YouTube channels: the official feed, with an inline player and a translated description.
+"""YouTube channels merged into one feed: each video gets an inline player and a
+translated description; the channel name is the entry's author.
 
 The player is youtube-nocookie with an explicit referrer policy, which was
 checked to play inside NetNewsWire on iPhone.
@@ -53,26 +54,32 @@ def description_html(text: str) -> str:
 class YouTubeSource:
     NAME: str
     TITLE: str
-    CHANNEL_ID: str
+    SITE: str
+    CHANNELS: dict[str, str]  # channel name -> channel id (the "UC..." id)
+    FEED_LIMIT: int = 50
     PARALLEL: int = 3
 
-    @property
-    def SITE(self) -> str:
-        return f"https://www.youtube.com/channel/{self.CHANNEL_ID}"
-
     def update(self, cache: dict[str, Entry], translate: bool = True, max_new: int = 40, log=print) -> dict[str, Entry]:
-        url = f"https://www.youtube.com/feeds/videos.xml?channel_id={self.CHANNEL_ID}"
-        root = ET.fromstring(get(session(), url).content)
+        s = session()
         todo = []
-        for e in root.findall("a:entry", NS):
-            vid = e.findtext("yt:videoId", "", NS)
-            if vid and not (vid in cache and (cache[vid].translated or not translate)):
-                todo.append(e)
+        for name, channel_id in self.CHANNELS.items():
+            url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
+            try:
+                root = ET.fromstring(get(s, url).content)
+            except Exception as ex:  # one broken channel shouldn't stop the others
+                log(f"[{self.NAME}] FAILED channel {name}: {ex}")
+                continue
+            for e in root.findall("a:entry", NS):
+                vid = e.findtext("yt:videoId", "", NS)
+                if vid and not (vid in cache and (cache[vid].translated or not translate)):
+                    todo.append((name, e))
+        todo.sort(key=lambda t: t[1].findtext("a:published", "", NS), reverse=True)
         todo = todo[:max_new]
         log(f"[{self.NAME}] {len(todo)} videos to process")
         lock = threading.Lock()
 
-        def work(e: ET.Element) -> None:
+        def work(job: tuple[str, ET.Element]) -> None:
+            channel, e = job
             vid = e.findtext("yt:videoId", "", NS)
             title_en = e.findtext("a:title", "", NS).strip()
             link = e.find("a:link", NS).get("href")
@@ -87,14 +94,22 @@ class YouTubeSource:
                 log(f"[{self.NAME}] FAILED {link}: {ex}")
                 return
             published = e.findtext("a:published", "", NS)
-            log(f"[{self.NAME}] {published[:10]} {title}")
+            log(f"[{self.NAME}] {published[:10]} {channel}: {title}")
             with lock:
                 cache[vid] = Entry(id=vid, title=title, link=link, published=published,
-                                   content=player(vid, "/shorts/" in link) + desc, translated=translate)
+                                   content=player(vid, "/shorts/" in link) + desc, translated=translate,
+                                   author=channel)
 
         with ThreadPoolExecutor(self.PARALLEL) as pool:
             list(pool.map(work, todo))
         return cache
 
 
-three_blue_one_brown = YouTubeSource(NAME="3blue1brown", TITLE="3Blue1Brown", CHANNEL_ID="UCYO_jab_esuFRV4b17AJtAw")
+youtube = YouTubeSource(
+    NAME="youtube",
+    TITLE="YouTube",
+    SITE="https://www.youtube.com/",
+    CHANNELS={
+        "3Blue1Brown": "UCYO_jab_esuFRV4b17AJtAw",
+    },
+)
