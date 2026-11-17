@@ -91,6 +91,18 @@ class FullArticleTest(unittest.TestCase):
         self.assertIn("max-width:100%", svg["style"])
         self.assertIn("background-color: transparent", svg["style"])
 
+    def test_chart_css_variables_are_resolved_from_page_styles(self):
+        style = '<style>.scope{--custom-chart-theme-fill-0:#BFE88F;--alias:var(--dotcom-chart-theme-pink-3-ink)}.dark{--custom-chart-theme-fill-0:#000}</style>'
+        chart = ('<svg viewBox="0 0 200 100"><text fill="var(--dotcom-chart-color-foreground)">Chart</text>'
+                 '<g class="mark-rect role-mark bars" style="opacity: 0;"><path fill="var(--custom-chart-theme-fill-0)" stroke="var(--dotcom-chart-theme-pink-3-ink)"></path></g></svg>')
+        html = style + ARTICLE.replace('<svg viewBox="0 0 200 100" onclick="alert(1)"><text>Chart result</text></svg>', chart)
+        svg = BeautifulSoup(openai.parse_article(html, URL), "html.parser").svg
+        self.assertNotIn("var(--dotcom", str(svg))
+        self.assertEqual(svg.find("text")["fill"], "currentColor")
+        self.assertEqual(svg.path["fill"], "#BFE88F")
+        self.assertEqual(svg.path["stroke"], "#ab4f7a")
+        self.assertNotIn("opacity", svg.g.get("style", ""))
+
     def test_challenges_and_empty_articles_are_rejected(self):
         for html in ("<html>Enable JavaScript and cookies to continue</html>", "<main><article><p>RSS summary only</p></article></main>"):
             with self.assertRaises(LookupError):

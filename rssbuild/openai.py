@@ -8,6 +8,7 @@ to Jina Reader's full HTML or Markdown when the site blocks ordinary requests.
 
 from __future__ import annotations
 
+import json
 import re
 import threading
 import time
@@ -15,6 +16,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from email.utils import parsedate_to_datetime
 from html import escape
+from pathlib import Path
 from urllib.parse import urlsplit
 
 import requests
@@ -85,6 +87,44 @@ def list_articles(s) -> list[tuple[str, str, str]]:
     return sorted(articles.values(), key=lambda a: a[2], reverse=True)
 
 
+# Charts colour their marks with CSS variables defined in the page's <style>,
+# which readers never see, so the charts would render blank. Resolve them to
+# concrete (light-theme) colours; text follows the reader's own text colour.
+_CHART_COLORS = json.loads((Path(__file__).with_name("openai_chart_colors.json")).read_text("utf-8"))
+_CHART_FIXED = {
+    "--dotcom-chart-color-foreground": "currentColor",
+    "--dotcom-chart-color-secondary-foreground": "color-mix(in srgb, currentColor 15%, transparent)",
+    "--dotcom-chart-color-background": "var(--background-color, transparent)",
+}
+_CSS_VAR_DEF = re.compile(r"(--[\w-]+)\s*:\s*([^;{}]+)")
+_HIDDEN_MARK = re.compile(r'<g\b[^>]*\brole-mark\b[^>]*?(\s*style="\s*opacity:\s*0;?\s*")[^>]*>')
+_CSS_VAR_USE = re.compile(r"var\(\s*(--[\w-]+)\s*(?:,[^()]*)?\)")
+
+
+def page_chart_colors(soup) -> dict[str, str]:
+    colors = dict(_CHART_COLORS)
+    seen = set()
+    for style in soup.find_all("style"):
+        for name, value in _CSS_VAR_DEF.findall(style.get_text()):
+            if "chart" in name and name not in seen:  # first definition = light theme
+                seen.add(name)
+                colors[name] = value.strip()
+    return colors
+
+
+def resolve_chart_colors(markup: str, colors: dict[str, str]) -> str:
+    def value(name: str, depth: int = 0) -> str:
+        if name in _CHART_FIXED:
+            return _CHART_FIXED[name]
+        v = colors.get(name, "currentColor")
+        return _CSS_VAR_USE.sub(lambda m: value(m[1], depth + 1), v) if depth < 5 else "currentColor"
+
+    markup = _CSS_VAR_USE.sub(lambda m: value(m[1]) if "chart" in m[1] else m[0], markup)
+    # Vega marks start transparent and fade in by script; the page is captured
+    # before that, so show them.
+    return _HIDDEN_MARK.sub(lambda m: m[0].replace(m[1], ""), markup)
+
+
 def responsive_svg(svg) -> None:
     """Charts are exported at a fixed pixel width (e.g. 900px); cap them at the
     column width so they don't widen the page, even in readers without our theme."""
@@ -94,6 +134,7 @@ def responsive_svg(svg) -> None:
 
 def parse_article(html: str, url: str) -> str:
     soup = BeautifulSoup(html, "html.parser")
+    chart_colors = page_chart_colors(soup)
     article = soup.select_one("main > article")
     if article is None:
         raise LookupError(f"no article body in {url}")
@@ -141,7 +182,7 @@ def parse_article(html: str, url: str) -> str:
                     del element[attr]
         if tag.name == "svg":
             responsive_svg(tag)
-        figures.append(str(tag))
+        figures.append(resolve_chart_colors(str(tag), chart_colors))
         tag.replace_with(soup.new_tag(f"openai-figure-{len(figures) - 1}"))
 
     clean_html(article, url)
