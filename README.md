@@ -24,6 +24,7 @@
 | **Anthropic Research** | [anthropic.com/research](https://www.anthropic.com/research) | 官方无 RSS → 抓取全部文章（含 Engineering）并翻译 | [`anthropic-research.xml`](https://wianger.github.io/rss/anthropic-research.xml) |
 | **OpenAI Research** | [openai.com/research](https://openai.com/research/index/) | 官方 RSS 只有摘要 → 抓取全文并翻译 | [`openai-research.xml`](https://wianger.github.io/rss/openai-research.xml) |
 | **Ahead of AI** | [magazine.sebastianraschka.com](https://magazine.sebastianraschka.com/) | RSS 自带全文 → 清理 Substack 组件并翻译 | [`ahead-of-ai.xml`](https://wianger.github.io/rss/ahead-of-ai.xml) |
+| **3Blue1Brown** | [YouTube](https://www.youtube.com/@3blue1brown) | 官方频道 RSS → 嵌入播放器，翻译标题和简介 | [`3blue1brown.xml`](https://wianger.github.io/rss/3blue1brown.xml) |
 
 <details>
 <summary><b>各订阅源的细节</b></summary>
@@ -43,6 +44,9 @@
 - **Ahead of AI**
   - Substack 的 RSS 自带全文，这里去掉订阅框、按钮等页面组件后再翻译。
   - 从现有 RSS 的 20 篇开始，之后持续累积。
+- **3Blue1Brown**
+  - YouTube 的频道 RSS 只有封面和简介。这里在文章里嵌入播放器（youtube-nocookie），在 NetNewsWire 里可以直接播放；Shorts 按竖屏比例显示。
+  - 从频道 RSS 的最近 15 个视频开始，之后持续累积。其他频道可在 `rssbuild/youtube.py` 里照样添加一个 `YouTubeSource`。
 
 英文文章的标题格式为「中文标题｜English Title」。代码块、公式和图表不会发给翻译模型，原样保留。
 
@@ -97,7 +101,7 @@ Fluent Reader 不支持自定义主题（见 [issue #335](https://github.com/yan
 npm ci                                       # KaTeX（公式渲染）、Vega（图表渲染）
 DEEPSEEK_API_KEY=sk-... uv run build.py      # 更新缓存并生成 public/
 uv run build.py --no-fetch                   # 只用缓存重新生成订阅源
-uv run build.py --only kexue                 # 只处理一个源：kexue / anthropic / openai / ahead-of-ai
+uv run build.py --only kexue                 # 只处理一个源：kexue / anthropic / openai / ahead-of-ai / 3blue1brown
 uv run python -m unittest discover -s tests  # 运行测试
 ```
 
@@ -126,6 +130,7 @@ rssbuild/
   anthropic.py        Anthropic Research
   openai.py           OpenAI Research
   rssfeed.py          通用的「RSS 全文 + 翻译」源（Ahead of AI）
+  youtube.py          YouTube 频道（嵌入播放器 + 翻译简介）
   mathml.py           LaTeX → MathML（编号、引用、宏）
   translate.py        DeepSeek 翻译（分块、并发、占位保护）
   common.py           抓取、HTML 清理、Atom 输出
