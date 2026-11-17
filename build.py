@@ -31,6 +31,38 @@ SOURCES = {
 THEMES = [("铅字", "qianzi")]
 
 
+def write_youtube_test(base: str) -> None:
+    """Temporary feed for checking which YouTube embed plays inside NetNewsWire."""
+    from rssbuild.common import Entry
+
+    vid = "V_uq3v6xK-4"
+    box = '<div style="position:relative;aspect-ratio:16/9;margin:0 0 1em">{}</div>'
+    frame = (
+        '<iframe src="{}" style="position:absolute;inset:0;width:100%;height:100%;border:0" '
+        'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen{}></iframe>'
+    )
+    variants = [
+        ("A", "youtube.com/embed", f"https://www.youtube.com/embed/{vid}?playsinline=1", ""),
+        ("B", "youtube-nocookie + referrerpolicy", f"https://www.youtube-nocookie.com/embed/{vid}?playsinline=1",
+         ' referrerpolicy="strict-origin-when-cross-origin"'),
+        ("C", "embed + origin", f"https://www.youtube.com/embed/{vid}?playsinline=1&origin={base}",
+         ' referrerpolicy="strict-origin-when-cross-origin"'),
+        ("D", "via this site's yt.html", f"{base}/yt.html?v={vid}", ""),
+    ]
+    entries = []
+    for i, (key, label, src, extra) in enumerate(variants):
+        entries.append(Entry(
+            id=f"{base}/yt-test/{key}",
+            title=f"测试 {key}：{label}",
+            link=f"https://www.youtube.com/watch?v={vid}",
+            published=f"2026-11-17T00:0{i}:00Z",
+            content=f"<p>方式 {key}（{label}）</p>" + box.format(frame.format(src, extra)),
+        ))
+    entries.reverse()
+    write_atom(PUBLIC_DIR / "youtube-test.xml", title="YouTube 播放测试", site="https://www.youtube.com/@3blue1brown",
+               self_url=f"{base}/youtube-test.xml", entries=entries)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-fetch", action="store_true")
@@ -65,6 +97,8 @@ def main() -> None:
     # Themes can't ship font files, so fonts are served from this site by absolute URL;
     # each theme = its fonts.css + the shared stylesheet/templates.
     shutil.copytree(ROOT / "fonts", PUBLIC_DIR / "fonts", dirs_exist_ok=True)
+    shutil.copytree(ROOT / "static", PUBLIC_DIR, dirs_exist_ok=True)
+    write_youtube_test(base)
     common = ROOT / "theme" / "common"
     theme_links = []
     for label, d in THEMES:
