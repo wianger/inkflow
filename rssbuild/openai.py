@@ -256,7 +256,9 @@ def rebuild_vega_charts(soup, article, html: str) -> int:
     jobs = []
     for chart in page_vega_charts(html):
         config = chart["dotcomConfig"]
-        slot = next((t for t in map(lambda i: article.find(id=i), chart["slots"]) if t is not None), None)
+        # Some pages put the same id on the <figure> and on the placeholder inside
+        # it; take the innermost, so the caption survives.
+        slot = next((t[-1] for t in (article.find_all(id=i) for i in chart["slots"]) if t), None)
         if slot is None or any(slot is used for used, _, _ in jobs):
             continue  # not in the article body, or a repeat of a chart already queued
         spec = theme_colors(dict(chart["vegaLiteSpec"]), config.get("theme"), config.get("dataColorTokens"))
@@ -293,6 +295,44 @@ def rebuild_vega_charts(soup, article, html: str) -> int:
     return done
 
 
+VIDEO_NOTE = "▶ Watch the video"
+
+
+def vimeo_thumbnail(embed: str) -> str | None:
+    try:
+        r = requests.get("https://vimeo.com/api/oembed.json", params={"url": embed, "width": 1280}, timeout=20)
+        r.raise_for_status()
+        return r.json().get("thumbnail_url")
+    except (requests.RequestException, ValueError):
+        return None
+
+
+def rebuild_videos(article, html: str, url: str) -> int:
+    """Videos are mounted by script into empty [data-video-container] boxes; the
+    payload has their embed URLs, in page order. Readers can't play them, so
+    show the video's thumbnail linking to it."""
+    boxes = article.select("[data-video-container]")
+    if not boxes:
+        return 0
+    try:
+        payload = "".join(json.loads(f'"{m}"') for m in _NEXT_CHUNK.findall(html))
+    except ValueError:
+        return 0
+    embeds = list(dict.fromkeys(e.replace("&amp;", "&") for e in re.findall(r'"videoEmbedUrl":"([^"]+)"', payload)))
+    if len(embeds) != len(boxes):
+        return 0
+    for box, embed in zip(boxes, embeds):
+        m = re.search(r"player\.vimeo\.com/video/(\d+)(?:\?h=(\w+))?", embed)
+        link = f"https://vimeo.com/{m[1]}" + (f"/{m[2]}" if m[2] else "") if m else embed
+        thumb = vimeo_thumbnail(embed) if m else None
+        image = f'<img src="{escape(thumb)}" alt="">' if thumb else ""
+        video = BeautifulSoup(
+            f'<p data-video="1"><a href="{escape(link)}">{image}{escape(VIDEO_NOTE)}</a></p>', "html.parser"
+        )
+        box.replace_with(video)
+    return len(boxes)
+
+
 def parse_article(html: str, url: str) -> str:
     soup = BeautifulSoup(html, "html.parser")
     chart_colors = page_chart_colors(soup)
@@ -319,6 +359,7 @@ def parse_article(html: str, url: str) -> str:
         if any(h.get_text(" ", strip=True) in {"Keep reading", "Related articles"} for h in headings):
             child.decompose()
     rebuild_vega_charts(soup, article, html)
+    rebuild_videos(article, html, url)
     for tag in article.select("nav, button, [data-read-aloud-ui], .sr-only, .katex-html"):
         tag.decompose()
 
@@ -330,7 +371,7 @@ def parse_article(html: str, url: str) -> str:
     # Preserve native MathML and chart SVGs through the shared HTML cleaner.
     # Small inline SVGs are link/control icons, rather than article figures.
     figures = []
-    for tag in list(article.find_all(["math", "svg"])):
+    for tag in list(article.find_all(lambda t: t.name in ("math", "svg") or t.has_attr("data-video"))):
         if tag.parent is None:
             continue
         if tag.name == "svg" and not (tag.find("text") or tag.find_parent("figure")):
@@ -425,7 +466,7 @@ def fetch_article(s, url: str) -> str:
 
 
 # Bump to re-process cached entries' charts (see upgrade_charts).
-CHARTS_REV = 2
+CHARTS_REV = 3
 _MISSING_NOTES = ("chart-missing", "图表未能获取", "Figure not available here")
 _SITE_DRAWN_CHART = re.compile(r'<svg\b(?=[^>]*class="marks")(?![^>]*data-vega)[^>]*>')
 
@@ -441,11 +482,16 @@ def _caption_tokens(figure) -> set[str]:
     return set(re.findall(r"[A-Za-z][\w.’'-]*|\d[\d.,]*", caption.get_text(" ")) if caption else ())
 
 
+def _rebuilt(tag) -> bool:
+    """Contains media this parser rebuilt (a Vega chart or a video thumbnail)."""
+    return bool(tag.find("svg", attrs={"data-vega": True}) or tag.find(attrs={"data-video": True}))
+
+
 def _match_figures(old_figs, new_figs):
     """Pair each fresh figure that has a rebuilt chart with its cached
     (translated) figure. Translated captions keep names and numbers, so match on
     those first; fall back to position when the figure counts agree."""
-    charts = [n for n in new_figs if n.find("svg", attrs={"data-vega": True})]
+    charts = [n for n in new_figs if _rebuilt(n)]
     pairs, used, left = [], set(), []
     for new in charts:
         tokens, best, score = _caption_tokens(new), None, 0.0
@@ -494,23 +540,43 @@ def transplant_charts(cached: str, fresh: str, translate: bool) -> str | None:
     return str(old_soup) if changed else cached
 
 
+def _missing(html: str) -> int:
+    return sum(html.count(n) for n in ("图表未能获取", "Figure not available here"))
+
+
 def upgrade_charts(s, cache: dict[str, Entry], translate: bool, budget: int, log=print) -> None:
+    """Re-fetch cached articles whose figures were captured blank or missing, and
+    put the rebuilt charts/videos into the existing translation. If figures can't
+    be matched one to one, translate the fresh article again."""
     urls = [u for u, e in cache.items() if needs_chart_upgrade(e, translate)][:max(0, budget)]
     if urls:
         log(f"[openai] {len(urls)} cached articles to upgrade charts")
     lock = threading.Lock()
 
     def work(url: str) -> None:
+        entry = cache[url]
         try:
-            content = transplant_charts(cache[url].content, fetch_article(s, url), translate)
+            fresh = fetch_article(s, url)
+            if not _rebuilt(BeautifulSoup(fresh, "html.parser")) and _missing(fresh):
+                # Probably a copy without the page data (e.g. Reader's Markdown);
+                # leave the entry as it is and try again on the next run.
+                raise LookupError("fetched copy has no chart data")
+            content = transplant_charts(entry.content, fresh, translate)
+            how = "upgraded"
+            if content is None or _missing(content) > _missing(fresh):
+                if translate:
+                    title_en = entry.title.split("｜", 1)[-1]
+                    content = translate_article(title_en, fresh, log=lambda *_: None)[1]
+                else:
+                    content = fresh
+                how = "re-translated"
         except Exception as e:
             log(f"[openai] FAILED chart upgrade {url}: {e}")
             return  # retry on the next run
         with lock:
-            if content is not None:
-                cache[url].content = content
-            cache[url].rev = CHARTS_REV
-        log(f"[openai] charts {'upgraded' if content else 'unchanged (figures differ)'}: {url}")
+            entry.content = content
+            entry.rev = CHARTS_REV
+        log(f"[openai] charts {how}: {url}")
 
     with ThreadPoolExecutor(PARALLEL_ARTICLES) as pool:
         list(pool.map(work, urls))

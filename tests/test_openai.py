@@ -243,6 +243,48 @@ class VegaChartTest(unittest.TestCase):
         self.assertEqual(out.p.get_text(), "正文")
 
 
+class VideoAndUpgradeTest(unittest.TestCase):
+    def test_videos_become_thumbnails_linking_to_the_video(self):
+        payload = '<script>self.__next_f.push([1,' + json.dumps('9:{"videoEmbedUrl":"https://player.vimeo.com/video/123?h=abc&amp;badge=0"}') + '])</script>'
+        html = ARTICLE.replace("<p>Final paragraph", '<figure><div data-video-container="true"><template></template></div><figcaption><p>Demo video.</p></figcaption></figure><p>Final paragraph')
+        with patch.object(openai, "vimeo_thumbnail", return_value="https://i.vimeocdn.com/video/1-d_1280"):
+            soup = BeautifulSoup(openai.parse_article(payload + html, URL), "html.parser")
+        figure = soup.find_all("figure")[-1]
+        self.assertEqual(figure.a["href"], "https://vimeo.com/123/abc")
+        self.assertEqual(figure.img["src"], "https://i.vimeocdn.com/video/1-d_1280")
+        self.assertNotIn("Figure not available", figure.get_text())
+
+    @unittest.skipUnless(shutil.which("node"), "node is required to render charts")
+    def test_caption_survives_when_figure_and_placeholder_share_the_id(self):
+        chart = {"dotcomConfig": {"linkId": "card-1"}, "vegaLiteSpec": BAR_SPEC}
+        html = ARTICLE.replace("<p>Final paragraph", '<figure id="card-1"><div><div id="card-1"></div></div><figcaption><p>Pass@1 caption.</p></figcaption></figure><p>Final paragraph')
+        soup = BeautifulSoup(openai.parse_article(next_payload(chart) + html, URL), "html.parser")
+        figure = soup.find("svg", attrs={"data-vega": True}).find_parent("figure")
+        self.assertEqual(figure.figcaption.get_text(strip=True), "Pass@1 caption.")
+
+    def upgrade(self, cached, fresh, **patches):
+        cache = {URL: openai.Entry(id=URL, title="中文｜English", link=URL, published="2026-11-15T09:00:00+00:00", content=cached, translated=True)}
+        with patch.object(openai, "fetch_article", return_value=fresh), patch.object(openai, "translate_article", return_value=("t", "<p>重译</p>")) as tr, \
+                patch.object(openai, "translate_title", return_value="标题"):
+            openai.upgrade_charts(None, cache, translate=True, budget=5, log=lambda *_: None)
+        return cache[URL], tr
+
+    def test_unmatched_figures_fall_back_to_translating_the_fresh_article(self):
+        cached = '<figure><p>图表未能获取，请在原文中查看 ↗</p></figure><figure><p>图表未能获取，请在原文中查看 ↗</p></figure>'
+        fresh = '<figure><div><svg data-vega="1"></svg></div></figure>'
+        entry, tr = self.upgrade(cached, fresh)
+        self.assertEqual(entry.content, "<p>重译</p>")
+        self.assertEqual(tr.call_args.args[0], "English")
+        self.assertEqual(entry.rev, openai.CHARTS_REV)
+
+    def test_copy_without_chart_data_is_retried_later(self):
+        cached = '<figure><p>图表未能获取，请在原文中查看 ↗</p></figure>'
+        entry, tr = self.upgrade(cached, '<figure><p>Figure not available here: view it ↗</p></figure>')
+        self.assertEqual(entry.content, cached)
+        self.assertEqual(entry.rev, 0)
+        tr.assert_not_called()
+
+
 class TranslationMarkupTest(unittest.TestCase):
     def test_code_math_and_charts_are_preserved_without_sending_them_to_model(self):
         protected = ['<pre><code>print("original")</code></pre>', '<math display="block"><mi>x</mi></math>', '<svg viewBox="0 0 10 10"><text>Chart</text></svg>']
