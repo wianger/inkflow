@@ -125,11 +125,42 @@ def resolve_chart_colors(markup: str, colors: dict[str, str]) -> str:
     return _HIDDEN_MARK.sub(lambda m: m[0].replace(m[1], ""), markup)
 
 
-def responsive_svg(svg) -> None:
-    """Charts are exported at a fixed pixel width (e.g. 900px); cap them at the
-    column width so they don't widen the page, even in readers without our theme."""
-    style = svg.get("style", "").strip().rstrip(";")
-    svg["style"] = (style + ";" if style else "") + "max-width:100%;height:auto"
+CHART_MIN_WIDTH = 600  # px; narrower and the chart labels become unreadable
+_SIZING = re.compile(r"(?:^|;)\s*(?:(?:min-|max-)?width|height)\s*:[^;]*", re.I)
+
+
+def svg_markup(svg) -> str:
+    """Charts are exported at a fixed pixel width (e.g. 900px). Scale them to the
+    column, but no narrower than CHART_MIN_WIDTH: on a phone the chart scrolls
+    sideways inside its own box, like a wide formula, instead of shrinking its
+    labels to a few pixels. Small SVGs (icons) only get capped at the column."""
+    style = _SIZING.sub("", svg.get("style", "")).strip().strip(";")
+    style = style + ";" if style else ""
+    box = (svg.get("viewbox") or svg.get("viewBox") or "").replace(",", " ").split()
+    try:
+        width = float(box[2]) if len(box) == 4 else float(svg.get("width", 0))
+    except ValueError:
+        width = 0
+    if width < 400:
+        svg["style"] = style + "max-width:100%;height:auto"
+        return str(svg)
+    svg["style"] = style + f"width:100%;min-width:{min(width, CHART_MIN_WIDTH):.0f}px;max-width:{width:.0f}px;height:auto"
+    return f'<div class="chart-scroll" style="overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch">{svg}</div>'
+
+
+def mark_missing_charts(article, url: str, note: str) -> None:
+    """Some charts are drawn by page scripts only when scrolled into view, so the
+    fetched page has just their caption. Point to the original instead."""
+    for figure in article.find_all("figure"):
+        media = ("img", "svg", "math", "table", "video", "iframe", "picture", "canvas")
+        if figure.find(lambda t: t.name in media or t.name.startswith("openai-figure-")):
+            continue
+        caption = figure.find("figcaption")
+        rest = figure.get_text(" ", strip=True).replace(caption.get_text(" ", strip=True), "") if caption else figure.get_text(" ", strip=True)
+        if rest.strip():
+            continue
+        p = BeautifulSoup(f'<p class="chart-missing"><a href="{escape(url)}">{escape(note)}</a></p>', "html.parser")
+        figure.insert(0, p)
 
 
 def parse_article(html: str, url: str) -> str:
@@ -180,11 +211,11 @@ def parse_article(html: str, url: str) -> str:
             for attr in list(element.attrs):
                 if attr.lower().startswith("on"):
                     del element[attr]
-        if tag.name == "svg":
-            responsive_svg(tag)
-        figures.append(resolve_chart_colors(str(tag), chart_colors))
+        markup = svg_markup(tag) if tag.name == "svg" else str(tag)
+        figures.append(resolve_chart_colors(markup, chart_colors))
         tag.replace_with(soup.new_tag(f"openai-figure-{len(figures) - 1}"))
 
+    mark_missing_charts(article, url, "Figure not available here: view it in the original article ↗")
     clean_html(article, url)
     for tag in article.find_all(["div", "span", "section", "article"]):
         tag.unwrap()

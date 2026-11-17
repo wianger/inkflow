@@ -103,6 +103,17 @@ class FullArticleTest(unittest.TestCase):
         self.assertEqual(svg.path["stroke"], "#ab4f7a")
         self.assertNotIn("opacity", svg.g.get("style", ""))
 
+    def test_wide_charts_scroll_and_unrendered_charts_link_to_the_original(self):
+        html = ARTICLE.replace('<svg viewBox="0 0 200 100"', '<svg width="900" viewBox="0 0 900 415"').replace(
+            "<p>Final paragraph", "<figure><div></div><figcaption><p>Lazy chart caption.</p></figcaption></figure><p>Final paragraph")
+        soup = BeautifulSoup(openai.parse_article(html, URL), "html.parser")
+        self.assertIn("overflow-x:auto", soup.svg.parent["style"])
+        self.assertIn("min-width:600px", soup.svg["style"])
+        self.assertIn("max-width:900px", soup.svg["style"])
+        lazy = soup.find_all("figure")[-1]
+        self.assertEqual(lazy.a["href"], URL)
+        self.assertIsNone(soup.find_all("figure")[0].find(string=lambda t: "original article" in t))
+
     def test_challenges_and_empty_articles_are_rejected(self):
         for html in ("<html>Enable JavaScript and cookies to continue</html>", "<main><article><p>RSS summary only</p></article></main>"):
             with self.assertRaises(LookupError):
