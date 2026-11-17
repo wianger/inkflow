@@ -13,8 +13,8 @@ class YouTubeTest(unittest.TestCase):
 
     def test_player(self):
         self.assertIn("youtube-nocookie.com/embed/abc?playsinline=1", player("abc"))
-        self.assertIn("aspect-ratio:16/9", player("abc"))
-        self.assertIn("aspect-ratio:9/16", player("abc", vertical=True))
+        self.assertIn('width="560" height="315"', player("abc"))
+        self.assertIn('width="315" height="560"', player("abc", vertical=True))
 
 
 if __name__ == "__main__":

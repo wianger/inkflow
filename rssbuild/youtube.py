@@ -27,13 +27,16 @@ _URL = re.compile(r"https?://[^\s<>()]+[^\s<>().,;:!?'\"]")
 
 
 def player(video_id: str, vertical: bool = False) -> str:
+    # NetNewsWire strips position/aspect-ratio from wrapper elements, so the iframe
+    # carries its own size: with width/height attributes NetNewsWire sets
+    # aspect-ratio on the iframe itself and lets the height follow the width.
     src = f"https://www.youtube-nocookie.com/embed/{video_id}?playsinline=1&rel=0"
-    shape = "aspect-ratio:9/16;max-width:360px;margin:0 auto 1em" if vertical else "aspect-ratio:16/9;margin:0 0 1em"
+    w, h, width = (315, 560, "315px") if vertical else (560, 315, "100%")
     return (
-        f'<div class="video" style="position:relative;{shape}">'
-        f'<iframe src="{escape(src)}" style="position:absolute;inset:0;width:100%;height:100%;border:0" '
+        f'<p class="video"><iframe src="{escape(src)}" width="{w}" height="{h}" '
+        f'style="display:block;width:{width};margin:0 auto;border:0" '
         'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen '
-        'referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+        'referrerpolicy="strict-origin-when-cross-origin"></iframe></p>'
     )
 
 
