@@ -64,7 +64,7 @@ flowchart LR
     I --> J[GitHub Pages]
 ```
 
-- **定时运行**：GitHub Actions 每天北京时间 8:17 运行一次；推送代码或在 Actions 页手动运行 `build feeds` 也会触发。
+- **定时运行**：GitHub Actions 每天北京时间 8:17 运行，14:47 再运行一次作为保险（GitHub 的定时任务偶尔会被跳过）；推送代码或在 Actions 页手动运行 `build feeds` 也会触发。
 - **增量处理**：处理过的文章缓存在 `data/*.json`，并由 Actions 自动提交回仓库。只有新文章才会抓取和翻译，翻译费用很低。
 - **失败重试**：抓取或翻译失败的文章不会写入缓存，下次运行时自动重试。
 
