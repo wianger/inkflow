@@ -208,11 +208,13 @@ class VegaChartTest(unittest.TestCase):
         self.assertEqual(openai.theme_colors("dark_purple", None), palette["--dotcom-chart-theme-purple-2-ink"])
         self.assertEqual(openai.theme_colors("theme3", "multi"), palette["--dotcom-chart-theme-multi-3-ink"])
         self.assertEqual(openai.theme_colors({"field": "theme1x", "value": "transparent"}, None), {"field": "theme1x", "value": "transparent"})
+        self.assertEqual(openai.theme_colors(["theme1", "theme5"], "blue", ["theme1_blue", "theme5_gray"]),
+                         [palette["--dotcom-chart-theme-blue-1-ink"], palette["--dotcom-chart-theme-gray-5-ink"]])
 
     @unittest.skipUnless(shutil.which("node"), "node is required to render charts")
     def test_lazy_chart_placeholders_are_rendered_from_the_page_payload(self):
-        chart = {"dotcomConfig": {"linkId": "share", "minWidth": 700, "theme": {"light": {"fill": ["#BFE88F"]}}}, "vegaLiteSpec": BAR_SPEC}
-        html = ARTICLE.replace("<p>Final paragraph", '<figure><div id="share" style="height:400px"></div><figcaption><p>Caption 28.</p></figcaption></figure><p>Final paragraph')
+        chart = {"dotcomConfig": {"minWidth": 700, "theme": {"light": {"fill": ["#BFE88F"]}}}, "vegaLiteSpec": BAR_SPEC}
+        html = ARTICLE.replace("<p>Final paragraph", '<figure><div id="chart-x" style="height:400px"></div><figcaption><p>Caption 28.</p></figcaption></figure><p>Final paragraph')
         soup = BeautifulSoup(openai.parse_article(next_payload(chart) + html, URL), "html.parser")
         svg = soup.find("svg", attrs={"data-vega": True})
         self.assertIsNotNone(svg)

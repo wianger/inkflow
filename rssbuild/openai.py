@@ -193,24 +193,35 @@ def page_vega_charts(html: str) -> list[dict]:
         payload = "".join(json.loads(f'"{m}"') for m in _NEXT_CHUNK.findall(html))
     except ValueError:
         return []
+    # Some pages arrive with the string '$' in chart expressions mangled into
+    # '/script> (a "$'" replacement pattern applied upstream); restore it.
+    payload = payload.replace("'/script>", "'$'")
     decoder, charts = json.JSONDecoder(), []
-    for m in re.finditer(r'"data":(?=\{"dotcomConfig")', payload):
+    for m in re.finditer(r'(?:"id":"([\w-]+)",)?"data":(?=\{"dotcomConfig")', payload):
         try:
             chart = decoder.raw_decode(payload, m.end())[0]
         except ValueError:
             continue
-        if isinstance(chart.get("vegaLiteSpec"), dict) and chart["dotcomConfig"].get("linkId"):
+        # The placeholder is <div id="{linkId}"> or <div id="chart-{id}">.
+        slots = [chart["dotcomConfig"].get("linkId"), m[1] and f"chart-{m[1]}"]
+        chart["slots"] = [x for x in slots if x]
+        if isinstance(chart.get("vegaLiteSpec"), dict) and chart["slots"]:
             charts.append(chart)
     return charts
 
 
-def theme_colors(spec, theme) -> object:
-    """Replace the site's colour tokens (theme1, theme4_blue, ...) with colours."""
+def theme_colors(spec, theme, tokens=None) -> object:
+    """Replace the site's colour tokens (theme1, theme4_blue, light_blue, ...)
+    with colours. `tokens` (dataColorTokens) names the colours of theme1..N."""
     def color(token: str) -> str:
         m = _THEME_TOKEN.fullmatch(token)
         if not m:
             return token
         n, family = (int(m[1]), m[2]) if m[1] else (_SHADE[m[3]], m[4])
+        if not family and tokens and _THEME_TOKEN.fullmatch(tokens[min(n, len(tokens)) - 1] or ""):
+            named = tokens[min(n, len(tokens)) - 1]
+            if named != token:
+                return color(named)
         if isinstance(theme, dict):
             light = theme.get("light") or {}
             if not family and light.get("fill"):
@@ -221,9 +232,9 @@ def theme_colors(spec, theme) -> object:
         return _CHART_COLORS.get(f"--dotcom-chart-theme-{family}-{n}-ink", "currentColor")
 
     if isinstance(spec, dict):
-        return {k: theme_colors(v, theme) for k, v in spec.items()}
+        return {k: theme_colors(v, theme, tokens) for k, v in spec.items()}
     if isinstance(spec, list):
-        return [theme_colors(v, theme) for v in spec]
+        return [theme_colors(v, theme, tokens) for v in spec]
     return color(spec) if isinstance(spec, str) else spec
 
 
@@ -245,10 +256,10 @@ def rebuild_vega_charts(soup, article, html: str) -> int:
     jobs = []
     for chart in page_vega_charts(html):
         config = chart["dotcomConfig"]
-        slot = article.find(id=config["linkId"])
-        if slot is None:
-            continue
-        spec = theme_colors(dict(chart["vegaLiteSpec"]), config.get("theme"))
+        slot = next((t for t in map(lambda i: article.find(id=i), chart["slots"]) if t is not None), None)
+        if slot is None or any(slot is used for used, _, _ in jobs):
+            continue  # not in the article body, or a repeat of a chart already queued
+        spec = theme_colors(dict(chart["vegaLiteSpec"]), config.get("theme"), config.get("dataColorTokens"))
         title = spec.pop("title", None)
         width = int(config.get("minWidth") or CHART_MIN_WIDTH)
         height = int(width / config["aspectRatio"]) if config.get("aspectRatio") else int(config.get("minHeight") or 400)
@@ -414,14 +425,15 @@ def fetch_article(s, url: str) -> str:
 
 
 # Bump to re-process cached entries' charts (see upgrade_charts).
-CHARTS_REV = 1
+CHARTS_REV = 2
 _MISSING_NOTES = ("chart-missing", "图表未能获取", "Figure not available here")
+_SITE_DRAWN_CHART = re.compile(r'<svg\b(?=[^>]*class="marks")(?![^>]*data-vega)[^>]*>')
 
 
 def needs_chart_upgrade(e: Entry, translate: bool) -> bool:
     if e.rev >= CHARTS_REV or not e.content or e.translated != translate:
         return False
-    return 'class="marks"' in e.content or any(n in e.content for n in _MISSING_NOTES)
+    return bool(_SITE_DRAWN_CHART.search(e.content)) or any(n in e.content for n in _MISSING_NOTES)
 
 
 def _caption_tokens(figure) -> set[str]:

@@ -8,13 +8,22 @@ let input = "";
 for await (const chunk of process.stdin) input += chunk;
 const { items, config } = JSON.parse(input);
 
+function stripKeys(value, key) {
+  if (Array.isArray(value)) return value.map((v) => stripKeys(v, key));
+  if (value && typeof value === "object")
+    return Object.fromEntries(Object.entries(value).filter(([k]) => k !== key).map(([k, v]) => [k, stripKeys(v, key)]));
+  return value;
+}
+
 async function render({ spec, width, height, config: extra }) {
   spec = { ...spec };
   if (spec.width === undefined || spec.width === "container") spec.width = width;
   if (spec.height === undefined || spec.height === "container") spec.height = height;
   // Default "pad" autosizing: the plot keeps the given size and legends/axes
   // add to it ("fit" squeezes the plot to nothing next to a wide legend).
-  const attempts = [spec];
+  // Retry without custom label expressions: some pages ship them corrupted
+  // ('$' mangled by a string replace upstream), and plain labels beat no chart.
+  const attempts = [spec, stripKeys(spec, "labelExpr")];
   let last;
   for (const s of attempts) {
     try {
