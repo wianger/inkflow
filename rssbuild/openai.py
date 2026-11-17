@@ -197,17 +197,64 @@ def page_vega_charts(html: str) -> list[dict]:
     # '/script> (a "$'" replacement pattern applied upstream); restore it.
     payload = payload.replace("'/script>", "'$'")
     decoder, charts = json.JSONDecoder(), []
-    for m in re.finditer(r'(?:"id":"([\w-]+)",)?"data":(?=\{"dotcomConfig")', payload):
+    rows = _flight_rows(payload)
+    for m in re.finditer(r'(?:"id":"([\w-]+)",(?:"anchorId":"([\w-]+)",)?)?"data":(?=\{"dotcomConfig")', payload):
         try:
-            chart = decoder.raw_decode(payload, m.end())[0]
+            chart = _resolve_refs(decoder.raw_decode(payload, m.end())[0], rows)
         except ValueError:
             continue
-        # The placeholder is <div id="{linkId}"> or <div id="chart-{id}">.
-        slots = [chart["dotcomConfig"].get("linkId"), m[1] and f"chart-{m[1]}"]
-        chart["slots"] = [x for x in slots if x]
+        # The placeholder is <div id=...> with the linkId, the component id or
+        # anchor id, or "chart-" + component id, depending on the page.
+        slots = [chart["dotcomConfig"].get("linkId"), m[1], m[2], m[1] and f"chart-{m[1]}"]
+        chart["slots"] = list(dict.fromkeys(x for x in slots if x))
         if isinstance(chart.get("vegaLiteSpec"), dict) and chart["slots"]:
             charts.append(chart)
     return charts
+
+
+def _flight_rows(payload: str) -> dict[str, object]:
+    """React Flight rows ("1df:<json>\n" or "1df:T<hex byte length>,<text>"):
+    repeated values in a spec are sent once and referenced as "$1df". Text rows
+    have no terminating newline, so walk the rows in order."""
+    rows, pos, row = {}, 0, re.compile(r"([0-9a-f]+):(?:T([0-9a-f]+),)?")
+    data = payload.encode()
+    # Work on bytes, since text row lengths count UTF-8 bytes.
+    while pos < len(data):
+        m = row.match(data[pos:pos + 40].decode("utf-8", "ignore"))
+        if not m:
+            nl = data.find(b"\n", pos)
+            if nl < 0:
+                break
+            pos = nl + 1
+            continue
+        start = pos + len(m[0].encode())
+        if m[2]:
+            end = start + int(m[2], 16)
+            rows[m[1]] = data[start:end].decode("utf-8", "ignore")
+            pos = end
+            continue
+        nl = data.find(b"\n", start)
+        end = len(data) if nl < 0 else nl
+        try:
+            rows[m[1]] = json.loads(data[start:end])
+        except ValueError:
+            pass
+        pos = end + 1
+    return rows
+
+
+def _resolve_refs(value, rows: dict, depth: int = 0):
+    if isinstance(value, dict):
+        return {k: _resolve_refs(v, rows, depth) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_resolve_refs(v, rows, depth) for v in value]
+    if isinstance(value, str) and value.startswith("$"):
+        if value.startswith("$$"):
+            return value[1:]  # an escaped literal "$..."
+        m = re.fullmatch(r"\$([0-9a-f]+)", value)
+        if m and m[1] in rows and depth < 10:
+            return _resolve_refs(rows[m[1]], rows, depth + 1)
+    return value
 
 
 def theme_colors(spec, theme, tokens=None) -> object:
@@ -218,10 +265,12 @@ def theme_colors(spec, theme, tokens=None) -> object:
         if not m:
             return token
         n, family = (int(m[1]), m[2]) if m[1] else (_SHADE[m[3]], m[4])
-        if not family and tokens and _THEME_TOKEN.fullmatch(tokens[min(n, len(tokens)) - 1] or ""):
-            named = tokens[min(n, len(tokens)) - 1]
-            if named != token:
-                return color(named)
+        if not family and tokens:
+            named = _THEME_TOKEN.fullmatch(tokens[min(n, len(tokens)) - 1] or "")
+            # Only follow a token that names a colour family, so lists that
+            # refer to each other (theme1 -> theme2 -> theme1) can't loop.
+            if named and (named[2] or named[4]):
+                return color(named[0])
         if isinstance(theme, dict):
             light = theme.get("light") or {}
             if not family and light.get("fill"):
@@ -312,15 +361,24 @@ def rebuild_videos(article, html: str, url: str) -> int:
     payload has their embed URLs, in page order. Readers can't play them, so
     show the video's thumbnail linking to it."""
     boxes = article.select("[data-video-container]")
-    if not boxes:
+    twitch_boxes = article.select('[style*="--twitch-embed-aspect-ratio"]')
+    if not boxes and not twitch_boxes:
         return 0
     try:
         payload = "".join(json.loads(f'"{m}"') for m in _NEXT_CHUNK.findall(html))
     except ValueError:
         return 0
+    done = 0
+    # Twitch past broadcasts: link to the video at the embedded timestamp.
+    streams = re.findall(r'"data":\{"videoId":"(\d+)","time":"(\w*)"[^\n]{0,400}?"reactComponent":"TwitchDirectEmbed"', payload)
+    if len(streams) == len(twitch_boxes):
+        for box, (video, at) in zip(twitch_boxes, streams):
+            link = f"https://www.twitch.tv/videos/{video}" + (f"?t={at}" if at else "")
+            box.replace_with(BeautifulSoup(f'<p data-video="1"><a href="{escape(link)}">{escape(VIDEO_NOTE)}</a></p>', "html.parser"))
+            done += 1
     embeds = list(dict.fromkeys(e.replace("&amp;", "&") for e in re.findall(r'"videoEmbedUrl":"([^"]+)"', payload)))
-    if len(embeds) != len(boxes):
-        return 0
+    if not boxes or len(embeds) != len(boxes):
+        return done
     for box, embed in zip(boxes, embeds):
         m = re.search(r"player\.vimeo\.com/video/(\d+)(?:\?h=(\w+))?", embed)
         link = f"https://vimeo.com/{m[1]}" + (f"/{m[2]}" if m[2] else "") if m else embed
@@ -330,7 +388,7 @@ def rebuild_videos(article, html: str, url: str) -> int:
             f'<p data-video="1"><a href="{escape(link)}">{image}{escape(VIDEO_NOTE)}</a></p>', "html.parser"
         )
         box.replace_with(video)
-    return len(boxes)
+    return done + len(boxes)
 
 
 def parse_article(html: str, url: str) -> str:
@@ -466,7 +524,7 @@ def fetch_article(s, url: str) -> str:
 
 
 # Bump to re-process cached entries' charts (see upgrade_charts).
-CHARTS_REV = 3
+CHARTS_REV = 4
 _MISSING_NOTES = ("chart-missing", "图表未能获取", "Figure not available here")
 _SITE_DRAWN_CHART = re.compile(r'<svg\b(?=[^>]*class="marks")(?![^>]*data-vega)[^>]*>')
 

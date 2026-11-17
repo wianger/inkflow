@@ -199,6 +199,15 @@ BAR_SPEC = {
 
 
 class VegaChartTest(unittest.TestCase):
+    def test_flight_references_and_text_rows_are_resolved(self):
+        spec = dict(BAR_SPEC, mark={"type": "point", "shape": "$1e2", "color": "$1e3"})
+        text = ('1e2:T5,M0,0Z1e3:"theme1"\n'
+                '1a:["$","$L1b",null,{"id":"abc","anchorId":"anchor","data":' + json.dumps({"dotcomConfig": {}, "vegaLiteSpec": spec}) + '}]\n')
+        html = f"<script>self.__next_f.push([1,{json.dumps(text)}])</script>"
+        (chart,) = openai.page_vega_charts(html)
+        self.assertEqual(chart["vegaLiteSpec"]["mark"], {"type": "point", "shape": "M0,0Z", "color": "theme1"})
+        self.assertEqual(chart["slots"], ["abc", "anchor", "chart-abc"])
+
     def test_theme_tokens_map_to_the_site_palette(self):
         custom = {"light": {"fill": ["#BFE88F", "#78B52D"], "keyline": "#78B52D"}}
         self.assertEqual(openai.theme_colors(["theme1", "theme2", "theme3"], custom), ["#BFE88F", "#78B52D", "#78B52D"])
@@ -210,6 +219,7 @@ class VegaChartTest(unittest.TestCase):
         self.assertEqual(openai.theme_colors({"field": "theme1x", "value": "transparent"}, None), {"field": "theme1x", "value": "transparent"})
         self.assertEqual(openai.theme_colors(["theme1", "theme5"], "blue", ["theme1_blue", "theme5_gray"]),
                          [palette["--dotcom-chart-theme-blue-1-ink"], palette["--dotcom-chart-theme-gray-5-ink"]])
+        self.assertEqual(openai.theme_colors("theme1", "blue", ["theme2", "theme1"]), palette["--dotcom-chart-theme-blue-1-ink"])
 
     @unittest.skipUnless(shutil.which("node"), "node is required to render charts")
     def test_lazy_chart_placeholders_are_rendered_from_the_page_payload(self):

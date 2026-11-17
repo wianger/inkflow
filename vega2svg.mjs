@@ -25,7 +25,8 @@ async function render({ spec, width, height, config: extra }) {
   // ('$' mangled by a string replace upstream), and plain labels beat no chart.
   const attempts = [spec, stripKeys(spec, "labelExpr")];
   let last;
-  for (const s of attempts) {
+  for (let i = 0; i < attempts.length; i++) {
+    const s = attempts[i];
     try {
       const { spec: vg } = compile(s, { config: { ...config, ...(extra || {}) } });
       const view = new vega.View(vega.parse(vg), { renderer: "none", logLevel: vega.Error });
@@ -34,6 +35,12 @@ async function render({ spec, width, height, config: extra }) {
       return svg;
     } catch (e) {
       last = e;
+      // Signals the site's page supplies at runtime (e.g. dotcomChartWidth).
+      const m = /Unrecognized signal name: "(\w+)"/.exec(String(e));
+      if (m && attempts.length < 8) {
+        const value = /width/i.test(m[1]) ? width : /height/i.test(m[1]) ? height : 0;
+        attempts.push({ ...s, params: [...(s.params || []), { name: m[1], value }] });
+      }
     }
   }
   process.stderr.write(`vega: ${last}\n`);
