@@ -85,6 +85,12 @@ class FullArticleTest(unittest.TestCase):
         self.assertIn("viewbox", soup.svg.attrs)
         self.assertNotIn("onclick", soup.svg.attrs)
 
+    def test_fixed_width_charts_scale_to_the_column(self):
+        html = ARTICLE.replace('<svg viewBox="0 0 200 100"', '<svg width="900" height="415" style="background-color: transparent;" viewBox="0 0 200 100"')
+        svg = BeautifulSoup(openai.parse_article(html, URL), "html.parser").svg
+        self.assertIn("max-width:100%", svg["style"])
+        self.assertIn("background-color: transparent", svg["style"])
+
     def test_challenges_and_empty_articles_are_rejected(self):
         for html in ("<html>Enable JavaScript and cookies to continue</html>", "<main><article><p>RSS summary only</p></article></main>"):
             with self.assertRaises(LookupError):

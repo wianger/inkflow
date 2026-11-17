@@ -209,7 +209,7 @@ math {
 
 /* ---------- 图片 / 表格 ---------- */
 
-img, video, figure, object {
+img, video, figure, object, svg {
 	max-width: 100%;
 	height: auto !important;
 }

@@ -85,6 +85,13 @@ def list_articles(s) -> list[tuple[str, str, str]]:
     return sorted(articles.values(), key=lambda a: a[2], reverse=True)
 
 
+def responsive_svg(svg) -> None:
+    """Charts are exported at a fixed pixel width (e.g. 900px); cap them at the
+    column width so they don't widen the page, even in readers without our theme."""
+    style = svg.get("style", "").strip().rstrip(";")
+    svg["style"] = (style + ";" if style else "") + "max-width:100%;height:auto"
+
+
 def parse_article(html: str, url: str) -> str:
     soup = BeautifulSoup(html, "html.parser")
     article = soup.select_one("main > article")
@@ -132,6 +139,8 @@ def parse_article(html: str, url: str) -> str:
             for attr in list(element.attrs):
                 if attr.lower().startswith("on"):
                     del element[attr]
+        if tag.name == "svg":
+            responsive_svg(tag)
         figures.append(str(tag))
         tag.replace_with(soup.new_tag(f"openai-figure-{len(figures) - 1}"))
 
