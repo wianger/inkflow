@@ -22,6 +22,7 @@ NS = {
     "yt": "http://www.youtube.com/xml/schemas/2015",
     "media": "http://search.yahoo.com/mrss/",
 }
+REV = 1  # bump to rebuild cached videos after a formatting change
 _CJK = re.compile(r"[\u3400-\u9fff]")
 _URL = re.compile(r"https?://[^\s<>()]+[^\s<>().,;:!?'\"]")
 
@@ -40,18 +41,83 @@ def player(video_id: str, vertical: bool = False) -> str:
     )
 
 
-def description_html(text: str) -> str:
-    """Plain-text description -> paragraphs, line breaks kept, URLs linked."""
+_SEPARATOR = re.compile(r"^[\s\-–—_＿=~*•·.]+$")
+_HASHTAGS = re.compile(r"^(#\S+\s*)+$")
+_CHAPTER = re.compile(r"^\(?((?:\d{1,2}:)?\d{1,2}:\d{2})\)?\s*[-–—:|]?\s*(.+)$")
+_BULLET = re.compile(r"^[-•*▪►▶]\s+(.+)$")
 
-    def line(s: str) -> str:
-        out, pos = [], 0
-        for m in _URL.finditer(s):
-            out += [escape(s[pos:m.start()]), f'<a href="{escape(m.group(0))}">{escape(m.group(0))}</a>']
-            pos = m.end()
-        return "".join(out) + escape(s[pos:])
 
-    paras = [p.strip() for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
-    return "".join("<p>" + "<br>".join(line(l) for l in p.splitlines()) + "</p>" for p in paras)
+def short_url(url: str) -> str:
+    """Link text for a raw URL: host + start of the path, never a screen-wide string."""
+    s = re.sub(r"^https?://(www\.)?", "", url).rstrip("/")
+    return s if len(s) <= 32 else s[:30] + "…"
+
+
+_LABELLED = re.compile(r"^(?P<label>[^:：]{1,60}?)\s*[:：]\s*(?P<url>https?://\S+)$")
+
+
+def _labelled(s: str) -> re.Match | None:
+    m = _LABELLED.match(s)
+    return m if m and _URL.fullmatch(m["url"]) and not _URL.search(m["label"]) else None
+
+
+def _inline(s: str) -> str:
+    # "Part 1: https://…" -> the label is the link.
+    if m := _labelled(s):
+        return f'<a href="{escape(m["url"])}">{escape(m["label"])}</a>'
+    out, pos = [], 0
+    for m in _URL.finditer(s):
+        out += [escape(s[pos:m.start()]), f'<a href="{escape(m.group(0))}">{escape(short_url(m.group(0)))}</a>']
+        pos = m.end()
+    return "".join(out) + escape(s[pos:])
+
+
+def _seconds(stamp: str) -> int:
+    n = 0
+    for part in stamp.split(":"):
+        n = n * 60 + int(part)
+    return n
+
+
+def description_html(text: str, video_id: str = "") -> str:
+    """Plain-text description -> tidy HTML.
+
+    Paragraphs keep their line breaks; hashtag lines and separator rules are
+    dropped; timestamps become a chapter list; "- item" lines and link lines
+    become lists ("Label: URL" links the label); other URLs are shown shortened.
+    """
+    blocks: list[tuple[str, list[str]]] = []  # (kind, items): "p" | "ul" | "chapters"
+
+    def add(kind: str, item: str, new_block: bool) -> None:
+        if blocks and blocks[-1][0] == kind and not (new_block and kind == "p"):
+            blocks[-1][1].append(item)
+        else:
+            blocks.append((kind, [item]))
+
+    gap = True
+    for raw in text.replace("\r", "").split("\n"):
+        line = raw.strip()
+        if not line or _SEPARATOR.match(line) or _HASHTAGS.match(line):
+            gap = True
+            continue
+        if m := _CHAPTER.match(line):
+            stamp, title = m.groups()
+            href = f"https://www.youtube.com/watch?v={video_id}&t={_seconds(stamp)}s"
+            add("chapters", f'<a href="{escape(href)}">{stamp}</a> {_inline(title)}', gap)
+        elif (m := _BULLET.match(line)) or _URL.fullmatch(line) or _labelled(line):
+            add("ul", _inline(m.group(1) if m else line), gap)
+        else:
+            add("p", _inline(line), gap)
+        gap = False
+
+    html = []
+    for kind, items in blocks:
+        if kind == "p":
+            html.append("<p>" + "<br>".join(items) + "</p>")
+        else:
+            cls = ' class="chapters" style="list-style:none;padding-left:0"' if kind == "chapters" else ""
+            html.append(f"<ul{cls}>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>")
+    return "".join(html)
 
 
 @dataclass
@@ -75,7 +141,8 @@ class YouTubeSource:
                 continue
             for e in root.findall("a:entry", NS):
                 vid = e.findtext("yt:videoId", "", NS)
-                if vid and not (vid in cache and (cache[vid].translated or not translate)):
+                done = vid in cache and cache[vid].rev >= REV and (cache[vid].translated or not translate)
+                if vid and not done:
                     todo.append((name, e))
         todo.sort(key=lambda t: t[1].findtext("a:published", "", NS), reverse=True)
         todo = todo[:max_new]
@@ -87,7 +154,7 @@ class YouTubeSource:
             vid = e.findtext("yt:videoId", "", NS)
             title_en = e.findtext("a:title", "", NS).strip()
             link = e.find("a:link", NS).get("href")
-            desc = description_html(e.findtext("media:group/media:description", "", NS))
+            desc = description_html(e.findtext("media:group/media:description", "", NS), vid)
             try:
                 # Channels that already title in Chinese (often bilingual) stay as they are.
                 if translate and not _CJK.search(title_en):
@@ -103,7 +170,7 @@ class YouTubeSource:
             with lock:
                 cache[vid] = Entry(id=vid, title=title, link=link, published=published,
                                    content=player(vid, "/shorts/" in link) + desc, translated=translate,
-                                   author=channel)
+                                   author=channel, rev=REV)
 
         with ThreadPoolExecutor(self.PARALLEL) as pool:
             list(pool.map(work, todo))
