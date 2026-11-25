@@ -22,9 +22,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -60,15 +57,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
-      # deploy-pages sometimes can't see the artifact that was just uploaded
-      # ("No artifacts named github-pages"); waiting and retrying fixes it.
-      - id: deploy_first
+
+  # Deploying in a separate job (as GitHub's Pages template does) lets the
+  # artifact be fully registered first; in the same job deploy-pages sometimes
+  # reported "No artifacts named github-pages".
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
+    steps:
+      - id: deploy
         continue-on-error: true
         uses: actions/deploy-pages@v5
-      - if: steps.deploy_first.outcome == 'failure'
-        run: sleep 60
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 90
       - id: deploy_retry
-        if: steps.deploy_first.outcome == 'failure'
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
-      - id: deploy
-        run: echo "page_url=${{ steps.deploy_first.outputs.page_url || steps.deploy_retry.outputs.page_url }}" >> "$GITHUB_OUTPUT"
