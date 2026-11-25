@@ -31,7 +31,9 @@ def player(video_id: str, vertical: bool = False) -> str:
     # NetNewsWire strips position/aspect-ratio from wrapper elements, so the iframe
     # carries its own size: with width/height attributes NetNewsWire sets
     # aspect-ratio on the iframe itself and lets the height follow the width.
-    src = f"https://www.youtube-nocookie.com/embed/{video_id}?playsinline=1&rel=0"
+    # Ask for captions on, in Simplified Chinese, with a Chinese player UI. The
+    # player picks a Chinese track, or YouTube's auto-translation when it offers one.
+    src = f"https://www.youtube-nocookie.com/embed/{video_id}?playsinline=1&rel=0&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-CN"
     w, h, width = (315, 560, "315px") if vertical else (560, 315, "100%")
     return (
         f'<p class="video"><iframe src="{escape(src)}" width="{w}" height="{h}" '
