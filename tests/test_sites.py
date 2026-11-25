@@ -32,6 +32,11 @@ class SitesTest(unittest.TestCase):
         self.assertNotIn("katex-html", out)
         self.assertNotIn('class="x"', out)
 
+    def test_comments_dropped_and_cut_removes_the_tail(self):
+        html = "<div><!-- wrapper --><p>Body</p><p>Legal Information and Disclosures</p><p>legal</p></div><p>more legal</p>"
+        out = tidy(html, "https://ex.com/", [], math=False, cut=r"Legal Information and Disclosures")
+        self.assertEqual(out, "<div><p>Body</p></div>")
+
     @unittest.skipUnless(shutil.which("node"), "node not installed")
     def test_wordpress_latex_images_become_mathml(self):
         html = '<p>Let <img src="https://s0.wp.com/latex.php?latex=x%5E2" alt="{x^2}" class="latex"> be \\(y\\).</p>'

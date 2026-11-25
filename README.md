@@ -35,6 +35,11 @@
 | **Dwarkesh Podcast** | [dwarkesh.com](https://www.dwarkesh.com/) | RSS 自带完整文字稿 → 翻译 | [`dwarkesh.xml`](https://wianger.github.io/rss/dwarkesh.xml) |
 | **Conversations with Tyler** | [conversationswithtyler.com](https://conversationswithtyler.com/) | RSS 只有简介 → 抓取节目页文字稿并翻译 | [`conversations-with-tyler.xml`](https://wianger.github.io/rss/conversations-with-tyler.xml) |
 | **80,000 Hours Podcast** | [80000hours.org/podcast](https://80000hours.org/podcast/) | RSS 只有简介 → 抓取节目页文字稿并翻译 | [`80000-hours.xml`](https://wianger.github.io/rss/80000-hours.xml) |
+| **Howard Marks · Memos** | [oaktreecapital.com](https://www.oaktreecapital.com/insights/memos) | 官方无 RSS → 抓取备忘录全文并翻译 | [`howard-marks.xml`](https://wianger.github.io/rss/howard-marks.xml) |
+| **Musings on Markets** | [aswathdamodaran.blogspot.com](https://aswathdamodaran.blogspot.com/) | RSS 自带全文 → 翻译 | [`damodaran.xml`](https://wianger.github.io/rss/damodaran.xml) |
+| **Morgan Housel** | [collaborativefund.com](https://www.collaborativefund.com/blog/authors/morgan/) | 无个人 RSS → 抓取作者页文章并翻译 | [`morgan-housel.xml`](https://wianger.github.io/rss/morgan-housel.xml) |
+| **Of Dollars And Data** | [ofdollarsanddata.com](https://ofdollarsanddata.com/) | RSS 自带全文 → 翻译 | [`of-dollars-and-data.xml`](https://wianger.github.io/rss/of-dollars-and-data.xml) |
+| **A Wealth of Common Sense** | [awealthofcommonsense.com](https://awealthofcommonsense.com/) | RSS 只有摘要 → 抓取全文并翻译 | [`a-wealth-of-common-sense.xml`](https://wianger.github.io/rss/a-wealth-of-common-sense.xml) |
 
 <details>
 <summary><b>各订阅源的细节</b></summary>
@@ -60,6 +65,8 @@
   - 陶哲轩的博客把公式渲染成图片（`latex.php`），图片的 alt 就是 LaTeX 源码，这里转回公式再渲染。
 - **播客文字稿**（Dwarkesh Podcast、Conversations with Tyler、80,000 Hours Podcast）
   - 每档节目一个订阅源。Dwarkesh 从最新 10 期开始，另两档从最新 6 期开始。
+- **投资**（Howard Marks、Aswath Damodaran、Morgan Housel、Nick Maggiulli、Ben Carlson）
+  - 每人一个订阅源，从最新 10 篇开始。Howard Marks 的备忘录去掉了文末的法律声明。
 - 添加博客或播客：在 `rssbuild/sites.py` 的 `FEEDS` 里加一行 `feed(...)`。
 
 英文文章的标题格式为「中文标题｜English Title」。代码块、公式和图表不会发给翻译模型，原样保留。

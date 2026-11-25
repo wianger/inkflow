@@ -22,7 +22,7 @@ from html import escape
 from typing import Callable
 from urllib.parse import urljoin
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Comment
 
 from .common import Entry, clean_html, get, session
 from .mathml import render_math
@@ -59,6 +59,7 @@ class Site:
     accept: str | None = None  # regex the link must match
     math: bool = False  # render LaTeX in the text
     drop: list[str] = field(default_factory=list)
+    cut: str | None = None  # regex: a block whose whole text matches it, and everything after, is removed
     lister: Callable[[object], list[Item]] | None = None  # for sites without a feed
 
 
@@ -110,11 +111,22 @@ def latex_images_to_tex(soup: BeautifulSoup) -> None:
             img.replace_with(f"\\[{tex}\\]" if display else f"\\({tex}\\)")
 
 
-def tidy(html: str, base_url: str, drop: list[str], math: bool) -> str:
+def tidy(html: str, base_url: str, drop: list[str], math: bool, cut: str | None = None) -> str:
     soup = BeautifulSoup(html, "html.parser")
+    for c in soup.find_all(string=lambda t: isinstance(t, Comment)):
+        c.extract()
     for sel in COMMON_DROP + drop:
         for t in soup.select(sel):
             t.decompose()
+    if cut:
+        mark = next((t for t in soup.find_all(["p", "h1", "h2", "h3", "h4", "div"])
+                     if re.fullmatch(cut, t.get_text(" ", strip=True))), None)
+        if mark is not None:
+            for t in list(mark.find_all_next()):
+                t.decompose()
+            for t in list(mark.find_all_next(string=True)):
+                t.extract()
+            mark.decompose()
     if math:
         latex_images_to_tex(soup)
     # clean_html strips attributes, which MathML needs: keep formulas aside.
@@ -125,7 +137,7 @@ def tidy(html: str, base_url: str, drop: list[str], math: bool) -> str:
         kept.append(str(m))
         m.replace_with(f"\x00M{len(kept) - 1}\x00")
     clean_html(soup, base_url)
-    out = "".join(str(c) for c in soup.contents)
+    out = soup.decode_contents()
     if math:
         out = render_math(out)
     out = re.sub(r"\x00M(\d+)\x00", lambda m: kept[int(m.group(1))], out)
@@ -139,7 +151,7 @@ def page_body(s, url: str, selector: str) -> str:
     if not found:
         raise LookupError(f"no {selector!r} on the page")
     body = max(found, key=lambda t: len(t.get_text()))
-    return "".join(str(c) for c in body.contents)
+    return body.decode_contents()
 
 
 @dataclass
@@ -175,7 +187,7 @@ class MultiSource:
             site, it = job
             try:
                 raw = page_body(s, it.link, site.selector) if site.selector else it.html
-                body = tidy(raw, it.link, site.drop, site.math)
+                body = tidy(raw, it.link, site.drop, site.math, site.cut)
                 if len(BeautifulSoup(body, "html.parser").get_text(strip=True)) < 200:
                     raise ValueError("article body is (nearly) empty")
                 title = it.title
@@ -197,33 +209,38 @@ class MultiSource:
 
 # --- sites without a feed ----------------------------------------------------
 
-_MONTH_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{1,2}), (20\d\d)\b")
+_MONTH_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}),? (20\d\d)\b")
 
 
-def thinking_machines(s) -> list[Item]:
-    base = "https://thinkingmachines.ai/blog/"
-    listing = BeautifulSoup(get(s, base).text, "html.parser")
-    links = []
-    for a in listing.select('a[href^="/blog/"]'):
-        url = urljoin(base, a["href"])
-        if url != base and url not in links:
-            links.append(url)
-    items = []
-    for url in links:
-        page = BeautifulSoup(get(s, url).text, "html.parser")
-        og = page.find("meta", property="og:title")
-        title = og["content"].strip() if og else page.title.get_text(strip=True)
-        m = _MONTH_DATE.search(page.get_text(" "))
-        if not m:
-            continue
-        published = datetime.strptime(" ".join(m.groups()), "%b %d %Y").replace(tzinfo=timezone.utc).isoformat()
-        article = page.find("article")
-        if article is None:
-            continue
-        items.append(Item(id=url, title=title, link=url, published=published,
-                          html="".join(str(c) for c in article.contents)))
-    items.sort(key=lambda i: i.published, reverse=True)
-    return items
+def list_page(index: str, link_prefix: str, body: str, max_pages: int = 12) -> Callable[[object], list[Item]]:
+    """Lister for a site without a feed: links under `link_prefix` on the index
+    page (newest first), then each article page for its title, date (the first
+    "Mon D, YYYY" on the page) and body (largest match of `body`)."""
+
+    def lister(s) -> list[Item]:
+        listing = BeautifulSoup(get(s, index).text, "html.parser")
+        links = []
+        for a in listing.select(f'a[href*="{link_prefix}"]'):
+            url = urljoin(index, a["href"]).split("#")[0]
+            if url.rstrip("/") != index.rstrip("/") and url not in links:
+                links.append(url)
+        items = []
+        for url in links[:max_pages]:
+            page = BeautifulSoup(get(s, url).text, "html.parser")
+            og = page.find("meta", property="og:title")
+            title = og["content"].strip() if og else page.title.get_text(strip=True)
+            m = _MONTH_DATE.search(page.get_text(" "))
+            found = page.select(body)
+            if not m or not found:
+                continue
+            published = datetime.strptime(" ".join(m.groups()), "%b %d %Y").replace(tzinfo=timezone.utc).isoformat()
+            main = max(found, key=lambda t: len(t.get_text()))
+            items.append(Item(id=url, title=title, link=url, published=published,
+                              html=main.decode_contents()))
+        items.sort(key=lambda i: i.published, reverse=True)
+        return items
+
+    return lister
 
 
 # --- feeds ---------------------------------------------------------------------
@@ -246,7 +263,7 @@ FEEDS = [
     feed("karpathy", "Andrej Karpathy", "https://karpathy.bearblog.dev/",
          Site("Andrej Karpathy", "https://karpathy.bearblog.dev/feed/")),
     feed("thinking-machines", "Thinking Machines · Connectionism", "https://thinkingmachines.ai/blog/",
-         Site("Thinking Machines", lister=thinking_machines)),
+         Site("Thinking Machines", lister=list_page("https://thinkingmachines.ai/blog/", "/blog/", "article", 30))),
     feed("terence-tao", "陶哲轩 · What's new", "https://terrytao.wordpress.com/",
          Site("Terence Tao", "https://terrytao.wordpress.com/feed/", math=True,
               drop=["#jp-post-flair", ".sharedaddy", ".jp-relatedposts"])),
@@ -260,4 +277,17 @@ FEEDS = [
     feed("80000-hours", "80,000 Hours Podcast", "https://80000hours.org/podcast/",
          Site("80,000 Hours", "https://80000hours.org/feed/", limit=6, accept=r"/podcast/episodes/",
               selector=".collapse-gradient__target")),
+    # Investing
+    feed("howard-marks", "Howard Marks · Memos", "https://www.oaktreecapital.com/insights/memos",
+         Site("Howard Marks", lister=list_page("https://www.oaktreecapital.com/insights/memos", "/insights/memo/",
+                                               "div.col-md-8"), drop=["h1"], cut=r"Legal Information and Disclosures")),
+    feed("damodaran", "Musings on Markets", "https://aswathdamodaran.blogspot.com/",
+         Site("Aswath Damodaran", "https://aswathdamodaran.blogspot.com/feeds/posts/default")),
+    feed("morgan-housel", "Morgan Housel", "https://www.collaborativefund.com/blog/authors/morgan/",
+         Site("Morgan Housel", lister=list_page("https://www.collaborativefund.com/blog/authors/morgan/", "/blog/",
+                                                "section.longform", 10), drop=[".post__sidebar"])),
+    feed("of-dollars-and-data", "Of Dollars And Data", "https://ofdollarsanddata.com/",
+         Site("Nick Maggiulli", "https://ofdollarsanddata.com/feed/")),
+    feed("a-wealth-of-common-sense", "A Wealth of Common Sense", "https://awealthofcommonsense.com/",
+         Site("Ben Carlson", "https://awealthofcommonsense.com/feed/", selector=".entry-content")),
 ]
