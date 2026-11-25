@@ -26,7 +26,8 @@ from bs4 import BeautifulSoup, Comment
 
 from .common import Entry, clean_html, get, is_paid_preview, session, text_length
 from .mathml import render_math
-from .translate import translate_article
+from .openai import svg_markup
+from .translate import translate_article, translate_labels
 
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
 ATOM = "{http://www.w3.org/2005/Atom}"
@@ -61,6 +62,7 @@ class Site:
     reject: str | None = None  # regex on the (original) title: announcements, sponsored posts, media reposts
     min_chars: int = 0  # entries with less (translated) text stay out of the feed
     snapshot: str | None = None  # selector of script-drawn figures: render the page and screenshot them
+    snapshot_svg: bool = False  # export single-SVG figures as SVG (vector, translatable labels) instead
     rev: int = 0  # bump to rebuild this site's cached entries
     math: bool = False  # render LaTeX in the text
     translate: bool = True  # False for sites already in Chinese
@@ -146,6 +148,9 @@ def tidy(html: str, base_url: str, drop: list[str], math: bool, cut: str | None 
             a.decompose()
         kept.append(str(m))
         m.replace_with(f"\x00M{len(kept) - 1}\x00")
+    for svg in soup.find_all("svg", attrs={"data-chart": True}):  # exported chart (snapshots.py)
+        kept.append(svg_markup(svg))
+        svg.replace_with(f"\x00M{len(kept) - 1}\x00")
     clean_html(soup, base_url)
     out = soup.decode_contents()
     if math:
@@ -165,6 +170,25 @@ def select_body(soup: BeautifulSoup, selector: str, join: bool = False) -> str |
         outer = [t for t in found if not any(p in found for p in t.parents)]
         return "".join(t.decode() for t in outer)
     return max(found, key=lambda t: len(t.get_text())).decode_contents()
+
+
+_SVG_TEXT = re.compile(r"(<(text|tspan)\b[^>]*>)([^<]*[A-Za-z]{2,}[^<]*)(</\2>)")
+
+
+def translate_chart_text(html: str) -> str:
+    """Translate the labels inside exported charts (translate_article leaves
+    SVG alone)."""
+    charts = re.findall(r"<svg\b[^>]*data-chart[^>]*>.*?</svg>", html, flags=re.S)
+    labels = sorted({m.group(3).strip() for c in charts for m in _SVG_TEXT.finditer(c)})
+    if not labels:
+        return html
+    zh = translate_labels(labels)
+
+    def fix(chart: re.Match) -> str:
+        return _SVG_TEXT.sub(lambda m: m.group(1) + escape(zh.get(m.group(3).strip(), m.group(3)), quote=False) + m.group(4),
+                             chart.group(0))
+
+    return re.sub(r"<svg\b[^>]*data-chart[^>]*>.*?</svg>", fix, html, flags=re.S)
 
 
 def page_body(s, url: str, selector: str, join: bool = False) -> str:
@@ -232,6 +256,7 @@ class MultiSource:
                 title = it.title
                 if translate and site.translate:
                     title_zh, body = translate_article(it.title, body, log=lambda *_: None)
+                    body = translate_chart_text(body)
                     title = f"{title_zh}｜{it.title}"
             except Exception as ex:
                 log(f"[{self.NAME}] FAILED {it.link}: {ex}")
@@ -258,7 +283,8 @@ class MultiSource:
         try:
             for site, it in jobs:
                 try:
-                    it.html = shooter.render(it.link, site.selector or "body", site.snapshot, self.NAME)
+                    it.html = shooter.render(it.link, site.selector or "body", site.snapshot, self.NAME,
+                                             svg=site.snapshot_svg)
                 except Exception as ex:
                     log(f"[{self.NAME}] FAILED rendering {it.link}: {ex}")
                     failed.add(it.id)
@@ -401,7 +427,8 @@ FEEDS = [
               # product launches, not research
               reject=r"\bGemini\b|\bGenie\b|\bis now available\b|\bVeo\b|\bImagen\b|\bcollaborat|\bpartner")),
     feed("epoch-ai", "Epoch AI", "https://epoch.ai/",
-         Site("Epoch AI", "https://epoch.ai/atom.xml", selector=".content-body", snapshot="figure", rev=1)),
+         Site("Epoch AI", "https://epoch.ai/atom.xml", selector=".content-body", snapshot="figure",
+              snapshot_svg=True, rev=2)),
     feed("transformer-circuits", "Transformer Circuits", "https://transformer-circuits.pub/",
          Site("Anthropic Interpretability", "https://transformer-circuits.pub/feed.xml", selector="d-article", limit=6,
               math=True, snapshot="figure", rev=1)),

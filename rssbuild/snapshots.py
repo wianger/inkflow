@@ -46,6 +46,74 @@ _CAPTIONS = """([i, hide]) => {
   for (const c of f.querySelectorAll('figcaption')) c.style.visibility = hide ? 'hidden' : '';
 }"""
 
+# For figures that are one script-drawn <svg> (Epoch AI): a standalone copy of
+# that SVG with computed styles inlined, so it renders the same without the
+# site's CSS. Dark text becomes currentColor (follows the reader's theme) and a
+# page-coloured background is dropped. HTML notes under the chart come along as
+# text. Returns {svg, notes} or null when the figure isn't a single SVG.
+_EXPORT_SVG = r"""(i) => {
+  const f = document.querySelector(`[data-snap="${i}"]`);
+  const svgs = [...f.querySelectorAll('svg')].filter(s => {
+    const r = s.getBoundingClientRect(); return r.width > 200 && r.height > 100;
+  });
+  if (svgs.length !== 1 || f.querySelector('canvas, iframe')) return null;
+  const src = svgs[0], r = src.getBoundingClientRect();
+  const PROPS = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-dasharray',
+    'stroke-linecap', 'stroke-linejoin', 'opacity', 'font-family', 'font-size', 'font-weight', 'font-style',
+    'letter-spacing', 'text-anchor', 'dominant-baseline', 'visibility', 'transform'];
+  const rgb = c => {
+    const m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/.exec(c);
+    if (!m || (m[4] !== undefined && +m[4] === 0)) return null;
+    return [+m[1], +m[2], +m[3]];
+  };
+  const grey = c => Math.max(...c) - Math.min(...c) < 30;
+  const lum = c => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  // Black / dark grey ink (text, axes, connector lines, dots) follows the theme;
+  // coloured data keeps its colour, light greys (grid) stay.
+  const dark = v => { const c = rgb(v); return !!c && grey(c) && lum(c) < 110; };
+  const light = v => { const c = rgb(v); return !!c && grey(c) && lum(c) > 200; };
+  const clone = src.cloneNode(true);
+  const a = [src, ...src.querySelectorAll('*')], b = [clone, ...clone.querySelectorAll('*')];
+  a.forEach((el, k) => {
+    const cs = getComputedStyle(el), out = b[k];
+    if (cs.display === 'none' || cs.visibility === 'hidden') { out.remove(); return; }
+    out.removeAttribute('class'); out.removeAttribute('style');
+    for (const p of PROPS) {
+      let v = cs.getPropertyValue(p);
+      if (!v || v === 'none' && p !== 'fill' && p !== 'stroke') continue;
+      if (p === 'transform' && !el.getAttribute('transform') && v === 'none') continue;
+      if (p === 'transform') continue;  // the attribute already carries it
+      if (p === 'font-family') continue;  // the site's web font isn't on the reader's device; set once below
+      if ((p === 'fill' || p === 'stroke') && dark(v)) v = 'currentColor';
+      // A light outline behind text is a halo against the page; on a dark page it's a blot.
+      if (p === 'stroke' && ['text', 'tspan'].includes(el.tagName) && light(v)) v = 'none';
+      // Light grey rules and grid lines: a faint tint of the text colour in either theme.
+      if (p === 'stroke' && ['line', 'path', 'polyline'].includes(el.tagName) && light(v)) {
+        out.style.setProperty('stroke', 'color-mix(in srgb, currentColor 18%, transparent)');
+        continue;
+      }
+      out.setAttribute(p, v);
+    }
+  });
+  // A full-size light background rect would glare in dark mode.
+  for (const rect of clone.querySelectorAll('rect')) {
+    const w = +rect.getAttribute('width'), h = +rect.getAttribute('height');
+    const fill = rect.getAttribute('fill') || '';
+    if (w >= r.width * 0.95 && h >= r.height * 0.95 && /rgb\(2[45]\d, 2[45]\d, 2[45]\d\)/.test(fill)) rect.remove();
+  }
+  clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  // Labels may hang outside the SVG box (left axis numbers): fit the view to the drawing.
+  const bb = src.getBBox();
+  const x0 = Math.floor(Math.min(0, bb.x)) - 2, y0 = Math.floor(Math.min(0, bb.y)) - 2;
+  const x1 = Math.ceil(Math.max(r.width, bb.x + bb.width)) + 2, y1 = Math.ceil(Math.max(r.height, bb.y + bb.height)) + 2;
+  clone.setAttribute('viewBox', `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
+  clone.setAttribute('width', x1 - x0); clone.setAttribute('height', y1 - y0);
+  clone.setAttribute('data-chart', '1');
+  clone.setAttribute('font-family', '-apple-system, "PingFang SC", "Helvetica Neue", sans-serif');
+  const notes = [...f.querySelectorAll('.footnote')].map(n => n.innerText.trim()).filter(Boolean);
+  return {svg: clone.outerHTML, notes};
+}"""
+
 # Replace each snapshot figure's drawing with a placeholder, keeping captions.
 _REPLACE = """(sel) => {
   for (const f of document.querySelectorAll('[data-snap]')) {
@@ -100,9 +168,11 @@ class Snapshotter:
         self._browser.close()
         self._pw.stop()
 
-    def render(self, url: str, body: str, figures: str, feed: str) -> str:
+    def render(self, url: str, body: str, figures: str, feed: str, svg: bool = False) -> str:
         """The article body (`body` selector) as rendered in a browser, with
-        each interactive figure (`figures` selector) replaced by a snapshot."""
+        each interactive figure (`figures` selector) replaced by a snapshot:
+        the exported SVG when `svg` and the figure is a single SVG, otherwise
+        a screenshot."""
         page = self._browser.new_page(viewport=VIEWPORT, device_scale_factor=2)
         try:
             page.goto(url, wait_until="load", timeout=180_000)
@@ -110,12 +180,16 @@ class Snapshotter:
             if page.query_selector(body) is None:
                 raise LookupError(f"no {body!r} on the rendered page")
             count = page.evaluate(_MARK, f"{body} {figures}")
-            shots: list[str | None] = []
+            shots: list[str | dict | None] = []
             for i in range(count):
                 loc = page.locator(f'[data-snap="{i}"]')
                 try:
                     loc.scroll_into_view_if_needed(timeout=10_000)
                     page.wait_for_timeout(800)  # lazy figures draw when they come into view
+                    exported = page.evaluate(_EXPORT_SVG, i) if svg else None
+                    if exported:
+                        shots.append(exported)
+                        continue
                     page.evaluate(_CAPTIONS, [i, True])
                     shots.append(_save(feed, _webp(loc.screenshot(timeout=30_000))))
                     page.evaluate(_CAPTIONS, [i, False])
@@ -127,6 +201,10 @@ class Snapshotter:
 
         def figure(i: int) -> str:
             src = shots[i]
+            if isinstance(src, dict):
+                notes = "".join(f"<p>{escape(n)}</p>" for n in src["notes"])
+                return (f'{src["svg"]}{notes}'
+                        f'<p><a href="{escape(url)}">View the interactive version ↗</a></p>')
             if src is None:
                 return f'<p><a href="{escape(url)}">Interactive figure: view it in the original article ↗</a></p>'
             return (f'<img src="{escape(self.base)}/{src}" alt="">'

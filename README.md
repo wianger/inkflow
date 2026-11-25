@@ -75,7 +75,7 @@
   - 陶哲轩的博客把公式渲染成图片（`latex.php`），图片的 alt 就是 LaTeX 源码，这里转回公式再渲染。
 - **AI 实验室**（DeepMind、Epoch AI、Transformer Circuits、Hazy Research）
   - RSS 只有摘要或没有 RSS，从文章页抓全文。
-  - **交互图表**：Transformer Circuits（D3）和 Epoch AI 的图由网页脚本绘制。构建时用无头 Chromium 打开原文，等图画完后逐张截图（WebP，裁掉空白边），图注保留为文字并翻译，图下附「查看交互版」链接。截图存在 `data/snapshots/`，随网页发布（`rssbuild/snapshots.py`）。DeepMind 只收研究文章，过滤掉 Gemini、Genie 等产品发布。Transformer Circuits 每篇论文很长，从最新 6 篇开始；公式（`<d-math>`）预渲染。
+  - **交互图表**：Transformer Circuits（D3）和 Epoch AI 的图由网页脚本绘制。构建时用无头 Chromium 打开原文，等图画完后处理：Epoch AI 的图是单个 SVG，直接导出为矢量图（内联样式，深灰色跟随阅读器主题、深色模式可读，图内标签翻译成中文）；其他图逐张截图（WebP，裁掉空白边）。图注保留为文字并翻译，图下附「查看交互版」链接。截图存在 `data/snapshots/`，随网页发布（`rssbuild/snapshots.py`）。DeepMind 只收研究文章，过滤掉 Gemini、Genie 等产品发布。Transformer Circuits 每篇论文很长，从最新 6 篇开始；公式（`<d-math>`）预渲染。
 - **播客文字稿**（Dwarkesh Podcast、Conversations with Tyler、80,000 Hours Podcast）
   - 每档节目一个订阅源。Dwarkesh 从最新 10 期开始，另两档从最新 6 期开始。
 - **投资**（Howard Marks、Aswath Damodaran、Morgan Housel、Nick Maggiulli、Ben Carlson）

@@ -52,6 +52,19 @@ class SitesTest(unittest.TestCase):
         self.assertTrue(is_paid_preview(teaser))
         self.assertFalse(is_paid_preview("<p>Read more about it <a href='x'>here</a>.</p>"))
 
+    def test_chart_labels_translated_inside_exported_svg_only(self):
+        from unittest import mock
+        from rssbuild import sites
+        html = ('<p>Growth</p><svg data-chart="1" viewBox="0 0 10 10"><text x="1">Growth since 2025</text>'
+                '<text>4.6×</text><tspan>Other chips</tspan></svg>')
+        fake = {"Growth since 2025": "自 2025 年以来的增长", "Other chips": "其他芯片"}
+        with mock.patch.object(sites, "translate_labels", side_effect=lambda labels: {k: fake[k] for k in labels}) as tl:
+            out = sites.translate_chart_text(html)
+        tl.assert_called_once_with(["Growth since 2025", "Other chips"])
+        self.assertIn('<text x="1">自 2025 年以来的增长</text>', out)
+        self.assertIn("<text>4.6×</text>", out)
+        self.assertTrue(out.startswith("<p>Growth</p>"))
+
     def test_comments_dropped_and_cut_removes_the_tail(self):
         html = "<div><!-- wrapper --><p>Body</p><p>Legal Information and Disclosures</p><p>legal</p></div><p>more legal</p>"
         out = tidy(html, "https://ex.com/", [], math=False, cut=r"Legal Information and Disclosures")
