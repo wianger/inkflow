@@ -358,7 +358,7 @@ FEEDS = [
          Site("Google DeepMind", "https://deepmind.google/blog/rss.xml", selector="main",
               drop=["section.section-cover", "section.section--grey", "video", ".video"],
               # product launches, not research
-              reject=r"\bGemini\b|\bGenie\b|\bis now available\b|\bVeo\b|\bImagen\b")),
+              reject=r"\bGemini\b|\bGenie\b|\bis now available\b|\bVeo\b|\bImagen\b|\bcollaborat|\bpartner")),
     feed("epoch-ai", "Epoch AI", "https://epoch.ai/",
          Site("Epoch AI", "https://epoch.ai/atom.xml", selector=".formatted-text", join=True)),
     feed("transformer-circuits", "Transformer Circuits", "https://transformer-circuits.pub/",
