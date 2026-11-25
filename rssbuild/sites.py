@@ -56,6 +56,7 @@ class Site:
     feed: str | None = None
     limit: int = 10  # only the newest N items are considered
     selector: str | None = None  # take the full text from the article page instead of the feed
+    join: bool = False  # the article is split over several `selector` blocks: join them all
     accept: str | None = None  # regex the link must match
     math: bool = False  # render LaTeX in the text
     translate: bool = True  # False for sites already in Chinese
@@ -110,6 +111,10 @@ def latex_images_to_tex(soup: BeautifulSoup) -> None:
             tex = img.get("alt") or ""
             display = "displaymath" in (img.get("class") or []) or "\\displaystyle" in tex
             img.replace_with(f"\\[{tex}\\]" if display else f"\\({tex}\\)")
+    # Distill-style <d-math block>…</d-math> (Transformer Circuits).
+    for dm in soup.find_all("d-math"):
+        tex = dm.get_text()
+        dm.replace_with(f"\\[{tex}\\]" if dm.has_attr("block") else f"\\({tex}\\)")
 
 
 def tidy(html: str, base_url: str, drop: list[str], math: bool, cut: str | None = None) -> str:
@@ -146,13 +151,23 @@ def tidy(html: str, base_url: str, drop: list[str], math: bool, cut: str | None 
     return re.sub(r"<(div|span|p)>\s*</\1>", "", out)
 
 
-def page_body(s, url: str, selector: str) -> str:
-    soup = BeautifulSoup(get(s, url).text, "html.parser")
+def select_body(soup: BeautifulSoup, selector: str, join: bool = False) -> str | None:
+    """The largest block matching `selector`, or with `join` every outermost
+    match in page order."""
     found = soup.select(selector)
     if not found:
+        return None
+    if join:
+        outer = [t for t in found if not any(p in found for p in t.parents)]
+        return "".join(t.decode() for t in outer)
+    return max(found, key=lambda t: len(t.get_text())).decode_contents()
+
+
+def page_body(s, url: str, selector: str, join: bool = False) -> str:
+    body = select_body(BeautifulSoup(get(s, url).content, "html.parser"), selector, join)
+    if body is None:
         raise LookupError(f"no {selector!r} on the page")
-    body = max(found, key=lambda t: len(t.get_text()))
-    return body.decode_contents()
+    return body
 
 
 @dataclass
@@ -187,7 +202,7 @@ class MultiSource:
         def work(job: tuple[Site, Item]) -> None:
             site, it = job
             try:
-                raw = page_body(s, it.link, site.selector) if site.selector else it.html
+                raw = page_body(s, it.link, site.selector, site.join) if site.selector else it.html
                 body = tidy(raw, it.link, site.drop, site.math, site.cut)
                 if len(BeautifulSoup(body, "html.parser").get_text(strip=True)) < 200:
                     raise ValueError("article body is (nearly) empty")
@@ -240,14 +255,14 @@ def published_on(page: BeautifulSoup, date_selector: str | None = None) -> str |
 
 
 def list_page(index: str, link_prefix: str, body: str, max_pages: int = 12,
-              date: str | None = None) -> Callable[[object], list[Item]]:
+              date: str | None = None, join: bool = False) -> Callable[[object], list[Item]]:
     """Lister for a site without a feed: links under `link_prefix` on the index
     page (newest first), then each article page for its title, date (see
     published_on; `date` is a selector for where the site writes it) and body
     (largest match of `body`)."""
 
     def lister(s) -> list[Item]:
-        listing = BeautifulSoup(get(s, index).text, "html.parser")
+        listing = BeautifulSoup(get(s, index).content, "html.parser")
         links = []
         for a in listing.select(f'a[href*="{link_prefix}"]'):
             url = urljoin(index, a["href"]).split("#")[0]
@@ -255,16 +270,14 @@ def list_page(index: str, link_prefix: str, body: str, max_pages: int = 12,
                 links.append(url)
         items = []
         for url in links[:max_pages]:
-            page = BeautifulSoup(get(s, url).text, "html.parser")
+            page = BeautifulSoup(get(s, url).content, "html.parser")
             og = page.find("meta", property="og:title")
             title = og["content"].strip() if og else page.title.get_text(strip=True)
             published = published_on(page, date)
-            found = page.select(body)
-            if not published or not found:
+            html = select_body(page, body, join)
+            if not published or html is None:
                 continue
-            main = max(found, key=lambda t: len(t.get_text()))
-            items.append(Item(id=url, title=title, link=url, published=published,
-                              html=main.decode_contents()))
+            items.append(Item(id=url, title=title, link=url, published=published, html=html))
         items.sort(key=lambda i: i.published, reverse=True)
         return items
 
@@ -336,4 +349,24 @@ FEEDS = [
          Site("Joe Wiggins", "https://behaviouralinvestment.com/feed/")),
     feed("lyn-alden", "Lyn Alden", "https://www.lynalden.com/",
          Site("Lyn Alden", "https://www.lynalden.com/feed/", selector=".entry-content")),
+    # AI labs whose feeds carry only summaries (or that have no feed)
+    feed("deepmind", "Google DeepMind Blog", "https://deepmind.google/blog/",
+         Site("Google DeepMind", "https://deepmind.google/blog/rss.xml", selector="main",
+              drop=["section.section-cover", "section.section--grey", "video", ".video"])),
+    feed("google-research", "Google Research Blog", "https://research.google/blog/",
+         Site("Google Research", "https://research.google/blog/rss/", selector=".blog-detail-page__grid > div",
+              drop=["video"])),
+    feed("epoch-ai", "Epoch AI", "https://epoch.ai/",
+         Site("Epoch AI", "https://epoch.ai/atom.xml", selector=".formatted-text", join=True)),
+    feed("transformer-circuits", "Transformer Circuits", "https://transformer-circuits.pub/",
+         Site("Anthropic Interpretability", "https://transformer-circuits.pub/feed.xml", selector="d-article", limit=6,
+              math=True)),
+    feed("physical-intelligence", "Physical Intelligence", "https://www.physicalintelligence.company/blog",
+         Site("Physical Intelligence", lister=list_page("https://www.physicalintelligence.company/blog", "/blog/",
+                                                        "div.prose", join=True))),
+    feed("hazy-research", "Hazy Research", "https://hazyresearch.stanford.edu/blog",
+         Site("Hazy Research", lister=list_page("https://hazyresearch.stanford.edu/blog", "/blog/20",
+                                                "div[class^=Post_content]"))),
+    feed("horace-he", "Thonk From First Principles · Horace He", "https://www.thonking.ai/",
+         Site("Horace He", "https://www.thonking.ai/feed", drop=SUBSTACK_DROP)),
 ]

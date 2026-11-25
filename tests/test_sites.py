@@ -44,6 +44,12 @@ class SitesTest(unittest.TestCase):
         self.assertEqual(out.count("<math"), 2)
         self.assertNotIn("latex.php", out)
 
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_distill_d_math(self):
+        out = tidy("<p>x <d-math>a^2</d-math> and</p><d-math block>b</d-math>", "https://ex.com/", [], math=True)
+        self.assertEqual(out.count("<math"), 2)
+        self.assertIn('display="block"', out)
+
 
 if __name__ == "__main__":
     unittest.main()
