@@ -52,6 +52,8 @@ def main() -> None:
         if not args.no_fetch and args.only in (None, short):
             try:
                 cache = mod.update(cache, **kw)
+            except Exception as e:  # one unreachable site must not take the other feeds down
+                print(f"[{short}] update FAILED, keeping the cached feed: {type(e).__name__}: {e}")
             finally:
                 save_cache(mod.NAME, cache)
         limit = getattr(mod, "FEED_LIMIT", FEED_LIMIT)
