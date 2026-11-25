@@ -58,6 +58,7 @@ class Site:
     selector: str | None = None  # take the full text from the article page instead of the feed
     accept: str | None = None  # regex the link must match
     math: bool = False  # render LaTeX in the text
+    translate: bool = True  # False for sites already in Chinese
     drop: list[str] = field(default_factory=list)
     cut: str | None = None  # regex: a block whose whole text matches it, and everything after, is removed
     lister: Callable[[object], list[Item]] | None = None  # for sites without a feed
@@ -191,7 +192,7 @@ class MultiSource:
                 if len(BeautifulSoup(body, "html.parser").get_text(strip=True)) < 200:
                     raise ValueError("article body is (nearly) empty")
                 title = it.title
-                if translate:
+                if translate and site.translate:
                     title_zh, body = translate_article(it.title, body, log=lambda *_: None)
                     title = f"{title_zh}｜{it.title}"
             except Exception as ex:
@@ -210,12 +211,40 @@ class MultiSource:
 # --- sites without a feed ----------------------------------------------------
 
 _MONTH_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}),? (20\d\d)\b")
+_CN_DATE = re.compile(r"(20\d\d)年(\d{1,2})月(\d{1,2})日?")
 
 
-def list_page(index: str, link_prefix: str, body: str, max_pages: int = 12) -> Callable[[object], list[Item]]:
+def page_date(text: str) -> str | None:
+    """First "Mon D, YYYY" or "YYYY年M月D日" in the text, as ISO 8601 (UTC)."""
+    m, cn = _MONTH_DATE.search(text), _CN_DATE.search(text)
+    if cn and (not m or cn.start() < m.start()):
+        d = datetime(*map(int, cn.groups()), tzinfo=timezone.utc)
+    elif m:
+        d = datetime.strptime(" ".join(m.groups()), "%b %d %Y").replace(tzinfo=timezone.utc)
+    else:
+        return None
+    return d.isoformat()
+
+
+def published_on(page: BeautifulSoup, date_selector: str | None = None) -> str | None:
+    """A page's publication date: machine-readable markup first, then the
+    first date written out in `date_selector` (or anywhere on the page)."""
+    meta = page.find("meta", property="article:published_time") or page.find("meta", itemprop="datePublished")
+    if meta and meta.get("content"):
+        return _date(meta["content"]) if "T" in meta["content"] else page_date(meta["content"].replace("-", "年", 1).replace("-", "月", 1))
+    m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', str(page))
+    if m:
+        return _date(m.group(1))
+    scope = page.select_one(date_selector) if date_selector else None
+    return page_date((scope or page).get_text(" "))
+
+
+def list_page(index: str, link_prefix: str, body: str, max_pages: int = 12,
+              date: str | None = None) -> Callable[[object], list[Item]]:
     """Lister for a site without a feed: links under `link_prefix` on the index
-    page (newest first), then each article page for its title, date (the first
-    "Mon D, YYYY" on the page) and body (largest match of `body`)."""
+    page (newest first), then each article page for its title, date (see
+    published_on; `date` is a selector for where the site writes it) and body
+    (largest match of `body`)."""
 
     def lister(s) -> list[Item]:
         listing = BeautifulSoup(get(s, index).text, "html.parser")
@@ -229,11 +258,10 @@ def list_page(index: str, link_prefix: str, body: str, max_pages: int = 12) -> C
             page = BeautifulSoup(get(s, url).text, "html.parser")
             og = page.find("meta", property="og:title")
             title = og["content"].strip() if og else page.title.get_text(strip=True)
-            m = _MONTH_DATE.search(page.get_text(" "))
+            published = published_on(page, date)
             found = page.select(body)
-            if not m or not found:
+            if not published or not found:
                 continue
-            published = datetime.strptime(" ".join(m.groups()), "%b %d %Y").replace(tzinfo=timezone.utc).isoformat()
             main = max(found, key=lambda t: len(t.get_text()))
             items.append(Item(id=url, title=title, link=url, published=published,
                               html=main.decode_contents()))
@@ -290,4 +318,22 @@ FEEDS = [
          Site("Nick Maggiulli", "https://ofdollarsanddata.com/feed/")),
     feed("a-wealth-of-common-sense", "A Wealth of Common Sense", "https://awealthofcommonsense.com/",
          Site("Ben Carlson", "https://awealthofcommonsense.com/feed/", selector=".entry-content")),
+    feed("youzhiyouxing", "有知有行", "https://youzhiyouxing.cn/materials",
+         Site("有知有行", lister=list_page("https://youzhiyouxing.cn/materials", "/materials/", "div.tw-px-8.tw-pt-8"),
+              translate=False, cut=r"(点此了解|本文所载内容仅供参考|本播客所述投资相关内容).*")),
+    # Investing, advanced
+    feed("aqr-perspectives", "Cliff's Perspectives · AQR", "https://www.aqr.com/Insights/Perspectives",
+         Site("Cliff Asness", lister=list_page("https://www.aqr.com/Insights/Perspectives", "/Insights/Perspectives/",
+                                               "div.article-page-body__wrapper",
+                                               date=".article-page__header__article-date"))),
+    feed("verdad", "Verdad Research", "https://verdadcap.com/archive",
+         Site("Verdad", "https://verdadcap.com/archive/rss.xml")),
+    feed("alpha-architect", "Alpha Architect", "https://alphaarchitect.com/blog/",
+         Site("Alpha Architect", "https://alphaarchitect.com/feed/")),
+    feed("elm-wealth", "Elm Wealth", "https://elmwealth.com/",
+         Site("Elm Wealth", "https://www.elmwealth.com/feed/")),
+    feed("behavioural-investment", "Behavioural Investment", "https://behaviouralinvestment.com/",
+         Site("Joe Wiggins", "https://behaviouralinvestment.com/feed/")),
+    feed("lyn-alden", "Lyn Alden", "https://www.lynalden.com/",
+         Site("Lyn Alden", "https://www.lynalden.com/feed/", selector=".entry-content")),
 ]

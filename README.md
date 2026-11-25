@@ -40,6 +40,13 @@
 | **Morgan Housel** | [collaborativefund.com](https://www.collaborativefund.com/blog/authors/morgan/) | 无个人 RSS → 抓取作者页文章并翻译 | [`morgan-housel.xml`](https://wianger.github.io/rss/morgan-housel.xml) |
 | **Of Dollars And Data** | [ofdollarsanddata.com](https://ofdollarsanddata.com/) | RSS 自带全文 → 翻译 | [`of-dollars-and-data.xml`](https://wianger.github.io/rss/of-dollars-and-data.xml) |
 | **A Wealth of Common Sense** | [awealthofcommonsense.com](https://awealthofcommonsense.com/) | RSS 只有摘要 → 抓取全文并翻译 | [`a-wealth-of-common-sense.xml`](https://wianger.github.io/rss/a-wealth-of-common-sense.xml) |
+| **有知有行** | [youzhiyouxing.cn](https://youzhiyouxing.cn/materials) | 官方无 RSS → 抓取文章全文（中文，不翻译） | [`youzhiyouxing.xml`](https://wianger.github.io/rss/youzhiyouxing.xml) |
+| **Cliff's Perspectives · AQR** | [aqr.com](https://www.aqr.com/Insights/Perspectives) | 官方无 RSS → 抓取全文并翻译 | [`aqr-perspectives.xml`](https://wianger.github.io/rss/aqr-perspectives.xml) |
+| **Verdad Research** | [verdadcap.com](https://verdadcap.com/archive) | RSS 自带全文 → 翻译 | [`verdad.xml`](https://wianger.github.io/rss/verdad.xml) |
+| **Alpha Architect** | [alphaarchitect.com](https://alphaarchitect.com/blog/) | RSS 自带全文 → 翻译 | [`alpha-architect.xml`](https://wianger.github.io/rss/alpha-architect.xml) |
+| **Elm Wealth** | [elmwealth.com](https://elmwealth.com/) | RSS 自带全文 → 翻译 | [`elm-wealth.xml`](https://wianger.github.io/rss/elm-wealth.xml) |
+| **Behavioural Investment** | [behaviouralinvestment.com](https://behaviouralinvestment.com/) | RSS 自带全文 → 翻译 | [`behavioural-investment.xml`](https://wianger.github.io/rss/behavioural-investment.xml) |
+| **Lyn Alden** | [lynalden.com](https://www.lynalden.com/) | RSS 只有摘要 → 抓取全文并翻译 | [`lyn-alden.xml`](https://wianger.github.io/rss/lyn-alden.xml) |
 
 <details>
 <summary><b>各订阅源的细节</b></summary>
@@ -67,6 +74,8 @@
   - 每档节目一个订阅源。Dwarkesh 从最新 10 期开始，另两档从最新 6 期开始。
 - **投资**（Howard Marks、Aswath Damodaran、Morgan Housel、Nick Maggiulli、Ben Carlson）
   - 每人一个订阅源，从最新 10 篇开始。Howard Marks 的备忘录去掉了文末的法律声明。
+  - 进阶：Cliff Asness（AQR）、Verdad、Alpha Architect（因子与量化研究）、Elm Wealth（仓位与决策）、Joe Wiggins（行为金融）、Lyn Alden（宏观）。
+  - 中文：有知有行（孟岩团队），不翻译，去掉文末的产品推广和免责声明。
 - 添加博客或播客：在 `rssbuild/sites.py` 的 `FEEDS` 里加一行 `feed(...)`。
 
 英文文章的标题格式为「中文标题｜English Title」。代码块、公式和图表不会发给翻译模型，原样保留。
