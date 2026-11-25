@@ -46,6 +46,12 @@ class SitesTest(unittest.TestCase):
             cache = src.update({"old": old}, translate=False, log=lambda *_: None)
         self.assertEqual(cache, {})
 
+    def test_paid_preview_detection(self):
+        from rssbuild.common import is_paid_preview
+        teaser = '<p>Intro</p><p class="button-wrapper"><a class="button primary" href="https://x.substack.com/p/a"><span>Read more</span></a></p>'
+        self.assertTrue(is_paid_preview(teaser))
+        self.assertFalse(is_paid_preview("<p>Read more about it <a href='x'>here</a>.</p>"))
+
     def test_comments_dropped_and_cut_removes_the_tail(self):
         html = "<div><!-- wrapper --><p>Body</p><p>Legal Information and Disclosures</p><p>legal</p></div><p>more legal</p>"
         out = tidy(html, "https://ex.com/", [], math=False, cut=r"Legal Information and Disclosures")

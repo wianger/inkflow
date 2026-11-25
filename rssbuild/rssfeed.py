@@ -15,7 +15,7 @@ from typing import Callable
 
 from bs4 import BeautifulSoup
 
-from .common import Entry, clean_html, get, session
+from .common import Entry, clean_html, get, is_paid_preview, session
 from .translate import translate_article
 
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
@@ -51,6 +51,9 @@ class RSSSource:
             link = (item.findtext("link") or "").strip()
             guid = (item.findtext("guid") or link).strip()
             if not link or not self.accept(item):
+                continue
+            if is_paid_preview(item.findtext(CONTENT) or ""):  # paid post: only a teaser in the feed
+                cache.pop(guid, None)
                 continue
             if guid in cache and (cache[guid].translated or not translate):
                 continue

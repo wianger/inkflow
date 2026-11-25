@@ -82,6 +82,12 @@
   - 进阶：Cliff Asness（AQR）、Verdad、Alpha Architect（因子与量化研究）、Elm Wealth（仓位与决策）、Joe Wiggins（行为金融）。
 - 添加博客或播客：在 `rssbuild/sites.py` 的 `FEEDS` 里加一行 `feed(...)`。
 
+**质量筛选**：只收有全文、原创的文章。
+- 只有摘要加 PDF 链接的论文页和 System Card 不放进订阅源（OpenAI、Anthropic）。
+- Substack 付费文章在 RSS 里只有开头，这类不收。
+- 产品发布、招聘、新书和活动公告、赞助和媒体采访转载，按各源的标题规则过滤（见 `rssbuild/sites.py` 的 `reject`、`min_chars`）。
+- 过滤掉的条目仍留在缓存里，改规则即可恢复。
+
 英文文章的标题格式为「中文标题｜English Title」。代码块、公式和图表不会发给翻译模型，原样保留。
 
 </details>

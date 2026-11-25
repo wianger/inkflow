@@ -57,7 +57,8 @@ def main() -> None:
         limit = getattr(mod, "FEED_LIMIT", FEED_LIMIT)
         # For translated sources, hold back entries until they are translated: readers
         # keep the first version they see, so an English entry would never be replaced.
-        ready = lambda e: e.content and (mod is kexue or not translate or e.translated)
+        keep = getattr(mod, "keep", None)  # source-specific quality filter (stubs, notices)
+        ready = lambda e: e.content and (mod is kexue or not translate or e.translated) and (keep is None or keep(e))
         entries = sorted(filter(ready, cache.values()), key=lambda e: e.published, reverse=True)[:limit]
         fname = f"{mod.NAME}.xml"
         write_atom(PUBLIC_DIR / fname, title=mod.TITLE, site=mod.SITE, self_url=f"{base}/{fname}", entries=entries)

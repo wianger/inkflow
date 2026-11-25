@@ -24,7 +24,7 @@ import requests
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
 
-from .common import Entry, clean_html, get, session
+from .common import Entry, clean_html, get, session, text_length
 from .mathml import render_math
 from .translate import translate_article, translate_title
 
@@ -524,6 +524,12 @@ def fetch_article(s, url: str) -> str:
 
 
 # Bump to re-process cached entries' charts (see upgrade_charts).
+def keep(e: Entry) -> bool:
+    """Feed only real articles: paper pages that are just an abstract and a
+    PDF link, and system cards (a PDF), have no full text to read here."""
+    return not re.search(r"system card", e.title, re.I) and text_length(e.content) >= 600
+
+
 CHARTS_REV = 4
 _MISSING_NOTES = ("chart-missing", "图表未能获取", "Figure not available here")
 _SITE_DRAWN_CHART = re.compile(r'<svg\b(?=[^>]*class="marks")(?![^>]*data-vega)[^>]*>')

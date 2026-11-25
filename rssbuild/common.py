@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
@@ -32,6 +33,20 @@ class Entry:
     translated: bool = False
     rev: int = 0  # processing revision, for sources that upgrade cached entries
     author: str = ""  # shown as the byline; used where one feed mixes several authors
+
+
+def text_length(html: str) -> int:
+    """Visible characters of an HTML fragment (markup, formulas and charts excluded)."""
+    html = re.sub(r"<(math|svg|pre)\b.*?</\1>", "", html, flags=re.S)
+    return len(re.sub(r"\s+", "", re.sub(r"<[^>]+>", "", html)))
+
+
+# Substack ends a paid post's free preview with a "Read more" button.
+_SUBSTACK_PREVIEW = re.compile(r"<a[^>]*>\s*(?:<span[^>]*>\s*)?Read more\s*(?:</span>\s*)?</a>\s*(?:</p>|</div>)*\s*$", re.I)
+
+
+def is_paid_preview(html: str) -> bool:
+    return bool(_SUBSTACK_PREVIEW.search(html.strip())) or 'class="paywall' in html
 
 
 def session() -> requests.Session:

@@ -24,7 +24,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup, Comment
 
-from .common import Entry, clean_html, get, session
+from .common import Entry, clean_html, get, is_paid_preview, session, text_length
 from .mathml import render_math
 from .translate import translate_article
 
@@ -59,6 +59,7 @@ class Site:
     join: bool = False  # the article is split over several `selector` blocks: join them all
     accept: str | None = None  # regex the link must match
     reject: str | None = None  # regex on the (original) title: announcements, sponsored posts, media reposts
+    min_chars: int = 0  # entries with less (translated) text stay out of the feed
     math: bool = False  # render LaTeX in the text
     translate: bool = True  # False for sites already in Chinese
     drop: list[str] = field(default_factory=list)
@@ -180,6 +181,10 @@ class MultiSource:
     FEED_LIMIT: int = 50
     PARALLEL: int = 2
 
+    def keep(self, e: Entry) -> bool:
+        site = next((x for x in self.SITES if x.author == e.author), None)
+        return site is None or text_length(e.content) >= site.min_chars
+
     def update(self, cache: dict[str, Entry], translate: bool = True, max_new: int = 40, log=print) -> dict[str, Entry]:
         s = session()
         todo: list[tuple[Site, Item]] = []
@@ -198,6 +203,9 @@ class MultiSource:
                     if e.author == site.author and re.search(site.reject, e.title.split("｜")[-1]):
                         del cache[k]
             for it in items[: site.limit]:
+                if is_paid_preview(it.html):  # paid post: only a teaser in the feed
+                    cache.pop(it.id, None)
+                    continue
                 e = cache.get(it.id)
                 if not (e and (e.translated or not translate)):
                     todo.append((site, it))
@@ -305,7 +313,7 @@ FEEDS = [
     feed("sander-dieleman", "Sander Dieleman", "https://sander.ai/",
          Site("Sander Dieleman", "https://sander.ai/feed.xml", math=True)),
     feed("francis-bach", "Francis Bach · Machine Learning Research Blog", "https://francisbach.com/",
-         Site("Francis Bach", "https://francisbach.com/feed/", math=True)),
+         Site("Francis Bach", "https://francisbach.com/feed/", math=True, reject=r"\bmy book\b")),
     feed("gregory-gundersen", "Gregory Gundersen", "https://gregorygundersen.com/",
          Site("Gregory Gundersen", "https://gregorygundersen.com/feed.xml")),
     feed("karpathy", "Andrej Karpathy", "https://karpathy.bearblog.dev/",
@@ -314,7 +322,10 @@ FEEDS = [
          Site("Thinking Machines", lister=list_page("https://thinkingmachines.ai/blog/", "/blog/", "article", 30))),
     feed("terence-tao", "陶哲轩 · What's new", "https://terrytao.wordpress.com/",
          Site("Terence Tao", "https://terrytao.wordpress.com/feed/", math=True,
-              drop=["#jp-post-flair", ".sharedaddy", ".jp-relatedposts"])),
+              drop=["#jp-post-flair", ".sharedaddy", ".jp-relatedposts"],
+              # job ads, book and site notices, link-only posts
+              reject=r"\bpositions?\b|\bpostdoc|\bnow available\b|\bopinion pieces\b|\bbook\b|\bworkshop\b",
+              min_chars=800)),
     feed("interconnects", "Interconnects", "https://www.interconnects.ai/",
          Site("Nathan Lambert", "https://www.interconnects.ai/feed", drop=SUBSTACK_DROP)),
     feed("dwarkesh", "Dwarkesh Podcast", "https://www.dwarkesh.com/",
@@ -333,7 +344,8 @@ FEEDS = [
          Site("Aswath Damodaran", "https://aswathdamodaran.blogspot.com/feeds/posts/default")),
     feed("morgan-housel", "Morgan Housel", "https://www.collaborativefund.com/blog/authors/morgan/",
          Site("Morgan Housel", lister=list_page("https://www.collaborativefund.com/blog/authors/morgan/", "/blog/",
-                                                "section.longform", 10), drop=[".post__sidebar"])),
+                                                "section.longform", 10), drop=[".post__sidebar"],
+              reject=r"\bMy New Book\b")),
     feed("of-dollars-and-data", "Of Dollars And Data", "https://ofdollarsanddata.com/",
          Site("Nick Maggiulli", "https://ofdollarsanddata.com/feed/")),
     feed("a-wealth-of-common-sense", "A Wealth of Common Sense", "https://awealthofcommonsense.com/",
@@ -350,7 +362,7 @@ FEEDS = [
          Site("Alpha Architect", "https://alphaarchitect.com/feed/")),
     feed("elm-wealth", "Elm Wealth", "https://elmwealth.com/",
          Site("Elm Wealth", "https://www.elmwealth.com/feed/",
-              reject=r"^(CNBC|ETF Edge|Rational Reminder|Bloomberg|Podcast|Interview)\b")),
+              reject=r"^(CNBC|ETF Edge|Rational Reminder|Bloomberg|Podcast|Interview)\b|Podcast|Network:|Haghani (on|’s|'s)\b")),
     feed("behavioural-investment", "Behavioural Investment", "https://behaviouralinvestment.com/",
          Site("Joe Wiggins", "https://behaviouralinvestment.com/feed/")),
     # AI labs whose feeds carry only summaries (or that have no feed)

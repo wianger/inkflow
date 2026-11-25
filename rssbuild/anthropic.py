@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from bs4 import BeautifulSoup
 
-from .common import Entry, clean_html, get, session
+from .common import Entry, clean_html, get, session, text_length
 from .translate import translate_article
 
 NAME = "anthropic-research"
@@ -24,6 +24,12 @@ PARALLEL_ARTICLES = 3
 _PATH_RE = re.compile(r"^/research/(?!team/)[a-z0-9][a-z0-9-]*$")
 _HREF_RE = re.compile(r'href="(/research/[a-z0-9][a-z0-9-]*)"')
 _LOC_RE = re.compile(r"<loc>https://www\.anthropic\.com(/research/[^<]+)</loc>\s*(?:<lastmod>([^<]+)</lastmod>)?")
+
+
+def keep(e: Entry) -> bool:
+    """Feed only real articles, not abstract-only paper stubs (their full text
+    lives on transformer-circuits.pub or arXiv)."""
+    return text_length(e.content) >= 600
 
 
 def list_articles(s) -> list[str]:
