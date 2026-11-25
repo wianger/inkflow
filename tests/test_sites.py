@@ -32,6 +32,20 @@ class SitesTest(unittest.TestCase):
         self.assertNotIn("katex-html", out)
         self.assertNotIn('class="x"', out)
 
+    def test_reject_filters_titles_and_cached_entries(self):
+        from unittest import mock
+        from rssbuild.common import Entry
+        from rssbuild.sites import MultiSource, Site
+        feed = b"""<?xml version="1.0"?><rss><channel>
+<item><title>Introducing Gemini 9</title><link>https://ex.com/g</link><pubDate>Tue, 03 Nov 2026 10:00:00 GMT</pubDate><description>x</description></item>
+</channel></rss>"""
+        src = MultiSource("t", "T", "https://ex.com/", [Site("Lab", "https://ex.com/feed", reject=r"\bGemini\b")])
+        old = Entry(id="old", title="介绍｜Introducing Gemini 8", link="https://ex.com/o", published="2026-01-01", content="c",
+                    translated=True, author="Lab")
+        with mock.patch("rssbuild.sites.get", return_value=mock.Mock(content=feed)):
+            cache = src.update({"old": old}, translate=False, log=lambda *_: None)
+        self.assertEqual(cache, {})
+
     def test_comments_dropped_and_cut_removes_the_tail(self):
         html = "<div><!-- wrapper --><p>Body</p><p>Legal Information and Disclosures</p><p>legal</p></div><p>more legal</p>"
         out = tidy(html, "https://ex.com/", [], math=False, cut=r"Legal Information and Disclosures")

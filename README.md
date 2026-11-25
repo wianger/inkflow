@@ -31,7 +31,6 @@
 | **Andrej Karpathy** | [karpathy.bearblog.dev](https://karpathy.bearblog.dev/) | RSS 自带全文 → 翻译 | [`karpathy.xml`](https://wianger.github.io/rss/karpathy.xml) |
 | **Thinking Machines** | [thinkingmachines.ai/blog](https://thinkingmachines.ai/blog/) | 官方无 RSS → 抓取全部文章并翻译 | [`thinking-machines.xml`](https://wianger.github.io/rss/thinking-machines.xml) |
 | **Google DeepMind Blog** | [deepmind.google/blog](https://deepmind.google/blog/) | RSS 只有摘要 → 抓取全文并翻译 | [`deepmind.xml`](https://wianger.github.io/rss/deepmind.xml) |
-| **Google Research Blog** | [research.google/blog](https://research.google/blog/) | RSS 只有摘要 → 抓取全文并翻译 | [`google-research.xml`](https://wianger.github.io/rss/google-research.xml) |
 | **Epoch AI** | [epoch.ai](https://epoch.ai/) | RSS 只有摘要 → 抓取全文并翻译 | [`epoch-ai.xml`](https://wianger.github.io/rss/epoch-ai.xml) |
 | **Transformer Circuits** | [transformer-circuits.pub](https://transformer-circuits.pub/) | RSS 只有摘要 → 抓取论文全文；公式预渲染并翻译 | [`transformer-circuits.xml`](https://wianger.github.io/rss/transformer-circuits.xml) |
 | **Physical Intelligence** | [physicalintelligence.company](https://www.physicalintelligence.company/blog) | 官方无 RSS → 抓取全文并翻译 | [`physical-intelligence.xml`](https://wianger.github.io/rss/physical-intelligence.xml) |
@@ -47,13 +46,11 @@
 | **Morgan Housel** | [collaborativefund.com](https://www.collaborativefund.com/blog/authors/morgan/) | 无个人 RSS → 抓取作者页文章并翻译 | [`morgan-housel.xml`](https://wianger.github.io/rss/morgan-housel.xml) |
 | **Of Dollars And Data** | [ofdollarsanddata.com](https://ofdollarsanddata.com/) | RSS 自带全文 → 翻译 | [`of-dollars-and-data.xml`](https://wianger.github.io/rss/of-dollars-and-data.xml) |
 | **A Wealth of Common Sense** | [awealthofcommonsense.com](https://awealthofcommonsense.com/) | RSS 只有摘要 → 抓取全文并翻译 | [`a-wealth-of-common-sense.xml`](https://wianger.github.io/rss/a-wealth-of-common-sense.xml) |
-| **有知有行** | [youzhiyouxing.cn](https://youzhiyouxing.cn/materials) | 官方无 RSS → 抓取文章全文（中文，不翻译） | [`youzhiyouxing.xml`](https://wianger.github.io/rss/youzhiyouxing.xml) |
 | **Cliff's Perspectives · AQR** | [aqr.com](https://www.aqr.com/Insights/Perspectives) | 官方无 RSS → 抓取全文并翻译 | [`aqr-perspectives.xml`](https://wianger.github.io/rss/aqr-perspectives.xml) |
 | **Verdad Research** | [verdadcap.com](https://verdadcap.com/archive) | RSS 自带全文 → 翻译 | [`verdad.xml`](https://wianger.github.io/rss/verdad.xml) |
 | **Alpha Architect** | [alphaarchitect.com](https://alphaarchitect.com/blog/) | RSS 自带全文 → 翻译 | [`alpha-architect.xml`](https://wianger.github.io/rss/alpha-architect.xml) |
 | **Elm Wealth** | [elmwealth.com](https://elmwealth.com/) | RSS 自带全文 → 翻译 | [`elm-wealth.xml`](https://wianger.github.io/rss/elm-wealth.xml) |
 | **Behavioural Investment** | [behaviouralinvestment.com](https://behaviouralinvestment.com/) | RSS 自带全文 → 翻译 | [`behavioural-investment.xml`](https://wianger.github.io/rss/behavioural-investment.xml) |
-| **Lyn Alden** | [lynalden.com](https://www.lynalden.com/) | RSS 只有摘要 → 抓取全文并翻译 | [`lyn-alden.xml`](https://wianger.github.io/rss/lyn-alden.xml) |
 
 <details>
 <summary><b>各订阅源的细节</b></summary>
@@ -77,14 +74,13 @@
   - 每个博客一个订阅源，从最新 10 篇开始（Thinking Machines 为全部文章），之后持续累积。
   - MathJax 公式渲染为 MathML；页面里已有的 MathML（Thinking Machines 的 KaTeX、Gundersen）原样保留。
   - 陶哲轩的博客把公式渲染成图片（`latex.php`），图片的 alt 就是 LaTeX 源码，这里转回公式再渲染。
-- **AI 实验室**（DeepMind、Google Research、Epoch AI、Transformer Circuits、Physical Intelligence、Hazy Research）
-  - RSS 只有摘要或没有 RSS，从文章页抓全文。Transformer Circuits 的交互图表无法保留，静态图片和公式（`<d-math>`）保留；每篇论文很长，从最新 6 篇开始。
+- **AI 实验室**（DeepMind、Epoch AI、Transformer Circuits、Physical Intelligence、Hazy Research）
+  - RSS 只有摘要或没有 RSS，从文章页抓全文。DeepMind 只收研究文章，过滤掉 Gemini、Genie 等产品发布。Transformer Circuits 的交互图表无法保留，静态图片和公式（`<d-math>`）保留；每篇论文很长，从最新 6 篇开始。
 - **播客文字稿**（Dwarkesh Podcast、Conversations with Tyler、80,000 Hours Podcast）
   - 每档节目一个订阅源。Dwarkesh 从最新 10 期开始，另两档从最新 6 期开始。
 - **投资**（Howard Marks、Aswath Damodaran、Morgan Housel、Nick Maggiulli、Ben Carlson）
-  - 每人一个订阅源，从最新 10 篇开始。Howard Marks 的备忘录去掉了文末的法律声明。
-  - 进阶：Cliff Asness（AQR）、Verdad、Alpha Architect（因子与量化研究）、Elm Wealth（仓位与决策）、Joe Wiggins（行为金融）、Lyn Alden（宏观）。
-  - 中文：有知有行（孟岩团队），不翻译，去掉文末的产品推广和免责声明。
+  - 每人一个订阅源，从最新 10 篇开始。Howard Marks 的备忘录去掉了文末的法律声明；Ben Carlson 去掉赞助和播客帖，Elm Wealth 去掉媒体采访转载。
+  - 进阶：Cliff Asness（AQR）、Verdad、Alpha Architect（因子与量化研究）、Elm Wealth（仓位与决策）、Joe Wiggins（行为金融）。
 - 添加博客或播客：在 `rssbuild/sites.py` 的 `FEEDS` 里加一行 `feed(...)`。
 
 英文文章的标题格式为「中文标题｜English Title」。代码块、公式和图表不会发给翻译模型，原样保留。

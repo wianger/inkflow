@@ -58,6 +58,7 @@ class Site:
     selector: str | None = None  # take the full text from the article page instead of the feed
     join: bool = False  # the article is split over several `selector` blocks: join them all
     accept: str | None = None  # regex the link must match
+    reject: str | None = None  # regex on the (original) title: announcements, sponsored posts, media reposts
     math: bool = False  # render LaTeX in the text
     translate: bool = True  # False for sites already in Chinese
     drop: list[str] = field(default_factory=list)
@@ -190,6 +191,12 @@ class MultiSource:
                 continue
             if site.accept:
                 items = [i for i in items if re.search(site.accept, i.link)]
+            if site.reject:
+                items = [i for i in items if not re.search(site.reject, i.title)]
+                # Also drop ones cached before the filter existed (title is "中文｜English").
+                for k, e in list(cache.items()):
+                    if e.author == site.author and re.search(site.reject, e.title.split("｜")[-1]):
+                        del cache[k]
             for it in items[: site.limit]:
                 e = cache.get(it.id)
                 if not (e and (e.translated or not translate)):
@@ -330,10 +337,8 @@ FEEDS = [
     feed("of-dollars-and-data", "Of Dollars And Data", "https://ofdollarsanddata.com/",
          Site("Nick Maggiulli", "https://ofdollarsanddata.com/feed/")),
     feed("a-wealth-of-common-sense", "A Wealth of Common Sense", "https://awealthofcommonsense.com/",
-         Site("Ben Carlson", "https://awealthofcommonsense.com/feed/", selector=".entry-content")),
-    feed("youzhiyouxing", "有知有行", "https://youzhiyouxing.cn/materials",
-         Site("有知有行", lister=list_page("https://youzhiyouxing.cn/materials", "/materials/", "div.tw-px-8.tw-pt-8"),
-              translate=False, cut=r"(点此了解|本文所载内容仅供参考|本播客所述投资相关内容).*")),
+         Site("Ben Carlson", "https://awealthofcommonsense.com/feed/", selector=".entry-content",
+              reject=r"^(Talk Your Book|Animal Spirits)\b")),
     # Investing, advanced
     feed("aqr-perspectives", "Cliff's Perspectives · AQR", "https://www.aqr.com/Insights/Perspectives",
          Site("Cliff Asness", lister=list_page("https://www.aqr.com/Insights/Perspectives", "/Insights/Perspectives/",
@@ -344,18 +349,16 @@ FEEDS = [
     feed("alpha-architect", "Alpha Architect", "https://alphaarchitect.com/blog/",
          Site("Alpha Architect", "https://alphaarchitect.com/feed/")),
     feed("elm-wealth", "Elm Wealth", "https://elmwealth.com/",
-         Site("Elm Wealth", "https://www.elmwealth.com/feed/")),
+         Site("Elm Wealth", "https://www.elmwealth.com/feed/",
+              reject=r"^(CNBC|ETF Edge|Rational Reminder|Bloomberg|Podcast|Interview)\b")),
     feed("behavioural-investment", "Behavioural Investment", "https://behaviouralinvestment.com/",
          Site("Joe Wiggins", "https://behaviouralinvestment.com/feed/")),
-    feed("lyn-alden", "Lyn Alden", "https://www.lynalden.com/",
-         Site("Lyn Alden", "https://www.lynalden.com/feed/", selector=".entry-content")),
     # AI labs whose feeds carry only summaries (or that have no feed)
     feed("deepmind", "Google DeepMind Blog", "https://deepmind.google/blog/",
          Site("Google DeepMind", "https://deepmind.google/blog/rss.xml", selector="main",
-              drop=["section.section-cover", "section.section--grey", "video", ".video"])),
-    feed("google-research", "Google Research Blog", "https://research.google/blog/",
-         Site("Google Research", "https://research.google/blog/rss/", selector=".blog-detail-page__grid > div",
-              drop=["video"])),
+              drop=["section.section-cover", "section.section--grey", "video", ".video"],
+              # product launches, not research
+              reject=r"\bGemini\b|\bGenie\b|\bis now available\b|\bVeo\b|\bImagen\b")),
     feed("epoch-ai", "Epoch AI", "https://epoch.ai/",
          Site("Epoch AI", "https://epoch.ai/atom.xml", selector=".formatted-text", join=True)),
     feed("transformer-circuits", "Transformer Circuits", "https://transformer-circuits.pub/",
@@ -363,7 +366,8 @@ FEEDS = [
               math=True)),
     feed("physical-intelligence", "Physical Intelligence", "https://www.physicalintelligence.company/blog",
          Site("Physical Intelligence", lister=list_page("https://www.physicalintelligence.company/blog", "/blog/",
-                                                        "div.prose", join=True))),
+                                                        "div.prose", join=True),
+              reject=r"\bAPI\b|^Announcing\b")),
     feed("hazy-research", "Hazy Research", "https://hazyresearch.stanford.edu/blog",
          Site("Hazy Research", lister=list_page("https://hazyresearch.stanford.edu/blog", "/blog/20",
                                                 "div[class^=Post_content]"))),
