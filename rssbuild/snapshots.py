@@ -219,3 +219,6 @@ def publish(public_dir: Path) -> None:
 
     if SNAPSHOT_DIR.exists():
         shutil.copytree(SNAPSHOT_DIR, public_dir / "snapshots", dirs_exist_ok=True)
+    figures = DATA_DIR / "figures"  # hosted interactive figure pages
+    if figures.exists():
+        shutil.copytree(figures, public_dir / "figures", dirs_exist_ok=True)

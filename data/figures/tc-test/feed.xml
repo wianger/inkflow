@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Transformer Circuits 交互图测试</title>
+<link href="https://transformer-circuits.pub/2026/interference_effectiveness_helpfulness/index.html"/>
+<link rel="self" href="https://wianger.github.io/rss/figures/tc-test/feed.xml"/>
+<id>https://wianger.github.io/rss/figures/tc-test/feed.xml</id>
+<updated>2026-11-26T00:00:00Z</updated>
+<entry>
+<title>交互图嵌入测试</title>
+<link href="https://transformer-circuits.pub/2026/interference_effectiveness_helpfulness/index.html"/>
+<id>https://wianger.github.io/rss/figures/tc-test/1</id>
+<published>2026-11-26T00:00:00Z</published>
+<updated>2026-11-26T00:00:00Z</updated>
+<content type="html">&lt;p&gt;测试：下面每张图都是原文的交互图，托管在本站后用 iframe 嵌入。请试试点击选项卡、悬停或点按数据点。&lt;/p&gt;&lt;h3&gt;onel-feat-1254-examples&lt;/h3&gt;&lt;iframe src="https://wianger.github.io/rss/figures/tc-test/onel-feat-1254-examples.html" width="594" height="674" style="display:block;width:100%;border:0" loading="lazy"&gt;&lt;/iframe&gt;&lt;h3&gt;The most effective weights are helpful&lt;/h3&gt;&lt;iframe src="https://wianger.github.io/rss/figures/tc-test/onel-effect-help-scatter.html" width="594" height="2171" style="display:block;width:100%;border:0" loading="lazy"&gt;&lt;/iframe&gt;&lt;h3&gt;Rewriting paths as virtual weights&lt;/h3&gt;&lt;iframe src="https://wianger.github.io/rss/figures/tc-test/onel-virtual-weights.html" width="594" height="341" style="display:block;width:100%;border:0" loading="lazy"&gt;&lt;/iframe&gt;&lt;h3&gt;Weight filters in this basis won&amp;#x27;t yield much sparser models&lt;/h3&gt;&lt;iframe src="https://wianger.github.io/rss/figures/tc-test/onel-helpfulness-table.html" width="472" height="129" style="display:block;width:100%;border:0" loading="lazy"&gt;&lt;/iframe&gt;</content>
+</entry>
+</feed>
