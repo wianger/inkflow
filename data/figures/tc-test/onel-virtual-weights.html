@@ -1,7 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><base href="https://transformer-circuits.pub/2026/interference_effectiveness_helpfulness/index.html" target="_blank">
-<style>html,body{margin:0;overflow:hidden;width:594px}</style>
+<style>html,body{margin:0;overflow:hidden}body{width:594px;transform-origin:0 0}</style>
+<script>
+// Lay the figure out at its original width, then shrink the finished drawing to the frame.
+// (A transform doesn't re-run the figure's layout, unlike CSS zoom or a narrower page.)
+(function(){
+  function fit(){ var s = Math.min(1, window.innerWidth / 594); document.body.style.transform = s < 1 ? 'scale(' + s + ')' : ''; }
+  addEventListener('load', function(){ setTimeout(fit, 300); });
+  addEventListener('resize', fit);
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Virtual weights along each path</title>

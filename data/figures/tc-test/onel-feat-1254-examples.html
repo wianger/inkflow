@@ -1,5 +1,14 @@
 <!doctype html><html><head><base href="https://transformer-circuits.pub/2026/interference_effectiveness_helpfulness/index.html" target="_blank">
-<style>html,body{margin:0;overflow:hidden;width:594px}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Feature #1254 (“Newline in declaration blocks”) — virtual weight visualization</title><link rel="stylesheet" href="fv.css"></head><body><section class="fv-card" id="feature-1254">
+<style>html,body{margin:0;overflow:hidden}body{width:594px;transform-origin:0 0}</style>
+<script>
+// Lay the figure out at its original width, then shrink the finished drawing to the frame.
+// (A transform doesn't re-run the figure's layout, unlike CSS zoom or a narrower page.)
+(function(){
+  function fit(){ var s = Math.min(1, window.innerWidth / 594); document.body.style.transform = s < 1 ? 'scale(' + s + ')' : ''; }
+  addEventListener('load', function(){ setTimeout(fit, 300); });
+  addEventListener('resize', fit);
+})();
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Feature #1254 (“Newline in declaration blocks”) — virtual weight visualization</title><link rel="stylesheet" href="fv.css"></head><body><section class="fv-card" id="feature-1254">
 <h2>Feature <span class="fv-idx">#1254</span> (“Newline in declaration blocks”)</h2>
 <div class="fv-cols">
 <div>
