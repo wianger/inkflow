@@ -33,7 +33,6 @@
 | **Google DeepMind Blog** | [deepmind.google/blog](https://deepmind.google/blog/) | RSS 只有摘要 → 抓取全文并翻译 | [`deepmind.xml`](https://wianger.github.io/rss/deepmind.xml) |
 | **Epoch AI** | [epoch.ai](https://epoch.ai/) | RSS 只有摘要 → 抓取全文并翻译 | [`epoch-ai.xml`](https://wianger.github.io/rss/epoch-ai.xml) |
 | **Transformer Circuits** | [transformer-circuits.pub](https://transformer-circuits.pub/) | RSS 只有摘要 → 抓取论文全文；公式预渲染并翻译 | [`transformer-circuits.xml`](https://wianger.github.io/rss/transformer-circuits.xml) |
-| **Physical Intelligence** | [physicalintelligence.company](https://www.physicalintelligence.company/blog) | 官方无 RSS → 抓取全文并翻译 | [`physical-intelligence.xml`](https://wianger.github.io/rss/physical-intelligence.xml) |
 | **Hazy Research** | [hazyresearch.stanford.edu](https://hazyresearch.stanford.edu/blog) | 官方无 RSS → 抓取全文并翻译 | [`hazy-research.xml`](https://wianger.github.io/rss/hazy-research.xml) |
 | **Horace He** | [thonking.ai](https://www.thonking.ai/) | RSS 自带全文 → 翻译 | [`horace-he.xml`](https://wianger.github.io/rss/horace-he.xml) |
 | **陶哲轩 · What's new** | [terrytao.wordpress.com](https://terrytao.wordpress.com/) | RSS 自带全文 → 公式图片转 MathML 并翻译 | [`terence-tao.xml`](https://wianger.github.io/rss/terence-tao.xml) |
@@ -74,7 +73,7 @@
   - 每个博客一个订阅源，从最新 10 篇开始（Thinking Machines 为全部文章），之后持续累积。
   - MathJax 公式渲染为 MathML；页面里已有的 MathML（Thinking Machines 的 KaTeX、Gundersen）原样保留。
   - 陶哲轩的博客把公式渲染成图片（`latex.php`），图片的 alt 就是 LaTeX 源码，这里转回公式再渲染。
-- **AI 实验室**（DeepMind、Epoch AI、Transformer Circuits、Physical Intelligence、Hazy Research）
+- **AI 实验室**（DeepMind、Epoch AI、Transformer Circuits、Hazy Research）
   - RSS 只有摘要或没有 RSS，从文章页抓全文。DeepMind 只收研究文章，过滤掉 Gemini、Genie 等产品发布。Transformer Circuits 的交互图表无法保留，静态图片和公式（`<d-math>`）保留；每篇论文很长，从最新 6 篇开始。
 - **播客文字稿**（Dwarkesh Podcast、Conversations with Tyler、80,000 Hours Podcast）
   - 每档节目一个订阅源。Dwarkesh 从最新 10 期开始，另两档从最新 6 期开始。
