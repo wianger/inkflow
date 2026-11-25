@@ -60,6 +60,8 @@ class Site:
     accept: str | None = None  # regex the link must match
     reject: str | None = None  # regex on the (original) title: announcements, sponsored posts, media reposts
     min_chars: int = 0  # entries with less (translated) text stay out of the feed
+    snapshot: str | None = None  # selector of script-drawn figures: render the page and screenshot them
+    rev: int = 0  # bump to rebuild this site's cached entries
     math: bool = False  # render LaTeX in the text
     translate: bool = True  # False for sites already in Chinese
     drop: list[str] = field(default_factory=list)
@@ -207,17 +209,23 @@ class MultiSource:
                     cache.pop(it.id, None)
                     continue
                 e = cache.get(it.id)
-                if not (e and (e.translated or not translate)):
+                if not (e and (e.translated or not translate) and e.rev >= site.rev):
                     todo.append((site, it))
         todo.sort(key=lambda t: t[1].published, reverse=True)
         todo = todo[:max_new]
         log(f"[{self.NAME}] {len(todo)} articles to process")
+        todo = self._render_snapshots(todo, log)
         lock = threading.Lock()
 
         def work(job: tuple[Site, Item]) -> None:
             site, it = job
             try:
-                raw = page_body(s, it.link, site.selector, site.join) if site.selector else it.html
+                if site.snapshot:
+                    raw = it.html  # rendered with snapshots by _render_snapshots
+                elif site.selector:
+                    raw = page_body(s, it.link, site.selector, site.join)
+                else:
+                    raw = it.html
                 body = tidy(raw, it.link, site.drop, site.math, site.cut)
                 if len(BeautifulSoup(body, "html.parser").get_text(strip=True)) < 200:
                     raise ValueError("article body is (nearly) empty")
@@ -231,11 +239,32 @@ class MultiSource:
             log(f"[{self.NAME}] {it.published[:10]} {site.author}: {title}")
             with lock:
                 cache[it.id] = Entry(id=it.id, title=title, link=it.link, published=it.published,
-                                     content=body, translated=translate, author=site.author)
+                                     content=body, translated=translate, author=site.author, rev=site.rev)
 
         with ThreadPoolExecutor(self.PARALLEL) as pool:
             list(pool.map(work, todo))
         return cache
+
+    def _render_snapshots(self, todo: list[tuple[Site, Item]], log) -> list[tuple[Site, Item]]:
+        """Fetch snapshot sites' articles through a browser, one at a time
+        (Playwright's sync API is single-threaded). Failures wait for the next run."""
+        jobs = [(site, it) for site, it in todo if site.snapshot]
+        if not jobs:
+            return todo
+        from .snapshots import Snapshotter
+
+        failed = set()
+        shooter = Snapshotter()
+        try:
+            for site, it in jobs:
+                try:
+                    it.html = shooter.render(it.link, site.selector or "body", site.snapshot, self.NAME)
+                except Exception as ex:
+                    log(f"[{self.NAME}] FAILED rendering {it.link}: {ex}")
+                    failed.add(it.id)
+        finally:
+            shooter.close()
+        return [(site, it) for site, it in todo if it.id not in failed]
 
 
 # --- sites without a feed ----------------------------------------------------
@@ -372,10 +401,10 @@ FEEDS = [
               # product launches, not research
               reject=r"\bGemini\b|\bGenie\b|\bis now available\b|\bVeo\b|\bImagen\b|\bcollaborat|\bpartner")),
     feed("epoch-ai", "Epoch AI", "https://epoch.ai/",
-         Site("Epoch AI", "https://epoch.ai/atom.xml", selector=".formatted-text", join=True)),
+         Site("Epoch AI", "https://epoch.ai/atom.xml", selector=".content-body", snapshot="figure", rev=1)),
     feed("transformer-circuits", "Transformer Circuits", "https://transformer-circuits.pub/",
          Site("Anthropic Interpretability", "https://transformer-circuits.pub/feed.xml", selector="d-article", limit=6,
-              math=True)),
+              math=True, snapshot="figure", rev=1)),
     feed("hazy-research", "Hazy Research", "https://hazyresearch.stanford.edu/blog",
          Site("Hazy Research", lister=list_page("https://hazyresearch.stanford.edu/blog", "/blog/20",
                                                 "div[class^=Post_content]"))),

@@ -14,7 +14,7 @@ import zipfile
 from html import escape
 from urllib.parse import quote
 
-from rssbuild import anthropic, kexue, openai
+from rssbuild import anthropic, kexue, openai, snapshots
 from rssbuild.rssfeed import ahead_of_ai
 from rssbuild.sites import FEEDS as SITE_FEEDS
 from rssbuild.common import PUBLIC_DIR, ROOT, load_cache, save_cache, write_atom
@@ -68,6 +68,7 @@ def main() -> None:
     # Themes can't ship font files, so fonts are served from this site by absolute URL;
     # each theme = its fonts.css + the shared stylesheet/templates.
     shutil.copytree(ROOT / "fonts", PUBLIC_DIR / "fonts", dirs_exist_ok=True)
+    snapshots.publish(PUBLIC_DIR)
     common = ROOT / "theme" / "common"
     theme_links = []
     for label, d in THEMES:

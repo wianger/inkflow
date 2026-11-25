@@ -74,7 +74,8 @@
   - MathJax 公式渲染为 MathML；页面里已有的 MathML（Thinking Machines 的 KaTeX、Gundersen）原样保留。
   - 陶哲轩的博客把公式渲染成图片（`latex.php`），图片的 alt 就是 LaTeX 源码，这里转回公式再渲染。
 - **AI 实验室**（DeepMind、Epoch AI、Transformer Circuits、Hazy Research）
-  - RSS 只有摘要或没有 RSS，从文章页抓全文。DeepMind 只收研究文章，过滤掉 Gemini、Genie 等产品发布。Transformer Circuits 的交互图表无法保留，静态图片和公式（`<d-math>`）保留；每篇论文很长，从最新 6 篇开始。
+  - RSS 只有摘要或没有 RSS，从文章页抓全文。
+  - **交互图表**：Transformer Circuits（D3）和 Epoch AI 的图由网页脚本绘制。构建时用无头 Chromium 打开原文，等图画完后逐张截图（WebP，裁掉空白边），图注保留为文字并翻译，图下附「查看交互版」链接。截图存在 `data/snapshots/`，随网页发布（`rssbuild/snapshots.py`）。DeepMind 只收研究文章，过滤掉 Gemini、Genie 等产品发布。Transformer Circuits 每篇论文很长，从最新 6 篇开始；公式（`<d-math>`）预渲染。
 - **播客文字稿**（Dwarkesh Podcast、Conversations with Tyler、80,000 Hours Podcast）
   - 每档节目一个订阅源。Dwarkesh 从最新 10 期开始，另两档从最新 6 期开始。
 - **投资**（Howard Marks、Aswath Damodaran、Morgan Housel、Nick Maggiulli、Ben Carlson）
@@ -139,6 +140,7 @@ Fluent Reader 不支持自定义主题（见 [issue #335](https://github.com/yan
 
 ```bash
 npm ci                                       # KaTeX（公式渲染）、Vega（图表渲染）
+uv run playwright install chromium           # 交互图表截图用的浏览器
 DEEPSEEK_API_KEY=sk-... uv run build.py      # 更新缓存并生成 public/
 uv run build.py --no-fetch                   # 只用缓存重新生成订阅源
 uv run build.py --only kexue                 # 只处理一个源：kexue / anthropic / openai / ahead-of-ai / lilianweng / terence-tao / dwarkesh / …（见 `rssbuild/sites.py`）
