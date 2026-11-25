@@ -1,13 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><base href="https://transformer-circuits.pub/2026/interference_effectiveness_helpfulness/index.html" target="_blank">
-<style>html,body{margin:0;overflow:hidden}body{width:594px;transform-origin:0 0}</style>
+<style>html,body{margin:0;overflow:hidden}body{transform-origin:0 0}</style>
 <script>
-// Lay the figure out at its original width, then shrink the finished drawing to the frame.
-// (A transform doesn't re-run the figure's layout, unlike CSS zoom or a narrower page.)
+// Most figures size themselves to the window; leave those alone. A figure that
+// still overflows a phone-width frame is laid out at its article width (594px)
+// and the finished drawing is shrunk to fit. Sticky parts (legends) stay put.
 (function(){
-  function fit(){ var s = Math.min(1, window.innerWidth / 594); document.body.style.transform = s < 1 ? 'scale(' + s + ')' : ''; }
-  addEventListener('load', function(){ setTimeout(fit, 300); });
+  function fit(){
+    var b = document.body;
+    b.style.transform = ''; b.style.width = '';
+    for (var e of b.querySelectorAll('*')) {
+      var p = getComputedStyle(e).position;
+      if (p === 'sticky' || p === 'fixed') e.style.setProperty('position', 'static', 'important');
+    }
+    if (b.scrollWidth <= window.innerWidth + 1) return;
+    b.style.width = '594px';
+    var s = window.innerWidth / Math.max(b.scrollWidth, 594);
+    b.style.transform = 'scale(' + s + ')';
+  }
+  addEventListener('load', function(){ setTimeout(fit, 300); setTimeout(fit, 2000); });
   addEventListener('resize', fit);
 })();
 </script>
