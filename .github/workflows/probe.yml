@@ -1,0 +1,19 @@
+name: probe transcripts
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: astral-sh/setup-uv@v6
+      - run: |
+          cat > p.py <<'PY'
+          from youtube_transcript_api import YouTubeTranscriptApi
+          api = YouTubeTranscriptApi()
+          for vid in ["qbsb9DpdZ6s", "V_uq3v6xK-4"]:
+              try:
+                  t = api.list(vid).find_transcript(["en"]).fetch()
+                  print(vid, "OK", len(t.snippets))
+              except Exception as e:
+                  print(vid, "FAIL", type(e).__name__, str(e)[:300])
+          PY
+          uv run --with youtube-transcript-api python p.py
