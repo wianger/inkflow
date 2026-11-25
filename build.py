@@ -16,7 +16,7 @@ from urllib.parse import quote
 
 from rssbuild import anthropic, kexue, openai
 from rssbuild.rssfeed import ahead_of_ai
-from rssbuild.sites import interconnects, research_blogs, terence_tao, transcripts
+from rssbuild.sites import FEEDS as SITE_FEEDS
 from rssbuild.common import PUBLIC_DIR, ROOT, load_cache, save_cache, write_atom
 
 FEED_LIMIT = 30
@@ -26,10 +26,7 @@ SOURCES = {
     "anthropic": anthropic,
     "openai": openai,
     "ahead-of-ai": ahead_of_ai,
-    "research-blogs": research_blogs,
-    "terence-tao": terence_tao,
-    "interconnects": interconnects,
-    "transcripts": transcripts,
+    **{f.NAME: f for f in SITE_FEEDS},
 }
 
 # name, directory under theme/

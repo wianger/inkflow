@@ -24,10 +24,17 @@
 | **Anthropic Research** | [anthropic.com/research](https://www.anthropic.com/research) | 官方无 RSS → 抓取全部文章（含 Engineering）并翻译 | [`anthropic-research.xml`](https://wianger.github.io/rss/anthropic-research.xml) |
 | **OpenAI Research** | [openai.com/research](https://openai.com/research/index/) | 官方 RSS 只有摘要 → 抓取全文并翻译 | [`openai-research.xml`](https://wianger.github.io/rss/openai-research.xml) |
 | **Ahead of AI** | [magazine.sebastianraschka.com](https://magazine.sebastianraschka.com/) | RSS 自带全文 → 清理 Substack 组件并翻译 | [`ahead-of-ai.xml`](https://wianger.github.io/rss/ahead-of-ai.xml) |
-| **研究博客** | Lil'Log、Sander Dieleman、Francis Bach、Gregory Gundersen、Andrej Karpathy、Thinking Machines | 多个个人和实验室博客合并为一个源 → 全文、公式预渲染并翻译 | [`research-blogs.xml`](https://wianger.github.io/rss/research-blogs.xml) |
+| **Lil'Log** | [lilianweng.github.io](https://lilianweng.github.io/) | RSS 只有摘要 → 抓取全文；公式预渲染并翻译 | [`lilianweng.xml`](https://wianger.github.io/rss/lilianweng.xml) |
+| **Sander Dieleman** | [sander.ai](https://sander.ai/) | RSS 自带全文 → 公式预渲染并翻译 | [`sander-dieleman.xml`](https://wianger.github.io/rss/sander-dieleman.xml) |
+| **Francis Bach** | [francisbach.com](https://francisbach.com/) | RSS 自带全文 → 公式预渲染并翻译 | [`francis-bach.xml`](https://wianger.github.io/rss/francis-bach.xml) |
+| **Gregory Gundersen** | [gregorygundersen.com](https://gregorygundersen.com/) | RSS 自带全文（含 MathML）→ 翻译 | [`gregory-gundersen.xml`](https://wianger.github.io/rss/gregory-gundersen.xml) |
+| **Andrej Karpathy** | [karpathy.bearblog.dev](https://karpathy.bearblog.dev/) | RSS 自带全文 → 翻译 | [`karpathy.xml`](https://wianger.github.io/rss/karpathy.xml) |
+| **Thinking Machines** | [thinkingmachines.ai/blog](https://thinkingmachines.ai/blog/) | 官方无 RSS → 抓取全部文章并翻译 | [`thinking-machines.xml`](https://wianger.github.io/rss/thinking-machines.xml) |
 | **陶哲轩 · What's new** | [terrytao.wordpress.com](https://terrytao.wordpress.com/) | RSS 自带全文 → 公式图片转 MathML 并翻译 | [`terence-tao.xml`](https://wianger.github.io/rss/terence-tao.xml) |
 | **Interconnects** | [interconnects.ai](https://www.interconnects.ai/) | RSS 自带全文 → 清理 Substack 组件并翻译 | [`interconnects.xml`](https://wianger.github.io/rss/interconnects.xml) |
-| **访谈文字稿** | Dwarkesh Patel、Conversations with Tyler、80,000 Hours | 播客的完整文字稿合并为一个源 → 翻译 | [`transcripts.xml`](https://wianger.github.io/rss/transcripts.xml) |
+| **Dwarkesh Podcast** | [dwarkesh.com](https://www.dwarkesh.com/) | RSS 自带完整文字稿 → 翻译 | [`dwarkesh.xml`](https://wianger.github.io/rss/dwarkesh.xml) |
+| **Conversations with Tyler** | [conversationswithtyler.com](https://conversationswithtyler.com/) | RSS 只有简介 → 抓取节目页文字稿并翻译 | [`conversations-with-tyler.xml`](https://wianger.github.io/rss/conversations-with-tyler.xml) |
+| **80,000 Hours Podcast** | [80000hours.org/podcast](https://80000hours.org/podcast/) | RSS 只有简介 → 抓取节目页文字稿并翻译 | [`80000-hours.xml`](https://wianger.github.io/rss/80000-hours.xml) |
 
 <details>
 <summary><b>各订阅源的细节</b></summary>
@@ -47,18 +54,13 @@
 - **Ahead of AI**
   - Substack 的 RSS 自带全文，这里去掉订阅框、按钮等页面组件后再翻译。
   - 从现有 RSS 的 20 篇开始，之后持续累积。
-- **研究博客**
-  - Lil'Log（RSS 只有摘要，从文章页抓全文）、Sander Dieleman、Francis Bach、Gregory Gundersen、Andrej Karpathy（RSS 自带全文）、Thinking Machines（没有 RSS，从博客列表页抓取）。
-  - 博客名显示为作者。每个博客从最新 10 篇开始，之后持续累积；订阅源里保留最新 50 篇。
-  - MathJax 公式渲染为 MathML；Thinking Machines 页面里已有的 KaTeX MathML 原样保留。
-- **陶哲轩 · What's new**
-  - WordPress 把公式渲染成图片（`latex.php`），图片的 alt 就是 LaTeX 源码，这里转回公式再渲染为 MathML。
-- **Interconnects**
-  - Nathan Lambert 的 Substack，后训练与开源模型。处理方式同 Ahead of AI。
-- **访谈文字稿**
-  - Dwarkesh Patel（Substack 的 RSS 自带完整文字稿）、Conversations with Tyler 和 80,000 Hours 播客（从节目页抓文字稿）。
-  - 节目来源显示为作者。Dwarkesh 从最新 10 期开始，另两档从最新 6 期开始。
-- 添加博客或播客：在 `rssbuild/sites.py` 对应的 `MultiSource` 里加一个 `Site`。
+- **个人与实验室博客**（Lil'Log、Sander Dieleman、Francis Bach、Gregory Gundersen、Andrej Karpathy、Thinking Machines、陶哲轩、Interconnects）
+  - 每个博客一个订阅源，从最新 10 篇开始（Thinking Machines 为全部文章），之后持续累积。
+  - MathJax 公式渲染为 MathML；页面里已有的 MathML（Thinking Machines 的 KaTeX、Gundersen）原样保留。
+  - 陶哲轩的博客把公式渲染成图片（`latex.php`），图片的 alt 就是 LaTeX 源码，这里转回公式再渲染。
+- **播客文字稿**（Dwarkesh Podcast、Conversations with Tyler、80,000 Hours Podcast）
+  - 每档节目一个订阅源。Dwarkesh 从最新 10 期开始，另两档从最新 6 期开始。
+- 添加博客或播客：在 `rssbuild/sites.py` 的 `FEEDS` 里加一行 `feed(...)`。
 
 英文文章的标题格式为「中文标题｜English Title」。代码块、公式和图表不会发给翻译模型，原样保留。
 
@@ -113,7 +115,7 @@ Fluent Reader 不支持自定义主题（见 [issue #335](https://github.com/yan
 npm ci                                       # KaTeX（公式渲染）、Vega（图表渲染）
 DEEPSEEK_API_KEY=sk-... uv run build.py      # 更新缓存并生成 public/
 uv run build.py --no-fetch                   # 只用缓存重新生成订阅源
-uv run build.py --only kexue                 # 只处理一个源：kexue / anthropic / openai / ahead-of-ai / research-blogs / terence-tao / interconnects / transcripts
+uv run build.py --only kexue                 # 只处理一个源：kexue / anthropic / openai / ahead-of-ai / lilianweng / terence-tao / dwarkesh / …（见 `rssbuild/sites.py`）
 uv run python -m unittest discover -s tests  # 运行测试
 ```
 
@@ -142,7 +144,7 @@ rssbuild/
   anthropic.py        Anthropic Research
   openai.py           OpenAI Research
   rssfeed.py          通用的「RSS 全文 + 翻译」源（Ahead of AI）
-  sites.py            多站点合并源：研究博客、陶哲轩、Interconnects、访谈文字稿
+  sites.py            全文博客与播客文字稿（每个站点一个订阅源）
   mathml.py           LaTeX → MathML（编号、引用、宏）
   translate.py        DeepSeek 翻译（分块、并发、占位保护）
   common.py           抓取、HTML 清理、Atom 输出

@@ -1,9 +1,9 @@
-"""Feeds that merge several sites, each with full text, translated to Chinese.
+"""Full-text sites translated to Chinese, one feed per site.
 
 Each site gives its articles either through its RSS/Atom feed (full text in the
 feed, or a page selector to fetch the full text from the article page) or, for
 sites without a feed, through a list-page function. The site name becomes the
-entry's author, so the byline tells merged sources apart.
+entry's author (the byline).
 
 Math: LaTeX (MathJax-style, or WordPress latex.php images whose alt text is the
 TeX) is rendered to MathML; MathML already in the page (KaTeX output) is kept.
@@ -228,45 +228,36 @@ def thinking_machines(s) -> list[Item]:
 
 # --- feeds ---------------------------------------------------------------------
 
-research_blogs = MultiSource(
-    NAME="research-blogs",
-    TITLE="研究博客",
-    SITE="https://lilianweng.github.io/",
-    SITES=[
-        Site("Lil'Log", "https://lilianweng.github.io/posts/index.xml", selector=".post-content", math=True,
-             drop=[".post-meta", "#TableOfContents", ".toc"]),
-        Site("Sander Dieleman", "https://sander.ai/feed.xml", math=True),
-        Site("Francis Bach", "https://francisbach.com/feed/", math=True),
-        Site("Gregory Gundersen", "https://gregorygundersen.com/feed.xml"),
-        Site("Andrej Karpathy", "https://karpathy.bearblog.dev/feed/"),
-        Site("Thinking Machines", lister=thinking_machines),
-    ],
-)
+def feed(name: str, title: str, home: str, site: Site) -> MultiSource:
+    return MultiSource(NAME=name, TITLE=title, SITE=home, SITES=[site])
 
-terence_tao = MultiSource(
-    NAME="terence-tao",
-    TITLE="陶哲轩 · What's new",
-    SITE="https://terrytao.wordpress.com/",
-    SITES=[Site("Terence Tao", "https://terrytao.wordpress.com/feed/", math=True,
-                drop=["#jp-post-flair", ".sharedaddy", ".jp-relatedposts"])],
-)
 
-interconnects = MultiSource(
-    NAME="interconnects",
-    TITLE="Interconnects",
-    SITE="https://www.interconnects.ai/",
-    SITES=[Site("Nathan Lambert", "https://www.interconnects.ai/feed", drop=SUBSTACK_DROP)],
-)
-
-transcripts = MultiSource(
-    NAME="transcripts",
-    TITLE="访谈文字稿",
-    SITE="https://www.dwarkesh.com/",
-    SITES=[
-        Site("Dwarkesh Patel", "https://www.dwarkesh.com/feed", drop=SUBSTACK_DROP),
-        Site("Conversations with Tyler", "https://conversationswithtyler.com/episodes/feed/", limit=6,
-             selector=".text-block"),
-        Site("80,000 Hours", "https://80000hours.org/feed/", limit=6, accept=r"/podcast/episodes/",
-             selector=".collapse-gradient__target"),
-    ],
-)
+# One feed per site.
+FEEDS = [
+    feed("lilianweng", "Lil'Log", "https://lilianweng.github.io/",
+         Site("Lilian Weng", "https://lilianweng.github.io/posts/index.xml", selector=".post-content", math=True,
+              drop=[".post-meta", "#TableOfContents", ".toc"])),
+    feed("sander-dieleman", "Sander Dieleman", "https://sander.ai/",
+         Site("Sander Dieleman", "https://sander.ai/feed.xml", math=True)),
+    feed("francis-bach", "Francis Bach · Machine Learning Research Blog", "https://francisbach.com/",
+         Site("Francis Bach", "https://francisbach.com/feed/", math=True)),
+    feed("gregory-gundersen", "Gregory Gundersen", "https://gregorygundersen.com/",
+         Site("Gregory Gundersen", "https://gregorygundersen.com/feed.xml")),
+    feed("karpathy", "Andrej Karpathy", "https://karpathy.bearblog.dev/",
+         Site("Andrej Karpathy", "https://karpathy.bearblog.dev/feed/")),
+    feed("thinking-machines", "Thinking Machines · Connectionism", "https://thinkingmachines.ai/blog/",
+         Site("Thinking Machines", lister=thinking_machines)),
+    feed("terence-tao", "陶哲轩 · What's new", "https://terrytao.wordpress.com/",
+         Site("Terence Tao", "https://terrytao.wordpress.com/feed/", math=True,
+              drop=["#jp-post-flair", ".sharedaddy", ".jp-relatedposts"])),
+    feed("interconnects", "Interconnects", "https://www.interconnects.ai/",
+         Site("Nathan Lambert", "https://www.interconnects.ai/feed", drop=SUBSTACK_DROP)),
+    feed("dwarkesh", "Dwarkesh Podcast", "https://www.dwarkesh.com/",
+         Site("Dwarkesh Patel", "https://www.dwarkesh.com/feed", drop=SUBSTACK_DROP)),
+    feed("conversations-with-tyler", "Conversations with Tyler", "https://conversationswithtyler.com/",
+         Site("Conversations with Tyler", "https://conversationswithtyler.com/episodes/feed/", limit=6,
+              selector=".text-block")),
+    feed("80000-hours", "80,000 Hours Podcast", "https://80000hours.org/podcast/",
+         Site("80,000 Hours", "https://80000hours.org/feed/", limit=6, accept=r"/podcast/episodes/",
+              selector=".collapse-gradient__target")),
+]
