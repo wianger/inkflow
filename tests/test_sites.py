@@ -1,0 +1,44 @@
+import shutil
+import unittest
+
+from rssbuild.sites import feed_items, tidy
+
+RSS = b"""<?xml version="1.0"?><rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>
+<item><title>Post</title><link>https://ex.com/p</link><guid>g1</guid><pubDate>Tue, 03 Nov 2026 10:00:00 GMT</pubDate>
+<description>short</description><content:encoded><![CDATA[<p>full text</p>]]></content:encoded></item>
+</channel></rss>"""
+
+ATOM = b"""<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">
+<entry><title type="html">Atom post</title><id>tag:a</id><link rel="alternate" href="https://ex.com/a"/>
+<published>2026-11-01T00:00:00Z</published><content type="html">&lt;p&gt;body&lt;/p&gt;</content></entry></feed>"""
+
+
+class SitesTest(unittest.TestCase):
+    def test_feed_items_rss_and_atom(self):
+        (rss,) = feed_items(RSS)
+        self.assertEqual((rss.id, rss.link, rss.html), ("g1", "https://ex.com/p", "<p>full text</p>"))
+        self.assertTrue(rss.published.startswith("2026-11-03T10:00:00"))
+        (atom,) = feed_items(ATOM)
+        self.assertEqual((atom.id, atom.title, atom.link, atom.html), ("tag:a", "Atom post", "https://ex.com/a", "<p>body</p>"))
+
+    def test_existing_mathml_survives_cleanup(self):
+        html = ('<p class="x">a <span class="katex"><math display="block"><semantics><mi mathvariant="bold">x</mi>'
+                '<annotation encoding="application/x-tex">x</annotation></semantics></math>'
+                '<span class="katex-html">x</span></span></p>')
+        out = tidy(html, "https://ex.com/", [], math=False)
+        self.assertIn('<math display="block">', out)
+        self.assertIn('mathvariant="bold"', out)
+        self.assertNotIn("annotation", out)
+        self.assertNotIn("katex-html", out)
+        self.assertNotIn('class="x"', out)
+
+    @unittest.skipUnless(shutil.which("node"), "node not installed")
+    def test_wordpress_latex_images_become_mathml(self):
+        html = '<p>Let <img src="https://s0.wp.com/latex.php?latex=x%5E2" alt="{x^2}" class="latex"> be \\(y\\).</p>'
+        out = tidy(html, "https://ex.com/", [], math=True)
+        self.assertEqual(out.count("<math"), 2)
+        self.assertNotIn("latex.php", out)
+
+
+if __name__ == "__main__":
+    unittest.main()

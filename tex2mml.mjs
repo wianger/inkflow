@@ -39,7 +39,7 @@ const out = items.map(({ tex, display }) => {
       throwOnError: true,
       strict: "ignore",
       trust: false,
-      macros: { ...macros }, // copy: KaTeX mutates it on \gdef
+      macros: { "\\mbox": "\\text{#1}", ...macros }, // copy: KaTeX mutates it on \gdef; \mbox is MathJax-only
     });
     // Drop KaTeX's <span class="katex"> wrapper, keep the bare <math> element,
     // and remove empty "glue"/eqn-num cells that only look right with KaTeX's

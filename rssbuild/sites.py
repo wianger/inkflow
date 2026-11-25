@@ -1,0 +1,272 @@
+"""Feeds that merge several sites, each with full text, translated to Chinese.
+
+Each site gives its articles either through its RSS/Atom feed (full text in the
+feed, or a page selector to fetch the full text from the article page) or, for
+sites without a feed, through a list-page function. The site name becomes the
+entry's author, so the byline tells merged sources apart.
+
+Math: LaTeX (MathJax-style, or WordPress latex.php images whose alt text is the
+TeX) is rendered to MathML; MathML already in the page (KaTeX output) is kept.
+"""
+
+from __future__ import annotations
+
+import re
+import threading
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from html import escape
+from typing import Callable
+from urllib.parse import urljoin
+
+from bs4 import BeautifulSoup
+
+from .common import Entry, clean_html, get, session
+from .mathml import render_math
+from .translate import translate_article
+
+CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
+ATOM = "{http://www.w3.org/2005/Atom}"
+
+# Substack page chrome (same set as Ahead of AI).
+SUBSTACK_DROP = [
+    ".subscription-widget-wrap", ".subscription-widget", ".subscribe-widget",
+    ".button-wrapper", ".captioned-button-wrap", ".image-link-expand",
+    ".post-ufi", ".share-dialog", "source",
+]
+# Always dropped: KaTeX's visual HTML (its <math> twin is kept), heading anchors.
+COMMON_DROP = [".katex-html", "a.anchor", "a.headerlink", "a.heading-anchor"]
+
+
+@dataclass
+class Item:
+    id: str
+    title: str
+    link: str
+    published: str
+    html: str = ""
+
+
+@dataclass
+class Site:
+    author: str
+    feed: str | None = None
+    limit: int = 10  # only the newest N items are considered
+    selector: str | None = None  # take the full text from the article page instead of the feed
+    accept: str | None = None  # regex the link must match
+    math: bool = False  # render LaTeX in the text
+    drop: list[str] = field(default_factory=list)
+    lister: Callable[[object], list[Item]] | None = None  # for sites without a feed
+
+
+def _date(text: str) -> str:
+    text = text.strip()
+    try:
+        return parsedate_to_datetime(text).isoformat()
+    except (TypeError, ValueError):
+        return datetime.fromisoformat(text.replace("Z", "+00:00")).isoformat()
+
+
+def feed_items(content: bytes) -> list[Item]:
+    """RSS 2.0 or Atom -> items, newest first as the feed lists them."""
+    root = ET.fromstring(content)
+    items = []
+    for it in root.iter("item"):
+        link = (it.findtext("link") or "").strip()
+        items.append(Item(
+            id=(it.findtext("guid") or link).strip(),
+            title=(it.findtext("title") or "").strip(),
+            link=link,
+            published=_date(it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date") or ""),
+            html=it.findtext(CONTENT) or it.findtext("description") or "",
+        ))
+    for it in root.iter(f"{ATOM}entry"):
+        link_el = it.find(f"{ATOM}link[@rel='alternate']")
+        if link_el is None:
+            link_el = it.find(f"{ATOM}link")
+        link = link_el.get("href", "") if link_el is not None else ""
+        content = it.find(f"{ATOM}content")
+        if content is None:
+            content = it.find(f"{ATOM}summary")
+        items.append(Item(
+            id=(it.findtext(f"{ATOM}id") or link).strip(),
+            title="".join(it.find(f"{ATOM}title").itertext()).strip(),
+            link=link,
+            published=_date(it.findtext(f"{ATOM}published") or it.findtext(f"{ATOM}updated") or ""),
+            html=(content.text or "") if content is not None else "",
+        ))
+    return items
+
+
+def latex_images_to_tex(soup: BeautifulSoup) -> None:
+    """WordPress renders $latex ...$ as <img src=".../latex.php?..." alt="TeX">."""
+    for img in soup.find_all("img"):
+        if "latex.php" in (img.get("src") or ""):
+            tex = img.get("alt") or ""
+            display = "displaymath" in (img.get("class") or []) or "\\displaystyle" in tex
+            img.replace_with(f"\\[{tex}\\]" if display else f"\\({tex}\\)")
+
+
+def tidy(html: str, base_url: str, drop: list[str], math: bool) -> str:
+    soup = BeautifulSoup(html, "html.parser")
+    for sel in COMMON_DROP + drop:
+        for t in soup.select(sel):
+            t.decompose()
+    if math:
+        latex_images_to_tex(soup)
+    # clean_html strips attributes, which MathML needs: keep formulas aside.
+    kept: list[str] = []
+    for m in soup.find_all("math"):
+        for a in m.find_all("annotation"):
+            a.decompose()
+        kept.append(str(m))
+        m.replace_with(f"\x00M{len(kept) - 1}\x00")
+    clean_html(soup, base_url)
+    out = "".join(str(c) for c in soup.contents)
+    if math:
+        out = render_math(out)
+    out = re.sub(r"\x00M(\d+)\x00", lambda m: kept[int(m.group(1))], out)
+    # Empty wrappers left behind by removed chrome.
+    return re.sub(r"<(div|span|p)>\s*</\1>", "", out)
+
+
+def page_body(s, url: str, selector: str) -> str:
+    soup = BeautifulSoup(get(s, url).text, "html.parser")
+    found = soup.select(selector)
+    if not found:
+        raise LookupError(f"no {selector!r} on the page")
+    body = max(found, key=lambda t: len(t.get_text()))
+    return "".join(str(c) for c in body.contents)
+
+
+@dataclass
+class MultiSource:
+    NAME: str
+    TITLE: str
+    SITE: str
+    SITES: list[Site]
+    FEED_LIMIT: int = 50
+    PARALLEL: int = 2
+
+    def update(self, cache: dict[str, Entry], translate: bool = True, max_new: int = 40, log=print) -> dict[str, Entry]:
+        s = session()
+        todo: list[tuple[Site, Item]] = []
+        for site in self.SITES:
+            try:
+                items = site.lister(s) if site.lister else feed_items(get(s, site.feed).content)
+            except Exception as ex:  # one broken site shouldn't stop the others
+                log(f"[{self.NAME}] FAILED listing {site.author}: {ex}")
+                continue
+            if site.accept:
+                items = [i for i in items if re.search(site.accept, i.link)]
+            for it in items[: site.limit]:
+                e = cache.get(it.id)
+                if not (e and (e.translated or not translate)):
+                    todo.append((site, it))
+        todo.sort(key=lambda t: t[1].published, reverse=True)
+        todo = todo[:max_new]
+        log(f"[{self.NAME}] {len(todo)} articles to process")
+        lock = threading.Lock()
+
+        def work(job: tuple[Site, Item]) -> None:
+            site, it = job
+            try:
+                raw = page_body(s, it.link, site.selector) if site.selector else it.html
+                body = tidy(raw, it.link, site.drop, site.math)
+                if len(BeautifulSoup(body, "html.parser").get_text(strip=True)) < 200:
+                    raise ValueError("article body is (nearly) empty")
+                title = it.title
+                if translate:
+                    title_zh, body = translate_article(it.title, body, log=lambda *_: None)
+                    title = f"{title_zh}｜{it.title}"
+            except Exception as ex:
+                log(f"[{self.NAME}] FAILED {it.link}: {ex}")
+                return
+            log(f"[{self.NAME}] {it.published[:10]} {site.author}: {title}")
+            with lock:
+                cache[it.id] = Entry(id=it.id, title=title, link=it.link, published=it.published,
+                                     content=body, translated=translate, author=site.author)
+
+        with ThreadPoolExecutor(self.PARALLEL) as pool:
+            list(pool.map(work, todo))
+        return cache
+
+
+# --- sites without a feed ----------------------------------------------------
+
+_MONTH_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* (\d{1,2}), (20\d\d)\b")
+
+
+def thinking_machines(s) -> list[Item]:
+    base = "https://thinkingmachines.ai/blog/"
+    listing = BeautifulSoup(get(s, base).text, "html.parser")
+    links = []
+    for a in listing.select('a[href^="/blog/"]'):
+        url = urljoin(base, a["href"])
+        if url != base and url not in links:
+            links.append(url)
+    items = []
+    for url in links:
+        page = BeautifulSoup(get(s, url).text, "html.parser")
+        og = page.find("meta", property="og:title")
+        title = og["content"].strip() if og else page.title.get_text(strip=True)
+        m = _MONTH_DATE.search(page.get_text(" "))
+        if not m:
+            continue
+        published = datetime.strptime(" ".join(m.groups()), "%b %d %Y").replace(tzinfo=timezone.utc).isoformat()
+        article = page.find("article")
+        if article is None:
+            continue
+        items.append(Item(id=url, title=title, link=url, published=published,
+                          html="".join(str(c) for c in article.contents)))
+    items.sort(key=lambda i: i.published, reverse=True)
+    return items
+
+
+# --- feeds ---------------------------------------------------------------------
+
+research_blogs = MultiSource(
+    NAME="research-blogs",
+    TITLE="研究博客",
+    SITE="https://lilianweng.github.io/",
+    SITES=[
+        Site("Lil'Log", "https://lilianweng.github.io/posts/index.xml", selector=".post-content", math=True,
+             drop=[".post-meta", "#TableOfContents", ".toc"]),
+        Site("Sander Dieleman", "https://sander.ai/feed.xml", math=True),
+        Site("Francis Bach", "https://francisbach.com/feed/", math=True),
+        Site("Gregory Gundersen", "https://gregorygundersen.com/feed.xml"),
+        Site("Andrej Karpathy", "https://karpathy.bearblog.dev/feed/"),
+        Site("Thinking Machines", lister=thinking_machines),
+    ],
+)
+
+terence_tao = MultiSource(
+    NAME="terence-tao",
+    TITLE="陶哲轩 · What's new",
+    SITE="https://terrytao.wordpress.com/",
+    SITES=[Site("Terence Tao", "https://terrytao.wordpress.com/feed/", math=True,
+                drop=["#jp-post-flair", ".sharedaddy", ".jp-relatedposts"])],
+)
+
+interconnects = MultiSource(
+    NAME="interconnects",
+    TITLE="Interconnects",
+    SITE="https://www.interconnects.ai/",
+    SITES=[Site("Nathan Lambert", "https://www.interconnects.ai/feed", drop=SUBSTACK_DROP)],
+)
+
+transcripts = MultiSource(
+    NAME="transcripts",
+    TITLE="访谈文字稿",
+    SITE="https://www.dwarkesh.com/",
+    SITES=[
+        Site("Dwarkesh Patel", "https://www.dwarkesh.com/feed", drop=SUBSTACK_DROP),
+        Site("Conversations with Tyler", "https://conversationswithtyler.com/episodes/feed/", limit=6,
+             selector=".text-block"),
+        Site("80,000 Hours", "https://80000hours.org/feed/", limit=6, accept=r"/podcast/episodes/",
+             selector=".collapse-gradient__target"),
+    ],
+)
