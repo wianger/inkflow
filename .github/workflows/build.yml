@@ -60,5 +60,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
-      - id: deploy
+      # deploy-pages sometimes can't see the artifact that was just uploaded
+      # ("No artifacts named github-pages"); waiting and retrying fixes it.
+      - id: deploy_first
+        continue-on-error: true
         uses: actions/deploy-pages@v5
+      - if: steps.deploy_first.outcome == 'failure'
+        run: sleep 60
+      - id: deploy_retry
+        if: steps.deploy_first.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+      - id: deploy
+        run: echo "page_url=${{ steps.deploy_first.outputs.page_url || steps.deploy_retry.outputs.page_url }}" >> "$GITHUB_OUTPUT"
