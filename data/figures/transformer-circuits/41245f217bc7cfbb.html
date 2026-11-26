@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="https://transformer-circuits.pub/2026/interference_effectiveness_helpfulness/index.html" target="_blank">
+<style>html,body{margin:0;overflow:hidden}body{transform-origin:0 0}</style>
+<script>
+(function(){
+  var wide = false, scale = 1, timer = 0, settled = false, lastW = 0;
+  function extent(el, clip){
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.opacity === '0') return 0;
+    var r = el.getBoundingClientRect(), m = 0;
+    if (r.width && r.height && cs.visibility !== 'hidden') m = Math.min(r.right, clip);
+    if (cs.overflowX !== 'visible' && el !== document.body) clip = Math.min(clip, r.right);
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) m = Math.max(m, extent(c, clip));
+    return m;
+  }
+  function unstick(){
+    for (var e of document.body.querySelectorAll('*')) {
+      var p = getComputedStyle(e).position;
+      if (p === 'sticky' || p === 'fixed') e.style.setProperty('position', 'static', 'important');
+    }
+  }
+  function fit(){
+    var b = document.body;
+    if (settled && window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    var right = extent(b, Infinity) / scale;
+    if (!wide && right > window.innerWidth + 1) { wide = true; b.style.width = '800px'; right = extent(b, Infinity); }
+    if (!wide) return;
+    var s = Math.min(1, window.innerWidth / Math.max(right, 1));
+    if (Math.abs(s - scale) > 0.002) { scale = s; b.style.transform = 'scale(' + s + ')'; }
+  }
+  function later(){ if (!settled) { clearTimeout(timer); timer = setTimeout(fit, 150); } }
+  addEventListener('load', function(){
+    unstick(); fit();
+    setTimeout(function(){ unstick(); fit(); }, 1000);
+    setTimeout(function(){ unstick(); fit(); settled = true; }, 6000);
+    new MutationObserver(later).observe(document.body, {childList: true, subtree: true, attributes: true});
+  });
+  addEventListener('resize', function(){ if (settled) fit(); else later(); });
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IN direct-path logits (trained) — weight and Fisher leaderboards</title>
+<!-- Slim build: scatter removed; per-token values precomputed inline (no data_IN_903.js) -->
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#E3DACC"/><g transform="translate(16 20)"><rect width="28" height="9" rx="2" fill="#1B7837" opacity="0.42"/><rect y="13" width="22" height="9" rx="2" fill="#1B7837" opacity="0.42"/><rect y="26" width="17" height="9" rx="2" fill="#1B7837" opacity="0.42"/><rect y="39" width="13" height="9" rx="2" fill="#1B7837" opacity="0.42"/></g><g transform="translate(56 20)"><rect width="24" height="9" rx="2" fill="#1B7837" opacity="0.42"/><rect y="13" width="28" height="9" rx="2" fill="#1B7837" opacity="0.42"/><rect y="26" width="14" height="9" rx="2" fill="#1B7837" opacity="0.42"/><rect y="39" width="10" height="9" rx="2" fill="#1B7837" opacity="0.42"/></g></svg>
+</template>
+<style>
+@font-face{font-family:"Anthropic Sans";src:url("shared/fonts/AnthropicSans-Roman-Web.woff2") format("woff2");font-weight:300 800;font-display:swap}
+
+:root{
+  --ivory:#FAF9F5; --slate:#141413; --clay:#D97757; --oat:#E3DACC;
+  --green:#1B7837; --flag-edge:rgba(44,43,40,0.72);
+  --g550:#73726C; --g500:#87867F; --g450:#9C9A92; --g300:#D1CFC5;
+  --g200:#E8E6DC; --g150:#F0EEE6; --g100:#F5F4ED;
+  --sans:"Anthropic Sans",-apple-system,system-ui,sans-serif;
+  --serif:"Anthropic Serif",Georgia,serif;
+  --mono:"Anthropic Mono",ui-monospace,"SF Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:var(--sans); color:var(--slate); background:transparent;
+  display:flex; flex-direction:column; align-items:center;
+  min-height:100vh; padding:48px 40px; gap:12px;
+}
+.scatter-block{ display:none; } /* negative margin cancels the svg's empty internal headroom; boards row matches this width so tables and scatter align */
+.scatter-block .scatters{ width:100%; }
+.scatter-block .scatter{ display:block; width:100%; }
+.scatter-block svg{ width:100%; height:auto; background:transparent; }
+
+.figure{ position:relative; width:max-content; padding:0; } /* aligns boards row to the scatter's axis span: y-axis at svg x=40, x-axis end at x=530, scaled 538→1064 */
+.fig-eyebrow{
+  font-size:14px; font-weight:500; letter-spacing:0.01em; color:var(--g500);
+  display:flex; align-items:center; gap:9px; margin:0 0 26px 2px;
+}
+.fig-eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--clay); }
+
+.boards{ display:flex; align-items:flex-start; gap:26px; width:100%; }
+.board.single{ width:268px; }
+.board.dual{ flex:0 0 auto; }
+
+/* ===== helpfulness-binned leaderboards (styled after the helpfulness_hists tables) ===== */
+.ovp{ font-family:var(--sans); color:var(--slate); }
+.lb-card{ background:#fff; border:1px solid rgba(31,30,29,0.2); border-radius:12px;
+  box-shadow:rgba(0,0,0,0.05) 0 2px 10px; padding:14px 16px 11px; width:max-content; }
+.lb-title{ font-family:var(--sans); font-size:14px; font-weight:600; color:#3d3c39;
+  margin:0 0 9px; letter-spacing:.005em; }
+.lb-table{ border-collapse:collapse; width:494px; table-layout:fixed; }
+.lb-table col.c-sw{ width:20px; }
+.lb-table col.c-rank{ width:30px; }
+.lb-table col.c-tok{ width:128px; }
+.lb-table col.c-help{ width:128px; }
+.lb-table col.c-vw{ width:96px; }
+.lb-table col.c-fish{ width:112px; }
+.lb-table thead th{ font-family:var(--sans); font-size:11px; font-weight:600; color:#73726C;
+  text-align:right; padding:0 0 6px; border-bottom:0.5px solid rgba(31,30,29,0.18); }
+.lb-table thead th.h-tok{ text-align:left; padding-left:8px; }
+.lb-table tbody td{ padding:2.5px 0; vertical-align:middle; }
+.lb-table tbody tr:first-child td{ padding-top:6px; }
+.hbin{ display:inline-block; flex:none; width:11px; height:11px; border-radius:3px; background:#e7e6e0;
+  box-shadow:inset 0 0 0 0.5px rgba(0,0,0,.22); vertical-align:middle; }
+.lb-table td.tokcell{ padding-left:8px; overflow:hidden; }
+.lb-table td.rankcell{ font-family:var(--mono); font-size:10.5px; color:#a3a299;
+  text-align:right; padding-right:8px; font-variant-numeric:tabular-nums; }
+.lb-table tr.tgt-row td.rankcell{ color:var(--clay); font-weight:600; }
+.lb-table tr.ell-row td.ell{ text-align:center; color:#73726C; font-size:17px; font-weight:600;
+  letter-spacing:1px; padding:0; height:24px; line-height:24px; }
+/* breathing room at the row's outer edges so the target box frames content evenly */
+.lb-table thead th:first-child, .lb-table tbody td:first-child{ padding-left:7px; }
+.lb-table thead th:last-child, .lb-table tbody td.help{ padding-right:8px; }
+.ov-chip{ font-family:var(--mono); font-size:12px; font-weight:500; color:#3d3c39;
+  white-space:nowrap; cursor:default; }
+.ov-chip .sp{ color:rgba(20,20,19,.34); font-weight:400; }
+.ov-chip.tgt{ color:var(--clay); font-weight:700; }
+.lb-table td.val{ padding-right:2px; }
+.vcell{ display:flex; align-items:center; justify-content:flex-end; gap:8px;
+  font-family:var(--mono); font-size:11.5px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.vcell .num{ color:var(--slate); text-align:right; flex:none; }
+.vw .vcell .num{ color:var(--slate); min-width:36px; }
+.fish .vcell .num{ min-width:54px; }
+.help .vcell .num{ color:var(--slate); min-width:46px; }
+.help .mfill{ background:var(--slate); opacity:.85; }
+/* tweak: hide the helpfulness column — narrows every card back to its 4-column width */
+body.no-help .lb-table{ width:366px; }
+body.no-help .lb-table col.c-help{ width:0; }
+/* keep the (emptied) help cells in the row so cell->column mapping stays aligned;
+   collapse them to zero width and clip instead of display:none */
+body.no-help .lb-table td.help, body.no-help .lb-table th.help-th{ padding:0; max-width:0; overflow:hidden; }
+body.no-help .lb-table td.help .vcell{ display:none; }
+body.no-help .lb-table th.help-th{ font-size:0; }
+body.no-help .lb-table tbody tr.tgt-row td:first-child::before{ width:366px; }
+/* tweak: hide the third (helpfulness-sorted) card */
+body.no-third #boards .board.dual:nth-child(3){ display:none; }
+.mbar{ position:relative; width:40px; height:7px; flex:none; border-radius:4px;
+  background:rgba(31,30,29,0.07); }
+.mfill{ position:absolute; left:0; top:0; bottom:0; width:0; border-radius:4px;
+  background:var(--slate); opacity:.55; }
+
+/* prominent box around the target ("E") row */
+.lb-table tbody tr.tgt-row td{ padding-top:2.5px; padding-bottom:2.5px; }
+.lb-table tbody tr.tgt-row td:first-child{ position:relative; overflow:visible; }
+.lb-table tbody tr.tgt-row td:first-child::before{
+  content:''; position:absolute; left:0; width:493px; top:2px; bottom:2px;
+  border:1.6px solid var(--clay); border-radius:8px; pointer-events:none; z-index:2; }
+
+/* shared "Mean helpfulness" colorbar legend above the two tables */
+/* figure header: title left, colorbar legend right */
+.fig-head{ display:flex; justify-content:space-between; align-items:center; gap:36px; margin:0 0 26px 2px; }
+.fig-h-title{ font-family:var(--serif); font-weight:400; font-size:23px; line-height:1.22;
+  color:var(--slate); margin:0; white-space:nowrap; }
+.fig-h-title .tchip{ font-family:var(--mono); font-weight:500; font-size:0.66em; color:var(--slate);
+  background:var(--oat); border:0.5px solid rgba(31,30,29,.12); border-radius:6px;
+  padding:0.1em 0.4em; vertical-align:0.1em; letter-spacing:0; }
+.hleg{ display:flex; flex-direction:column; align-items:flex-start; gap:5px; margin:0 26px 0 0; flex:none; }
+.hleg .htitle{ font-family:var(--sans); font-size:13px; font-weight:600; color:#3d3c39; }
+.hleg .htitle .nshint{ font-weight:430; color:#8a897f; }
+.hbar-wrap{ display:inline-flex; flex-direction:column; gap:0; }
+.hbar{ display:flex; border:0.5px solid rgba(31,30,29,0.35); }
+.hbar .cell{ width:30px; height:13px; }
+.hbar .cell.grad{ width:240px; }
+.hbar-ticks{ position:relative; width:100%; height:calc(41px + var(--htick-drop,14px)); }
+.hbar-ticks .tk{ position:absolute; top:0; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; pointer-events:none; }
+.hbar-ticks .tk .line{ width:1px; height:8px; background:rgba(31,30,29,0.45); }
+.hbar-ticks .tk .lab{ margin-top:var(--htick-drop,14px); font-family:var(--sans); font-size:9px; line-height:1;
+  color:#73726C; white-space:nowrap; transform:rotate(-52deg); transform-origin:top center; }
+
+.fig-caption{ margin:28px 0 0 2px; font-family:var(--sans); font-size:13px; font-weight:430;
+  color:var(--g550); letter-spacing:0.01em; line-height:1.5; max-width:586px; }
+.fig-caption code{ font-family:var(--mono); font-size:11.5px; color:var(--slate);
+  background:var(--g150); border:0.5px solid rgba(31,30,29,.12); border-radius:4px; padding:1px 5px; }
+</style>
+<style>
+/* ===== scatter (from "IN direct scatter.html") ===== */
+.scatters { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.scatter { display: inline-block; }
+.hdr { font-size: 11px; color: #888; font-weight: 600;
+       display: flex; gap: 8px; align-items: center; }
+.rho { color: #1976d2; font-family: monospace; }
+svg { display: block; background: #fafafa; border-radius: 3px; }
+.axis { stroke: #ccc; stroke-width: 1; }
+.zero { stroke: #bbb; stroke-width: 0.7; }
+.tick { stroke: #bbb; stroke-width: 0.7; }
+.tick-lbl { font-size: 8px; fill: #888; }
+.tick-lbl.x { text-anchor: middle; }
+.tick-lbl.y { text-anchor: end; }
+.thr { stroke: #6f6e69; stroke-width: 0.8; stroke-dasharray: 4 3; fill: none; }
+.thr-accent { stroke: #2A78D6; stroke-width: 1.1; stroke-dasharray: 5 3; fill: none; }
+/* scatter legend */
+.sc-legend{ position:absolute; top:52px; left:88px; z-index:3;
+  background:rgba(250,249,245,0.9); border:0.5px solid rgba(31,30,29,0.15);
+  border-radius:8px; padding:9px 12px; display:flex; flex-direction:column; gap:6px;
+  font-family:var(--sans); backdrop-filter:blur(4px); }
+.lg-row{ display:flex; align-items:center; gap:9px; }
+.lg-swatch{ width:24px; height:0; flex:none; }
+.lg-swatch.accent{ border-top:1.5px dashed #2A78D6; }
+.lg-swatch.g1{ border-top:1.5px dashed rgba(111,110,105,0.72); }
+.lg-swatch.g2{ border-top:1.5px dashed rgba(111,110,105,0.5); }
+.lg-swatch.g3{ border-top:1.5px dashed rgba(111,110,105,0.34); }
+.lg-lbl{ font-size:12px; color:#3d3d3a; letter-spacing:0.005em; white-space:nowrap; line-height:1; }
+.lg-lbl .m{ font-family:var(--serif); font-style:italic; font-size:13px; }
+.axlbl { font-family: var(--sans); font-size: 9px; font-weight: 600; fill: #888; text-anchor: middle; }
+circle.pos { fill: #1b7837; fill-opacity: 0.35; }
+circle.neg { fill: #762a83; fill-opacity: 0.35; }
+#tt { position: fixed; display: none; background: rgba(255,255,255,0.95);
+      border: 1px solid #ddd; border-radius: 3px; padding: 3px 6px;
+      font: 11px/1.3 monospace; pointer-events: none; white-space: pre;
+      z-index: 10; }
+/* ===== threshold slider ===== */
+.thr-ctrl{ position:absolute; top:47px; right:-36px; width:28px; height:402px; z-index:3; }
+.thr-ctrl input[type="range"]{ position:absolute; top:50%; left:50%; width:402px; height:28px; margin:0;
+  transform:translate(-50%,-50%) rotate(-90deg); -webkit-appearance:none; appearance:none;
+  background:transparent; cursor:ns-resize; }
+.thr-ctrl input[type="range"]::-webkit-slider-runnable-track{ height:2px; background:rgba(31,30,29,0.15); border-radius:1px; }
+.thr-ctrl input[type="range"]::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:14px; height:14px;
+  border-radius:50%; background:#fff; border:1.5px solid #2A78D6; box-shadow:0 1px 3px rgba(0,0,0,0.15); margin-top:-6px; }
+.thr-ctrl input[type="range"]::-moz-range-track{ height:2px; background:rgba(31,30,29,0.15); border-radius:1px; }
+.thr-ctrl input[type="range"]::-moz-range-thumb{ width:13px; height:13px; border-radius:50%; background:#fff;
+  border:1.5px solid #2A78D6; box-shadow:0 1px 3px rgba(0,0,0,0.15); }
+</style>
+</head>
+<body class="no-third">
+<div id="tt" style="display:none"></div>
+<div class="figure" id="figure">
+  <div class="fig-head">
+    <h2 class="fig-h-title">Top weights from <span class="tchip">IN</span>&rarr;logits include interference weights</h2>
+    <div class="hleg" id="hleg"></div>
+  </div>
+  <div class="boards" id="boards"></div>
+</div>
+
+<script>
+const WEIGHTS = [{"rank":1,"tok":"utions","w":2.922,"f":4.133e-8},{"rank":2,"tok":"TER","w":2.75,"f":0.00003147},{"rank":3,"tok":"ION","w":2.453,"f":0.00001335},{"rank":4,"tok":"IA","w":2.422,"f":0.000003453},{"rank":5,"tok":"ET","w":2.313,"f":0.00000535},{"rank":6,"tok":"IT","w":2.297,"f":0.00001858},{"rank":7,"tok":"␣Mrs","w":2.281,"f":1.987e-8},{"rank":8,"tok":"UE","w":2.25,"f":2.53e-7},{"rank":9,"tok":"T","w":2.234,"f":0.00007008},{"rank":10,"tok":"AL","w":2.188,"f":0.00001246},{"rank":11,"tok":"ST","w":2.063,"f":0.00001636},{"rank":12,"tok":"␣fri","w":2.063,"f":1.573e-8},{"rank":13,"tok":"\\xab","w":2.031,"f":2.078e-9},{"ellipsis":true},{"rank":22,"tok":"E","w":1.859,"f":0.00004476}];
+
+// Table 2: tokens ranked by Fisher, with both weight and Fisher bars
+const FISHER = [{"rank":1,"tok":"T","w":2.234,"f":0.00007008},{"rank":2,"tok":"E","w":1.859,"f":0.00004476},{"rank":3,"tok":"TER","w":2.75,"f":0.00003147},{"rank":4,"tok":"IT","w":2.297,"f":0.00001858},{"rank":5,"tok":"S","w":1.375,"f":0.00001675},{"rank":6,"tok":"ST","w":2.063,"f":0.00001636},{"rank":7,"tok":"ION","w":2.453,"f":0.00001335},{"rank":8,"tok":"ES","w":2.016,"f":0.00001294},{"rank":9,"tok":"AL","w":2.188,"f":0.00001246},{"rank":10,"tok":"ER","w":1.969,"f":0.000009817},{"rank":11,"tok":"C","w":1.094,"f":0.000007792},{"rank":12,"tok":"D","w":0.9258,"f":0.000006606},{"rank":13,"tok":"ED","w":1.844,"f":0.00000635},{"rank":14,"tok":"F","w":0.8516,"f":0.000006012},{"rank":15,"tok":"ET","w":2.313,"f":0.00000535}];
+
+// Table 3: filtered weights, with both weight and Fisher bars
+const FILTERED = [];
+
+const esc = (s) => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+// a token counts as "modern Latin" only if every glyph (after the ␣ mark) is a-z/A-Z
+function isLatinToken(tok){
+  const b = tok.startsWith("\u2423") ? tok.slice(1) : tok;
+  return /^[A-Za-z]+$/.test(b);
+}
+const TOK_SHORTHAND = { "<|end_of_text|>": "<|EOT|>" };
+function ovChip(tok){
+  let lead = "", body = TOK_SHORTHAND[tok] || tok;
+  if (tok.startsWith("\u2423")){ lead = `<span class="sp">\u2423</span>`; body = tok.slice(1); }
+  const cls = tok === "E" ? "ov-chip tgt" : (isLatinToken(tok) ? "ov-chip latin" : "ov-chip");
+  const attrTok = esc(tok).replace(/"/g, "&quot;");
+  return `<span class="${cls}" data-tok="${attrTok}">${lead}${esc(body)}</span>`;
+}
+// scientific-notation formatter for Fisher values, e.g. 7.0e-05
+function fmtFisher(v){
+  if (v === 0) return "0";
+  const exp = Math.floor(Math.log10(v));
+  const mant = (v / Math.pow(10, exp)).toFixed(1);
+  const e = (exp < 0 ? "-" : "+") + String(Math.abs(exp)).padStart(2, "0");
+  return `${mant}e${e}`;
+}
+// signed scientific-notation formatter for mean-helpfulness values, e.g. +5.4e-5
+function fmtHelpVal(v){
+  if (v == null) return "";
+  if (v === 0) return "0";
+  const sign = v >= 0 ? "+" : "\u2212";
+  const a = Math.abs(v);
+  const exp = Math.floor(Math.log10(a));
+  const mant = (a / Math.pow(10, exp)).toFixed(1);
+  return `${sign}${mant}e${exp}`;
+}
+
+// ---- Dual table: weight bars + Fisher bars side by side, shared header ----
+// shared linear scale for Fisher bars: relative to the largest Fisher across all three tables
+const ALL_F = [...WEIGHTS, ...FISHER, ...FILTERED].map(d => d.f).filter(v => v > 0);
+const F_MAX = Math.max(...ALL_F);
+function dualTable(data, leftLabel){
+  let rows = "";
+  data.forEach((d) => {
+    if (d.ellipsis){
+      rows += `<tr class="ell-row"><td class="rankcell"></td><td class="ell" colspan="4">\u22ee</td></tr>`;
+      return;
+    }
+    rows += `<tr${d.tok === "E" ? ' class="tgt-row"' : ''}>`
+      + `<td class="rankcell">${d.rank != null ? d.rank : ""}</td>`
+      + `<td class="tokcell">${ovChip(d.tok)}</td>`
+      + `<td class="val vw"><div class="vcell"><span class="num">${d.w.toFixed(2)}</span><span class="mbar"><i class="mfill"></i></span></div></td>`
+      + `<td class="val fish"><div class="vcell"><span class="num">${d.f === 0 ? "0" : fmtFisher(d.f)}</span><span class="mbar"><i class="mfill"></i></span></div></td>`
+      + `<td class="val help"><div class="vcell"><span class="num"></span><span class="hbin"></span><span class="mbar"><i class="mfill"></i></span></div></td>`
+      + `</tr>`;
+  });
+  return `<div class="board dual"><div class="ovp"><div class="lb-card">`
+    + `<div class="lb-title">${leftLabel}</div>`
+    + `<table class="lb-table">`
+    + `<colgroup><col class="c-rank"><col class="c-tok"><col class="c-vw"><col class="c-fish"><col class="c-help"></colgroup>`
+    + `<thead><tr><th class="rank-th">#</th><th class="h-tok">token</th><th>VW</th><th>Fisher</th><th class="help-th">Helpfulness</th></tr></thead>`
+    + `<tbody>${rows}</tbody></table></div></div></div>`;
+}
+
+// Per-token values precomputed from the full scatter data (weight / ea / fisher tips,
+// mean helpfulness h, sem, and helpfulness color bin cat) so the 4096-point scatter
+// and data_IN_903.js are no longer needed on this page.
+const TOK = {"utions":{"tip":"#2392 utions\nweight=+2.92e+0\nfisher=4.13e-8\nhelpfulness=-9.07e-9","w":2.922,"f":4.133e-8,"h":-9.07274e-9,"sem":2.60233e-10,"cat":1},"TER":{"tip":"#4092 TER\nweight=+2.75e+0\nfisher=3.15e-5\nhelpfulness=+1.65e-5","w":2.75,"f":0.00003147,"h":0.0000165186,"sem":0.00000134944,"cat":6},"ION":{"tip":"#1489 ION\nweight=+2.45e+0\nfisher=1.34e-5\nhelpfulness=+3.80e-6","w":2.453,"f":0.00001335,"h":0.00000379529,"sem":4.59361e-7,"cat":6},"IA":{"tip":"#4014 IA\nweight=+2.42e+0\nfisher=3.45e-6\nhelpfulness=+2.74e-6","w":2.422,"f":0.000003453,"h":0.00000273666,"sem":3.49456e-7,"cat":6},"ET":{"tip":"#1728 ET\nweight=+2.31e+0\nfisher=5.35e-6\nhelpfulness=+3.17e-6","w":2.313,"f":0.00000535,"h":0.00000317053,"sem":5.05508e-7,"cat":6},"IT":{"tip":"#1267 IT\nweight=+2.30e+0\nfisher=1.86e-5\nhelpfulness=+7.79e-6","w":2.297,"f":0.00001858,"h":0.00000779285,"sem":9.56836e-7,"cat":6},"␣Mrs":{"tip":"#3855 ␣Mrs\nweight=+2.28e+0\nfisher=1.99e-8\nhelpfulness=-6.90e-9","w":2.281,"f":1.987e-8,"h":-6.90169e-9,"sem":1.35605e-10,"cat":1},"UE":{"tip":"#2440 UE\nweight=+2.25e+0\nfisher=2.53e-7\nhelpfulness=+6.74e-7","w":2.25,"f":2.53e-7,"h":6.74213e-7,"sem":1.50875e-7,"cat":6},"T":{"tip":"#55 T\nweight=+2.23e+0\nfisher=7.01e-5\nhelpfulness=+5.29e-5","w":2.234,"f":0.00007008,"h":0.0000528773,"sem":0.0000028592,"cat":6},"AL":{"tip":"#1101 AL\nweight=+2.19e+0\nfisher=1.25e-5\nhelpfulness=+4.34e-6","w":2.188,"f":0.00001246,"h":0.00000433984,"sem":5.66757e-7,"cat":6},"ST":{"tip":"#1705 ST\nweight=+2.06e+0\nfisher=1.64e-5\nhelpfulness=+1.16e-5","w":2.063,"f":0.00001636,"h":0.0000115819,"sem":0.00000173425,"cat":6},"␣fri":{"tip":"#3085 ␣fri\nweight=+2.06e+0\nfisher=1.57e-8\nhelpfulness=-6.55e-9","w":2.063,"f":1.573e-8,"h":-6.55281e-9,"sem":1.25507e-10,"cat":1},"\\xab":{"tip":"#108 \\xab\nweight=+2.03e+0\nfisher=2.08e-9\nhelpfulness=-9.44e-10","w":2.031,"f":2.078e-9,"h":-9.44015e-10,"sem":3.17288e-11,"cat":1},"E":{"tip":"#40 E\nweight=+1.86e+0\nfisher=4.48e-5\nhelpfulness=+2.82e-5","w":1.859,"f":0.00004476,"h":0.0000281986,"sem":0.000001783,"cat":6},"S":{"tip":"#54 S\nweight=+1.38e+0\nfisher=1.67e-5\nhelpfulness=+1.28e-5","w":1.375,"f":0.00001675,"h":0.0000128021,"sem":0.00000116044,"cat":6},"ES":{"tip":"#825 ES\nweight=+2.02e+0\nfisher=1.29e-5\nhelpfulness=+1.23e-5","w":2.016,"f":0.00001294,"h":0.0000123261,"sem":7.70523e-7,"cat":6},"ER":{"tip":"#791 ER\nweight=+1.97e+0\nfisher=9.82e-6\nhelpfulness=+4.62e-6","w":1.969,"f":0.000009817,"h":0.00000462465,"sem":5.93405e-7,"cat":6},"C":{"tip":"#38 C\nweight=+1.09e+0\nfisher=7.79e-6\nhelpfulness=+8.49e-6","w":1.094,"f":0.000007792,"h":0.0000084897,"sem":6.32654e-7,"cat":6},"D":{"tip":"#39 D\nweight=+9.26e-1\nfisher=6.61e-6\nhelpfulness=+6.65e-6","w":0.9258,"f":0.000006606,"h":0.00000665036,"sem":6.36702e-7,"cat":6},"ED":{"tip":"#1803 ED\nweight=+1.84e+0\nfisher=6.35e-6\nhelpfulness=+2.68e-6","w":1.844,"f":0.00000635,"h":0.00000267983,"sem":6.01827e-7,"cat":6},"F":{"tip":"#41 F\nweight=+8.52e-1\nfisher=6.01e-6\nhelpfulness=+2.46e-6","w":0.8516,"f":0.000006012,"h":0.00000245862,"sem":6.52065e-7,"cat":6},"lor":{"tip":"#2669 lor\nweight=-2.92e+0\nfisher=7.99e-11\nhelpfulness=+3.27e-10","w":-2.922,"f":7.985e-11,"h":3.27136e-10,"sem":1.05464e-11,"cat":5},"\\xd8":{"tip":"#150 \\xd8\nweight=-2.63e+0\nfisher=2.69e-14\nhelpfulness=+9.12e-14","w":-2.625,"f":2.691e-14,"h":9.12326e-14,"sem":6.6575e-15,"cat":4},"ings":{"tip":"#848 ings\nweight=-2.59e+0\nfisher=1.44e-10\nhelpfulness=+5.27e-10","w":-2.594,"f":1.445e-10,"h":5.2693e-10,"sem":2.17184e-11,"cat":5},"cher":{"tip":"#2006 cher\nweight=-2.50e+0\nfisher=7.83e-11\nhelpfulness=+2.88e-10","w":-2.5,"f":7.826e-11,"h":2.88008e-10,"sem":8.77659e-12,"cat":5},"ief":{"tip":"#1959 ief\nweight=-2.41e+0\nfisher=1.62e-10\nhelpfulness=+5.67e-10","w":-2.406,"f":1.624e-10,"h":5.66522e-10,"sem":1.35035e-11,"cat":5},"ity":{"tip":"#458 ity\nweight=-2.38e+0\nfisher=1.64e-10\nhelpfulness=+6.36e-10","w":-2.375,"f":1.641e-10,"h":6.35784e-10,"sem":5.80686e-11,"cat":5},"ily":{"tip":"#1535 ily\nweight=-2.36e+0\nfisher=1.53e-10\nhelpfulness=+5.50e-10","w":-2.359,"f":1.532e-10,"h":5.49573e-10,"sem":1.24583e-11,"cat":5},"path":{"tip":"#3752 path\nweight=-2.36e+0\nfisher=3.51e-10\nhelpfulness=+1.25e-9","w":-2.359,"f":3.506e-10,"h":1.25318e-9,"sem":5.56615e-11,"cat":5},"are":{"tip":"#551 are\nweight=-2.31e+0\nfisher=4.16e-10\nhelpfulness=+1.47e-9","w":-2.313,"f":4.164e-10,"h":1.47309e-9,"sem":4.47584e-11,"cat":5}};
+const poolMap = new Map();
+[...WEIGHTS, ...FISHER, ...FILTERED].forEach(d => { if (d.tok && !poolMap.has(d.tok)) poolMap.set(d.tok, d); });
+const HELPF = [...poolMap.values()]
+  .map(d => Object.assign({}, d, { h: TOK[d.tok] ? TOK[d.tok].h : null }))
+  .filter(d => d.h != null)
+  .sort((a, b) => b.h - a.h)
+  .slice(0, 15)
+  .map((d, i) => Object.assign({}, d, { rank: i + 1 }));
+
+const table1 = dualTable(WEIGHTS, "Largest Tokens&rarr;Logits VWs");
+const table2 = dualTable(FISHER, "VWs sorted by Fisher");
+const table3 = dualTable(HELPF, "VWs sorted by helpfulness");
+
+document.getElementById("boards").innerHTML = table1 + table2 + table3;
+
+// make the two cards equal height (the target-row padding makes the Fisher card taller)
+function equalizeCards(){
+  const cards = [...document.querySelectorAll('.lb-card')];
+  if(!cards.length) return;
+  cards.forEach(c => c.style.minHeight = '');
+  const h = Math.max(...cards.map(c => c.getBoundingClientRect().height));
+  cards.forEach(c => c.style.minHeight = h + 'px');
+}
+equalizeCards();
+
+/* wrap the figure so we can scale it down to fit the viewport/iframe width
+   without clipping; keeps card-height equalization measuring at natural scale */
+(function(){
+  const fig = document.getElementById('figure');
+  if(fig && !document.getElementById('figwrap')){
+    const w = document.createElement('div');
+    w.id = 'figwrap';
+    fig.parentNode.insertBefore(w, fig);
+    w.appendChild(fig);
+  }
+})();
+function fitFigure(){
+  const fig = document.getElementById('figure');
+  const wrap = document.getElementById('figwrap');
+  if(!fig || !wrap) return;
+  fig.style.transform = 'none';
+  wrap.style.width = ''; wrap.style.height = '';
+  const natW = fig.offsetWidth, natH = fig.offsetHeight;
+  const avail = window.innerWidth - 80;   /* body has 40px horizontal padding each side */
+  const s = Math.min(1, avail / natW);
+  fig.style.transformOrigin = 'top left';
+  fig.style.transform = 'scale(' + s + ')';
+  wrap.style.width = (natW * s) + 'px';
+  wrap.style.height = (natH * s) + 'px';
+}
+function relayout(){
+  const fig = document.getElementById('figure');
+  if(fig) fig.style.transform = 'none';   /* measure at natural scale */
+  equalizeCards();
+  fitFigure();
+}
+window.__relayout = relayout;
+relayout();
+window.addEventListener('load', relayout);
+window.addEventListener('resize', fitFigure);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+</script>
+<script>
+/* precise values, helpfulness colors, colorbar legend, chip tooltips — all from TOK */
+(function(){
+  const tt = document.getElementById('tt');
+  function fmtW(v){ return v.toPrecision(3); }
+  function fmtF(v){
+    if (!isFinite(v) || v <= 0) return '0';
+    let exp = Math.floor(Math.log10(v));
+    let mant = v / Math.pow(10, exp);
+    if (mant >= 9.995){ mant /= 10; exp += 1; }
+    const e = (exp < 0 ? '-' : '+') + String(Math.abs(exp)).padStart(2, '0');
+    return mant.toFixed(2) + 'e' + e;
+  }
+const COOLWARM = ['#b40426','#d24b40','#e7745b','#f4a582','#f7cbb4','#dddddd',
+                    '#c3d5f4','#9ebeff','#7b9ff9','#5a7ce6','#3b4cc0'];
+  const NS_COLOR = '#cac9c3';
+  const hx2 = (h)=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const rgb2hx = (r)=>'#'+r.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+  function sampleStops(stops,t){ t=Math.max(0,Math.min(1,t)); const seg=t*(stops.length-1);
+    const i=Math.min(stops.length-2,Math.floor(seg)); const f=seg-i;
+    const a=hx2(stops[i]), b=hx2(stops[i+1]); return rgb2hx(a.map((v,k)=>v+(b[k]-v)*f)); }
+  function makePalette(n){ return Array.from({length:n},(_,i)=>sampleStops(COOLWARM,n===1?0.5:i/(n-1))); }
+  const PER_SIDE = 3, N_DEC = PER_SIDE*2;
+  const palette = makePalette(N_DEC);
+  const catPalette = (function(){ const out=[]; for(let i=0;i<PER_SIDE;i++) out.push(palette[i]);
+    out.push(NS_COLOR); for(let i=PER_SIDE;i<N_DEC;i++) out.push(palette[i]); return out; })();
+  const BOUNDS = [-0.00005288,-1.893e-8,-6.773e-12,-2.424e-15,2.424e-15,6.773e-12,1.893e-8,0.00005288];
+  // continuous diverging scale on log|helpfulness| (matches the helpfulness_scatters page)
+  const H_LMAX = Math.log10(Math.abs(BOUNDS[0])), H_LMIN = Math.log10(Math.abs(BOUNDS[3]));
+  const colorOfTok = function(t){ const d=TOK[t]; if(!d||!(Math.abs(d.h)>0)) return NS_COLOR;
+    if(Math.abs(d.h) < 1.96*d.sem) return NS_COLOR;
+    const span=(H_LMAX-H_LMIN)||1;
+    const fr=Math.max(0,Math.min(1,(Math.log10(Math.abs(d.h))-H_LMIN)/span));
+    return sampleStops(COOLWARM, 0.5 + Math.sign(d.h)*0.5*fr); };
+  const fmtHelp = function(x){ if(x===0) return '0'; const e=Math.floor(Math.log10(Math.abs(x)));
+    const m=(x/Math.pow(10,e)).toFixed(1); return m+'e'+e; };
+  function helpTitle(t){ const d=TOK[t]; if(!d||d.h==null) return ''; const ns=Math.abs(d.h)<1.96*d.sem;
+    return 'mean helpfulness ' + (d.h>=0?'+':'\u2212') + fmtHelp(Math.abs(d.h)) + (ns?' \u00b7 not significant':''); }
+
+  // shared "Mean helpfulness" colorbar legend
+  (function(){ const hleg=document.getElementById('hleg'); if(!hleg) return;
+    const grad = 'linear-gradient(to right,' + COOLWARM.map(function(c,i){ return c+' '+(i/(COOLWARM.length-1)*100).toFixed(1)+'%'; }).join(',') + ')';
+    const cells = '<span class="cell grad" style="background:'+grad+'"></span>';
+    const fmtTick=function(v){ const a=Math.abs(v); const e=Math.floor(Math.log10(a));
+      const ms=(a/Math.pow(10,e)).toFixed(1);
+      return (v<0?'\u2212':'+')+ms+'E'+e; };
+    const last = BOUNDS.length-1;
+    const ticks = BOUNDS.map(function(v,i){ const f=i/last;
+      const cls = i===0?'tk tk-l':(i===last?'tk tk-r':'tk');
+      return '<span class="'+cls+'" style="left:'+(f*100).toFixed(3)+'%"><span class="line"></span><span class="lab">'+fmtTick(v)+'</span></span>'; }).join('');
+    hleg.innerHTML = '<span class="htitle">Mean helpfulness</span>'
+      + '<div class="hbar-wrap"><div class="hbar">'+cells+'</div>'
+      + '<div class="hbar-ticks">'+ticks+'</div></div>';
+  })();
+
+  // replace 2-sig-fig table values with precise ones; size + color the bars
+  const lbRows = [];
+  document.querySelectorAll('.lb-table tbody tr').forEach(function(tr){
+    const chip = tr.querySelector('.ov-chip');
+    const t = chip ? (chip.getAttribute('data-tok') || chip.textContent) : null;
+    const d = (t && TOK[t]) ? TOK[t] : null;
+    const sw = tr.querySelector('.hbin');
+    if (sw && d){ sw.style.background = colorOfTok(t); sw.title = helpTitle(t); }
+    lbRows.push({ tr: tr, w: d?d.w:null, f: d?d.f:null, h: d?d.h:null, color: d?colorOfTok(t):null });
+  });
+  const maxAbsW = Math.max.apply(null, lbRows.map(function(r){ return r.w!=null ? Math.abs(r.w) : 0; })) || 1;
+  const maxF    = Math.max.apply(null, lbRows.map(function(r){ return (r.f!=null && r.f>0) ? r.f : 0; })) || 1;
+  const maxAbsH = Math.max.apply(null, lbRows.map(function(r){ return r.h!=null ? Math.abs(r.h) : 0; })) || 1;
+  lbRows.forEach(function(r){
+    if (r.w != null){
+      const cell = r.tr.querySelector('.vw');
+      const num = cell.querySelector('.num'); if(num) num.textContent = fmtW(r.w);
+      const fill = cell.querySelector('.mfill'); if(fill){ fill.style.width = Math.max(6, Math.abs(r.w)/maxAbsW*100).toFixed(1) + '%';
+        fill.style.background = r.w>=0 ? '#5aa259' : '#9970ab'; fill.style.opacity = 1; }
+    }
+    if (r.f != null){
+      const cell = r.tr.querySelector('.fish');
+      const num = cell.querySelector('.num'); if(num) num.textContent = (r.f>0 ? fmtF(r.f) : '0');
+      const fill = cell.querySelector('.mfill'); if(fill) fill.style.width = (r.f>0 ? Math.max(4, r.f/maxF*100).toFixed(1) : '0') + '%';
+    }
+    if (r.h != null){
+      const cell = r.tr.querySelector('.help');
+      if (cell){
+        const num = cell.querySelector('.num'); if(num) num.textContent = fmtHelpVal(r.h);
+        const fill = cell.querySelector('.mfill');
+        if(fill){ fill.style.width = Math.max(4, Math.abs(r.h)/maxAbsH*100).toFixed(1) + '%';
+          if(r.color) fill.style.background = r.color; }
+      }
+    }
+  });
+
+})();
+</script>
+
+<div id="tweak-root"></div>
+<script src="vendor/007341335c51.js"></script>
+<script src="vendor/bcda9ac8570d.js"></script>
+<script src="vendor/2f860ef4c3d0.js"></script>
+<script type="text/babel" src="shared/lib/tweaks-panel.jsx"></script>
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "showHelp": true,
+  "showThird": true
+}/*EDITMODE-END*/;
+function App(){
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  React.useEffect(() => {
+    document.body.classList.toggle('no-help', !t.showHelp);
+    document.body.classList.toggle('no-third', !t.showThird);
+    if (typeof window.__relayout === 'function') window.__relayout();
+    else if (typeof equalizeCards === 'function') equalizeCards();
+  }, [t.showHelp, t.showThird]);
+  return (
+    <TweaksPanel>
+      <TweakSuggestionBar suggestions={[
+        "Sort the VW card by helpfulness too",
+        "Show only significant tokens",
+        "Add a diverging zero line to help bars"
+      ]} />
+      <TweakSection label="Leaderboards" />
+      <TweakToggle label="Helpfulness column" value={t.showHelp}
+                   onChange={(v) => setTweak('showHelp', v)} />
+      <TweakToggle label="Helpfulness-sorted card" value={t.showThird}
+                   onChange={(v) => setTweak('showThird', v)} />
+    </TweaksPanel>
+  );
+}
+ReactDOM.createRoot(document.getElementById('tweak-root')).render(<App/>);
+</script>
+</body>
+</html>
+<style>html,body{min-height:auto !important;height:auto !important;margin:0 !important}</style><style>.twk-panel,.fig-title,.fig-h-title,.pagetitle,.fig-eyebrow,#root .card > div:first-child > div:first-child{display:none !important}</style><script>new ResizeObserver(function(){var f=window.frameElement;if(f)f.style.height=document.body.scrollHeight+'px'}).observe(document.body)</script>

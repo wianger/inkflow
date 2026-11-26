@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="https://transformer-circuits.pub/2026/interference_effectiveness_helpfulness/index.html" target="_blank">
+<style>html,body{margin:0;overflow:hidden}body{transform-origin:0 0}</style>
+<script>
+(function(){
+  var wide = false, scale = 1, timer = 0, settled = false, lastW = 0;
+  function extent(el, clip){
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.opacity === '0') return 0;
+    var r = el.getBoundingClientRect(), m = 0;
+    if (r.width && r.height && cs.visibility !== 'hidden') m = Math.min(r.right, clip);
+    if (cs.overflowX !== 'visible' && el !== document.body) clip = Math.min(clip, r.right);
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) m = Math.max(m, extent(c, clip));
+    return m;
+  }
+  function unstick(){
+    for (var e of document.body.querySelectorAll('*')) {
+      var p = getComputedStyle(e).position;
+      if (p === 'sticky' || p === 'fixed') e.style.setProperty('position', 'static', 'important');
+    }
+  }
+  function fit(){
+    var b = document.body;
+    if (settled && window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    var right = extent(b, Infinity) / scale;
+    if (!wide && right > window.innerWidth + 1) { wide = true; b.style.width = '594px'; right = extent(b, Infinity); }
+    if (!wide) return;
+    var s = Math.min(1, window.innerWidth / Math.max(right, 1));
+    if (Math.abs(s - scale) > 0.002) { scale = s; b.style.transform = 'scale(' + s + ')'; }
+  }
+  function later(){ if (!settled) { clearTimeout(timer); timer = setTimeout(fit, 150); } }
+  addEventListener('load', function(){
+    unstick(); fit();
+    setTimeout(function(){ unstick(); fit(); }, 1000);
+    setTimeout(function(){ unstick(); fit(); settled = true; }, 6000);
+    new MutationObserver(later).observe(document.body, {childList: true, subtree: true, attributes: true});
+  });
+  addEventListener('resize', function(){ if (settled) fit(); else later(); });
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weight vs effectiveness — summary diagram</title>
+<template id="__bundler_thumbnail">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#E3DACC"/><g transform="translate(20 22)"><circle cx="6" cy="28" r="6" fill="#141413"/><path d="M11 28 C 28 28, 30 8, 52 8" stroke="#141413" stroke-width="7" fill="none" opacity="0.5" stroke-linecap="round"/><path d="M11 28 C 28 28, 30 24, 52 24" stroke="#2A78D6" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M11 28 C 28 28, 30 40, 52 40" stroke="#C0432E" stroke-width="3" fill="none" opacity="0.8" stroke-linecap="round"/><path d="M11 28 C 28 28, 30 52, 52 52" stroke="#9C9A92" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></svg>
+</template>
+<style>
+@font-face{font-family:"Anthropic Sans";src:url("shared/fonts/AnthropicSans-Roman-Web.woff2") format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:"Anthropic Mono";src:url("shared/fonts/AnthropicMono-Roman-Web.woff2") format("woff2");font-weight:300 800;font-display:swap}
+
+:root{
+  --ivory:#FAF9F5; --slate:#141413; --clay:#D97757; --oat:#E3DACC;
+  --blue:#2A78D6; --red:#C0432E; --gray:#9C9A92;
+  --g550:#73726C; --g500:#87867F; --g450:#9C9A92;
+  --line:rgba(20,20,19,0.46);
+  --sans:"Anthropic Sans",-apple-system,system-ui,sans-serif;
+  --mono:"Anthropic Mono",ui-monospace,"SF Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:var(--sans); color:var(--slate); background:#FFFFFF;
+  display:flex; align-items:center; justify-content:center;
+  min-height:100vh; padding:24px 32px;
+}
+
+.diagram{ display:flex; align-items:stretch; gap:10px; position:relative; transform-origin:center center; }
+.panel{ border:1px solid rgba(31,30,29,0.18); border-radius:16px; background:transparent;
+  padding:22px 24px 14px; width:404px; box-sizing:border-box;
+  display:flex; flex-direction:column; align-items:center; }
+.panel > .pcap{ width:100%; height:auto; min-height:68px; margin:0 0 12px; }
+.midpanel > .stacklabel{ margin-top:24px; }
+.pcap{ font-size:16.5px; font-weight:500; line-height:1.45; color:var(--slate);
+  text-align:left; text-wrap:pretty; height:84px; }
+.graph svg{ width:352px; height:auto; }
+.stackwrap{ position:relative; }
+.beat{ display:flex; flex-direction:column; align-items:center; }
+.beat > .graph{ margin-top:0; }
+.slot-top{ height:46px; display:flex; align-items:flex-end; justify-content:center; }
+.captop{ min-height:46px; display:flex; flex-direction:column;
+  align-items:center; justify-content:flex-end; gap:5px; }
+.captop .blabel{ margin-top:0; }
+.captop .key{ margin-top:0; }
+.lossgroup{ display:flex; flex-direction:column; align-items:center; gap:3px; margin-top:6px; }
+.blabel{ margin-top:8px; display:inline-flex; align-items:center; gap:7px;
+  font-size:12px; font-weight:600; letter-spacing:0.05em;
+  text-transform:uppercase; color:var(--g500); }
+.ablate-top{ display:flex; flex-direction:column; align-items:center; gap:5px; }
+.toplabel{ font-size:12px; font-weight:600; letter-spacing:0.05em;
+  text-transform:uppercase; color:var(--g500); text-align:center; line-height:1.35; }
+.beat.panel{ position:relative; }
+.below{ position:absolute; left:36px; bottom:84px; display:flex;
+  flex-direction:column; align-items:center; gap:7px; }
+.below .blabel{ margin-top:0; }
+.below .cbar-grad{ width:100px; }
+.lg-stack{ display:flex; flex-direction:column; align-items:center; gap:4px; }
+.lg-stack .cbar-ends{ font-size:12px; }
+.below .key{ margin-top:0; }
+.mout{ display:flex; flex-direction:column; align-items:center; gap:9px; margin-top:8px; }
+.mout-label{ font-size:12px; font-weight:600; letter-spacing:0.05em;
+  text-transform:uppercase; color:var(--g500); }
+.barcharts{ display:flex; align-items:center; gap:14px; }
+.barcharts .to{ color:var(--g450); font-size:15px; font-family:var(--mono); }
+.key{ margin-top:11px; display:flex; align-items:center; gap:9px;
+  font-size:10.5px; font-weight:500; color:var(--g550); }
+.key .sw{ display:flex; align-items:center; gap:7px; }
+.key .lab{ font-size:12.5px; font-weight:500; color:#56554E; text-align:center; line-height:1.2; }
+.toonarrow{ flex:none; }
+.proccard{ border:1px solid rgba(31,30,29,0.16); border-radius:14px;
+  background:var(--ivory); width:300px; overflow:hidden; }
+.cardstack{ display:flex; flex-direction:column; align-items:flex-start; margin-right:12px; }
+.stacklayer{ position:absolute; top:0; left:0; width:300px; height:100%;
+  border:1px solid rgba(31,30,29,0.16); border-radius:14px; background:#F2F0E8; }
+.stacklayer.s1{ transform:translate(6px,7px); z-index:2; }
+.stacklayer.s2{ transform:translate(12px,14px); z-index:1; background:#ECEAE0; }
+.stacklabel{ display:flex; align-items:center; justify-content:center; gap:8px;
+  font-size:12px; font-weight:600; letter-spacing:0.05em;
+  text-transform:uppercase; color:var(--g500); }
+.stacklabel svg{ color:var(--g450); }
+.prow{ padding:14px 0; display:flex; flex-direction:column; align-items:center; gap:11px; }
+.pdiv{ width:100%; height:1px; background:rgba(31,30,29,0.13); }
+.measurewrap{ position:relative; width:100%; }
+.measurecard{ position:relative; z-index:3; width:100%; border:1px solid rgba(31,30,29,0.18); border-radius:12px;
+  padding:2px 14px; box-sizing:border-box; background:var(--ivory); }
+.mlayer{ position:absolute; top:0; left:0; width:100%; height:100%;
+  border:1px solid rgba(31,30,29,0.16); border-radius:12px; }
+.mlayer.s1{ transform:translate(5px,6px); z-index:2; background:#F2F0E8; }
+.mlayer.s2{ transform:translate(10px,12px); z-index:1; background:#ECEAE0; }
+.pout{ font-size:11px; font-weight:600; letter-spacing:0.06em;
+  text-transform:uppercase; color:var(--g450); }
+.phead{ display:flex; flex-direction:column; align-items:center; gap:4px; }
+.ptitle{ font-size:13px; font-weight:600; letter-spacing:0.06em;
+  text-transform:uppercase; color:var(--slate); text-align:center; }
+.pdesc{ font-size:13px; font-weight:500; color:#56554E;
+  text-align:center; line-height:1.35; max-width:248px; }
+.thk{ display:inline-flex; }
+.toon{ display:flex; align-items:center; gap:20px; color:var(--g450); max-width:100%; }
+.toon > *{ min-width:0; }
+.toon .cbar-grad{ width:120px; }
+.toon .loss .dl{ font-family:var(--sans); font-size:12px; font-weight:600;
+  letter-spacing:0.05em; text-transform:uppercase; color:var(--g500); }
+.toon .key{ gap:7px; }
+.toon .key .lab{ font-size:11.5px; }
+.cbar-ends{ display:flex; justify-content:space-between; width:100%;
+  font-size:12.5px; font-weight:500; color:#56554E; }
+.cbar-ends.wide{ justify-content:center; }
+.effkey{ width:100%; }
+.effkey .sw{ display:flex; align-items:center; justify-content:space-between; width:100%; }
+.effends{ margin-top:1px; }
+.toonnote{ font-size:13px; font-weight:500; color:var(--g550); text-align:center;
+  line-height:1.35; max-width:300px; text-wrap:pretty; }
+.toon .lossgroup{ margin-top:0; }
+.toon .key{ margin-top:0; }
+.toonmini{ flex:none; }
+.eff{ position:relative; }
+.ispace{ flex:none; width:168px; }
+.iann{ position:absolute; top:90px; left:0; overflow:visible; pointer-events:none; }
+.iann text{ font-family:var(--sans); font-weight:600; letter-spacing:0.05em; fill:var(--g500); }
+
+.loss{ font-family:var(--mono); font-size:12px; font-weight:500; color:var(--g550);
+  display:flex; align-items:baseline; gap:6px; }
+.loss .lv{ font-size:17px; font-weight:600; color:var(--slate); font-variant-numeric:tabular-nums; }
+.loss .lv.hi{ color:var(--blue); }
+.loss .to{ color:var(--g450); font-size:13px; }
+.loss .arr{ color:var(--blue); font-size:14px; font-weight:700; }
+.loss .dl{ font-size:16px; font-weight:600; color:var(--slate); }
+
+.arrow{ flex:none; display:flex; align-items:center; align-self:center; color:var(--g450); padding:0 2px; }
+
+.cbar{ display:flex; flex-direction:column; align-items:center; gap:3px; }
+.cbar-name{ font-size:12px; font-weight:600; letter-spacing:0.05em;
+  text-transform:uppercase; color:var(--g500); }
+.cbar-row{ display:flex; align-items:center; gap:13px; }
+.cbar-scale{ display:flex; align-items:center; gap:7px; }
+.cbar-cap{ font-size:12.5px; font-weight:500; color:#56554E; text-align:center; line-height:1.25; }
+.cbar-sign{ flex:none; width:18px; height:18px; border-radius:50%;
+  border:1px solid rgba(20,20,19,0.32); display:inline-flex;
+  align-items:center; justify-content:center;
+  font-size:12px; font-weight:700; color:#56554E; line-height:1; }
+.cbar-grad{ width:120px; height:var(--cbar-h, 13px); border-radius:99px;
+  background:linear-gradient(to right, var(--red) 18%, var(--gray) 50%, var(--blue) 82%);
+  border:0.5px solid rgba(20,20,19,0.15); }
+svg{ display:block; }
+.lann{ position:absolute; overflow:visible; pointer-events:none; width:352px; height:auto; }
+#arrowPanel{ position:fixed; top:16px; left:16px; width:236px; z-index:9999;
+  background:var(--ivory); border:1px solid rgba(31,30,29,0.2); border-radius:12px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08); font-family:var(--sans); color:var(--slate);
+  font-size:12px; overflow:hidden; }
+#arrowPanel .ap-head{ display:flex; align-items:center; justify-content:space-between;
+  padding:9px 12px; font-weight:600; border-bottom:1px solid rgba(31,30,29,0.12); }
+#arrowPanel .ap-toggle{ border:none; background:transparent; font-size:16px; line-height:1;
+  cursor:pointer; color:var(--g550); padding:0 4px; }
+#arrowPanel .ap-body{ padding:8px 12px 12px; max-height:78vh; overflow-y:auto; }
+#arrowPanel .ap-sec{ margin-top:8px; padding-top:7px; border-top:1px solid rgba(31,30,29,0.1); }
+#arrowPanel .ap-sec-t{ font-weight:600; font-family:var(--mono); font-size:11.5px;
+  letter-spacing:0.03em; margin-bottom:3px; color:var(--g550); }
+#arrowPanel .ap-row{ display:grid; grid-template-columns:64px 1fr 30px; align-items:center;
+  gap:7px; margin:4px 0; }
+#arrowPanel .ap-lab{ color:var(--g550); }
+#arrowPanel .ap-num{ font-family:var(--mono); text-align:right; color:var(--slate); }
+#arrowPanel input[type=range]{ width:100%; accent-color:var(--blue); }
+#arrowPanel .ap-btns{ display:flex; gap:8px; margin-top:12px; }
+#arrowPanel .ap-btns button{ flex:1; font-family:var(--sans); font-size:12px; font-weight:500;
+  padding:6px 8px; border:1px solid rgba(31,30,29,0.2); border-radius:7px;
+  background:#fff; color:var(--slate); cursor:pointer; }
+#arrowPanel .ap-btns button:hover{ background:rgba(0,0,0,0.04); }
+@media print{ #arrowPanel{ display:none !important; } }
+</style>
+</head>
+<body>
+<div class="diagram">
+  <div class="beat panel">
+    <div class="pcap">We would like to read a transformer's virtual weights, but they include large confusing connections</div>
+    <div class="graph" id="g1"></div>
+    <div class="below"><div class="blabel">|weight|</div>
+      <div class="lg-stack">
+        <span class="sw" style="display:flex; align-items:center; gap:6px;">
+          <svg width="30" height="16" aria-hidden="true"><line x1="2" y1="8" x2="28" y2="8" stroke="var(--g450)" stroke-width="2" stroke-linecap="round"></line></svg>
+          <svg width="30" height="16" aria-hidden="true"><line x1="2" y1="8" x2="28" y2="8" stroke="var(--g450)" stroke-width="6" stroke-linecap="round"></line></svg>
+          <svg width="30" height="16" aria-hidden="true"><line x1="2" y1="8" x2="28" y2="8" stroke="var(--g450)" stroke-width="12" stroke-linecap="round"></line></svg>
+        </span>
+        <div class="cbar-ends"><span>small</span><span>large</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="beat panel midpanel">
+    <div class="pcap">We can identify some <strong class="iw">interference weights</strong> using <strong>effectiveness</strong>: an estimate of how much each weight affects the function the model computes.</div>
+    <div class="graph" id="g2"></div>
+    <div class="below"><div class="blabel">effectiveness</div>
+      <div class="lg-stack">
+        <span class="sw" id="effSwatch" style="display:flex; align-items:center; gap:6px;"></span>
+        <div class="cbar-ends"><span>small</span><span>large</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="beat eff panel">
+    <div class="pcap">For a subset of weights, we can compute <strong>helpfulness</strong>: a measurement of how each weight affects the loss when ablated individually.</div>
+    <div class="graph" id="g3"></div>
+    <svg class="lann" viewBox="8 0 292 270" width="304" height="270" aria-hidden="true"><g id="ilabels"></g></svg>
+    <div class="below"><div class="blabel">helpfulness</div>
+      <div class="lg-stack">
+        <span class="cbar-scale">
+          <span class="cbar-sign">&minus;</span>
+          <span class="cbar-grad"></span>
+          <span class="cbar-sign">+</span>
+        </span>
+        <div class="cbar-ends"><span>harmful</span><span>helpful</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var SRC = "avoca";
+var ORDER = ["utions", "effield", "do", "the"];
+var RAW = { utions: 1.00, effield: 0.74, "do": 0.40, "the": 0.13 };
+var EFF = {
+  "do":     { f: 1.00, c: "blue" },
+  utions:   { f: 0.62, c: "red"  },
+  effield:  { f: 0.07, c: "gray" },
+  "the":    { f: 0.07, c: "gray" }
+};
+var COL = { neutral: "var(--line)", blue: "#2A78D6", red: "#C0432E", gray: "#9C9A92" };
+
+var LW_DEFAULTS = { base: 1.4, mult: 19 };
+var LW_KEY = "lineWidthV2";
+var lwCfg = (function(){
+  try { var s = localStorage.getItem(LW_KEY); if (s){ var p = JSON.parse(s); if (p && typeof p.base === "number") return p; } } catch(e){}
+  return { base: LW_DEFAULTS.base, mult: LW_DEFAULTS.mult };
+})();
+function saveLwCfg(){ try { localStorage.setItem(LW_KEY, JSON.stringify(lwCfg)); } catch(e){} }
+function lineW(f){ return Math.max(1.2, lwCfg.base + f * lwCfg.mult); }
+
+function chipW(label){ return Math.round(label.length * 8.4 + 22); }
+// tapered ribbon along a cubic bezier: thin (w0) at start, full width (w1) by ~55% along
+function taper(x1,y1,c1x,c1y,c2x,c2y,x2,y2,w0,w1){
+  var N = 24, top = [], bot = [];
+  for (var j = 0; j <= N; j++){
+    var t = j/N, mt = 1-t;
+    var x = mt*mt*mt*x1 + 3*mt*mt*t*c1x + 3*mt*t*t*c2x + t*t*t*x2;
+    var y = mt*mt*mt*y1 + 3*mt*mt*t*c1y + 3*mt*t*t*c2y + t*t*t*y2;
+    var dx = 3*mt*mt*(c1x-x1) + 6*mt*t*(c2x-c1x) + 3*t*t*(x2-c2x);
+    var dy = 3*mt*mt*(c1y-y1) + 6*mt*t*(c2y-c1y) + 3*t*t*(y2-c2y);
+    var len = Math.hypot(dx,dy) || 1;
+    var nx = -dy/len, ny = dx/len;
+    var w = (w0 + (w1-w0) * Math.min(1, t/0.55)) / 2;
+    top.push((x+nx*w).toFixed(1) + " " + (y+ny*w).toFixed(1));
+    bot.push((x-nx*w).toFixed(1) + " " + (y-ny*w).toFixed(1));
+  }
+  return "M " + top.join(" L ") + " L " + bot.reverse().join(" L ") + " Z";
+}
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+// opts: { W, H, weights, colors, cross:[tok], answer }
+function drawGraph(o){
+  var W = o.W, H = o.H;
+  var maxCW = Math.max.apply(null, ORDER.map(chipW));
+  var targetLeft = W - maxCW - (o.rightPad || (o.query ? 26 : 8));
+  var srcW = chipW(SRC);
+  var sx = 44, scy = H / 2;
+  var srcRight = sx + srcW / 2;
+  var top = 22, bot = H - 22;
+  var rowY = ORDER.map(function(_, i){ return Math.round(top + i * (bot - top) / 3); });
+
+  var lines = "", chips = "", crosses = "";
+  ORDER.forEach(function(tok, i){
+    var f = o.weights[tok];
+    var ck = o.colors ? o.colors[tok] : "neutral";
+    var col = COL[ck] || COL.neutral;
+    var sw = lineW(f);
+    var x1 = srcRight, y1 = scy + (i - 1.5) * 5, x2 = targetLeft, y2 = rowY[i];
+    var dx = (x2 - x1) * 0.42;
+    var d = "M " + x1 + " " + y1 + " C " + (x1 + dx) + " " + y1 + ", " + (x2 - dx) + " " + y2 + ", " + x2 + " " + y2;
+    var crossed = o.cross && o.cross.indexOf(tok) >= 0;
+    if (crossed){
+      lines += '<path d="' + d + '" fill="none" stroke="rgba(20,20,19,0.20)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>';
+      var mx = (x1 + x2) / 2 + dx * 0.1, my = (y1 + y2) / 2;
+      crosses += '<g transform="translate(' + mx + ' ' + my + ')"><circle r="10" fill="#fff" stroke="' + COL.red + '" stroke-width="1.5"/>' +
+        '<path d="M -4 -4 L 4 4 M 4 -4 L -4 4" stroke="' + COL.red + '" stroke-width="2" stroke-linecap="round"/></g>';
+    } else if (o.encode === "value"){
+      var wsw = o.widthBy ? lineW(o.widthBy[tok]) : 7;  // thickness = weight
+      var eff = f;                                                          // effectiveness 0..1
+      // effectiveness encoded as line opacity; thickness=weight stays legible
+      var lop = o.op ? o.op[tok] : (0.15 + eff * 0.85) * (ck === "red" ? 0.5 : 1);
+      lines += '<path d="' + taper(x1, y1, x1 + dx, y1, x2 - dx, y2, x2, y2, 1.6, wsw) + '" fill="' + col + '" fill-opacity="' + lop.toFixed(2) + '"/>';
+    } else {
+      lines += '<path d="' + taper(x1, y1, x1 + dx, y1, x2 - dx, y2, x2, y2, 1.6, sw) + '" fill="' + col + '"/>';
+    }
+
+    var cw = chipW(tok), cy = rowY[i];
+    var isAns = (tok === o.answer);
+    var fade = crossed ? ' opacity="0.45"' : '';
+    var isVal = (o.encode === "value" && !crossed && !o.chipPlain);
+    var chipStroke = isVal ? col : "rgba(31,30,29,0.32)";
+    var chipTextFill = isVal ? col : "#141413";
+    var chipTextOp = (o.encode === "value" && !crossed) ? ' opacity="' + (o.op ? o.op[tok] : (0.15 + f * 0.85) * (ck === "red" ? 0.5 : 1)).toFixed(2) + '"' : '';
+    chips += '<g' + fade + '>';
+    chips += '<rect x="' + targetLeft + '" y="' + (cy - 14) + '" width="' + cw + '" height="28" rx="7" fill="#fff" stroke="' + chipStroke + '" stroke-width="1"' + (isVal ? ' stroke-opacity="' + (o.op ? o.op[tok] : (0.15 + f * 0.85) * (ck === "red" ? 0.5 : 1)).toFixed(2) + '"' : '') + '/>';
+    chips += '<text x="' + (targetLeft + cw / 2) + '" y="' + (cy + 4) + '" text-anchor="middle" font-family="var(--mono)" font-size="12.5" font-weight="' + (isVal && isAns ? 700 : 500) + '" fill="' + chipTextFill + '"' + chipTextOp + '>' + esc(tok) + '</text>';
+    var queried = o.query && o.query.indexOf(tok) >= 0;
+    if (queried){
+      var qx = targetLeft + cw + 12;
+      chips += '<text x="' + qx + '" y="' + (cy + 5) + '" text-anchor="middle" font-family="var(--sans)" font-size="16" font-weight="700" fill="' + COL.red + '">?</text>';
+    } else if (o.query && isAns){
+      var kx = targetLeft + cw + 12;
+      chips += '<path d="M ' + (kx - 5) + ' ' + cy + ' L ' + (kx - 1.5) + ' ' + (cy + 4) + ' L ' + (kx + 5.5) + ' ' + (cy - 5) + '" fill="none" stroke="#788C5D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    chips += '</g>';
+  });
+
+  var src = '<rect x="' + (sx - srcW / 2) + '" y="' + (scy - 16) + '" width="' + srcW + '" height="32" rx="8" fill="#F0F0EF" stroke="rgba(31,30,29,0.28)" stroke-width="1"/>' +
+    '<text x="' + sx + '" y="' + (scy + 4) + '" text-anchor="middle" font-family="var(--mono)" font-size="12.5" font-weight="600" fill="#141413">' + esc(SRC) + '</text>';
+
+  return '<svg viewBox="8 0 ' + (W - 12) + ' ' + H + '" width="' + W + '" height="' + H + '">' +
+    lines + crosses + src + chips + '</svg>';
+}
+
+function rawColors(){ var c = {}; ORDER.forEach(function(t){ c[t] = "neutral"; }); return c; }
+function effWeights(){ var w = {}; ORDER.forEach(function(t){ w[t] = EFF[t].f; }); return w; }
+function effColors(){ var c = {}; ORDER.forEach(function(t){ c[t] = EFF[t].c; }); return c; }
+
+/* --- mini cartoon graphs for the middle panel --- */
+var MINI_DEFAULTS = { r: 10, t: 0.8 };
+var LEG_DEFAULTS = { x: 28, y: 8 }; /* y = offset above the graph's bottom edge */
+var LEG_KEY = "weightLegendV6";
+var legCfg = (function(){
+  try { var s = localStorage.getItem(LEG_KEY); if (s){ var p = JSON.parse(s); if (p && typeof p.x === "number") return p; } } catch(e){}
+  return { x: LEG_DEFAULTS.x, y: LEG_DEFAULTS.y };
+})();
+function applyLegend(){
+  document.querySelectorAll(".below").forEach(function(el){
+    var panel = el.offsetParent;
+    if (!panel) return;
+    var g = panel.querySelector(".graph");
+    el.style.left = legCfg.x + "px";
+    if (g){
+      var graphBottom = g.offsetTop + g.offsetHeight;
+      el.style.bottom = (panel.offsetHeight - graphBottom + legCfg.y) + "px";
+    } else {
+      el.style.bottom = legCfg.y + "px";
+    }
+  });
+}
+function saveLegCfg(){ try { localStorage.setItem(LEG_KEY, JSON.stringify(legCfg)); } catch(e){} }
+var MINI_GLYPH_REF = 7.5; // radius at which the glyph art is drawn 1:1
+var MINI_KEY = "miniGlyphV2";
+var miniCfg = (function(){
+  try { var s = localStorage.getItem(MINI_KEY); if (s){ var p = JSON.parse(s); if (p && p.r && p.t) return p; } } catch(e){}
+  return { r: MINI_DEFAULTS.r, t: MINI_DEFAULTS.t };
+})();
+function saveMiniCfg(){ try { localStorage.setItem(MINI_KEY, JSON.stringify(miniCfg)); } catch(e){} }
+
+function miniGraph(icon){
+  var W = 104, H = 72, x1 = 14, y1 = H/2, x2 = 92;
+  var MSCALE = 0.45; // mini graph is ~45% the span of the full graphs
+  var ys = [10, 28, 46, 64];
+  var ws = ORDER.map(function(tok){ return +(lineW(RAW[tok]) * MSCALE).toFixed(2); });
+  var hi = 2; // edge carrying the glyph
+  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">';
+  ys.forEach(function(y, i){
+    var dx = (x2 - x1) * 0.45;
+    var oy = y1 + (i - 1.5) * 3;
+    var lc = (icon === "bolt" && i === hi) ? COL.blue : COL.neutral;
+    var GLASS_OP = [0.9, 0.2, 0.55, 0.35];
+    var op = (icon === "glass") ? GLASS_OP[i] : 1;
+    out += '<path d="' + taper(x1, oy, x1+dx, oy, x2-dx, y, x2, y, 1.1, ws[i]) + '" fill="' + lc + '" fill-opacity="' + op + '"/>';
+    out += '<rect x="' + (x2 - 1) + '" y="' + (y - 5.5) + '" width="12" height="11" rx="3.5" fill="#fff" stroke="rgba(31,30,29,0.32)" stroke-width="0.9"/>';
+  });
+  out += '<rect x="' + (x1 - 8) + '" y="' + (y1 - 6.5) + '" width="16" height="13" rx="4" fill="#F0F0EF" stroke="rgba(31,30,29,0.35)" stroke-width="1"/>';
+  // glyph sits on one edge, out where the weights have separated
+  var dxh = (x2 - x1) * 0.45;
+  var t = miniCfg.t, mt = 1 - t, R = miniCfg.r;
+  function cub(a,b,c,d){ return mt*mt*mt*a + 3*mt*mt*t*b + 3*mt*t*t*c + t*t*t*d; }
+  var oyh = y1 + (hi - 1.5) * 3;
+  var gx = cub(x1, x1+dxh, x2-dxh, x2);
+  var gy = cub(oyh, oyh, ys[hi], ys[hi]);
+  var s = R / MINI_GLYPH_REF;
+  out += '<circle cx="' + gx.toFixed(1) + '" cy="' + gy.toFixed(1) + '" r="' + R + '" fill="var(--ivory)" stroke="rgba(31,30,29,0.18)" stroke-width="0.9"/>';
+  out += '<g transform="translate(' + gx.toFixed(1) + ' ' + gy.toFixed(1) + ') scale(' + s.toFixed(3) + ')">';
+  if (icon === "bolt"){
+    out += '<path d="M 2.5 -7.6 L -4.5 0.8 L -0.3 0.8 L -2.5 7.6 L 4.5 -0.8 L 0.3 -0.8 Z" fill="#F0C64B" stroke="#141413" stroke-width="0.9" stroke-linejoin="round"/>';
+  } else {
+    out += '<g stroke="#141413" stroke-width="1.8" fill="none" stroke-linecap="round">' +
+      '<circle cx="-1.2" cy="-1.6" r="5"/><path d="M 2.4 2 L 6.4 6"/></g>';
+  }
+  out += '</g></svg>';
+  return out;
+}
+function renderMinis(){
+  var b = document.getElementById("miniBolt"), g = document.getElementById("miniGlass");
+  if (b) b.innerHTML = miniGraph("bolt");
+  if (g) g.innerHTML = miniGraph("glass");
+  applyLegend();
+}
+renderMinis();
+
+var GW = 304, GH = 270;
+function renderG1(){
+  document.getElementById("g1").innerHTML = drawGraph({ W: GW, H: GH, weights: RAW, colors: rawColors(), answer: "do", query: ["utions", "effield", "the"] });
+}
+renderG1();
+var OP_DEFAULTS = { "do": 1.00, utions: 0.57, effield: 0.21, "the": 0.21 };
+var OP_KEY = "effOpacityV3";
+var opCfg = (function(){
+  try { var s = localStorage.getItem(OP_KEY); if (s){ var p = JSON.parse(s); if (p && typeof p["do"] === "number") return p; } } catch(e){}
+  return JSON.parse(JSON.stringify(OP_DEFAULTS));
+})();
+function saveOpCfg(){ try { localStorage.setItem(OP_KEY, JSON.stringify(opCfg)); } catch(e){} }
+function renderG3(){
+  document.getElementById("g3").innerHTML = drawGraph({ W: 304, H: 270, weights: effWeights(), colors: effColors(), answer: "do", encode: "value", widthBy: RAW, op: opCfg });
+}
+function renderG2(){
+  document.getElementById("g2").innerHTML = drawGraph({ W: 304, H: 270, weights: effWeights(), colors: rawColors(), answer: "do", encode: "value", widthBy: RAW, op: opCfg, chipPlain: true });
+}
+renderG2();
+renderG3();
+
+// effectiveness legend: line opacity (faint → opaque magnitude)
+var EXT_DEFAULTS = { cbar: 20, sw: 15 };
+var EXT_KEY = "legendExtV3";
+var extCfg = (function(){
+  try { var s = localStorage.getItem(EXT_KEY); if (s){ var p = JSON.parse(s); if (p && typeof p.cbar === "number") return p; } } catch(e){}
+  return { cbar: EXT_DEFAULTS.cbar, sw: EXT_DEFAULTS.sw };
+})();
+function saveExtCfg(){ try { localStorage.setItem(EXT_KEY, JSON.stringify(extCfg)); } catch(e){} }
+function renderEffSwatch(){
+  document.documentElement.style.setProperty("--cbar-h", extCfg.cbar + "px");
+  var sw = document.getElementById("effSwatch");
+  if (!sw) return;
+  function swatch(op, colVar){
+    return '<svg width="40" height="16"><line x1="4" y1="8" x2="36" y2="8" stroke="var(' + colVar + ')" stroke-width="' + extCfg.sw + '" stroke-opacity="' + op + '" stroke-linecap="round"/></svg>';
+  }
+  sw.innerHTML = swatch(0.19, "--g450") + swatch(0.72, "--g550") + swatch(1, "--g550");
+}
+renderEffSwatch();
+
+function positionLabels(){
+  var g = document.getElementById("g3");
+  var la = document.querySelector(".lann");
+  if (g && la){
+    la.style.top = g.offsetTop + "px";
+    la.style.left = g.offsetLeft + "px";
+  }
+}
+
+function alignGraphs(){
+  var gs = ["g1", "g2", "g3"].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  if (gs.length < 2) return;
+  gs.forEach(function(g){ g.style.marginTop = "0px"; });
+  var tops = gs.map(function(g){ return g.getBoundingClientRect().top; });
+  var maxTop = Math.max.apply(null, tops);
+  gs.forEach(function(g, i){
+    var d = maxTop - tops[i];
+    if (d > 0) g.style.marginTop = Math.round(d) + "px";
+  });
+}
+
+function alignArrows(){
+  var g = document.getElementById("g1");
+  var diagram = document.querySelector(".diagram");
+  if (!g || !diagram) return;
+  var top = 0, el = g;
+  while (el && el !== diagram){ top += el.offsetTop; el = el.offsetParent; }
+  var gc = top + g.offsetHeight / 2;
+  document.querySelectorAll(".diagram > .arrow").forEach(function(a){
+    a.style.alignSelf = "flex-start";
+    a.style.marginTop = Math.round(gc - a.offsetHeight / 2) + "px";
+  });
+}
+
+/* ---- Annotation labels: control-driven ---- */
+var LABEL_DEFAULTS = {
+  fs: 12,
+  labels: [
+    { name: "utions",  text: ["harmful"],   x: 117, y: 21 },
+    { name: "effield", text: ["ineffective"], x: 174, y: 75 },
+    { name: "do",      text: ["helpful"],  x: 170, y: 152 },
+    { name: "the",     text: ["ineffective"],             x: 181, y: 224 }
+  ]
+};
+var LABEL_KEY = "iLabelsV14";
+function loadLabelCfg(){
+  try {
+    var s = localStorage.getItem(LABEL_KEY);
+    if (s){ var p = JSON.parse(s); if (p && p.labels && p.labels.length === 4) return p; }
+  } catch(e){}
+  return JSON.parse(JSON.stringify(LABEL_DEFAULTS));
+}
+var labelCfg = loadLabelCfg();
+function saveLabelCfg(){ try { localStorage.setItem(LABEL_KEY, JSON.stringify(labelCfg)); } catch(e){} }
+
+function renderLabels(){
+  var host = document.getElementById("ilabels");
+  if (!host) return;
+  var fs = labelCfg.fs || 11, out = "";
+  labelCfg.labels.forEach(function(l){
+    var n = l.text.length, ay0 = l.y - (n - 1) * 6.5 + 3.5;
+    l.text.forEach(function(ln, li){
+      out += '<text x="' + l.x + '" y="' + (ay0 + li * 13).toFixed(1) +
+        '" text-anchor="start" font-family="var(--sans)" font-size="' + fs +
+        '" font-weight="500" fill="#73726C">' + ln.replace(/&/g,"&amp;").replace(/</g,"&lt;") + '</text>';
+    });
+  });
+  host.innerHTML = out;
+}
+
+function buildLabelControls(){
+  if (document.getElementById("arrowPanel")) return;
+  var wrap = document.createElement("div"); wrap.id = "arrowPanel";
+  function row(label, min, max, step, val, oninput){
+    var r = document.createElement("label"); r.className = "ap-row";
+    var lab = document.createElement("span"); lab.className = "ap-lab"; lab.textContent = label;
+    var num = document.createElement("span"); num.className = "ap-num"; num.textContent = val;
+    var inp = document.createElement("input"); inp.type = "range";
+    inp.min = min; inp.max = max; inp.step = step; inp.value = val;
+    inp.addEventListener("input", function(){ num.textContent = inp.value; oninput(parseFloat(inp.value)); });
+    r.appendChild(lab); r.appendChild(inp); r.appendChild(num);
+    return r;
+  }
+  var head = document.createElement("div"); head.className = "ap-head";
+  head.innerHTML = '<span>Tweaks</span>';
+  var toggle = document.createElement("button"); toggle.className = "ap-toggle"; toggle.textContent = "–";
+  head.appendChild(toggle); wrap.appendChild(head);
+  var body = document.createElement("div"); body.className = "ap-body"; body.style.display = "none";
+  toggle.textContent = "+";
+  wrap.appendChild(body);
+  toggle.addEventListener("click", function(){
+    var hidden = body.style.display === "none";
+    body.style.display = hidden ? "" : "none";
+    toggle.textContent = hidden ? "–" : "+";
+  });
+  body.appendChild(row("Font size", 8, 16, 0.5, labelCfg.fs, function(v){ labelCfg.fs = v; renderLabels(); saveLabelCfg(); }));
+  var msec = document.createElement("div"); msec.className = "ap-sec";
+  var lsec = document.createElement("div"); lsec.className = "ap-sec";
+  var lt = document.createElement("div"); lt.className = "ap-sec-t"; lt.textContent = "weight legend";
+  lsec.appendChild(lt);
+  lsec.appendChild(row("left", 0, 260, 1, legCfg.x, function(v){ legCfg.x = v; applyLegend(); saveLegCfg(); }));
+  lsec.appendChild(row("bottom", 0, 220, 1, legCfg.y, function(v){ legCfg.y = v; applyLegend(); saveLegCfg(); }));
+  body.appendChild(lsec);
+  var osec = document.createElement("div"); osec.className = "ap-sec";
+  var ot = document.createElement("div"); ot.className = "ap-sec-t"; ot.textContent = "right-panel opacity";
+  osec.appendChild(ot);
+  ORDER.forEach(function(tok){
+    osec.appendChild(row(tok, 0.05, 1, 0.01, opCfg[tok], function(v){ opCfg[tok] = v; renderG2(); renderG3(); saveOpCfg(); }));
+  });
+  body.appendChild(osec);
+  var wsec = document.createElement("div"); wsec.className = "ap-sec";
+  var wt = document.createElement("div"); wt.className = "ap-sec-t"; wt.textContent = "weight line width";
+  wsec.appendChild(wt);
+  function relw(){ renderG1(); renderG2(); renderG3(); saveLwCfg(); }
+  wsec.appendChild(row("base", 0.5, 6, 0.1, lwCfg.base, function(v){ lwCfg.base = v; relw(); }));
+  wsec.appendChild(row("scale", 6, 40, 0.5, lwCfg.mult, function(v){ lwCfg.mult = v; relw(); }));
+  body.appendChild(wsec);
+  labelCfg.labels.forEach(function(l){
+    var sec = document.createElement("div"); sec.className = "ap-sec";
+    var t = document.createElement("div"); t.className = "ap-sec-t"; t.textContent = l.name;
+    sec.appendChild(t);
+    sec.appendChild(row("x", 0, 440, 1, l.x, function(v){ l.x = v; renderLabels(); saveLabelCfg(); }));
+    sec.appendChild(row("y", 0, 280, 1, l.y, function(v){ l.y = v; renderLabels(); saveLabelCfg(); }));
+    body.appendChild(sec);
+  });
+  var btns = document.createElement("div"); btns.className = "ap-btns";
+  var reset = document.createElement("button"); reset.textContent = "Reset";
+  reset.addEventListener("click", function(){
+    labelCfg = JSON.parse(JSON.stringify(LABEL_DEFAULTS));
+    miniCfg = { r: MINI_DEFAULTS.r, t: MINI_DEFAULTS.t }; saveMiniCfg(); renderMinis();
+    legCfg = { x: LEG_DEFAULTS.x, y: LEG_DEFAULTS.y }; saveLegCfg(); applyLegend();
+    opCfg = JSON.parse(JSON.stringify(OP_DEFAULTS)); saveOpCfg(); renderG2(); renderG3();
+    lwCfg = { base: LW_DEFAULTS.base, mult: LW_DEFAULTS.mult }; saveLwCfg(); renderG1(); renderG2(); renderG3();
+    extCfg = { cbar: EXT_DEFAULTS.cbar, sw: EXT_DEFAULTS.sw }; saveExtCfg(); renderEffSwatch();
+    saveLabelCfg(); renderLabels();
+    document.getElementById("arrowPanel").remove(); buildLabelControls();
+  });
+  btns.appendChild(reset);
+  body.appendChild(btns);
+  document.body.appendChild(wrap);
+}
+
+function fitDiagram(){
+  var d = document.querySelector(".diagram");
+  d.style.transform = "scale(1)";
+  alignGraphs();
+  applyLegend();
+  alignArrows();
+  positionLabels();
+  d.style.transform = "scale(1)";
+  var w = d.offsetWidth;
+  var avail = window.innerWidth - 48;
+  var s = Math.min(1, avail / w);
+  d.style.transform = "scale(" + s + ")";
+}
+window.addEventListener("resize", fitDiagram);
+(function(){
+  var d = document.querySelector(".diagram");
+  if (d) d.style.visibility = "hidden";   // avoid showing the pre-webfont layout
+  function settle(){
+    fitDiagram();
+    renderLabels();
+    if (d) d.style.visibility = "";
+  }
+  fitDiagram();
+  renderLabels();
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ requestAnimationFrame(settle); });
+  } else {
+    window.addEventListener("load", settle);
+  }
+  window.addEventListener("load", function(){ requestAnimationFrame(settle); });
+})();
+
+/* Label-adjustment panel: gated behind the Tweaks toggle, off by default */
+function showLabelPanel(on){
+  var p = document.getElementById("arrowPanel");
+  if (on){
+    if (!p){ buildLabelControls(); p = document.getElementById("arrowPanel"); }
+    if (p) p.style.display = "";
+  } else if (p){
+    p.style.display = "none";
+  }
+}
+window.addEventListener("message", function(e){
+  var t = e.data && e.data.type;
+  if (t === "__activate_edit_mode") showLabelPanel(true);
+  else if (t === "__deactivate_edit_mode") showLabelPanel(false);
+});
+window.parent.postMessage({ type: "__edit_mode_available" }, "*");
+</script>
+</body>
+</html>
+<style>html,body{min-height:auto !important;height:auto !important;margin:0 !important}</style><script>
+(function(){
+  var d = document.querySelector(".diagram");
+  if (!d || typeof fitDiagram !== "function") return;
+  window.removeEventListener("resize", fitDiagram);
+  document.body.style.maxHeight = "none"; // vh cap is circular in an auto-sized iframe
+  document.body.style.justifyContent = "flex-start";
+  document.body.style.alignItems = "flex-start";
+  function fit(){
+    d.style.transform = "none";
+    d.style.marginLeft = "0px";
+    d.style.marginBottom = "0px";
+    alignGraphs(); applyLegend(); alignArrows(); positionLabels();
+    var w = 0;
+    for (var el = d.firstElementChild; el; el = el.nextElementSibling)
+      w = Math.max(w, el.offsetLeft + el.offsetWidth);
+    var h = d.offsetHeight;
+    var base = d.getBoundingClientRect().left; // layout origin: body padding etc.
+    var vw = document.documentElement.clientWidth;
+    var s = Math.min(1, (vw - 2 * base) / w);
+    d.style.transformOrigin = "top left";
+    d.style.transform = "scale(" + s + ")";
+    d.style.marginLeft = Math.max(0, (vw - w * s) / 2 - base) + "px";
+    d.style.marginBottom = (h * (s - 1)) + "px";
+  }
+  window.fitDiagram = fit;
+  fit();
+  window.addEventListener("resize", fit);
+})();
+</script><style>.twk-panel,.fig-title,.fig-h-title,.pagetitle,.fig-eyebrow,#root .card > div:first-child > div:first-child{display:none !important}</style><script>new ResizeObserver(function(){var f=window.frameElement;if(f)f.style.height=document.body.scrollHeight+'px'}).observe(document.body)</script>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="https://transformer-circuits.pub/2026/interference_effectiveness_helpfulness/index.html" target="_blank">
+<style>html,body{margin:0;overflow:hidden}body{transform-origin:0 0}</style>
+<script>
+(function(){
+  var wide = false, scale = 1, timer = 0, settled = false, lastW = 0;
+  function extent(el, clip){
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.opacity === '0') return 0;
+    var r = el.getBoundingClientRect(), m = 0;
+    if (r.width && r.height && cs.visibility !== 'hidden') m = Math.min(r.right, clip);
+    if (cs.overflowX !== 'visible' && el !== document.body) clip = Math.min(clip, r.right);
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) m = Math.max(m, extent(c, clip));
+    return m;
+  }
+  function unstick(){
+    for (var e of document.body.querySelectorAll('*')) {
+      var p = getComputedStyle(e).position;
+      if (p === 'sticky' || p === 'fixed') e.style.setProperty('position', 'static', 'important');
+    }
+  }
+  function fit(){
+    var b = document.body;
+    if (settled && window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    var right = extent(b, Infinity) / scale;
+    if (!wide && right > window.innerWidth + 1) { wide = true; b.style.width = '594px'; right = extent(b, Infinity); }
+    if (!wide) return;
+    var s = Math.min(1, window.innerWidth / Math.max(right, 1));
+    if (Math.abs(s - scale) > 0.002) { scale = s; b.style.transform = 'scale(' + s + ')'; }
+  }
+  function later(){ if (!settled) { clearTimeout(timer); timer = setTimeout(fit, 150); } }
+  addEventListener('load', function(){
+    unstick(); fit();
+    setTimeout(function(){ unstick(); fit(); }, 1000);
+    setTimeout(function(){ unstick(); fit(); settled = true; }, 6000);
+    new MutationObserver(later).observe(document.body, {childList: true, subtree: true, attributes: true});
+  });
+  addEventListener('resize', function(){ if (settled) fit(); else later(); });
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IN → logits · helpfulness · with scatters</title>
+<style>
+  @font-face{font-family:'Anthropic Sans';src:url('shared/fonts/AnthropicSans-Roman-Web.woff2') format('woff2');font-weight:300 800;font-display:swap;}
+  @font-face{font-family:'Anthropic Serif';src:url('shared/fonts/AnthropicSerif-Roman-Web.woff2') format('woff2');font-weight:300 800;font-display:swap;}
+  @font-face{font-family:'Anthropic Mono';src:url('shared/fonts/AnthropicMono-Roman-Web.woff2') format('woff2');font-weight:300 800;font-display:swap;}
+  :root{ --ivory:#FAF9F5; --slate:#141413; --line:rgba(31,30,29,0.15); --mut:#73726C; }
+  *{box-sizing:border-box;}
+  html,body{margin:0;background:transparent;color:var(--slate);
+    font-family:'Anthropic Sans',system-ui,sans-serif;font-weight:430;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:none;margin:0;padding:0;}
+  .col-cap{text-align:center;font-family:'Anthropic Sans',sans-serif;font-size:13px;font-weight:600;color:#3d3c39;margin:0 0 4px;}
+  header{margin-bottom:24px;}
+  h1{font-family:'Anthropic Serif',Georgia,serif;font-weight:430;font-size:34px;line-height:1.15;
+     letter-spacing:-0.01em;margin:0 0 12px;}
+  .sub{font-size:15px;line-height:1.55;color:#3d3c39;max-width:860px;margin:0;text-wrap:pretty;}
+  .sub code,.sub b{font-weight:600;}
+  .sub code{font-family:'Anthropic Mono',monospace;font-size:13px;background:rgba(31,30,29,0.05);
+    padding:1px 5px;border-radius:4px;font-weight:500;}
+  .card{background:transparent;border:none;border-radius:0;padding:0;}
+  .panel-label{font-family:'Anthropic Sans',sans-serif;font-size:13px;font-weight:600;color:#3d3c39;margin:0 0 -4px 70px;}
+  .panel-label-2{margin-top:0;}
+  .chart{width:100%;height:auto;display:block;}
+  .grid{stroke:rgba(31,30,29,0.08);stroke-width:1;}
+  .axis{stroke:rgba(31,30,29,0.45);stroke-width:1;}
+  .zero{stroke:rgba(31,30,29,0.35);stroke-width:1;stroke-dasharray:3 3;}
+  .zerosep{stroke:rgba(31,30,29,0.7);stroke-width:2;stroke-dasharray:5 3;}
+  .tick{font-family:'Anthropic Mono',monospace;font-size:15px;fill:var(--mut);}
+  .axlabel{font-family:'Anthropic Sans',sans-serif;font-size:18px;font-weight:500;fill:#3d3c39;}
+  .connector{stroke:rgba(31,30,29,0.4);stroke-width:1;stroke-dasharray:3 3;fill:none;}
+  .selbox{fill:rgba(31,30,29,0.06);stroke:rgba(31,30,29,0.4);stroke-width:1;}
+  .insetbg{fill:#fff;stroke:rgba(31,30,29,0.3);stroke-width:1;}
+  .tick.tsm{font-size:13px;}
+  .insettitle{font-family:'Anthropic Sans',sans-serif;font-size:12px;font-weight:600;fill:#3d3c39;}
+  .cbtitle{font-family:'Anthropic Sans',sans-serif;font-size:18px;font-weight:600;fill:#3d3c39;}
+  .cbborder{fill:none;stroke:rgba(31,30,29,0.4);stroke-width:1;}
+  .cbzero{stroke:rgba(31,30,29,0.6);stroke-width:1;}
+  .cbcap{font-family:'Anthropic Sans',sans-serif;font-size:13px;fill:#73726C;}
+  .chart rect.bar{cursor:crosshair;}
+  .chart rect.bar:hover{filter:brightness(0.88);}
+  svg.chart line{pointer-events:none;}
+  .selbox,.insetbg,.connector,.cbborder,.cbzero{pointer-events:none;}
+  .tip{position:fixed;z-index:50;pointer-events:none;background:#fff;border:1px solid rgba(31,30,29,0.2);
+    border-radius:10px;box-shadow:rgba(0,0,0,0.08) 0 2px 8px;padding:10px 12px;max-width:260px;
+    font-family:'Anthropic Sans',sans-serif;}
+  .tip-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#141413;margin-bottom:7px;}
+  .tip-sw{width:12px;height:12px;border-radius:3px;box-shadow:inset 0 0 0 0.5px rgba(0,0,0,0.3);flex:none;}
+  .tip-sub{font-weight:430;color:#73726C;}
+  .tip-tokens{display:flex;flex-direction:column;gap:3px;}
+  .tip-tok{font-family:'Anthropic Mono',monospace;font-size:12px;color:#3d3c39;white-space:pre;
+    overflow:hidden;text-overflow:ellipsis;max-width:236px;}
+  .tip-more{margin-top:6px;font-size:11px;color:#73726C;}
+  .legend{margin-top:22px;}
+  .legend-title{font-size:12.5px;font-weight:600;color:#3d3c39;margin-bottom:10px;
+    text-transform:none;letter-spacing:.01em;}
+  .legend-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:9px 22px;}
+  .leg{display:flex;align-items:center;gap:9px;font-size:12.5px;}
+  .sw{width:16px;height:16px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 0.5px rgba(0,0,0,.12);}
+  .leglab{font-family:'Anthropic Mono',monospace;color:#3d3c39;font-size:12px;white-space:nowrap;}
+  .legn{margin-left:auto;}
+  .legn{color:var(--mut);font-size:11.5px;}
+</style>
+</head>
+<body style="padding:20px 10px">
+<div id="scatter-root"></div>
+<template id="__bundler_thumbnail" data-bg-color="#FAF9F5">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#FAF9F5"/>
+    <rect x="22" y="50" width="9" height="34" fill="#b2182b"/>
+    <rect x="33" y="38" width="9" height="46" fill="#f4a582"/>
+    <rect x="44" y="30" width="9" height="54" fill="#d1e5f0"/>
+    <rect x="55" y="42" width="9" height="42" fill="#4393c3"/>
+    <rect x="66" y="56" width="9" height="28" fill="#2166ac"/>
+  </svg>
+</template>
+<script>window.TWEAKS_START_CLOSED = true;</script>
+<script src="vendor/007341335c51.js"></script>
+<script src="vendor/bcda9ac8570d.js"></script>
+<script src="vendor/2f860ef4c3d0.js"></script>
+<script src="shared/data/trained/data_IN_903.js"></script>
+<script>window.DEFAULT_COLOR_SEL = [6];</script>
+<script src="shared/data/vocab/vocab_f157.js"></script>
+<script type="text/babel" src="shared/lib/tweaks-panel.jsx"></script>
+<script type="text/babel" src="shared/lib/scatter-colorbar.jsx"></script>
+</body>
+</html>
+<style>html,body{min-height:auto !important;height:auto !important;margin:0 !important}</style><style>.twk-panel,.fig-title,.fig-h-title,.pagetitle,.fig-eyebrow,#root .card > div:first-child > div:first-child{display:none !important}</style><script>new ResizeObserver(function(){var f=window.frameElement;if(f)f.style.height=document.body.scrollHeight+'px'}).observe(document.body)</script>

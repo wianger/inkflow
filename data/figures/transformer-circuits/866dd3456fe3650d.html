@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="https://transformer-circuits.pub/2026/interference_effectiveness_helpfulness/index.html" target="_blank">
+<style>html,body{margin:0;overflow:hidden}body{transform-origin:0 0}</style>
+<script>
+(function(){
+  var wide = false, scale = 1, timer = 0, settled = false, lastW = 0;
+  function extent(el, clip){
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.opacity === '0') return 0;
+    var r = el.getBoundingClientRect(), m = 0;
+    if (r.width && r.height && cs.visibility !== 'hidden') m = Math.min(r.right, clip);
+    if (cs.overflowX !== 'visible' && el !== document.body) clip = Math.min(clip, r.right);
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) m = Math.max(m, extent(c, clip));
+    return m;
+  }
+  function unstick(){
+    for (var e of document.body.querySelectorAll('*')) {
+      var p = getComputedStyle(e).position;
+      if (p === 'sticky' || p === 'fixed') e.style.setProperty('position', 'static', 'important');
+    }
+  }
+  function fit(){
+    var b = document.body;
+    if (settled && window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    var right = extent(b, Infinity) / scale;
+    if (!wide && right > window.innerWidth + 1) { wide = true; b.style.width = '594px'; right = extent(b, Infinity); }
+    if (!wide) return;
+    var s = Math.min(1, window.innerWidth / Math.max(right, 1));
+    if (Math.abs(s - scale) > 0.002) { scale = s; b.style.transform = 'scale(' + s + ')'; }
+  }
+  function later(){ if (!settled) { clearTimeout(timer); timer = setTimeout(fit, 150); } }
+  addEventListener('load', function(){
+    unstick(); fit();
+    setTimeout(function(){ unstick(); fit(); }, 1000);
+    setTimeout(function(){ unstick(); fit(); settled = true; }, 6000);
+    new MutationObserver(later).observe(document.body, {childList: true, subtree: true, attributes: true});
+  });
+  addEventListener('resize', function(){ if (settled) fit(); else later(); });
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature 1254 · positional input at newline queries</title>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="shared/fonts/AnthropicSans-Roman-Web.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="shared/fonts/AnthropicSerif-Roman-Web.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="shared/fonts/AnthropicMono-Roman-Web.woff2">
+<template id="__bundler_thumbnail" data-bg-color="#FAF9F5">
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <rect width="100" height="100" fill="#FAF9F5"/>
+    <line x1="30" y1="14" x2="90" y2="58" stroke="rgba(31,30,29,0.5)" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <circle cx="34" cy="46" r="8" fill="#6A9BCC" fill-opacity="0.45"/>
+    <circle cx="52" cy="60" r="9" fill="#6A9BCC" fill-opacity="0.35"/>
+    <circle cx="44" cy="54" r="6" fill="#D97757" fill-opacity="0.7"/>
+    <circle cx="62" cy="70" r="5" fill="#D97757" fill-opacity="0.6"/>
+  </svg>
+</template>
+<style>
+@font-face{font-family:'Anthropic Sans';src:url('shared/fonts/AnthropicSans-Roman-Web.woff2') format('woff2');font-weight:300 800;font-display:swap;}
+@font-face{font-family:'Anthropic Serif';src:url('shared/fonts/AnthropicSerif-Roman-Web.woff2') format('woff2');font-weight:300 800;font-display:swap;}
+@font-face{font-family:'Anthropic Mono';src:url('shared/fonts/AnthropicMono-Roman-Web.woff2') format('woff2');font-weight:300 800;font-display:swap;}
+:root{
+  --ivory:#FAF9F5; --slate:#141413; --clay:#D97757; --sky:#6A9BCC; --oat:#E3DACC;
+  --mut:#73726C; --g550:#73726C; --g500:#87867F;
+  --sans:'Anthropic Sans',system-ui,sans-serif;
+  --serif:'Anthropic Serif',Georgia,serif;
+  --mono:'Anthropic Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;background:transparent;color:var(--slate);font-family:var(--sans);
+  font-weight:430;-webkit-font-smoothing:antialiased;}
+body{padding:8px 8px 4px;}
+a{color:var(--sky);text-decoration:none;}
+a:hover{color:var(--clay);}
+
+/* adaptive: fill container width; svg scales via viewBox */
+.figure{width:100%;max-width:calc((100svh - 78px) * 1010 / 560);margin:0 auto;}
+/* embedded: host sizes the iframe from our reported height, so a viewport-height-based
+   width cap creates a feedback loop (taller iframe -> wider figure -> taller content). */
+body.embedded .figure{max-width:1150px;}
+.figbody{display:flex;align-items:center;gap:20px;}
+.figbody .plot{flex:1 1 auto;min-width:0;}
+.fits{flex:0 0 auto;width:fit-content;min-width:296px;max-width:440px;zoom:var(--fits-zoom,1);}
+.fits.hidden{display:none;}
+@media (max-width:520px){.figbody{flex-direction:column;align-items:stretch;}.fits{width:auto;}}
+.fits h3{margin:0 0 2px;font-family:var(--sans);font-size:12.5px;font-weight:600;color:#3d3c39;}
+.fits .cap{margin:0 0 9px;font-size:11px;line-height:1.35;color:var(--mut);}
+.fits .keys{display:flex;flex-direction:column;gap:7px;margin-top:11px;padding-top:9px;border-top:0.5px solid rgba(31,30,29,0.15);}
+.fits .key{display:flex;align-items:flex-start;gap:8px;font-size:11.5px;line-height:1.35;color:#3d3c39;}
+.fits .key .ln{width:22px;height:0;flex:none;margin-top:7px;border-top:2.6px dashed var(--slate);}
+.fits .key .ln.net{border-top:2px dotted #8A8880;}
+.fits .key .sub{display:block;font-size:10.5px;color:var(--mut);}
+.fits .mono{font-family:var(--mono);}
+.fits .cap .m{font-family:var(--serif);font-style:italic;}
+.fits table{width:100%;border-collapse:collapse;table-layout:auto;}
+.fits th{font-size:10.5px;font-weight:600;color:var(--mut);letter-spacing:0.02em;text-align:right;
+  padding:0 0 5px;border-bottom:0.5px solid rgba(31,30,29,0.15);white-space:nowrap;}
+.fits th:first-child{text-align:left;}
+.fits th+th,.fits td+td{padding-left:var(--fits-colgap,12px);}
+.fits td{font-family:var(--mono);font-size:11.5px;color:#3d3c39;text-align:right;padding:4px 0;white-space:nowrap;}
+.fits td:first-child{font-family:var(--sans);text-align:left;}
+.fits td .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;
+  box-shadow:inset 0 0 0 0.5px rgba(0,0,0,0.14);vertical-align:baseline;}
+.fits tr.all td{border-top:0.5px solid rgba(31,30,29,0.15);font-weight:500;}
+.fits .mono{font-family:var(--mono);}
+.fig-title{font-family:var(--serif);font-weight:400;font-size:clamp(16px,3.6vw,27px);line-height:1.22;
+  color:var(--slate);margin:2px 0 10px 4px;text-wrap:balance;}
+.plot{position:relative;width:100%;}
+.chart{width:100%;height:auto;display:block;overflow:visible;}
+.chart .grid{stroke:rgba(31,30,29,0.08);stroke-width:1;}
+.chart .axis{stroke:rgba(31,30,29,0.45);stroke-width:1;}
+.chart .zero{stroke:rgba(31,30,29,0.55);stroke-width:1;}
+.chart .thr{stroke:var(--slate);stroke-width:2.6;stroke-dasharray:7 4;fill:none;}
+.chart .netln{stroke:#8A8880;stroke-width:2;stroke-dasharray:2 5;stroke-linecap:round;fill:none;}
+.chart .tickmark{stroke:rgba(31,30,29,0.08);stroke-width:1;}
+.chart .tick{font-family:var(--mono);font-size:13px;fill:var(--mut);}
+.chart .tick.x{text-anchor:middle;}
+.chart .tick.y{text-anchor:end;}
+.chart .axlabel{font-family:var(--sans);font-size:16px;font-weight:500;fill:#3d3c39;}
+.chart .thrlab{font-family:var(--sans);font-size:12.5px;font-weight:500;fill:#3d3c39;}
+.chart .thrlab .m{font-family:var(--serif);font-style:italic;}
+
+</style>
+</head>
+<body>
+<div class="figure">
+  <h2 class="fig-title">Direct position input + attention position input &asymp; constant</h2>
+  <div class="figbody">
+  <div class="plot">
+    <svg class="chart" id="chart" viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg" aria-label="Scatter of attention-routed positional input versus direct positional input at newline queries for feature 1254">
+      <defs>
+        <clipPath id="plotclip"><rect id="cliprect" x="0" y="0" width="0" height="0"></rect></clipPath>
+      </defs>
+      <g id="grid"></g>
+      <image id="cloud" x="0" y="0" width="0" height="0" preserveAspectRatio="none" clip-path="url(#plotclip)"></image>
+      <g id="frontlayer"></g>
+    </svg>
+  </div>
+  <div class="fits" id="fits"></div>
+  </div>
+</div>
+
+<div id="tweaks-root"></div>
+
+<script src="shared/data/figures/fig9_position_data.js"></script>
+<script>
+(function(){
+  try{ if(window.self!==window.top) document.body.classList.add('embedded'); }catch(e){ document.body.classList.add('embedded'); }
+})();
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const el=(t,a)=>{const n=document.createElementNS(NS,t);for(const k in (a||{}))n.setAttribute(k,a[k]);return n;};
+
+  // ---- fixed viewBox geometry (svg scales fluidly with container width) ----
+  const VBW=760, VBH=560, L=74, R=22, T=18, B=64;
+  const PW=VBW-L-R, PH=VBH-T-B;
+  // base axis limits (data fits with a little headroom for the threshold corner)
+  const BX0=-0.55, BX1=3.75, BY0=-2.55, BY1=1.85;
+
+  // ---- classes (draw back -> front) ----
+  const CLASSES=[
+    {key:'other',     color:'#9C9A92', a:0.30, r:1.6, n:'16,559', net:'+0.44', label:'Other sampled tokens'},
+    {key:'nonfiring', color:'#6A9BCC', a:0.38, r:1.6, n:'13,372', net:'+0.46', label:'<span class="mono">\u21b5</span> \u2014 feature silent'},
+    {key:'firing',    color:'#D97757', a:0.55, r:1.8, n:'3,187',  net:'+0.44', label:'<span class="mono">\u21b5</span> \u2014 feature fires'},
+  ];
+  const DATA=window.FIG9_DATA||{};
+
+  // ---- merged legend + least-squares fit table ----
+  const FITS=[
+    {label:'<span class="mono">\u21b5</span> \u2014 fires', color:'#D97757', n:'3,187',  slope:-1.006, int:'+0.45', r2:0.927},
+    {label:'<span class="mono">\u21b5</span> \u2014 silent',color:'#6A9BCC', n:'13,372', slope:-1.045, int:'+0.51', r2:0.900},
+    {label:'Other tokens', color:'#9C9A92', n:'16,559', slope:-0.948, int:'+0.39', r2:0.924},
+    {label:'All points',   color:null,      n:'33,118', slope:-0.993, int:'+0.44', r2:0.912},
+  ];
+  (function buildFits(){
+    const box=document.getElementById('fits');
+    const it=s=>'<span style="font-family:var(--serif);font-style:italic">'+s+'</span>';
+    let rows='';
+    FITS.forEach(f=>{
+      const sw=f.color?'<span class="sw" style="background:'+f.color+'"></span>':'';
+      rows+='<tr'+(f.color?'':' class="all"')+'><td>'+sw+f.label+'</td><td>'+f.n+'</td>'
+        +'<td>\u2212'+Math.abs(f.slope).toFixed(3)+'</td><td>'+f.int+'</td><td>'+f.r2.toFixed(3)+'</td></tr>';
+    });
+    box.innerHTML='<h3>Query tokens and least-squares fits</h3>'
+      +'<p class="cap">'+it('y')+' = '+it('ax')+' + '+it('b')+', fit per subset</p>'
+      +'<table><thead><tr><th>Subset</th><th>n</th><th>'+it('a')+'</th><th>'+it('b')+'</th>'
+      +'<th>'+it('R')+'\u00b2</th></tr></thead><tbody>'+rows+'</tbody></table>'
+      +'<div class="keys">'
+      +'<div class="key"><span class="ln"></span><span>Firing threshold&nbsp;'+it('\u03b8 \u2212 bias')+' = 3.02'
+      +'<span class="sub">'+it('\u03b8')+' = JumpReLU threshold</span></span></div>'
+      +'<div class="key" id="netrow"><span class="ln net"></span><span>Typical net input&nbsp;'+it('x + y')+' \u2248 +0.45</span></div>'
+      +'</div>';
+  })();
+  // flat point list for legend-overlap testing (clipped to base limits, as drawn)
+  const ALL=[];
+  CLASSES.forEach(c=>(DATA[c.key]||[]).forEach(p=>{
+    if(p[0]>=BX0&&p[0]<=BX1&&p[1]>=BY0&&p[1]<=BY1) ALL.push(p);
+  }));
+
+  // ---- tweak state ----
+  let TW={ showNetGuide:true, showFits:true, fitsScale:120, fitsColGap:12 };
+
+  function computeLimits(){ return {X0:BX0,X1:BX1,Y0:BY0,Y1:BY1}; }
+
+  // ---- render dense cloud to an offscreen canvas, embed as a crisp raster ----
+  let CLOUD_KEY=null, CLOUD_URL=null;
+  function renderCloud(X0,X1,Y0,Y1){
+    const key=X0+'|'+X1+'|'+Y0+'|'+Y1;
+    if(key===CLOUD_KEY) return CLOUD_URL;
+    const DPR=3;
+    const cv=document.createElement('canvas');
+    cv.width=Math.round(PW*DPR); cv.height=Math.round(PH*DPR);
+    const ctx=cv.getContext('2d');
+    ctx.scale(DPR,DPR);
+    const cx=x=>(x-X0)/(X1-X0)*PW;
+    const cy=y=>PH-(y-Y0)/(Y1-Y0)*PH;
+    CLASSES.forEach(c=>{
+      const pts=DATA[c.key]||[];
+      ctx.fillStyle=c.color; ctx.globalAlpha=c.a;
+      for(let i=0;i<pts.length;i++){
+        const px=cx(pts[i][0]), py=cy(pts[i][1]);
+        if(px<-4||px>PW+4||py<-4||py>PH+4) continue;
+        ctx.beginPath(); ctx.arc(px,py,c.r,0,6.283185); ctx.fill();
+      }
+    });
+    ctx.globalAlpha=1;
+    CLOUD_KEY=key; CLOUD_URL=cv.toDataURL('image/png');
+    return CLOUD_URL;
+  }
+
+  function ticksFor(lo,hi,step){
+    const out=[]; for(let v=Math.ceil(lo/step-1e-9)*step; v<=hi+1e-9; v+=step) out.push(Math.round(v*100)/100);
+    return out;
+  }
+
+  function render(){
+    const fitsEl=document.getElementById('fits');
+    fitsEl.classList.toggle('hidden', !TW.showFits);
+    fitsEl.style.setProperty('--fits-zoom', (TW.fitsScale||120)/100);
+    fitsEl.style.setProperty('--fits-colgap', (TW.fitsColGap==null?12:TW.fitsColGap)+'px');
+    const {X0,X1,Y0,Y1}=computeLimits();
+    const sx=x=> L+(x-X0)/(X1-X0)*PW;
+    const sy=y=> T+PH-(y-Y0)/(Y1-Y0)*PH;
+    const grid=document.getElementById('grid');
+    const front=document.getElementById('frontlayer');
+    grid.textContent=''; front.textContent='';
+
+    const xticks=ticksFor(X0,X1,0.5), yticks=ticksFor(Y0,Y1,0.5);
+
+    xticks.forEach(v=>grid.appendChild(el('line',{class:'grid',x1:sx(v),y1:T,x2:sx(v),y2:T+PH})));
+    yticks.forEach(v=>grid.appendChild(el('line',{class:'grid',x1:L,y1:sy(v),x2:L+PW,y2:sy(v)})));
+    if(X0<0&&X1>0) grid.appendChild(el('line',{class:'zero',x1:sx(0),y1:T,x2:sx(0),y2:T+PH}));
+    if(Y0<0&&Y1>0) grid.appendChild(el('line',{class:'zero',x1:L,y1:sy(0),x2:L+PW,y2:sy(0)}));
+
+    const cr=document.getElementById('cliprect');
+    cr.setAttribute('x',L); cr.setAttribute('y',T);
+    cr.setAttribute('width',PW); cr.setAttribute('height',PH);
+    const img=document.getElementById('cloud');
+    img.setAttribute('x',L); img.setAttribute('y',T);
+    img.setAttribute('width',PW); img.setAttribute('height',PH);
+    img.setAttributeNS('http://www.w3.org/1999/xlink','href',renderCloud(X0,X1,Y0,Y1));
+
+    // typical net input guide: x + y = 0.45 (labelled in the legend)
+    const netrow=document.getElementById('netrow');
+    if(netrow) netrow.style.display=TW.showNetGuide?'':'none';
+    if(TW.showNetGuide){
+      const net=x=>0.45-x;
+      front.appendChild(el('line',{class:'netln',x1:sx(X0),y1:sy(net(X0)),x2:sx(X1),y2:sy(net(X1)),'clip-path':'url(#plotclip)'}));
+    }
+
+    // firing-alone threshold: x + y = 3.02
+    const thr=x=>3.02-x;
+    front.appendChild(el('line',{class:'thr',x1:sx(X0),y1:sy(thr(X0)),x2:sx(X1),y2:sy(thr(X1)),'clip-path':'url(#plotclip)'}));
+
+    const fmt=n=>{const s=(Math.round(n*10)/10).toFixed(1);return n<0?'\u2212'+Math.abs(n).toFixed(1):s;};
+    xticks.forEach(v=>{
+      front.appendChild(el('line',{class:Math.abs(v)<1e-9?'tickmark zero':'tickmark',x1:sx(v),y1:T+PH,x2:sx(v),y2:T+PH+5}));
+      const t=el('text',{class:'tick x',x:sx(v),y:T+PH+21}); t.textContent=fmt(v); front.appendChild(t);
+    });
+    yticks.forEach(v=>{
+      front.appendChild(el('line',{class:Math.abs(v)<1e-9?'tickmark zero':'tickmark',x1:L-5,y1:sy(v),x2:L,y2:sy(v)}));
+      const t=el('text',{class:'tick y',x:L-10,y:sy(v)+4}); t.textContent=fmt(v); front.appendChild(t);
+    });
+
+    const xl=el('text',{class:'axlabel',x:L+PW/2,y:VBH-14,'text-anchor':'middle'});
+    xl.textContent='Direct path position input'; front.appendChild(xl);
+    const yl=el('text',{class:'axlabel','text-anchor':'middle',transform:`translate(20 ${T+PH/2}) rotate(-90)`});
+    yl.textContent='Attention path position input'; front.appendChild(yl);
+  }
+
+  // ---- wiring: tweaks + fluid resize ----
+  window.addEventListener('fig9tweaks', e=>{ TW={...TW, ...(e.detail||{})}; render(); });
+  let raf=null;
+  const onResize=()=>{ if(raf) cancelAnimationFrame(raf); raf=requestAnimationFrame(render); };
+  if(window.ResizeObserver) new ResizeObserver(onResize).observe(document.querySelector('.plot'));
+  window.addEventListener('resize', onResize);
+  document.fonts && document.fonts.ready && document.fonts.ready.then(()=>render());
+  render();
+
+  // report height for embedding hosts
+  function postHeight(){
+    const h=Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if(h===postHeight._last) return;
+    postHeight._last=h;
+    try{parent.postMessage({type:'embed-size',source:'fig9-position-scatter',height:h},'*');}catch(e){}
+  }
+  if(window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  window.addEventListener('load',postHeight); postHeight();
+})();
+</script>
+
+<script src="vendor/007341335c51.js"></script>
+<script src="vendor/bcda9ac8570d.js"></script>
+<script src="vendor/2f860ef4c3d0.js"></script>
+<script type="text/babel" src="shared/lib/tweaks-panel.jsx"></script>
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "showNetGuide": true,
+  "showFits": true,
+  "fitsScale": 120,
+  "fitsColGap": 12
+}/*EDITMODE-END*/;
+
+function Fig9Tweaks(){
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  React.useEffect(()=>{
+    window.dispatchEvent(new CustomEvent('fig9tweaks', {detail:t}));
+  }, [t.showNetGuide, t.showFits, t.fitsScale, t.fitsColGap]);
+  const Sug = window.TweakSuggestionBar;
+  return (
+    <TweaksPanel>
+      {Sug && <Sug suggestions={[
+        'Add mean markers per class',
+        'Contours instead of point clouds',
+        'Match axis limits to the original',
+      ]}/>}
+      <TweakSection label="Annotations" />
+      <TweakToggle label="Typical net-input guide" value={t.showNetGuide}
+                   onChange={(v)=>setTweak('showNetGuide', v)} />
+      <TweakToggle label="Side table" value={t.showFits}
+                   onChange={(v)=>setTweak('showFits', v)} />
+      <TweakSlider label="Table size" value={t.fitsScale} min={70} max={150} step={5} unit="%"
+                   onChange={(v)=>setTweak('fitsScale', v)} />
+      <TweakSlider label="Column spacing" value={t.fitsColGap} min={4} max={32} step={1} unit="px"
+                   onChange={(v)=>setTweak('fitsColGap', v)} />
+    </TweaksPanel>
+  );
+}
+ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<Fig9Tweaks/>);
+</script>
+</body>
+</html>
+<style>html,body{min-height:auto !important;height:auto !important;margin:0 !important}</style><style>body{padding-left:0 !important}.figure,.wrap{margin-left:0 !important}#scaler{padding-left:0 !important}.diagram{transform-origin:left center !important}</style><style>.twk-panel,.fig-title,.fig-h-title,.pagetitle,.fig-eyebrow,#root .card > div:first-child > div:first-child{display:none !important}</style><script>new ResizeObserver(function(){var f=window.frameElement;if(f)f.style.height=document.body.scrollHeight+'px'}).observe(document.body)</script>

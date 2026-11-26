@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><base href="https://transformer-circuits.pub/2026/interference_effectiveness_helpfulness/index.html" target="_blank">
+<style>html,body{margin:0;overflow:hidden}body{transform-origin:0 0}</style>
+<script>
+(function(){
+  var wide = false, scale = 1, timer = 0, settled = false, lastW = 0;
+  function extent(el, clip){
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.opacity === '0') return 0;
+    var r = el.getBoundingClientRect(), m = 0;
+    if (r.width && r.height && cs.visibility !== 'hidden') m = Math.min(r.right, clip);
+    if (cs.overflowX !== 'visible' && el !== document.body) clip = Math.min(clip, r.right);
+    for (var c = el.firstElementChild; c; c = c.nextElementSibling) m = Math.max(m, extent(c, clip));
+    return m;
+  }
+  function unstick(){
+    for (var e of document.body.querySelectorAll('*')) {
+      var p = getComputedStyle(e).position;
+      if (p === 'sticky' || p === 'fixed') e.style.setProperty('position', 'static', 'important');
+    }
+  }
+  function fit(){
+    var b = document.body;
+    if (settled && window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    var right = extent(b, Infinity) / scale;
+    if (!wide && right > window.innerWidth + 1) { wide = true; b.style.width = '472px'; right = extent(b, Infinity); }
+    if (!wide) return;
+    var s = Math.min(1, window.innerWidth / Math.max(right, 1));
+    if (Math.abs(s - scale) > 0.002) { scale = s; b.style.transform = 'scale(' + s + ')'; }
+  }
+  function later(){ if (!settled) { clearTimeout(timer); timer = setTimeout(fit, 150); } }
+  addEventListener('load', function(){
+    unstick(); fit();
+    setTimeout(function(){ unstick(); fit(); }, 1000);
+    setTimeout(function(){ unstick(); fit(); settled = true; }, 6000);
+    new MutationObserver(later).observe(document.body, {childList: true, subtree: true, attributes: true});
+  });
+  addEventListener('resize', function(){ if (settled) fit(); else later(); });
+})();
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>IN → logits · weight filter</title><style>
+@font-face{font-family:'Anthropic Sans';src:url('shared/fonts/AnthropicSans-Roman-Web.woff2') format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:'Anthropic Serif';src:url('shared/fonts/AnthropicSerif-Roman-Web.woff2') format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:'Anthropic Mono';src:url('shared/fonts/AnthropicMono-Roman-Web.woff2') format('woff2');font-weight:300 800;font-display:swap}
+:root{--slate:#141413;--mut:#73726c;--line:rgba(31,30,29,0.15)}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:#fff;color:var(--slate);font-family:'Anthropic Sans',system-ui,sans-serif;font-weight:430}
+a{color:#2A78D6;text-decoration:none}a:hover{text-decoration:underline}
+.grid{max-width:none;margin:0}
+.card{background:#fff;border:0;border-radius:0;padding:16px 18px 14px}
+.card h2{font-family:'Anthropic Serif',Georgia,serif;font-weight:500;font-size:17px;line-height:1.25;margin:0 0 2px}
+.meta{color:var(--mut);font-size:12px;margin:0 0 12px}
+.h3{font-size:11px;font-weight:700;letter-spacing:.05em;color:#3d3c39;text-transform:uppercase;margin:0}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.filterby{display:flex;align-items:center;gap:8px}
+.toggle{display:flex;gap:2px;background:rgba(115,114,108,0.1);border-radius:6px;padding:2px}
+.toggle button{font:inherit;font-size:11px;line-height:1;color:#3d3c39;background:none;border:0;border-radius:5px;padding:4px 9px;cursor:pointer}
+.toggle button.on{background:#FAF9F5;box-shadow:0 1px 2px rgba(0,0,0,0.05)}
+svg.fhist{width:100%;height:56px;display:block;margin-bottom:2px}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;font-size:12px;color:#3d3c39;margin-bottom:8px}
+.val{font-family:'Anthropic Mono',ui-monospace,monospace;font-size:11px;white-space:nowrap;text-align:right}
+.dual{position:relative;display:block;height:18px;grid-column:1/-1;margin-bottom:4px}
+.dual input[type=range]{position:absolute;left:0;top:0;width:100%;margin:0;pointer-events:none;background:none;-webkit-appearance:none;appearance:none;height:18px}
+.dual input[type=range]::-webkit-slider-runnable-track{height:3px;background:rgba(31,30,29,0.18);border-radius:2px}
+.dual input[type=range]:last-child::-webkit-slider-runnable-track{background:none}
+.dual input[type=range]::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:#FAF9F5;border:1px solid rgba(31,30,29,0.45);margin-top:-5px;cursor:pointer}
+.dual input[type=range]::-moz-range-thumb{pointer-events:auto;width:13px;height:13px;border-radius:50%;background:#FAF9F5;border:1px solid rgba(31,30,29,0.45);cursor:pointer}
+.dual input[type=range]::-moz-range-track{height:3px;background:rgba(31,30,29,0.18);border-radius:2px}
+.count{font-size:11.5px;color:var(--mut);margin-bottom:8px;display:flex;justify-content:space-between;gap:10px}
+.count button{font:inherit;font-size:11.5px;color:#2A78D6;background:none;border:0;padding:0;cursor:pointer}
+.tables{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.tables>div>div+div{min-height:180px}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:1.5px 0;font-size:12.5px}
+.chip{font-family:'Anthropic Mono',ui-monospace,monospace;font-size:11.5px;white-space:pre;padding:1px 6px;border-radius:4px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.pos .chip{background:rgba(98,153,135,0.22)}
+.neg .chip{background:rgba(130,125,189,0.22)}
+.w{font-family:'Anthropic Mono',ui-monospace,monospace;font-size:11.5px;color:#3d3c39}
+.empty{font-size:12px;color:var(--mut);padding:4px 0}
+#tip{position:fixed;z-index:50;pointer-events:none;display:none;background:#fff;color:#141413;font-size:11.5px;font-family:'Anthropic Mono',ui-monospace,monospace;padding:4px 8px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.08);border:0.5px solid var(--line);white-space:nowrap}
+</style></head><body>
+<div class="grid" id="grid"></div>
+<template id="__bundler_thumbnail"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#FAF9F5"/><rect x="20" y="52" width="8" height="26" fill="#6A9BCC"/><rect x="30" y="40" width="8" height="38" fill="#9ebeff"/><rect x="40" y="30" width="8" height="48" fill="#dddddd"/><rect x="50" y="36" width="8" height="42" fill="#f4a582"/><rect x="60" y="48" width="8" height="30" fill="#de6262"/><rect x="20" y="84" width="56" height="3" rx="1.5" fill="#141413" opacity=".25"/><circle cx="34" cy="85.5" r="5" fill="#FAF9F5" stroke="#141413" stroke-width="2"/><circle cx="64" cy="85.5" r="5" fill="#FAF9F5" stroke="#141413" stroke-width="2"/></svg></template>
+<script>window.PATHS=[{k:"IN_903",t:"IN → logits",d:"data_IN_903.js",v:"tok",p:"IN_to_logits.html"}];window.ALL={};</script>
+<script src="shared/data/trained/data_IN_903.js"></script>
+<script>window.ALL["IN_903"]=window.DATA;</script>
+<script src="shared/data/vocab/vocab_f157.js"></script>
+<script>window.VOCAB_TOK=window.VOCAB;window.VOCAB_POS=window.VOCAB;</script>
+<script src="panel.js"></script>
+</body></html>
+<style>html,body{min-height:auto !important;height:auto !important;margin:0 !important}</style><style>body{padding-left:0 !important}.figure,.wrap{margin-left:0 !important}#scaler{padding-left:0 !important}.diagram{transform-origin:left center !important}</style><style>.twk-panel,.fig-title,.fig-h-title,.pagetitle,.fig-eyebrow,#root .card > div:first-child > div:first-child{display:none !important}</style><script>new ResizeObserver(function(){var f=window.frameElement;if(f)f.style.height=document.body.scrollHeight+'px'}).observe(document.body)</script>
