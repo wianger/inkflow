@@ -45,6 +45,7 @@ def main() -> None:
         print("DEEPSEEK_API_KEY not set: English posts will stay untranslated")
 
     feeds = []
+    contents = []  # every cached article, to tell which snapshot files are still used
     max_new = int(os.environ.get("MAX_NEW", "40"))
     for short, mod in SOURCES.items():
         kw = {} if mod is kexue else {"translate": translate, "max_new": max_new}
@@ -56,6 +57,7 @@ def main() -> None:
                 print(f"[{short}] update FAILED, keeping the cached feed: {type(e).__name__}: {e}")
             finally:
                 save_cache(mod.NAME, cache)
+        contents += [e.content for e in cache.values() if e.content]
         limit = getattr(mod, "FEED_LIMIT", FEED_LIMIT)
         # For translated sources, hold back entries until they are translated: readers
         # keep the first version they see, so an English entry would never be replaced.
@@ -70,6 +72,8 @@ def main() -> None:
     # Themes can't ship font files, so fonts are served from this site by absolute URL;
     # each theme = its fonts.css + the shared stylesheet/templates.
     shutil.copytree(ROOT / "fonts", PUBLIC_DIR / "fonts", dirs_exist_ok=True)
+    if pruned := snapshots.prune(contents):
+        print(f"removed {pruned} unused snapshot files")
     snapshots.publish(PUBLIC_DIR)
     common = ROOT / "theme" / "common"
     theme_links = []

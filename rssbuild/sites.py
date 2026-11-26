@@ -63,6 +63,7 @@ class Site:
     min_chars: int = 0  # entries with less (translated) text stay out of the feed
     snapshot: str | None = None  # selector of script-drawn figures: render the page and screenshot them
     snapshot_svg: bool = False  # export single-SVG figures as SVG (vector, translatable labels) instead
+    embed: bool = False  # host iframe-document figures here and embed them, still interactive
     rev: int = 0  # bump to rebuild this site's cached entries
     math: bool = False  # render LaTeX in the text
     translate: bool = True  # False for sites already in Chinese
@@ -151,6 +152,9 @@ def tidy(html: str, base_url: str, drop: list[str], math: bool, cut: str | None 
     for svg in soup.find_all("svg", attrs={"data-chart": True}):  # exported chart (snapshots.py)
         kept.append(svg_markup(svg))
         svg.replace_with(f"\x00M{len(kept) - 1}\x00")
+    for frame in soup.find_all("iframe", attrs={"data-embed": True}):  # hosted figure (snapshots.py)
+        kept.append(str(frame))
+        frame.replace_with(f"\x00M{len(kept) - 1}\x00")
     clean_html(soup, base_url)
     out = soup.decode_contents()
     if math:
@@ -284,7 +288,7 @@ class MultiSource:
             for site, it in jobs:
                 try:
                     it.html = shooter.render(it.link, site.selector or "body", site.snapshot, self.NAME,
-                                             svg=site.snapshot_svg)
+                                             svg=site.snapshot_svg, embed=site.embed)
                 except Exception as ex:
                     log(f"[{self.NAME}] FAILED rendering {it.link}: {ex}")
                     failed.add(it.id)
@@ -431,7 +435,7 @@ FEEDS = [
               snapshot_svg=True, rev=2)),
     feed("transformer-circuits", "Transformer Circuits", "https://transformer-circuits.pub/",
          Site("Anthropic Interpretability", "https://transformer-circuits.pub/feed.xml", selector="d-article", limit=6,
-              math=True, snapshot="figure", rev=1)),
+              math=True, snapshot="figure", embed=True, rev=2)),
     feed("hazy-research", "Hazy Research", "https://hazyresearch.stanford.edu/blog",
          Site("Hazy Research", lister=list_page("https://hazyresearch.stanford.edu/blog", "/blog/20",
                                                 "div[class^=Post_content]"))),

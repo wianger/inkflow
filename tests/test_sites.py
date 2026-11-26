@@ -14,6 +14,15 @@ ATOM = b"""<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">
 
 
 class SitesTest(unittest.TestCase):
+    def test_embedded_figures_survive_cleaning(self):
+        html = ('<p>text</p><figure><iframe data-embed src="https://x/rss/figures/tc/a.html" width="358" '
+                'height="200" scrolling="no" style="display:block;border:0;width:100%"></iframe></figure>'
+                '<iframe src="https://ads.example/"></iframe>')
+        out = tidy(html, "https://ex.com/", [], False)
+        self.assertIn('src="https://x/rss/figures/tc/a.html"', out)
+        self.assertIn('height="200"', out)
+        self.assertNotIn("ads.example", out)
+
     def test_feed_items_rss_and_atom(self):
         (rss,) = feed_items(RSS)
         self.assertEqual((rss.id, rss.link, rss.html), ("g1", "https://ex.com/p", "<p>full text</p>"))
