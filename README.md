@@ -18,6 +18,8 @@
 
 ## 📡 订阅源
 
+一次订阅全部：下载 [`feeds.opml`](https://wianger.github.io/rss/feeds.opml)，在 NetNewsWire 中导入（iPhone：设置 → 导入订阅；Mac：文件 → 导入订阅）。
+
 | 订阅源 | 原站 | 处理方式 | 地址 |
 |---|---|---|---|
 | **科学空间** | [spaces.ac.cn](https://spaces.ac.cn/) | 原 RSS 只有摘要 → 抓取全文；公式预渲染为 MathML | [`kexue.xml`](https://wianger.github.io/rss/kexue.xml) |

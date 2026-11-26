@@ -90,6 +90,25 @@ def main() -> None:
         install = "netnewswire://theme/add?url=" + quote(f"{base}/{zip_path.name}", safe="")
         theme_links.append(f'<li><a href="{escape(install)}">安装「{label}」</a>（<a href="{escape(zip_path.name)}">zip</a>）</li>')
 
+    # All feeds in one OPML file, to subscribe in one go (NetNewsWire: Import Subscriptions).
+    outlines = "\n".join(
+        f'    <outline type="rss" text="{escape(t)}" title="{escape(t)}" xmlUrl="{escape(base)}/{escape(f)}"/>'
+        for t, f, _ in feeds
+    )
+    (PUBLIC_DIR / "feeds.opml").write_text(
+        f"""<?xml version="1.0" encoding="UTF-8"?>
+<opml version="1.0">
+  <head><title>全文订阅源</title></head>
+  <body>
+  <outline text="全文订阅源" title="全文订阅源">
+{outlines}
+  </outline>
+  </body>
+</opml>
+""",
+        "utf-8",
+    )
+
     items = "\n".join(
         f'<li><a href="{escape(f)}">{escape(t)}</a> — {n} 篇<br><code>{escape(base)}/{escape(f)}</code></li>' for t, f, n in feeds
     )
@@ -97,7 +116,9 @@ def main() -> None:
         f"""<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Full-text feeds</title>
 <style>body{{font:16px/1.7 -apple-system,"PingFang SC",sans-serif;max-width:40rem;margin:2rem auto;padding:0 16px}}code{{word-break:break-all;font-size:.85em}}li{{margin:.6em 0}}</style>
-<h1>全文订阅源</h1><ul>{items}</ul>
+<h1>全文订阅源</h1>
+<p>一次订阅全部：下载 <a href="feeds.opml" download>feeds.opml</a>，在 NetNewsWire 中导入（iPhone：设置 → 导入订阅；Mac：文件 → 导入订阅）。</p>
+<ul>{items}</ul>
 <h2>NetNewsWire 主题</h2>
 <p>在装有 NetNewsWire 的 iPhone / Mac 上点击安装，然后在 设置 → 文章主题 中选择：</p><ul>{"".join(theme_links)}</ul>""",
         "utf-8",
