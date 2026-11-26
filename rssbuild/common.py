@@ -100,7 +100,9 @@ def clean_html(root: Tag, base_url: str) -> None:
         pre.attrs = {}
     for t in root.find_all(True):
         if t.name == "img":
-            src = t.get("src") or t.get("data-src")
+            src = t.get("src", "")
+            if not src or src.startswith("data:"):  # lazy loading: a blank placeholder until scrolled to
+                src = t.get("data-src") or t.get("data-lazy-src") or src
             if src:
                 t["src"] = src
         allowed = KEEP_ATTRS.get(t.name, set())

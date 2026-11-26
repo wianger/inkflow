@@ -37,6 +37,13 @@
 | **Transformer Circuits** | [transformer-circuits.pub](https://transformer-circuits.pub/) | RSS 只有摘要 → 抓取论文全文；公式预渲染并翻译 | [`transformer-circuits.xml`](https://wianger.github.io/rss/transformer-circuits.xml) |
 | **Hazy Research** | [hazyresearch.stanford.edu](https://hazyresearch.stanford.edu/blog) | 官方无 RSS → 抓取全文并翻译 | [`hazy-research.xml`](https://wianger.github.io/rss/hazy-research.xml) |
 | **Horace He** | [thonking.ai](https://www.thonking.ai/) | RSS 自带全文 → 翻译 | [`horace-he.xml`](https://wianger.github.io/rss/horace-he.xml) |
+| **Chips and Cheese** | [chipsandcheese.com](https://chipsandcheese.com/) | RSS 自带全文 → 翻译 | [`chips-and-cheese.xml`](https://wianger.github.io/rss/chips-and-cheese.xml) |
+| **NVIDIA Technical Blog · GPU 编程** | [developer.nvidia.com/blog](https://developer.nvidia.com/blog/) | RSS 只有摘要 → 按分类只收 GPU 编程与性能文章，抓取全文并翻译 | [`nvidia-technical-blog.xml`](https://wianger.github.io/rss/nvidia-technical-blog.xml) |
+| **Colfax Research** | [research.colfax-intl.com](https://research.colfax-intl.com/) | RSS 只有摘要 → 抓取全文；公式保留并翻译 | [`colfax-research.xml`](https://wianger.github.io/rss/colfax-research.xml) |
+| **Tri Dao** | [tridao.me/blog](https://tridao.me/blog/) | RSS 自带全文 → 公式保留并翻译 | [`tri-dao.xml`](https://wianger.github.io/rss/tri-dao.xml) |
+| **gau-nernst's blog** | [gau-nernst.github.io](https://gau-nernst.github.io/) | RSS 只有摘要 → 抓取全文并翻译 | [`gau-nernst.xml`](https://wianger.github.io/rss/gau-nernst.xml) |
+| **Irrational Analysis** | [irrationalanalysis.substack.com](https://irrationalanalysis.substack.com/) | RSS 自带全文 → 清理 Substack 组件并翻译 | [`irrational-analysis.xml`](https://wianger.github.io/rss/irrational-analysis.xml) |
+| **More Than Moore · Ian Cutress** | [morethanmoore.substack.com](https://morethanmoore.substack.com/) | RSS 自带全文 → 清理 Substack 组件并翻译 | [`more-than-moore.xml`](https://wianger.github.io/rss/more-than-moore.xml) |
 | **陶哲轩 · What's new** | [terrytao.wordpress.com](https://terrytao.wordpress.com/) | RSS 自带全文 → 公式图片转 MathML 并翻译 | [`terence-tao.xml`](https://wianger.github.io/rss/terence-tao.xml) |
 | **Interconnects** | [interconnects.ai](https://www.interconnects.ai/) | RSS 自带全文 → 清理 Substack 组件并翻译 | [`interconnects.xml`](https://wianger.github.io/rss/interconnects.xml) |
 | **Dwarkesh Podcast** | [dwarkesh.com](https://www.dwarkesh.com/) | RSS 自带完整文字稿 → 翻译 | [`dwarkesh.xml`](https://wianger.github.io/rss/dwarkesh.xml) |
@@ -78,6 +85,10 @@
 - **AI 实验室**（DeepMind、Epoch AI、Transformer Circuits、Hazy Research）
   - RSS 只有摘要或没有 RSS，从文章页抓全文。
   - **交互图表**：Transformer Circuits（D3）和 Epoch AI 的图由网页脚本绘制。构建时用无头 Chromium 打开原文，等图画完后处理：Epoch AI 的图是单个 SVG，直接导出为矢量图（内联样式，深灰色跟随阅读器主题、深色模式可读，图内标签翻译成中文）；其他图逐张截图（WebP，裁掉空白边）。图注保留为文字并翻译，图下附「查看交互版」链接。截图存在 `data/snapshots/`，随网页发布；重新渲染后不再被引用的旧文件会自动删除（`rssbuild/snapshots.py`）。DeepMind 只收研究文章，过滤掉 Gemini、Genie 等产品发布。Transformer Circuits 每篇论文很长，从最新 6 篇开始；公式（`<d-math>`）预渲染。
+- **GPU 与加速器**（Chips and Cheese、NVIDIA Technical Blog、Colfax Research、Tri Dao、gau-nernst、Irrational Analysis、More Than Moore）
+  - 芯片微架构评测（Chips and Cheese），CUDA / CUTLASS / Tensor Core 内核优化（NVIDIA、Colfax、Tri Dao、gau-nernst），半导体产业与公司分析（Irrational Analysis、Ian Cutress）。每个一个订阅源，从最新 10 篇开始。
+  - NVIDIA 技术博客大部分是产品和平台宣传，这里只收带 CUDA、CUTLASS、cuBLAS、NVFP4、推理性能等分类的文章（`category`），再按标题去掉 Kubernetes、Agent、机器人、游戏、MLPerf 等。More Than Moore 去掉展会快讯。
+  - SemiAnalysis 几乎全是付费文章，RSS 里只有开头，未收录。
 - **播客文字稿**（Dwarkesh Podcast、Conversations with Tyler、80,000 Hours Podcast）
   - 每档节目一个订阅源。Dwarkesh 从最新 10 期开始，另两档从最新 6 期开始。
 - **投资**（Howard Marks、Aswath Damodaran、Morgan Housel、Nick Maggiulli、Ben Carlson）

@@ -49,6 +49,7 @@ class Item:
     link: str
     published: str
     html: str = ""
+    categories: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -59,6 +60,7 @@ class Site:
     selector: str | None = None  # take the full text from the article page instead of the feed
     join: bool = False  # the article is split over several `selector` blocks: join them all
     accept: str | None = None  # regex the link must match
+    category: str | None = None  # regex one of the feed's categories (tags) for the item must fully match
     reject: str | None = None  # regex on the (original) title: announcements, sponsored posts, media reposts
     min_chars: int = 0  # entries with less (translated) text stay out of the feed
     snapshot: str | None = None  # selector of script-drawn figures: render the page and screenshot them
@@ -91,6 +93,7 @@ def feed_items(content: bytes) -> list[Item]:
             link=link,
             published=_date(it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date") or ""),
             html=it.findtext(CONTENT) or it.findtext("description") or "",
+            categories=[(c.text or "").strip() for c in it.findall("category")],
         ))
     for it in root.iter(f"{ATOM}entry"):
         link_el = it.find(f"{ATOM}link[@rel='alternate']")
@@ -106,6 +109,7 @@ def feed_items(content: bytes) -> list[Item]:
             link=link,
             published=_date(it.findtext(f"{ATOM}published") or it.findtext(f"{ATOM}updated") or ""),
             html=(content.text or "") if content is not None else "",
+            categories=[c.get("term", "").strip() for c in it.findall(f"{ATOM}category")],
         ))
     return items
 
@@ -222,6 +226,8 @@ class MultiSource:
                 continue
             if site.accept:
                 items = [i for i in items if re.search(site.accept, i.link)]
+            if site.category:
+                items = [i for i in items if any(re.fullmatch(site.category, c) for c in i.categories)]
             if site.reject:
                 items = [i for i in items if not re.search(site.reject, i.title)]
                 # Also drop ones cached before the filter existed (title is "中文｜English").
@@ -437,4 +443,26 @@ FEEDS = [
                                                 "div[class^=Post_content]"))),
     feed("horace-he", "Thonk From First Principles · Horace He", "https://www.thonking.ai/",
          Site("Horace He", "https://www.thonking.ai/feed", drop=SUBSTACK_DROP)),
+    # GPUs and other accelerators
+    feed("chips-and-cheese", "Chips and Cheese", "https://chipsandcheese.com/",
+         Site("Chips and Cheese", "https://chipsandcheese.com/feed", drop=SUBSTACK_DROP)),
+    feed("nvidia-technical-blog", "NVIDIA Technical Blog · GPU 编程", "https://developer.nvidia.com/blog/",
+         Site("NVIDIA", "https://developer.nvidia.com/blog/feed/", selector=".entry-content",
+              # GPU programming and performance only: most posts are product and platform news
+              category=r"CUDA|CUDA-X|CUTLASS|cuBLAS|cuDNN|CUDA Tile|cuTile|NVFP4|Inference Performance|Nsight.*"
+                       r"|NVLink|Tensor Cores?|Triton|PTX",
+              reject=r"MLPerf|Kubernetes|\bAgents?\b|Agentic|\bDSX\b|Robot|Cosmos|\bGame|Q&A|Jetson|Holoscan"
+                     r"|AI Factory|NeMo|Nemotron|Get Started|How to Run|^\d+ Ways\b|Build Local")),
+    feed("colfax-research", "Colfax Research", "https://research.colfax-intl.com/",
+         Site("Colfax Research", "https://research.colfax-intl.com/feed/", selector=".entry-content", math=True,
+              drop=[".sharedaddy", ".jp-relatedposts"])),
+    feed("tri-dao", "Tri Dao", "https://tridao.me/blog/",
+         Site("Tri Dao", "https://tridao.me/feed.xml", math=True)),
+    feed("gau-nernst", "gau-nernst's blog", "https://gau-nernst.github.io/",
+         Site("Thien Tran", "https://gau-nernst.github.io/index.xml", selector="article", math=True, drop=["header:has(> h1)", "nav"])),
+    feed("irrational-analysis", "Irrational Analysis", "https://irrationalanalysis.substack.com/",
+         Site("Irrational Analysis", "https://irrationalanalysis.substack.com/feed", drop=SUBSTACK_DROP)),
+    feed("more-than-moore", "More Than Moore · Ian Cutress", "https://morethanmoore.substack.com/",
+         Site("Ian Cutress", "https://morethanmoore.substack.com/feed", drop=SUBSTACK_DROP,
+              reject=r"\bDay \d|\bThreads\b|\bHighlights\b")),
 ]

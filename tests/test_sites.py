@@ -10,10 +10,19 @@ RSS = b"""<?xml version="1.0"?><rss xmlns:content="http://purl.org/rss/1.0/modul
 
 ATOM = b"""<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">
 <entry><title type="html">Atom post</title><id>tag:a</id><link rel="alternate" href="https://ex.com/a"/>
-<published>2026-11-01T00:00:00Z</published><content type="html">&lt;p&gt;body&lt;/p&gt;</content></entry></feed>"""
+<published>2026-11-01T00:00:00Z</published><category term="CUDA"/><category term="Gaming"/>
+<content type="html">&lt;p&gt;body&lt;/p&gt;</content></entry></feed>"""
 
 
 class SitesTest(unittest.TestCase):
+    def test_feed_categories(self):
+        (atom,) = feed_items(ATOM)
+        self.assertEqual(atom.categories, ["CUDA", "Gaming"])
+
+    def test_lazy_images_use_the_real_source(self):
+        html = '<p>text</p><img src="data:image/svg+xml,%3Csvg%3E" data-src="/a.webp" alt="chart">'
+        self.assertIn('src="https://ex.com/a.webp"', tidy(html, "https://ex.com/p", [], False))
+
     def test_feed_items_rss_and_atom(self):
         (rss,) = feed_items(RSS)
         self.assertEqual((rss.id, rss.link, rss.html), ("g1", "https://ex.com/p", "<p>full text</p>"))
