@@ -23,15 +23,14 @@ class SnapshotTest(unittest.TestCase):
         from unittest import mock
 
         with tempfile.TemporaryDirectory() as d:
-            shots, figs = Path(d, "snapshots"), Path(d, "figures")
-            for f in (shots / "tc/a.webp", shots / "tc/b.webp", figs / "tc/c.html", figs / "tc/d.html"):
+            shots = Path(d, "snapshots")
+            for f in (shots / "tc/a.webp", shots / "tc/b.webp"):
                 f.parent.mkdir(parents=True, exist_ok=True)
                 f.write_text("x")
-            content = '<img src="https://x/rss/snapshots/tc/a.webp"><iframe src="https://x/rss/figures/tc/c.html">'
-            with mock.patch.object(snapshots, "SNAPSHOT_DIR", shots), mock.patch.object(snapshots, "FIGURE_DIR", figs):
-                self.assertEqual(snapshots.prune([content]), 2)
-            self.assertEqual(sorted(p.name for p in Path(d).rglob("*.*")), ["a.webp", "c.html"])
-
+            content = '<img src="https://x/rss/snapshots/tc/a.webp">'
+            with mock.patch.object(snapshots, "SNAPSHOT_DIR", shots):
+                self.assertEqual(snapshots.prune([content]), 1)
+            self.assertEqual([p.name for p in shots.rglob("*.webp")], ["a.webp"])
 
 if __name__ == "__main__":
     unittest.main()

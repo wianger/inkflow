@@ -6,11 +6,6 @@ headless Chromium opens the article, waits for the figures to render, and
 screenshots each one. The figure's caption stays as text (so it gets
 translated); the drawing becomes an image served from this site, with a link
 to the interactive original.
-
-A figure that is an iframe with its own document (`srcdoc`, Transformer
-Circuits) can instead stay interactive: that document is hosted on this site
-and embedded, sized for a phone-width reader (see `_FIT`). The screenshot is
-the fallback.
 """
 
 from __future__ import annotations
@@ -119,74 +114,6 @@ _EXPORT_SVG = r"""(i) => {
   return {svg: clone.outerHTML, notes};
 }"""
 
-# A figure drawn in its own iframe document: hand back that document and the
-# iframe's width on the article page. null when it isn't one.
-_SRCDOC = """(i) => {
-  const f = document.querySelector(`[data-snap="${i}"]`);
-  const frames = f.querySelectorAll('iframe');
-  if (frames.length !== 1 || !frames[0].hasAttribute('srcdoc')) return null;
-  return {doc: frames[0].getAttribute('srcdoc'), width: Math.round(frames[0].getBoundingClientRect().width)};
-}"""
-
-# Injected into a hosted figure document. Most figures size themselves to the
-# window and are left alone. One whose visible drawing overflows a phone-width
-# frame is laid out at its article width and shrunk to fit (a transform doesn't
-# re-run the figure's layout; CSS zoom isn't applied in iOS iframes). The
-# overflow is measured on visible boxes, clipped by their scroll containers
-# (scrollWidth counts invisible leftovers). Figures draw after loading their
-# data, so the check repeats while the page changes during the first seconds,
-# then the scale stays fixed (interactions don't rescale; iOS fires resize
-# while scrolling). Sticky legends would float over the drawing: they stay put.
-_FIT = """<base href="{base}" target="_blank">
-<style>html,body{{margin:0;overflow:hidden}}body{{transform-origin:0 0}}</style>
-<script>
-(function(){{
-  var wide = false, scale = 1, timer = 0, settled = false, lastW = 0;
-  function extent(el, clip){{
-    var cs = getComputedStyle(el);
-    if (cs.display === 'none' || cs.opacity === '0') return 0;
-    var r = el.getBoundingClientRect(), m = 0;
-    if (r.width && r.height && cs.visibility !== 'hidden') m = Math.min(r.right, clip);
-    if (cs.overflowX !== 'visible' && el !== document.body) clip = Math.min(clip, r.right);
-    for (var c = el.firstElementChild; c; c = c.nextElementSibling) m = Math.max(m, extent(c, clip));
-    return m;
-  }}
-  function unstick(){{
-    for (var e of document.body.querySelectorAll('*')) {{
-      var p = getComputedStyle(e).position;
-      if (p === 'sticky' || p === 'fixed') e.style.setProperty('position', 'static', 'important');
-    }}
-  }}
-  function fit(){{
-    var b = document.body;
-    if (settled && window.innerWidth === lastW) return;
-    lastW = window.innerWidth;
-    var right = extent(b, Infinity) / scale;
-    if (!wide && right > window.innerWidth + 1) {{ wide = true; b.style.width = '{w}px'; right = extent(b, Infinity); }}
-    if (!wide) return;
-    var s = Math.min(1, window.innerWidth / Math.max(right, 1));
-    if (Math.abs(s - scale) > 0.002) {{ scale = s; b.style.transform = 'scale(' + s + ')'; }}
-  }}
-  function later(){{ if (!settled) {{ clearTimeout(timer); timer = setTimeout(fit, 150); }} }}
-  addEventListener('load', function(){{
-    unstick(); fit();
-    setTimeout(function(){{ unstick(); fit(); }}, 1000);
-    setTimeout(function(){{ unstick(); fit(); settled = true; }}, 6000);
-    new MutationObserver(later).observe(document.body, {{childList: true, subtree: true, attributes: true}});
-  }});
-  addEventListener('resize', function(){{ if (settled) fit(); else later(); }});
-}})();
-</script>"""
-
-# Height of a hosted figure as drawn: shrunk figures by their box, others by content.
-_HEIGHT = "(() => { const b = document.body; return b.style.transform ? b.getBoundingClientRect().height : b.scrollHeight; })()"
-
-FIGURE_DIR = DATA_DIR / "figures"
-PHONE_WIDTH = 358  # reading column on a typical iPhone
-# The reader sizes an embedded frame from its width/height attributes (height =
-# column width x H/W); this much extra keeps font differences from clipping it.
-HEIGHT_SLACK = 1.03
-
 # Replace each snapshot figure's drawing with a placeholder, keeping captions.
 _REPLACE = """(sel) => {
   for (const f of document.querySelectorAll('[data-snap]')) {
@@ -219,12 +146,12 @@ def _webp(png: bytes) -> bytes:
     return out.getvalue()
 
 
-def _save(feed: str, data: bytes, ext: str = "webp", root: Path = SNAPSHOT_DIR) -> str:
-    name = hashlib.sha1(data).hexdigest()[:16] + "." + ext
-    path = root / feed / name
+def _save(feed: str, data: bytes) -> str:
+    name = hashlib.sha1(data).hexdigest()[:16] + ".webp"
+    path = SNAPSHOT_DIR / feed / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
-    return f"{root.name}/{feed}/{name}"
+    return f"snapshots/{feed}/{name}"
 
 
 class Snapshotter:
@@ -241,39 +168,11 @@ class Snapshotter:
         self._browser.close()
         self._pw.stop()
 
-    def _embed(self, url: str, doc: str, width: int, feed: str) -> dict:
-        """Host a figure's own document and size the frame for it."""
-        inject = _FIT.format(base=escape(url), w=width)
-        doc = doc.replace("<head>", "<head>" + inject, 1) if "<head>" in doc else inject + doc
-        rel = _save(feed, doc.encode(), "html", FIGURE_DIR)
-        # Its height in a phone-width frame, laid out as the reader will.
-        hosted = FIGURE_DIR.parent / rel
-        wrapper = hosted.with_name("_measure.html")
-        wrapper.write_text(f'<iframe src="{hosted.name}" width="{PHONE_WIDTH}" height="6000" style="border:0"></iframe>')
-        page = self._browser.new_page(viewport={"width": PHONE_WIDTH + 32, "height": 800})
-        try:
-            page.goto(wrapper.resolve().as_uri(), wait_until="load", timeout=120_000)
-            # Wait for the figure to finish drawing (data loads over the network).
-            height, same = 0.0, 0
-            for _ in range(40):
-                page.wait_for_timeout(1000)
-                h = page.frames[1].evaluate(_HEIGHT)
-                same = same + 1 if abs(h - height) < 1 else 0
-                height = h
-                if same >= 3 and _ >= 7:  # after the fit script has settled (6 s)
-                    break
-        finally:
-            page.close()
-            wrapper.unlink(missing_ok=True)
-        if not 20 < height < 6000:
-            raise ValueError(f"implausible figure height {height}")
-        return {"embed": rel, "height": round(height * HEIGHT_SLACK)}
-
-    def render(self, url: str, body: str, figures: str, feed: str, svg: bool = False, embed: bool = False) -> str:
+    def render(self, url: str, body: str, figures: str, feed: str, svg: bool = False) -> str:
         """The article body (`body` selector) as rendered in a browser, with
-        each interactive figure (`figures` selector) replaced by: the figure
-        itself, hosted here, when `embed` and it is an iframe document; the
-        exported SVG when `svg` and it is a single SVG; otherwise a screenshot."""
+        each interactive figure (`figures` selector) replaced by a snapshot:
+        the exported SVG when `svg` and the figure is a single SVG, otherwise
+        a screenshot."""
         page = self._browser.new_page(viewport=VIEWPORT, device_scale_factor=2)
         try:
             page.goto(url, wait_until="load", timeout=180_000)
@@ -287,13 +186,6 @@ class Snapshotter:
                 try:
                     loc.scroll_into_view_if_needed(timeout=10_000)
                     page.wait_for_timeout(800)  # lazy figures draw when they come into view
-                    own = page.evaluate(_SRCDOC, i) if embed else None
-                    if own:
-                        try:
-                            shots.append(self._embed(url, own["doc"], own["width"], feed))
-                            continue
-                        except Exception:
-                            pass  # fall back to a screenshot
                     exported = page.evaluate(_EXPORT_SVG, i) if svg else None
                     if exported:
                         shots.append(exported)
@@ -309,11 +201,6 @@ class Snapshotter:
 
         def figure(i: int) -> str:
             src = shots[i]
-            if isinstance(src, dict) and "embed" in src:
-                # data-embed: kept through cleaning and translation (sites.tidy, translate.py)
-                return (f'<iframe data-embed src="{escape(self.base)}/{src["embed"]}" width="{PHONE_WIDTH}" '
-                        f'height="{src["height"]}" scrolling="no" style="display:block;border:0;width:100%"></iframe>'
-                        f'<p><a href="{escape(url)}">View it in the original article ↗</a></p>')
             if isinstance(src, dict):
                 notes = "".join(f"<p>{escape(n)}</p>" for n in src["notes"])
                 return (f'{src["svg"]}{notes}'
@@ -326,19 +213,18 @@ class Snapshotter:
         return re.sub(r'<snapshot-placeholder n="(\d+)"></snapshot-placeholder>', lambda m: figure(int(m.group(1))), html)
 
 
-_REF = re.compile(r"\b(?:snapshots|figures)/[\w.-]+/[\w.-]+\.(?:webp|html)\b")
+_REF = re.compile(r"\bsnapshots/[\w.-]+/[\w.-]+\.webp\b")
 
 
 def prune(contents) -> int:
-    """Delete snapshot images and hosted figures no cached entry refers to any
-    more (left behind when an article is re-rendered). Returns how many."""
+    """Delete snapshot images no cached entry refers to any more (left behind
+    when an article is re-rendered). Returns how many."""
     used = {m for c in contents for m in _REF.findall(c)}
     gone = 0
-    for root in (SNAPSHOT_DIR, FIGURE_DIR):
-        for f in root.glob("*/*") if root.exists() else ():
-            if f.is_file() and f"{root.name}/{f.parent.name}/{f.name}" not in used:
-                f.unlink()
-                gone += 1
+    for f in SNAPSHOT_DIR.glob("*/*"):
+        if f.is_file() and f"snapshots/{f.parent.name}/{f.name}" not in used:
+            f.unlink()
+            gone += 1
     return gone
 
 
@@ -348,5 +234,3 @@ def publish(public_dir: Path) -> None:
 
     if SNAPSHOT_DIR.exists():
         shutil.copytree(SNAPSHOT_DIR, public_dir / "snapshots", dirs_exist_ok=True)
-    if FIGURE_DIR.exists():  # hosted interactive figures
-        shutil.copytree(FIGURE_DIR, public_dir / "figures", dirs_exist_ok=True)
