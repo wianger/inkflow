@@ -7,19 +7,23 @@
 // still overflows a phone-width frame is laid out at its article width (472px)
 // and the finished drawing is shrunk to fit. Sticky parts (legends) stay put.
 (function(){
+  var wide = null, lastW = 0;  // decided once: does the figure overflow a phone-width frame?
   function fit(){
     var b = document.body;
-    b.style.transform = ''; b.style.width = '';
-    for (var e of b.querySelectorAll('*')) {
-      var p = getComputedStyle(e).position;
-      if (p === 'sticky' || p === 'fixed') e.style.setProperty('position', 'static', 'important');
+    if (wide === null) {
+      for (var e of b.querySelectorAll('*')) {
+        var p = getComputedStyle(e).position;
+        if (p === 'sticky' || p === 'fixed') e.style.setProperty('position', 'static', 'important');
+      }
+      wide = b.scrollWidth > window.innerWidth + 1;
+      if (wide) b.style.width = '472px';
     }
-    if (b.scrollWidth <= window.innerWidth + 1) return;
-    b.style.width = '472px';
-    var s = window.innerWidth / Math.max(b.scrollWidth, 472);
-    b.style.transform = 'scale(' + s + ')';
+    // Scrolling on iOS fires resize without a width change: ignore those.
+    if (!wide || window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    b.style.transform = 'scale(' + window.innerWidth / Math.max(b.scrollWidth, 472) + ')';
   }
-  addEventListener('load', function(){ setTimeout(fit, 300); setTimeout(fit, 2000); });
+  addEventListener('load', function(){ setTimeout(fit, 300); });
   addEventListener('resize', fit);
 })();
 </script>
