@@ -460,9 +460,4 @@ FEEDS = [
          Site("Tri Dao", "https://tridao.me/feed.xml", math=True)),
     feed("gau-nernst", "gau-nernst's blog", "https://gau-nernst.github.io/",
          Site("Thien Tran", "https://gau-nernst.github.io/index.xml", selector="article", math=True, drop=["header:has(> h1)", "nav"])),
-    feed("irrational-analysis", "Irrational Analysis", "https://irrationalanalysis.substack.com/",
-         Site("Irrational Analysis", "https://irrationalanalysis.substack.com/feed", drop=SUBSTACK_DROP)),
-    feed("more-than-moore", "More Than Moore · Ian Cutress", "https://morethanmoore.substack.com/",
-         Site("Ian Cutress", "https://morethanmoore.substack.com/feed", drop=SUBSTACK_DROP,
-              reject=r"\bDay \d|\bThreads\b|\bHighlights\b")),
 ]
