@@ -292,7 +292,7 @@ def render_vega(items: list[dict]) -> list[str | None]:
         return []
     root = Path(__file__).resolve().parent.parent
     proc = subprocess.run(
-        ["node", str(root / "vega2svg.mjs")],
+        ["node", str(root / "rssbuild" / "vega2svg.mjs")],
         input=json.dumps({"items": items, "config": VEGA_CONFIG}).encode(),
         capture_output=True, cwd=root, timeout=300,
     )

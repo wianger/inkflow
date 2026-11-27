@@ -64,7 +64,7 @@ def _render_batch(items: list[dict], macros: dict[str, str]) -> list[str | None]
     if not items:
         return []
     proc = subprocess.run(
-        ["node", str(ROOT / "tex2mml.mjs")],
+        ["node", str(ROOT / "rssbuild" / "tex2mml.mjs")],
         input=json.dumps({"items": items, "macros": macros}).encode(),
         capture_output=True,
         cwd=ROOT,

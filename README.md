@@ -1,106 +1,115 @@
 <div align="center">
 
-# 📰 全文 RSS
+<img src="assets/logo.svg" width="128" alt="墨流 Inkflow logo">
 
-**把只有摘要、没有 RSS、只有英文的技术博客，变成能在阅读器里直接读的中文全文订阅源**
+# 墨流 Inkflow
 
-全文抓取 · LaTeX → MathML 公式预渲染 · DeepSeek 中文翻译 · 每日自动更新 · NetNewsWire 主题
+**把值得细读的长文，变成阅读器里的中文全文**
+
+AI 实验室、研究者博客、GPU 技术、播客文字稿和投资备忘录：抓取全文，预渲染公式，翻译成中文，每天自动更新。
+
+[![build feeds](https://github.com/wianger/rss/actions/workflows/build.yml/badge.svg)](https://github.com/wianger/rss/actions/workflows/build.yml)
+![feeds](https://img.shields.io/badge/订阅源-35-c8372d)
+![python](https://img.shields.io/badge/python-3.11+-3776ab)
+[![license](https://img.shields.io/badge/license-MIT-2b2b2b)](LICENSE)
 
 [订阅页面](https://wianger.github.io/rss/) ·
-[订阅源](#-订阅源) ·
-[工作原理](#️-工作原理) ·
-[阅读器设置](#-阅读器设置) ·
-[本地开发](#-本地开发)
+[一次订阅全部（OPML）](https://wianger.github.io/rss/feeds.opml) ·
+[订阅源列表](#-订阅源) ·
+[自己部署](#-部署自己的一份) ·
+[English](README.en.md)
 
 </div>
 
 ---
 
+## ✨ 特性
+
+- **全文**：RSS 只有摘要的，抓取文章页；没有 RSS 的，从 sitemap 或列表页收集文章。
+- **中文翻译**：英文文章用 DeepSeek 翻译，标题为「中文标题｜English Title」。代码、公式和图表不送给模型，原样保留。
+- **公式**：LaTeX 在构建时用 KaTeX 渲染成 MathML，阅读器不用运行 MathJax 也能显示，深色模式下同样清晰。
+- **图表**：OpenAI 的 Vega-Lite 图表渲染成 SVG；Epoch AI 的图表导出为矢量图，图内标签也翻译；其他脚本绘制的交互图用无头浏览器截图。
+- **质量筛选**：去掉付费预览、只有摘要的论文页、产品发布、招聘和活动公告等，只留原创全文。
+- **零服务器**：GitHub Actions 每天构建，GitHub Pages 托管。只处理新文章，翻译费用很低。
+- **阅读体验**：附带 NetNewsWire 主题「铅字」，中文用苹方，西文用 Times，公式用 STIX Two Math。
+
 ## 📡 订阅源
 
-一次订阅全部：下载 [`feeds.opml`](https://wianger.github.io/rss/feeds.opml)，在 NetNewsWire 中导入（iPhone：设置 → 导入订阅；Mac：文件 → 导入订阅）。
+**一次订阅全部**：下载 [`feeds.opml`](https://wianger.github.io/rss/feeds.opml)，在 NetNewsWire 中导入（iPhone：设置 → 导入订阅；Mac：文件 → 导入订阅）。订阅源会按下面的分组放进文件夹。也可以只订阅单个源：把下表「订阅」一列的链接添加到阅读器。
 
-| 订阅源 | 原站 | 处理方式 | 地址 |
-|---|---|---|---|
-| **科学空间** | [spaces.ac.cn](https://spaces.ac.cn/) | 原 RSS 只有摘要 → 抓取全文；公式预渲染为 MathML | [`kexue.xml`](https://wianger.github.io/rss/kexue.xml) |
-| **Anthropic Research** | [anthropic.com/research](https://www.anthropic.com/research) | 官方无 RSS → 抓取全部文章（含 Engineering）并翻译 | [`anthropic-research.xml`](https://wianger.github.io/rss/anthropic-research.xml) |
-| **OpenAI Research** | [openai.com/research](https://openai.com/research/index/) | 官方 RSS 只有摘要 → 抓取全文并翻译 | [`openai-research.xml`](https://wianger.github.io/rss/openai-research.xml) |
-| **Ahead of AI** | [magazine.sebastianraschka.com](https://magazine.sebastianraschka.com/) | RSS 自带全文 → 清理 Substack 组件并翻译 | [`ahead-of-ai.xml`](https://wianger.github.io/rss/ahead-of-ai.xml) |
-| **Lil'Log** | [lilianweng.github.io](https://lilianweng.github.io/) | RSS 只有摘要 → 抓取全文；公式预渲染并翻译 | [`lilianweng.xml`](https://wianger.github.io/rss/lilianweng.xml) |
-| **Sander Dieleman** | [sander.ai](https://sander.ai/) | RSS 自带全文 → 公式预渲染并翻译 | [`sander-dieleman.xml`](https://wianger.github.io/rss/sander-dieleman.xml) |
-| **Francis Bach** | [francisbach.com](https://francisbach.com/) | RSS 自带全文 → 公式预渲染并翻译 | [`francis-bach.xml`](https://wianger.github.io/rss/francis-bach.xml) |
-| **Gregory Gundersen** | [gregorygundersen.com](https://gregorygundersen.com/) | RSS 自带全文（含 MathML）→ 翻译 | [`gregory-gundersen.xml`](https://wianger.github.io/rss/gregory-gundersen.xml) |
-| **Andrej Karpathy** | [karpathy.bearblog.dev](https://karpathy.bearblog.dev/) | RSS 自带全文 → 翻译 | [`karpathy.xml`](https://wianger.github.io/rss/karpathy.xml) |
-| **Thinking Machines** | [thinkingmachines.ai/blog](https://thinkingmachines.ai/blog/) | 官方无 RSS → 抓取全部文章并翻译 | [`thinking-machines.xml`](https://wianger.github.io/rss/thinking-machines.xml) |
-| **Google DeepMind Blog** | [deepmind.google/blog](https://deepmind.google/blog/) | RSS 只有摘要 → 抓取全文并翻译 | [`deepmind.xml`](https://wianger.github.io/rss/deepmind.xml) |
-| **Epoch AI** | [epoch.ai](https://epoch.ai/) | RSS 只有摘要 → 抓取全文并翻译 | [`epoch-ai.xml`](https://wianger.github.io/rss/epoch-ai.xml) |
-| **Transformer Circuits** | [transformer-circuits.pub](https://transformer-circuits.pub/) | RSS 只有摘要 → 抓取论文全文；公式预渲染并翻译 | [`transformer-circuits.xml`](https://wianger.github.io/rss/transformer-circuits.xml) |
-| **Hazy Research** | [hazyresearch.stanford.edu](https://hazyresearch.stanford.edu/blog) | 官方无 RSS → 抓取全文并翻译 | [`hazy-research.xml`](https://wianger.github.io/rss/hazy-research.xml) |
-| **Horace He** | [thonking.ai](https://www.thonking.ai/) | RSS 自带全文 → 翻译 | [`horace-he.xml`](https://wianger.github.io/rss/horace-he.xml) |
-| **Chips and Cheese** | [chipsandcheese.com](https://chipsandcheese.com/) | RSS 自带全文 → 翻译 | [`chips-and-cheese.xml`](https://wianger.github.io/rss/chips-and-cheese.xml) |
-| **NVIDIA Technical Blog · GPU 编程** | [developer.nvidia.com/blog](https://developer.nvidia.com/blog/) | RSS 只有摘要 → 按分类只收 GPU 编程与性能文章，抓取全文并翻译 | [`nvidia-technical-blog.xml`](https://wianger.github.io/rss/nvidia-technical-blog.xml) |
-| **Colfax Research** | [research.colfax-intl.com](https://research.colfax-intl.com/) | RSS 只有摘要 → 抓取全文；公式保留并翻译 | [`colfax-research.xml`](https://wianger.github.io/rss/colfax-research.xml) |
-| **Tri Dao** | [tridao.me/blog](https://tridao.me/blog/) | RSS 自带全文 → 公式保留并翻译 | [`tri-dao.xml`](https://wianger.github.io/rss/tri-dao.xml) |
-| **gau-nernst's blog** | [gau-nernst.github.io](https://gau-nernst.github.io/) | RSS 只有摘要 → 抓取全文并翻译 | [`gau-nernst.xml`](https://wianger.github.io/rss/gau-nernst.xml) |
-| **陶哲轩 · What's new** | [terrytao.wordpress.com](https://terrytao.wordpress.com/) | RSS 自带全文 → 公式图片转 MathML 并翻译 | [`terence-tao.xml`](https://wianger.github.io/rss/terence-tao.xml) |
-| **Interconnects** | [interconnects.ai](https://www.interconnects.ai/) | RSS 自带全文 → 清理 Substack 组件并翻译 | [`interconnects.xml`](https://wianger.github.io/rss/interconnects.xml) |
-| **Dwarkesh Podcast** | [dwarkesh.com](https://www.dwarkesh.com/) | RSS 自带完整文字稿 → 翻译 | [`dwarkesh.xml`](https://wianger.github.io/rss/dwarkesh.xml) |
-| **Conversations with Tyler** | [conversationswithtyler.com](https://conversationswithtyler.com/) | RSS 只有简介 → 抓取节目页文字稿并翻译 | [`conversations-with-tyler.xml`](https://wianger.github.io/rss/conversations-with-tyler.xml) |
-| **80,000 Hours Podcast** | [80000hours.org/podcast](https://80000hours.org/podcast/) | RSS 只有简介 → 抓取节目页文字稿并翻译 | [`80000-hours.xml`](https://wianger.github.io/rss/80000-hours.xml) |
-| **Howard Marks · Memos** | [oaktreecapital.com](https://www.oaktreecapital.com/insights/memos) | 官方无 RSS → 抓取备忘录全文并翻译 | [`howard-marks.xml`](https://wianger.github.io/rss/howard-marks.xml) |
-| **Musings on Markets** | [aswathdamodaran.blogspot.com](https://aswathdamodaran.blogspot.com/) | RSS 自带全文 → 翻译 | [`damodaran.xml`](https://wianger.github.io/rss/damodaran.xml) |
-| **Morgan Housel** | [collaborativefund.com](https://www.collaborativefund.com/blog/authors/morgan/) | 无个人 RSS → 抓取作者页文章并翻译 | [`morgan-housel.xml`](https://wianger.github.io/rss/morgan-housel.xml) |
-| **Of Dollars And Data** | [ofdollarsanddata.com](https://ofdollarsanddata.com/) | RSS 自带全文 → 翻译 | [`of-dollars-and-data.xml`](https://wianger.github.io/rss/of-dollars-and-data.xml) |
-| **A Wealth of Common Sense** | [awealthofcommonsense.com](https://awealthofcommonsense.com/) | RSS 只有摘要 → 抓取全文并翻译 | [`a-wealth-of-common-sense.xml`](https://wianger.github.io/rss/a-wealth-of-common-sense.xml) |
-| **Cliff's Perspectives · AQR** | [aqr.com](https://www.aqr.com/Insights/Perspectives) | 官方无 RSS → 抓取全文并翻译 | [`aqr-perspectives.xml`](https://wianger.github.io/rss/aqr-perspectives.xml) |
-| **Verdad Research** | [verdadcap.com](https://verdadcap.com/archive) | RSS 自带全文 → 翻译 | [`verdad.xml`](https://wianger.github.io/rss/verdad.xml) |
-| **Alpha Architect** | [alphaarchitect.com](https://alphaarchitect.com/blog/) | RSS 自带全文 → 翻译 | [`alpha-architect.xml`](https://wianger.github.io/rss/alpha-architect.xml) |
-| **Elm Wealth** | [elmwealth.com](https://elmwealth.com/) | RSS 自带全文 → 翻译 | [`elm-wealth.xml`](https://wianger.github.io/rss/elm-wealth.xml) |
-| **Behavioural Investment** | [behaviouralinvestment.com](https://behaviouralinvestment.com/) | RSS 自带全文 → 翻译 | [`behavioural-investment.xml`](https://wianger.github.io/rss/behavioural-investment.xml) |
+### AI 实验室
+
+| 订阅源 | 内容 | 订阅 |
+|---|---|---|
+| [Anthropic Research](https://www.anthropic.com/research) | 研究与工程文章（官方无 RSS） | [`anthropic-research.xml`](https://wianger.github.io/rss/anthropic-research.xml) |
+| [OpenAI Research](https://openai.com/research/index/) | 研究文章，交互图表还原为 SVG | [`openai-research.xml`](https://wianger.github.io/rss/openai-research.xml) |
+| [Google DeepMind Blog](https://deepmind.google/blog/) | 研究文章，不含 Gemini 等产品发布 | [`deepmind.xml`](https://wianger.github.io/rss/deepmind.xml) |
+| [Thinking Machines](https://thinkingmachines.ai/blog/) | Connectionism 研究博客（官方无 RSS） | [`thinking-machines.xml`](https://wianger.github.io/rss/thinking-machines.xml) |
+| [Epoch AI](https://epoch.ai/) | AI 算力与趋势研究，图表为矢量图 | [`epoch-ai.xml`](https://wianger.github.io/rss/epoch-ai.xml) |
+| [Transformer Circuits](https://transformer-circuits.pub/) | Anthropic 可解释性论文全文 | [`transformer-circuits.xml`](https://wianger.github.io/rss/transformer-circuits.xml) |
+| [Hazy Research](https://hazyresearch.stanford.edu/blog) | 斯坦福 Hazy Research（官方无 RSS） | [`hazy-research.xml`](https://wianger.github.io/rss/hazy-research.xml) |
+
+### 研究者博客
+
+| 订阅源 | 内容 | 订阅 |
+|---|---|---|
+| [科学空间](https://spaces.ac.cn/) | 苏剑林，中文原文，公式预渲染 | [`kexue.xml`](https://wianger.github.io/rss/kexue.xml) |
+| [Lil'Log](https://lilianweng.github.io/) | Lilian Weng 的长篇综述 | [`lilianweng.xml`](https://wianger.github.io/rss/lilianweng.xml) |
+| [Sander Dieleman](https://sander.ai/) | 扩散模型与生成模型 | [`sander-dieleman.xml`](https://wianger.github.io/rss/sander-dieleman.xml) |
+| [Francis Bach](https://francisbach.com/) | 机器学习理论与优化 | [`francis-bach.xml`](https://wianger.github.io/rss/francis-bach.xml) |
+| [Gregory Gundersen](https://gregorygundersen.com/) | 统计与机器学习推导 | [`gregory-gundersen.xml`](https://wianger.github.io/rss/gregory-gundersen.xml) |
+| [Andrej Karpathy](https://karpathy.bearblog.dev/) | Karpathy 的博客 | [`karpathy.xml`](https://wianger.github.io/rss/karpathy.xml) |
+| [陶哲轩 · What's new](https://terrytao.wordpress.com/) | 数学研究与讲义，不含公告类短帖 | [`terence-tao.xml`](https://wianger.github.io/rss/terence-tao.xml) |
+| [Ahead of AI](https://magazine.sebastianraschka.com/) | Sebastian Raschka 的 LLM 研究通讯 | [`ahead-of-ai.xml`](https://wianger.github.io/rss/ahead-of-ai.xml) |
+| [Interconnects](https://www.interconnects.ai/) | Nathan Lambert 谈后训练与开源模型 | [`interconnects.xml`](https://wianger.github.io/rss/interconnects.xml) |
+| [Horace He](https://www.thonking.ai/) | 从第一性原理理解深度学习系统 | [`horace-he.xml`](https://wianger.github.io/rss/horace-he.xml) |
+
+### GPU 与加速器
+
+| 订阅源 | 内容 | 订阅 |
+|---|---|---|
+| [Chips and Cheese](https://chipsandcheese.com/) | CPU / GPU 微架构深度评测与架构师访谈 | [`chips-and-cheese.xml`](https://wianger.github.io/rss/chips-and-cheese.xml) |
+| [NVIDIA Technical Blog](https://developer.nvidia.com/blog/) | 只收 CUDA、CUTLASS、NVFP4 等 GPU 编程与性能文章 | [`nvidia-technical-blog.xml`](https://wianger.github.io/rss/nvidia-technical-blog.xml) |
+| [Colfax Research](https://research.colfax-intl.com/) | CUTLASS 与 FlashAttention 内核优化 | [`colfax-research.xml`](https://wianger.github.io/rss/colfax-research.xml) |
+| [Tri Dao](https://tridao.me/blog/) | FlashAttention、Mamba 与硬件友好的算法 | [`tri-dao.xml`](https://wianger.github.io/rss/tri-dao.xml) |
+| [gau-nernst](https://gau-nernst.github.io/) | Blackwell 内核实战（tcgen05、TMA） | [`gau-nernst.xml`](https://wianger.github.io/rss/gau-nernst.xml) |
+
+### 播客文字稿
+
+| 订阅源 | 内容 | 订阅 |
+|---|---|---|
+| [Dwarkesh Podcast](https://www.dwarkesh.com/) | AI、历史与科学的长访谈 | [`dwarkesh.xml`](https://wianger.github.io/rss/dwarkesh.xml) |
+| [Conversations with Tyler](https://conversationswithtyler.com/) | Tyler Cowen 的访谈 | [`conversations-with-tyler.xml`](https://wianger.github.io/rss/conversations-with-tyler.xml) |
+| [80,000 Hours Podcast](https://80000hours.org/podcast/) | 重要问题与职业选择 | [`80000-hours.xml`](https://wianger.github.io/rss/80000-hours.xml) |
+
+### 投资
+
+| 订阅源 | 内容 | 订阅 |
+|---|---|---|
+| [Howard Marks · Memos](https://www.oaktreecapital.com/insights/memos) | 橡树资本备忘录（官方无 RSS） | [`howard-marks.xml`](https://wianger.github.io/rss/howard-marks.xml) |
+| [Musings on Markets](https://aswathdamodaran.blogspot.com/) | Aswath Damodaran 谈估值 | [`damodaran.xml`](https://wianger.github.io/rss/damodaran.xml) |
+| [Morgan Housel](https://www.collaborativefund.com/blog/authors/morgan/) | 金钱心理学 | [`morgan-housel.xml`](https://wianger.github.io/rss/morgan-housel.xml) |
+| [Of Dollars And Data](https://ofdollarsanddata.com/) | Nick Maggiulli，用数据谈理财 | [`of-dollars-and-data.xml`](https://wianger.github.io/rss/of-dollars-and-data.xml) |
+| [A Wealth of Common Sense](https://awealthofcommonsense.com/) | Ben Carlson，市场历史与常识 | [`a-wealth-of-common-sense.xml`](https://wianger.github.io/rss/a-wealth-of-common-sense.xml) |
+| [Cliff's Perspectives · AQR](https://www.aqr.com/Insights/Perspectives) | Cliff Asness 谈因子投资（进阶） | [`aqr-perspectives.xml`](https://wianger.github.io/rss/aqr-perspectives.xml) |
+| [Verdad Research](https://verdadcap.com/archive) | 量化价值研究（进阶） | [`verdad.xml`](https://wianger.github.io/rss/verdad.xml) |
+| [Alpha Architect](https://alphaarchitect.com/blog/) | 因子与学术研究解读（进阶） | [`alpha-architect.xml`](https://wianger.github.io/rss/alpha-architect.xml) |
+| [Elm Wealth](https://elmwealth.com/) | 仓位与决策（进阶） | [`elm-wealth.xml`](https://wianger.github.io/rss/elm-wealth.xml) |
+| [Behavioural Investment](https://behaviouralinvestment.com/) | Joe Wiggins 谈行为金融（进阶） | [`behavioural-investment.xml`](https://wianger.github.io/rss/behavioural-investment.xml) |
 
 <details>
-<summary><b>各订阅源的细节</b></summary>
+<summary><b>收录范围与筛选规则</b></summary>
 
-- **科学空间**
-  - 原站 RSS 只有约 700 字摘要，这里改为抓取完整正文。
-  - 公式在服务端用 KaTeX 渲染成 MathML，阅读器不用跑 MathJax 也能显示。自动编号、`\eqref` 引用、作者的 `\newcommand` 全局宏都已处理。
-  - 收录范围：原站 RSS 中的文章，之后的新文章持续累积；订阅源里保留最新 30 篇。
-- **Anthropic Research**
-  - 从 sitemap 和 `/research`、`/engineering` 列表页收集 `/research/*` 下的全部文章，排除 `/research/team/*`。
-  - 订阅源包含全部文章。没有正文、只链接到论文 PDF 的页面会被跳过。
-- **OpenAI Research**
-  - 用官方 research / publication / conclusion / milestone / release 这几个 sitemap 筛选 News RSS 中的条目。
-  - 官网直连受阻时，通过 [Jina Reader](https://github.com/jina-ai/reader) 获取正文。
-  - 只收录全文：抓取失败的文章不会用摘要代替，下次运行时重试。
-  - 文中的交互图表（Vega-Lite）在官网由浏览器脚本绘制，抓到的页面里往往只有占位。这里从页面数据中取出图表定义，用 Vega 渲染成静态 SVG，配色还原官网主题。图表保持最小宽度，在手机上可左右滑动。文中视频（Vimeo）显示为封面图，点击跳转播放。实在无法还原的图会附原文链接。
-- **Ahead of AI**
-  - Substack 的 RSS 自带全文，这里去掉订阅框、按钮等页面组件后再翻译。
-  - 从现有 RSS 的 20 篇开始，之后持续累积。
-- **个人与实验室博客**（Lil'Log、Sander Dieleman、Francis Bach、Gregory Gundersen、Andrej Karpathy、Thinking Machines、陶哲轩、Interconnects）
-  - 每个博客一个订阅源，从最新 10 篇开始（Thinking Machines 为全部文章），之后持续累积。
-  - MathJax 公式渲染为 MathML；页面里已有的 MathML（Thinking Machines 的 KaTeX、Gundersen）原样保留。
-  - 陶哲轩的博客把公式渲染成图片（`latex.php`），图片的 alt 就是 LaTeX 源码，这里转回公式再渲染。
-- **AI 实验室**（DeepMind、Epoch AI、Transformer Circuits、Hazy Research）
-  - RSS 只有摘要或没有 RSS，从文章页抓全文。
-  - **交互图表**：Transformer Circuits（D3）和 Epoch AI 的图由网页脚本绘制。构建时用无头 Chromium 打开原文，等图画完后处理：Epoch AI 的图是单个 SVG，直接导出为矢量图（内联样式，深灰色跟随阅读器主题、深色模式可读，图内标签翻译成中文）；其他图逐张截图（WebP，裁掉空白边）。图注保留为文字并翻译，图下附「查看交互版」链接。截图存在 `data/snapshots/`，随网页发布；重新渲染后不再被引用的旧文件会自动删除（`rssbuild/snapshots.py`）。DeepMind 只收研究文章，过滤掉 Gemini、Genie 等产品发布。Transformer Circuits 每篇论文很长，从最新 6 篇开始；公式（`<d-math>`）预渲染。
-- **GPU 与加速器**（Chips and Cheese、NVIDIA Technical Blog、Colfax Research、Tri Dao、gau-nernst）
-  - 芯片微架构评测（Chips and Cheese），CUDA / CUTLASS / Tensor Core 内核优化（NVIDIA、Colfax、Tri Dao、gau-nernst）。每个一个订阅源，从最新 10 篇开始。
-  - NVIDIA 技术博客大部分是产品和平台宣传，这里只收带 CUDA、CUTLASS、cuBLAS、NVFP4、推理性能等分类的文章（`category`），再按标题去掉 Kubernetes、Agent、机器人、游戏、MLPerf 等。
-  - SemiAnalysis 几乎全是付费文章，RSS 里只有开头，未收录。Irrational Analysis、More Than Moore 这类 `*.substack.com` 地址拒绝构建服务器（GitHub Actions）访问，也未收录。
-- **播客文字稿**（Dwarkesh Podcast、Conversations with Tyler、80,000 Hours Podcast）
-  - 每档节目一个订阅源。Dwarkesh 从最新 10 期开始，另两档从最新 6 期开始。
-- **投资**（Howard Marks、Aswath Damodaran、Morgan Housel、Nick Maggiulli、Ben Carlson）
-  - 每人一个订阅源，从最新 10 篇开始。Howard Marks 的备忘录去掉了文末的法律声明；Ben Carlson 去掉赞助和播客帖，Elm Wealth 去掉媒体采访转载。
-  - 进阶：Cliff Asness（AQR）、Verdad、Alpha Architect（因子与量化研究）、Elm Wealth（仓位与决策）、Joe Wiggins（行为金融）。
-- 添加博客或播客：在 `rssbuild/sites.py` 的 `FEEDS` 里加一行 `feed(...)`。
+**收录范围**：每个源从最新若干篇开始（多数为 10 篇；Transformer Circuits 和两档播客为 6 篇；Anthropic、OpenAI、Thinking Machines 为全部文章），之后持续累积。订阅源里默认保留最新 30 篇。
 
-**质量筛选**：只收有全文、原创的文章。
-- 只有摘要加 PDF 链接的论文页和 System Card 不放进订阅源（OpenAI、Anthropic）。
-- Substack 付费文章在 RSS 里只有开头，这类不收。
-- 产品发布、招聘、新书和活动公告、赞助和媒体采访转载，按各源的标题规则过滤（见 `rssbuild/sites.py` 的 `reject`、`min_chars`）。
-- 过滤掉的条目仍留在缓存里，改规则即可恢复。
+**只收原创全文**：
+- 只有摘要加 PDF 链接的论文页、System Card 不收（OpenAI、Anthropic）。
+- Substack 付费文章在 RSS 里只有开头，不收。
+- 产品发布、招聘、新书和活动公告、赞助帖、媒体采访转载，按各源的标题规则过滤（`rssbuild/sites.py` 中的 `reject`）。正文太短的条目也不收（`min_chars`）。
+- NVIDIA 技术博客按文章分类筛选（`category`），只留 GPU 编程与性能相关的文章。
+- 过滤掉的条目仍在缓存里，放宽规则就能恢复。
 
-英文文章的标题格式为「中文标题｜English Title」。代码块、公式和图表不会发给翻译模型，原样保留。
+**未收录的**：SemiAnalysis 几乎全是付费文章。Irrational Analysis、More Than Moore 这类 `*.substack.com` 地址拒绝 GitHub Actions 访问。雪球、知乎等需要登录的站点不抓取。
 
 </details>
 
@@ -109,21 +118,28 @@
 ```mermaid
 flowchart LR
     A[原站 RSS / sitemap / 列表页] --> B[抓取全文]
-    B --> C[清理页面组件<br/>补全相对链接]
-    C --> D{有公式?}
-    D -- 是 --> E[KaTeX → MathML]
-    D -- 否 --> F
-    E --> F{英文?}
-    F -- 是 --> G[DeepSeek 翻译<br/>代码 / 公式 / 图表不送模型]
-    F -- 否 --> H
-    G --> H[(data/*.json 缓存)]
-    H --> I[Atom 订阅源]
-    I --> J[GitHub Pages]
+    B --> C[清理页面组件<br/>补全链接与懒加载图片]
+    C --> D[公式：KaTeX → MathML<br/>图表：SVG / 截图]
+    D --> E[DeepSeek 翻译<br/>代码、公式、图表不送模型]
+    E --> F[(data/*.json 缓存)]
+    F --> G[Atom 订阅源 + OPML]
+    G --> H[GitHub Pages]
 ```
 
-- **定时运行**：GitHub Actions 每天北京时间 8:17 运行，14:47 再运行一次作为保险（GitHub 的定时任务偶尔会被跳过）；推送代码或在 Actions 页手动运行 `build feeds` 也会触发。
-- **增量处理**：处理过的文章缓存在 `data/*.json`，并由 Actions 自动提交回仓库。只有新文章才会抓取和翻译，翻译费用很低。
-- **失败重试**：抓取或翻译失败的文章不会写入缓存，下次运行时自动重试。
+- **定时运行**：GitHub Actions 每天北京时间 8:17 运行，14:47 再运行一次作为保险。推送代码或手动运行 `build feeds` 也会触发。
+- **增量处理**：处理过的文章缓存在 `data/*.json`，由 Actions 提交回仓库。只有新文章才会抓取和翻译。
+- **失败重试**：抓取或翻译失败的文章不写入缓存，下次运行时重试。某个站点暂时无法访问时，只跳过这个站点，其他订阅源照常更新。
+
+<details>
+<summary><b>各个难点怎么处理</b></summary>
+
+- **公式**：MathJax 写法的 `\( \)`、`$$ $$` 在构建时渲染为 MathML。科学空间的自动编号、`\eqref` 引用和作者自定义宏都已处理。页面里已有的 KaTeX MathML 原样保留。陶哲轩博客的公式是图片（`latex.php`），图片的 alt 就是 LaTeX 源码，这里转回公式。Distill 风格的 `<d-math>`（Transformer Circuits）也一并转换。
+- **OpenAI 的交互图表**：官网用 Vega-Lite 在浏览器里绘制。这里从页面数据中取出图表定义，用 Vega 渲染成静态 SVG，配色还原官网主题；宽图在手机上可以左右滑动。视频显示为封面图，点击跳转播放。
+- **脚本绘制的图**：构建时用无头 Chromium 打开原文，等图画完再处理。Epoch AI 的图是单个 SVG，直接导出为矢量图：内联样式，深灰色跟随阅读器主题，图内标签翻译成中文。其他图（如 Transformer Circuits 的 D3 图）逐张截图（WebP，裁掉空白边），图下附原文链接。截图随网页发布，不再被引用的旧截图会自动删除。
+- **翻译**：按段落分块并发翻译。代码块、公式和图表先换成占位符，翻译后再放回；占位符缺失的块保留原文。
+- **只发布译好的文章**：阅读器通常只保留第一次看到的版本，所以未翻译的文章会先留在缓存里，等翻译完成才写进订阅源。
+
+</details>
 
 ## 📱 阅读器设置
 
@@ -133,28 +149,34 @@ flowchart LR
 |---|---|---|---|
 | **铅字** | 苹方（系统自带） | Times New Roman（系统自带） | STIX Two Math（自托管） |
 
-**安装**：用 iPhone 的 Safari 打开 [订阅页面](https://wianger.github.io/rss/)，点「安装『铅字』」，然后在 NetNewsWire 的 设置 → 文章主题 中选择它。
+用 iPhone 的 Safari 打开 [订阅页面](https://wianger.github.io/rss/)，点「安装『铅字』」，然后在 NetNewsWire 的 设置 → 文章主题 中选择。
 
-- 正文字体都是系统自带，阅读时不需要从网络下载字体。
+- 正文字体都是系统自带，阅读时不用从网络下载字体。
 - 西文字体用 `unicode-range` 限定在西文字符，弯引号、破折号等仍由苹方显示，保持全角。
 - 支持深色模式；放不下的宽公式可以左右滑动。
 
 ### Fluent Reader
 
-Fluent Reader 不支持自定义主题（见 [issue #335](https://github.com/yang991178/fluent-reader/issues/335)），文章页只能调字体和字号：
+Fluent Reader 不支持自定义主题（[issue #335](https://github.com/yang991178/fluent-reader/issues/335)）。打开任意文章，点工具栏的 **⋯ → 字体**，选择 **Times New Roman**；中文会回退到系统字体（macOS 为苹方，Windows 为微软雅黑）。Fluent Reader 基于 Chromium，可以直接显示 MathML。
 
-1. 打开任意文章，点工具栏的 **⋯ → 字体**，选择 **Times New Roman**。
-2. 中文会自动回退到系统中文字体：macOS 上是苹方，Windows 上是微软雅黑。效果接近「铅字」主题。
-3. Fluent Reader 基于 Chromium，可以直接显示 MathML 公式。
+## 🚀 部署自己的一份
+
+1. Fork 本仓库。
+2. 在 Settings → Secrets and variables → Actions 中添加 `DEEPSEEK_API_KEY`。
+3. 在 Settings → Pages 中，把 Source 设为 **GitHub Actions**。
+4. 在 Actions 页手动运行一次 `build feeds`。
+5. 打开 `https://<用户名>.github.io/<仓库名>/`，导入 OPML 或订阅需要的源。
 
 ## 🛠 本地开发
 
+需要 Python 3.11+、[uv](https://docs.astral.sh/uv/) 和 Node.js 22。
+
 ```bash
-npm ci                                       # KaTeX（公式渲染）、Vega（图表渲染）
-uv run playwright install chromium           # 交互图表截图用的浏览器
+npm ci                                       # KaTeX（公式）、Vega（图表）
+uv run playwright install chromium           # 截图用的无头浏览器
 DEEPSEEK_API_KEY=sk-... uv run build.py      # 更新缓存并生成 public/
 uv run build.py --no-fetch                   # 只用缓存重新生成订阅源
-uv run build.py --only kexue                 # 只处理一个源：kexue / anthropic / openai / ahead-of-ai / lilianweng / terence-tao / dwarkesh / …（见 `rssbuild/sites.py`）
+uv run build.py --only lilianweng            # 只处理一个源（名称见 build.py 的 SOURCES）
 uv run python -m unittest discover -s tests  # 运行测试
 ```
 
@@ -163,46 +185,65 @@ uv run python -m unittest discover -s tests  # 运行测试
 | `DEEPSEEK_API_KEY` | 翻译用的 API key；不设置则不翻译 | — |
 | `DEEPSEEK_MODEL` | 翻译模型 | `deepseek-chat` |
 | `MAX_NEW` | 每个源每次最多处理的新文章数 | `40` |
-| `FEED_BASE_URL` | 订阅源和字体的公开地址 | `http://localhost:8000` |
+| `FEED_BASE_URL` | 订阅源、字体和截图的公开地址 | `http://localhost:8000` |
 
-想重新处理某篇文章（比如改了公式渲染或翻译提示词），从 `data/*.json` 中删掉对应条目再运行即可。
+想重新处理某个站点的文章（比如改了清理规则），把它在 `rssbuild/sites.py` 中的 `rev` 加一；只处理单篇，就从 `data/*.json` 删掉对应条目。
 
-### 添加新的源
+### 添加订阅源
 
-在 `rssbuild/` 下写一个模块，提供 `NAME`、`TITLE`、`SITE` 和 `update(cache, ...)`，然后在 `build.py` 的 `SOURCES` 中登记。
+大多数博客和播客只需在 `rssbuild/sites.py` 的 `FEEDS` 里加一项：
 
-- 如果原站 RSS 已经带全文，可以直接复用 `rssbuild/rssfeed.py` 里的 `RSSSource`。
-- 公式渲染用 `render_math()`，翻译用 `translate_article()`。
+```python
+feed("tri-dao", "Tri Dao", "https://tridao.me/blog/",          # 文件名、订阅源标题、原站首页
+     Site("Tri Dao", "https://tridao.me/feed.xml", math=True)),  # 作者、RSS 地址、选项
+```
+
+| `Site` 选项 | 作用 |
+|---|---|
+| `selector` | RSS 只有摘要时，从文章页的这个 CSS 选择器取正文 |
+| `lister` | 没有 RSS 时，用 `list_page(...)` 从列表页收集文章 |
+| `accept` / `category` / `reject` | 按链接、RSS 分类、标题筛选文章 |
+| `min_chars` | 正文少于这个字数的不收 |
+| `drop` / `cut` | 去掉页面组件；从某段文字起截断（如法律声明） |
+| `math` | 渲染 LaTeX 公式 |
+| `snapshot` / `snapshot_svg` | 用无头浏览器处理脚本绘制的图：截图，或导出 SVG |
+| `limit` | 只看最新的若干篇 |
+| `translate` | 中文原文设为 `False` |
+| `rev` | 加一即重新处理该站已缓存的文章 |
+
+然后把文件名加进 `build.py` 的 `GROUPS`，订阅页面和 OPML 会把它放进对应分组。结构特殊的站点（如 OpenAI、Anthropic）在 `rssbuild/` 下单独写模块，提供 `NAME`、`TITLE`、`SITE` 和 `update()`，再登记到 `build.py` 的 `SOURCES`。
 
 ### 目录结构
 
 ```
-build.py              入口：更新各源 → 生成订阅源、主题包和订阅页面
+build.py              入口：更新各源 → 生成订阅源、OPML、主题包和订阅页面
 rssbuild/
+  sites.py            通用站点：博客、播客文字稿、投资备忘录（每站一个订阅源）
   kexue.py            科学空间
   anthropic.py        Anthropic Research
-  openai.py           OpenAI Research
-  rssfeed.py          通用的「RSS 全文 + 翻译」源（Ahead of AI）
-  sites.py            全文博客与播客文字稿（每个站点一个订阅源）
+  openai.py           OpenAI Research（含 Vega 图表还原）
+  rssfeed.py          「RSS 全文 + 翻译」源（Ahead of AI）
+  snapshots.py        无头浏览器：交互图截图与 SVG 导出
   mathml.py           LaTeX → MathML（编号、引用、宏）
   translate.py        DeepSeek 翻译（分块、并发、占位保护）
   common.py           抓取、HTML 清理、Atom 输出
-tex2mml.mjs           KaTeX 批量渲染（被 mathml.py 调用）
-vega2svg.mjs          Vega-Lite 图表渲染为 SVG（被 openai.py 调用）
-theme/                NetNewsWire 主题：common/ 为公共样式与模板，qianzi/ 为字体定义
+  tex2mml.mjs         KaTeX 批量渲染（被 mathml.py 调用）
+  vega2svg.mjs        Vega-Lite → SVG（被 openai.py 调用）
+theme/                NetNewsWire 主题「铅字」
 fonts/                自托管字体（随 Pages 发布）
-data/                 文章缓存（Actions 自动提交）
+assets/               Logo
+data/                 文章缓存与截图（Actions 自动提交）
 tests/                单元测试
 ```
 
-## 🚀 部署到自己的仓库
+## 🙏 致谢
 
-1. 在仓库的 Settings → Secrets and variables → Actions 中添加 `DEEPSEEK_API_KEY`。
-2. 在 Settings → Pages 中，把 Source 设为 **GitHub Actions**。
-3. 在 Actions 页手动运行一次 `build feeds`。
-4. 打开 `https://<用户名>.github.io/<仓库名>/`，订阅需要的源。
+[KaTeX](https://katex.org/) · [Vega](https://vega.github.io/) · [Playwright](https://playwright.dev/) · [DeepSeek](https://www.deepseek.com/) · [NetNewsWire](https://netnewswire.com/) · [STIX Two](https://www.stixfonts.org/) · [uv](https://docs.astral.sh/uv/)
+
+感谢所有坚持写长文的作者。
 
 ## 📄 许可
 
-- 字体：STIX Two Math — SIL Open Font License 1.1（见 `fonts/`）。
-- 订阅源中的文章版权归原作者所有。本项目仅供个人阅读，请勿再分发。
+- 代码：[MIT](LICENSE)。
+- 字体：STIX Two Math，SIL Open Font License 1.1（见 `fonts/`）。
+- 文章：订阅源中的文章及译文版权归原作者所有，仅供个人阅读，请勿再分发或商用。如果你是原作者并希望移除，请提 issue。
