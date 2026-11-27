@@ -8,13 +8,13 @@
 
 AI 实验室、研究者博客、GPU 技术、播客文字稿和投资备忘录：抓取全文，预渲染公式，翻译成中文，每天自动更新。
 
-[![build feeds](https://github.com/wianger/rss/actions/workflows/build.yml/badge.svg)](https://github.com/wianger/rss/actions/workflows/build.yml)
+[![build feeds](https://github.com/wianger/inkflow/actions/workflows/build.yml/badge.svg)](https://github.com/wianger/inkflow/actions/workflows/build.yml)
 ![feeds](https://img.shields.io/badge/订阅源-35-c8372d)
 ![python](https://img.shields.io/badge/python-3.11+-3776ab)
 [![license](https://img.shields.io/badge/license-MIT-2b2b2b)](LICENSE)
 
-[订阅页面](https://wianger.github.io/rss/) ·
-[一次订阅全部（OPML）](https://wianger.github.io/rss/feeds.opml) ·
+[订阅页面](https://wianger.github.io/inkflow/) ·
+[一次订阅全部（OPML）](https://wianger.github.io/inkflow/feeds.opml) ·
 [订阅源列表](#-订阅源) ·
 [自己部署](#-部署自己的一份) ·
 [English](README.md)
@@ -35,67 +35,67 @@ AI 实验室、研究者博客、GPU 技术、播客文字稿和投资备忘录�
 
 ## 📡 订阅源
 
-**一次订阅全部**：下载 [`feeds.opml`](https://wianger.github.io/rss/feeds.opml)，在 NetNewsWire 中导入（iPhone：设置 → 导入订阅；Mac：文件 → 导入订阅）。订阅源会按下面的分组放进文件夹。也可以只订阅单个源：把下表「订阅」一列的链接添加到阅读器。
+**一次订阅全部**：下载 [`feeds.opml`](https://wianger.github.io/inkflow/feeds.opml)，在 NetNewsWire 中导入（iPhone：设置 → 导入订阅；Mac：文件 → 导入订阅）。订阅源会按下面的分组放进文件夹。也可以只订阅单个源：把下表「订阅」一列的链接添加到阅读器。
 
 ### AI 实验室
 
 | 订阅源 | 内容 | 订阅 |
 |---|---|---|
-| [Anthropic Research](https://www.anthropic.com/research) | 研究与工程文章（官方无 RSS） | [`anthropic-research.xml`](https://wianger.github.io/rss/anthropic-research.xml) |
-| [OpenAI Research](https://openai.com/research/index/) | 研究文章，交互图表还原为 SVG | [`openai-research.xml`](https://wianger.github.io/rss/openai-research.xml) |
-| [Google DeepMind Blog](https://deepmind.google/blog/) | 研究文章，不含 Gemini 等产品发布 | [`deepmind.xml`](https://wianger.github.io/rss/deepmind.xml) |
-| [Thinking Machines](https://thinkingmachines.ai/blog/) | Connectionism 研究博客（官方无 RSS） | [`thinking-machines.xml`](https://wianger.github.io/rss/thinking-machines.xml) |
-| [Epoch AI](https://epoch.ai/) | AI 算力与趋势研究，图表为矢量图 | [`epoch-ai.xml`](https://wianger.github.io/rss/epoch-ai.xml) |
-| [Transformer Circuits](https://transformer-circuits.pub/) | Anthropic 可解释性论文全文 | [`transformer-circuits.xml`](https://wianger.github.io/rss/transformer-circuits.xml) |
-| [Hazy Research](https://hazyresearch.stanford.edu/blog) | 斯坦福 Hazy Research（官方无 RSS） | [`hazy-research.xml`](https://wianger.github.io/rss/hazy-research.xml) |
+| [Anthropic Research](https://www.anthropic.com/research) | 研究与工程文章（官方无 RSS） | [`anthropic-research.xml`](https://wianger.github.io/inkflow/anthropic-research.xml) |
+| [OpenAI Research](https://openai.com/research/index/) | 研究文章，交互图表还原为 SVG | [`openai-research.xml`](https://wianger.github.io/inkflow/openai-research.xml) |
+| [Google DeepMind Blog](https://deepmind.google/blog/) | 研究文章，不含 Gemini 等产品发布 | [`deepmind.xml`](https://wianger.github.io/inkflow/deepmind.xml) |
+| [Thinking Machines](https://thinkingmachines.ai/blog/) | Connectionism 研究博客（官方无 RSS） | [`thinking-machines.xml`](https://wianger.github.io/inkflow/thinking-machines.xml) |
+| [Epoch AI](https://epoch.ai/) | AI 算力与趋势研究，图表为矢量图 | [`epoch-ai.xml`](https://wianger.github.io/inkflow/epoch-ai.xml) |
+| [Transformer Circuits](https://transformer-circuits.pub/) | Anthropic 可解释性论文全文 | [`transformer-circuits.xml`](https://wianger.github.io/inkflow/transformer-circuits.xml) |
+| [Hazy Research](https://hazyresearch.stanford.edu/blog) | 斯坦福 Hazy Research（官方无 RSS） | [`hazy-research.xml`](https://wianger.github.io/inkflow/hazy-research.xml) |
 
 ### 研究者博客
 
 | 订阅源 | 内容 | 订阅 |
 |---|---|---|
-| [科学空间](https://spaces.ac.cn/) | 苏剑林，中文原文，公式预渲染 | [`kexue.xml`](https://wianger.github.io/rss/kexue.xml) |
-| [Lil'Log](https://lilianweng.github.io/) | Lilian Weng 的长篇综述 | [`lilianweng.xml`](https://wianger.github.io/rss/lilianweng.xml) |
-| [Sander Dieleman](https://sander.ai/) | 扩散模型与生成模型 | [`sander-dieleman.xml`](https://wianger.github.io/rss/sander-dieleman.xml) |
-| [Francis Bach](https://francisbach.com/) | 机器学习理论与优化 | [`francis-bach.xml`](https://wianger.github.io/rss/francis-bach.xml) |
-| [Gregory Gundersen](https://gregorygundersen.com/) | 统计与机器学习推导 | [`gregory-gundersen.xml`](https://wianger.github.io/rss/gregory-gundersen.xml) |
-| [Andrej Karpathy](https://karpathy.bearblog.dev/) | Karpathy 的博客 | [`karpathy.xml`](https://wianger.github.io/rss/karpathy.xml) |
-| [陶哲轩 · What's new](https://terrytao.wordpress.com/) | 数学研究与讲义，不含公告类短帖 | [`terence-tao.xml`](https://wianger.github.io/rss/terence-tao.xml) |
-| [Ahead of AI](https://magazine.sebastianraschka.com/) | Sebastian Raschka 的 LLM 研究通讯 | [`ahead-of-ai.xml`](https://wianger.github.io/rss/ahead-of-ai.xml) |
-| [Interconnects](https://www.interconnects.ai/) | Nathan Lambert 谈后训练与开源模型 | [`interconnects.xml`](https://wianger.github.io/rss/interconnects.xml) |
-| [Horace He](https://www.thonking.ai/) | 从第一性原理理解深度学习系统 | [`horace-he.xml`](https://wianger.github.io/rss/horace-he.xml) |
+| [科学空间](https://spaces.ac.cn/) | 苏剑林，中文原文，公式预渲染 | [`kexue.xml`](https://wianger.github.io/inkflow/kexue.xml) |
+| [Lil'Log](https://lilianweng.github.io/) | Lilian Weng 的长篇综述 | [`lilianweng.xml`](https://wianger.github.io/inkflow/lilianweng.xml) |
+| [Sander Dieleman](https://sander.ai/) | 扩散模型与生成模型 | [`sander-dieleman.xml`](https://wianger.github.io/inkflow/sander-dieleman.xml) |
+| [Francis Bach](https://francisbach.com/) | 机器学习理论与优化 | [`francis-bach.xml`](https://wianger.github.io/inkflow/francis-bach.xml) |
+| [Gregory Gundersen](https://gregorygundersen.com/) | 统计与机器学习推导 | [`gregory-gundersen.xml`](https://wianger.github.io/inkflow/gregory-gundersen.xml) |
+| [Andrej Karpathy](https://karpathy.bearblog.dev/) | Karpathy 的博客 | [`karpathy.xml`](https://wianger.github.io/inkflow/karpathy.xml) |
+| [陶哲轩 · What's new](https://terrytao.wordpress.com/) | 数学研究与讲义，不含公告类短帖 | [`terence-tao.xml`](https://wianger.github.io/inkflow/terence-tao.xml) |
+| [Ahead of AI](https://magazine.sebastianraschka.com/) | Sebastian Raschka 的 LLM 研究通讯 | [`ahead-of-ai.xml`](https://wianger.github.io/inkflow/ahead-of-ai.xml) |
+| [Interconnects](https://www.interconnects.ai/) | Nathan Lambert 谈后训练与开源模型 | [`interconnects.xml`](https://wianger.github.io/inkflow/interconnects.xml) |
+| [Horace He](https://www.thonking.ai/) | 从第一性原理理解深度学习系统 | [`horace-he.xml`](https://wianger.github.io/inkflow/horace-he.xml) |
 
 ### GPU 与加速器
 
 | 订阅源 | 内容 | 订阅 |
 |---|---|---|
-| [Chips and Cheese](https://chipsandcheese.com/) | CPU / GPU 微架构深度评测与架构师访谈 | [`chips-and-cheese.xml`](https://wianger.github.io/rss/chips-and-cheese.xml) |
-| [NVIDIA Technical Blog](https://developer.nvidia.com/blog/) | 只收 CUDA、CUTLASS、NVFP4 等 GPU 编程与性能文章 | [`nvidia-technical-blog.xml`](https://wianger.github.io/rss/nvidia-technical-blog.xml) |
-| [Colfax Research](https://research.colfax-intl.com/) | CUTLASS 与 FlashAttention 内核优化 | [`colfax-research.xml`](https://wianger.github.io/rss/colfax-research.xml) |
-| [Tri Dao](https://tridao.me/blog/) | FlashAttention、Mamba 与硬件友好的算法 | [`tri-dao.xml`](https://wianger.github.io/rss/tri-dao.xml) |
-| [gau-nernst](https://gau-nernst.github.io/) | Blackwell 内核实战（tcgen05、TMA） | [`gau-nernst.xml`](https://wianger.github.io/rss/gau-nernst.xml) |
+| [Chips and Cheese](https://chipsandcheese.com/) | CPU / GPU 微架构深度评测与架构师访谈 | [`chips-and-cheese.xml`](https://wianger.github.io/inkflow/chips-and-cheese.xml) |
+| [NVIDIA Technical Blog](https://developer.nvidia.com/blog/) | 只收 CUDA、CUTLASS、NVFP4 等 GPU 编程与性能文章 | [`nvidia-technical-blog.xml`](https://wianger.github.io/inkflow/nvidia-technical-blog.xml) |
+| [Colfax Research](https://research.colfax-intl.com/) | CUTLASS 与 FlashAttention 内核优化 | [`colfax-research.xml`](https://wianger.github.io/inkflow/colfax-research.xml) |
+| [Tri Dao](https://tridao.me/blog/) | FlashAttention、Mamba 与硬件友好的算法 | [`tri-dao.xml`](https://wianger.github.io/inkflow/tri-dao.xml) |
+| [gau-nernst](https://gau-nernst.github.io/) | Blackwell 内核实战（tcgen05、TMA） | [`gau-nernst.xml`](https://wianger.github.io/inkflow/gau-nernst.xml) |
 
 ### 播客文字稿
 
 | 订阅源 | 内容 | 订阅 |
 |---|---|---|
-| [Dwarkesh Podcast](https://www.dwarkesh.com/) | AI、历史与科学的长访谈 | [`dwarkesh.xml`](https://wianger.github.io/rss/dwarkesh.xml) |
-| [Conversations with Tyler](https://conversationswithtyler.com/) | Tyler Cowen 的访谈 | [`conversations-with-tyler.xml`](https://wianger.github.io/rss/conversations-with-tyler.xml) |
-| [80,000 Hours Podcast](https://80000hours.org/podcast/) | 重要问题与职业选择 | [`80000-hours.xml`](https://wianger.github.io/rss/80000-hours.xml) |
+| [Dwarkesh Podcast](https://www.dwarkesh.com/) | AI、历史与科学的长访谈 | [`dwarkesh.xml`](https://wianger.github.io/inkflow/dwarkesh.xml) |
+| [Conversations with Tyler](https://conversationswithtyler.com/) | Tyler Cowen 的访谈 | [`conversations-with-tyler.xml`](https://wianger.github.io/inkflow/conversations-with-tyler.xml) |
+| [80,000 Hours Podcast](https://80000hours.org/podcast/) | 重要问题与职业选择 | [`80000-hours.xml`](https://wianger.github.io/inkflow/80000-hours.xml) |
 
 ### 投资
 
 | 订阅源 | 内容 | 订阅 |
 |---|---|---|
-| [Howard Marks · Memos](https://www.oaktreecapital.com/insights/memos) | 橡树资本备忘录（官方无 RSS） | [`howard-marks.xml`](https://wianger.github.io/rss/howard-marks.xml) |
-| [Musings on Markets](https://aswathdamodaran.blogspot.com/) | Aswath Damodaran 谈估值 | [`damodaran.xml`](https://wianger.github.io/rss/damodaran.xml) |
-| [Morgan Housel](https://www.collaborativefund.com/blog/authors/morgan/) | 金钱心理学 | [`morgan-housel.xml`](https://wianger.github.io/rss/morgan-housel.xml) |
-| [Of Dollars And Data](https://ofdollarsanddata.com/) | Nick Maggiulli，用数据谈理财 | [`of-dollars-and-data.xml`](https://wianger.github.io/rss/of-dollars-and-data.xml) |
-| [A Wealth of Common Sense](https://awealthofcommonsense.com/) | Ben Carlson，市场历史与常识 | [`a-wealth-of-common-sense.xml`](https://wianger.github.io/rss/a-wealth-of-common-sense.xml) |
-| [Cliff's Perspectives · AQR](https://www.aqr.com/Insights/Perspectives) | Cliff Asness 谈因子投资（进阶） | [`aqr-perspectives.xml`](https://wianger.github.io/rss/aqr-perspectives.xml) |
-| [Verdad Research](https://verdadcap.com/archive) | 量化价值研究（进阶） | [`verdad.xml`](https://wianger.github.io/rss/verdad.xml) |
-| [Alpha Architect](https://alphaarchitect.com/blog/) | 因子与学术研究解读（进阶） | [`alpha-architect.xml`](https://wianger.github.io/rss/alpha-architect.xml) |
-| [Elm Wealth](https://elmwealth.com/) | 仓位与决策（进阶） | [`elm-wealth.xml`](https://wianger.github.io/rss/elm-wealth.xml) |
-| [Behavioural Investment](https://behaviouralinvestment.com/) | Joe Wiggins 谈行为金融（进阶） | [`behavioural-investment.xml`](https://wianger.github.io/rss/behavioural-investment.xml) |
+| [Howard Marks · Memos](https://www.oaktreecapital.com/insights/memos) | 橡树资本备忘录（官方无 RSS） | [`howard-marks.xml`](https://wianger.github.io/inkflow/howard-marks.xml) |
+| [Musings on Markets](https://aswathdamodaran.blogspot.com/) | Aswath Damodaran 谈估值 | [`damodaran.xml`](https://wianger.github.io/inkflow/damodaran.xml) |
+| [Morgan Housel](https://www.collaborativefund.com/blog/authors/morgan/) | 金钱心理学 | [`morgan-housel.xml`](https://wianger.github.io/inkflow/morgan-housel.xml) |
+| [Of Dollars And Data](https://ofdollarsanddata.com/) | Nick Maggiulli，用数据谈理财 | [`of-dollars-and-data.xml`](https://wianger.github.io/inkflow/of-dollars-and-data.xml) |
+| [A Wealth of Common Sense](https://awealthofcommonsense.com/) | Ben Carlson，市场历史与常识 | [`a-wealth-of-common-sense.xml`](https://wianger.github.io/inkflow/a-wealth-of-common-sense.xml) |
+| [Cliff's Perspectives · AQR](https://www.aqr.com/Insights/Perspectives) | Cliff Asness 谈因子投资（进阶） | [`aqr-perspectives.xml`](https://wianger.github.io/inkflow/aqr-perspectives.xml) |
+| [Verdad Research](https://verdadcap.com/archive) | 量化价值研究（进阶） | [`verdad.xml`](https://wianger.github.io/inkflow/verdad.xml) |
+| [Alpha Architect](https://alphaarchitect.com/blog/) | 因子与学术研究解读（进阶） | [`alpha-architect.xml`](https://wianger.github.io/inkflow/alpha-architect.xml) |
+| [Elm Wealth](https://elmwealth.com/) | 仓位与决策（进阶） | [`elm-wealth.xml`](https://wianger.github.io/inkflow/elm-wealth.xml) |
+| [Behavioural Investment](https://behaviouralinvestment.com/) | Joe Wiggins 谈行为金融（进阶） | [`behavioural-investment.xml`](https://wianger.github.io/inkflow/behavioural-investment.xml) |
 
 <details>
 <summary><b>收录范围与筛选规则</b></summary>
@@ -149,7 +149,7 @@ flowchart LR
 |---|---|---|---|
 | **铅字** | 苹方（系统自带） | Times New Roman（系统自带） | STIX Two Math（自托管） |
 
-用 iPhone 的 Safari 打开 [订阅页面](https://wianger.github.io/rss/)，点「安装『铅字』」，然后在 NetNewsWire 的 设置 → 文章主题 中选择。
+用 iPhone 的 Safari 打开 [订阅页面](https://wianger.github.io/inkflow/)，点「安装『铅字』」，然后在 NetNewsWire 的 设置 → 文章主题 中选择。
 
 - 正文字体都是系统自带，阅读时不用从网络下载字体。
 - 西文字体用 `unicode-range` 限定在西文字符，弯引号、破折号等仍由苹方显示，保持全角。

@@ -8,13 +8,13 @@
 
 AI labs, researchers' blogs, GPU engineering, podcast transcripts and investment memos: fetched in full, math pre-rendered, translated into Chinese, updated daily.
 
-[![build feeds](https://github.com/wianger/rss/actions/workflows/build.yml/badge.svg)](https://github.com/wianger/rss/actions/workflows/build.yml)
+[![build feeds](https://github.com/wianger/inkflow/actions/workflows/build.yml/badge.svg)](https://github.com/wianger/inkflow/actions/workflows/build.yml)
 ![feeds](https://img.shields.io/badge/feeds-35-c8372d)
 ![python](https://img.shields.io/badge/python-3.11+-3776ab)
 [![license](https://img.shields.io/badge/license-MIT-2b2b2b)](LICENSE)
 
-[Subscribe page](https://wianger.github.io/rss/) ·
-[All feeds (OPML)](https://wianger.github.io/rss/feeds.opml) ·
+[Subscribe page](https://wianger.github.io/inkflow/) ·
+[All feeds (OPML)](https://wianger.github.io/inkflow/feeds.opml) ·
 [Feeds](#-feeds) ·
 [Deploy your own](#-deploy-your-own) ·
 [中文](README.zh-CN.md)
@@ -35,67 +35,67 @@ AI labs, researchers' blogs, GPU engineering, podcast transcripts and investment
 
 ## 📡 Feeds
 
-**Subscribe to everything**: download [`feeds.opml`](https://wianger.github.io/rss/feeds.opml) and import it in NetNewsWire (iPhone: Settings → Import Subscriptions; Mac: File → Import Subscriptions). Feeds land in folders by the groups below. Or add single feeds from the "Feed" column.
+**Subscribe to everything**: download [`feeds.opml`](https://wianger.github.io/inkflow/feeds.opml) and import it in NetNewsWire (iPhone: Settings → Import Subscriptions; Mac: File → Import Subscriptions). Feeds land in folders by the groups below. Or add single feeds from the "Feed" column.
 
 ### AI labs
 
 | Source | What | Feed |
 |---|---|---|
-| [Anthropic Research](https://www.anthropic.com/research) | Research and engineering posts (no official feed) | [`anthropic-research.xml`](https://wianger.github.io/rss/anthropic-research.xml) |
-| [OpenAI Research](https://openai.com/research/index/) | Research posts, interactive charts rebuilt as SVG | [`openai-research.xml`](https://wianger.github.io/rss/openai-research.xml) |
-| [Google DeepMind Blog](https://deepmind.google/blog/) | Research posts, without product launches | [`deepmind.xml`](https://wianger.github.io/rss/deepmind.xml) |
-| [Thinking Machines](https://thinkingmachines.ai/blog/) | Connectionism research blog (no official feed) | [`thinking-machines.xml`](https://wianger.github.io/rss/thinking-machines.xml) |
-| [Epoch AI](https://epoch.ai/) | AI compute and trends, charts as vector graphics | [`epoch-ai.xml`](https://wianger.github.io/rss/epoch-ai.xml) |
-| [Transformer Circuits](https://transformer-circuits.pub/) | Anthropic interpretability papers in full | [`transformer-circuits.xml`](https://wianger.github.io/rss/transformer-circuits.xml) |
-| [Hazy Research](https://hazyresearch.stanford.edu/blog) | Stanford Hazy Research (no official feed) | [`hazy-research.xml`](https://wianger.github.io/rss/hazy-research.xml) |
+| [Anthropic Research](https://www.anthropic.com/research) | Research and engineering posts (no official feed) | [`anthropic-research.xml`](https://wianger.github.io/inkflow/anthropic-research.xml) |
+| [OpenAI Research](https://openai.com/research/index/) | Research posts, interactive charts rebuilt as SVG | [`openai-research.xml`](https://wianger.github.io/inkflow/openai-research.xml) |
+| [Google DeepMind Blog](https://deepmind.google/blog/) | Research posts, without product launches | [`deepmind.xml`](https://wianger.github.io/inkflow/deepmind.xml) |
+| [Thinking Machines](https://thinkingmachines.ai/blog/) | Connectionism research blog (no official feed) | [`thinking-machines.xml`](https://wianger.github.io/inkflow/thinking-machines.xml) |
+| [Epoch AI](https://epoch.ai/) | AI compute and trends, charts as vector graphics | [`epoch-ai.xml`](https://wianger.github.io/inkflow/epoch-ai.xml) |
+| [Transformer Circuits](https://transformer-circuits.pub/) | Anthropic interpretability papers in full | [`transformer-circuits.xml`](https://wianger.github.io/inkflow/transformer-circuits.xml) |
+| [Hazy Research](https://hazyresearch.stanford.edu/blog) | Stanford Hazy Research (no official feed) | [`hazy-research.xml`](https://wianger.github.io/inkflow/hazy-research.xml) |
 
 ### Researchers' blogs
 
 | Source | What | Feed |
 |---|---|---|
-| [科学空间 Scientific Spaces](https://spaces.ac.cn/) | Su Jianlin, in Chinese, math pre-rendered | [`kexue.xml`](https://wianger.github.io/rss/kexue.xml) |
-| [Lil'Log](https://lilianweng.github.io/) | Lilian Weng's long-form surveys | [`lilianweng.xml`](https://wianger.github.io/rss/lilianweng.xml) |
-| [Sander Dieleman](https://sander.ai/) | Diffusion and generative models | [`sander-dieleman.xml`](https://wianger.github.io/rss/sander-dieleman.xml) |
-| [Francis Bach](https://francisbach.com/) | Machine learning theory and optimization | [`francis-bach.xml`](https://wianger.github.io/rss/francis-bach.xml) |
-| [Gregory Gundersen](https://gregorygundersen.com/) | Statistics and ML derivations | [`gregory-gundersen.xml`](https://wianger.github.io/rss/gregory-gundersen.xml) |
-| [Andrej Karpathy](https://karpathy.bearblog.dev/) | Karpathy's blog | [`karpathy.xml`](https://wianger.github.io/rss/karpathy.xml) |
-| [Terence Tao · What's new](https://terrytao.wordpress.com/) | Mathematics research and notes, without notices | [`terence-tao.xml`](https://wianger.github.io/rss/terence-tao.xml) |
-| [Ahead of AI](https://magazine.sebastianraschka.com/) | Sebastian Raschka on LLM research | [`ahead-of-ai.xml`](https://wianger.github.io/rss/ahead-of-ai.xml) |
-| [Interconnects](https://www.interconnects.ai/) | Nathan Lambert on post-training and open models | [`interconnects.xml`](https://wianger.github.io/rss/interconnects.xml) |
-| [Horace He](https://www.thonking.ai/) | Deep learning systems from first principles | [`horace-he.xml`](https://wianger.github.io/rss/horace-he.xml) |
+| [科学空间 Scientific Spaces](https://spaces.ac.cn/) | Su Jianlin, in Chinese, math pre-rendered | [`kexue.xml`](https://wianger.github.io/inkflow/kexue.xml) |
+| [Lil'Log](https://lilianweng.github.io/) | Lilian Weng's long-form surveys | [`lilianweng.xml`](https://wianger.github.io/inkflow/lilianweng.xml) |
+| [Sander Dieleman](https://sander.ai/) | Diffusion and generative models | [`sander-dieleman.xml`](https://wianger.github.io/inkflow/sander-dieleman.xml) |
+| [Francis Bach](https://francisbach.com/) | Machine learning theory and optimization | [`francis-bach.xml`](https://wianger.github.io/inkflow/francis-bach.xml) |
+| [Gregory Gundersen](https://gregorygundersen.com/) | Statistics and ML derivations | [`gregory-gundersen.xml`](https://wianger.github.io/inkflow/gregory-gundersen.xml) |
+| [Andrej Karpathy](https://karpathy.bearblog.dev/) | Karpathy's blog | [`karpathy.xml`](https://wianger.github.io/inkflow/karpathy.xml) |
+| [Terence Tao · What's new](https://terrytao.wordpress.com/) | Mathematics research and notes, without notices | [`terence-tao.xml`](https://wianger.github.io/inkflow/terence-tao.xml) |
+| [Ahead of AI](https://magazine.sebastianraschka.com/) | Sebastian Raschka on LLM research | [`ahead-of-ai.xml`](https://wianger.github.io/inkflow/ahead-of-ai.xml) |
+| [Interconnects](https://www.interconnects.ai/) | Nathan Lambert on post-training and open models | [`interconnects.xml`](https://wianger.github.io/inkflow/interconnects.xml) |
+| [Horace He](https://www.thonking.ai/) | Deep learning systems from first principles | [`horace-he.xml`](https://wianger.github.io/inkflow/horace-he.xml) |
 
 ### GPUs and accelerators
 
 | Source | What | Feed |
 |---|---|---|
-| [Chips and Cheese](https://chipsandcheese.com/) | CPU / GPU microarchitecture deep dives and interviews | [`chips-and-cheese.xml`](https://wianger.github.io/rss/chips-and-cheese.xml) |
-| [NVIDIA Technical Blog](https://developer.nvidia.com/blog/) | Only CUDA, CUTLASS, NVFP4 and other GPU programming posts | [`nvidia-technical-blog.xml`](https://wianger.github.io/rss/nvidia-technical-blog.xml) |
-| [Colfax Research](https://research.colfax-intl.com/) | CUTLASS and FlashAttention kernel optimization | [`colfax-research.xml`](https://wianger.github.io/rss/colfax-research.xml) |
-| [Tri Dao](https://tridao.me/blog/) | FlashAttention, Mamba and hardware-aware algorithms | [`tri-dao.xml`](https://wianger.github.io/rss/tri-dao.xml) |
-| [gau-nernst](https://gau-nernst.github.io/) | Hands-on Blackwell kernels (tcgen05, TMA) | [`gau-nernst.xml`](https://wianger.github.io/rss/gau-nernst.xml) |
+| [Chips and Cheese](https://chipsandcheese.com/) | CPU / GPU microarchitecture deep dives and interviews | [`chips-and-cheese.xml`](https://wianger.github.io/inkflow/chips-and-cheese.xml) |
+| [NVIDIA Technical Blog](https://developer.nvidia.com/blog/) | Only CUDA, CUTLASS, NVFP4 and other GPU programming posts | [`nvidia-technical-blog.xml`](https://wianger.github.io/inkflow/nvidia-technical-blog.xml) |
+| [Colfax Research](https://research.colfax-intl.com/) | CUTLASS and FlashAttention kernel optimization | [`colfax-research.xml`](https://wianger.github.io/inkflow/colfax-research.xml) |
+| [Tri Dao](https://tridao.me/blog/) | FlashAttention, Mamba and hardware-aware algorithms | [`tri-dao.xml`](https://wianger.github.io/inkflow/tri-dao.xml) |
+| [gau-nernst](https://gau-nernst.github.io/) | Hands-on Blackwell kernels (tcgen05, TMA) | [`gau-nernst.xml`](https://wianger.github.io/inkflow/gau-nernst.xml) |
 
 ### Podcast transcripts
 
 | Source | What | Feed |
 |---|---|---|
-| [Dwarkesh Podcast](https://www.dwarkesh.com/) | Long interviews on AI, history and science | [`dwarkesh.xml`](https://wianger.github.io/rss/dwarkesh.xml) |
-| [Conversations with Tyler](https://conversationswithtyler.com/) | Tyler Cowen's interviews | [`conversations-with-tyler.xml`](https://wianger.github.io/rss/conversations-with-tyler.xml) |
-| [80,000 Hours Podcast](https://80000hours.org/podcast/) | The world's most pressing problems and careers | [`80000-hours.xml`](https://wianger.github.io/rss/80000-hours.xml) |
+| [Dwarkesh Podcast](https://www.dwarkesh.com/) | Long interviews on AI, history and science | [`dwarkesh.xml`](https://wianger.github.io/inkflow/dwarkesh.xml) |
+| [Conversations with Tyler](https://conversationswithtyler.com/) | Tyler Cowen's interviews | [`conversations-with-tyler.xml`](https://wianger.github.io/inkflow/conversations-with-tyler.xml) |
+| [80,000 Hours Podcast](https://80000hours.org/podcast/) | The world's most pressing problems and careers | [`80000-hours.xml`](https://wianger.github.io/inkflow/80000-hours.xml) |
 
 ### Investing
 
 | Source | What | Feed |
 |---|---|---|
-| [Howard Marks · Memos](https://www.oaktreecapital.com/insights/memos) | Oaktree memos (no official feed) | [`howard-marks.xml`](https://wianger.github.io/rss/howard-marks.xml) |
-| [Musings on Markets](https://aswathdamodaran.blogspot.com/) | Aswath Damodaran on valuation | [`damodaran.xml`](https://wianger.github.io/rss/damodaran.xml) |
-| [Morgan Housel](https://www.collaborativefund.com/blog/authors/morgan/) | The psychology of money | [`morgan-housel.xml`](https://wianger.github.io/rss/morgan-housel.xml) |
-| [Of Dollars And Data](https://ofdollarsanddata.com/) | Nick Maggiulli, personal finance with data | [`of-dollars-and-data.xml`](https://wianger.github.io/rss/of-dollars-and-data.xml) |
-| [A Wealth of Common Sense](https://awealthofcommonsense.com/) | Ben Carlson on market history | [`a-wealth-of-common-sense.xml`](https://wianger.github.io/rss/a-wealth-of-common-sense.xml) |
-| [Cliff's Perspectives · AQR](https://www.aqr.com/Insights/Perspectives) | Cliff Asness on factor investing (advanced) | [`aqr-perspectives.xml`](https://wianger.github.io/rss/aqr-perspectives.xml) |
-| [Verdad Research](https://verdadcap.com/archive) | Quantitative value research (advanced) | [`verdad.xml`](https://wianger.github.io/rss/verdad.xml) |
-| [Alpha Architect](https://alphaarchitect.com/blog/) | Factor research, explained (advanced) | [`alpha-architect.xml`](https://wianger.github.io/rss/alpha-architect.xml) |
-| [Elm Wealth](https://elmwealth.com/) | Position sizing and decisions (advanced) | [`elm-wealth.xml`](https://wianger.github.io/rss/elm-wealth.xml) |
-| [Behavioural Investment](https://behaviouralinvestment.com/) | Joe Wiggins on behavioural finance (advanced) | [`behavioural-investment.xml`](https://wianger.github.io/rss/behavioural-investment.xml) |
+| [Howard Marks · Memos](https://www.oaktreecapital.com/insights/memos) | Oaktree memos (no official feed) | [`howard-marks.xml`](https://wianger.github.io/inkflow/howard-marks.xml) |
+| [Musings on Markets](https://aswathdamodaran.blogspot.com/) | Aswath Damodaran on valuation | [`damodaran.xml`](https://wianger.github.io/inkflow/damodaran.xml) |
+| [Morgan Housel](https://www.collaborativefund.com/blog/authors/morgan/) | The psychology of money | [`morgan-housel.xml`](https://wianger.github.io/inkflow/morgan-housel.xml) |
+| [Of Dollars And Data](https://ofdollarsanddata.com/) | Nick Maggiulli, personal finance with data | [`of-dollars-and-data.xml`](https://wianger.github.io/inkflow/of-dollars-and-data.xml) |
+| [A Wealth of Common Sense](https://awealthofcommonsense.com/) | Ben Carlson on market history | [`a-wealth-of-common-sense.xml`](https://wianger.github.io/inkflow/a-wealth-of-common-sense.xml) |
+| [Cliff's Perspectives · AQR](https://www.aqr.com/Insights/Perspectives) | Cliff Asness on factor investing (advanced) | [`aqr-perspectives.xml`](https://wianger.github.io/inkflow/aqr-perspectives.xml) |
+| [Verdad Research](https://verdadcap.com/archive) | Quantitative value research (advanced) | [`verdad.xml`](https://wianger.github.io/inkflow/verdad.xml) |
+| [Alpha Architect](https://alphaarchitect.com/blog/) | Factor research, explained (advanced) | [`alpha-architect.xml`](https://wianger.github.io/inkflow/alpha-architect.xml) |
+| [Elm Wealth](https://elmwealth.com/) | Position sizing and decisions (advanced) | [`elm-wealth.xml`](https://wianger.github.io/inkflow/elm-wealth.xml) |
+| [Behavioural Investment](https://behaviouralinvestment.com/) | Joe Wiggins on behavioural finance (advanced) | [`behavioural-investment.xml`](https://wianger.github.io/inkflow/behavioural-investment.xml) |
 
 <details>
 <summary><b>Coverage and filtering rules</b></summary>
@@ -149,7 +149,7 @@ flowchart LR
 |---|---|---|---|
 | **铅字** | PingFang (system) | Times New Roman (system) | STIX Two Math (self-hosted) |
 
-Open the [subscribe page](https://wianger.github.io/rss/) in Safari on your iPhone, tap "安装『铅字』", then pick it under Settings → Article Theme in NetNewsWire.
+Open the [subscribe page](https://wianger.github.io/inkflow/) in Safari on your iPhone, tap "安装『铅字』", then pick it under Settings → Article Theme in NetNewsWire.
 
 - Body fonts are system fonts, so nothing is downloaded while reading.
 - The Latin font is limited to Latin characters with `unicode-range`, so curly quotes and dashes stay full-width in PingFang.

@@ -2,7 +2,7 @@
 
     uv run build.py                 # update caches + write feeds
     uv run build.py --no-fetch      # only regenerate feeds from data/
-    FEED_BASE_URL=https://you.github.io/rss uv run build.py
+    FEED_BASE_URL=https://you.github.io/inkflow uv run build.py
 """
 
 from __future__ import annotations
