@@ -67,6 +67,7 @@ class Site:
     snapshot_svg: bool = False  # export single-SVG figures as SVG (vector, translatable labels) instead
     rev: int = 0  # bump to rebuild this site's cached entries
     math: bool = False  # render LaTeX in the text
+    dollars: bool = True  # with math: `$...$` is inline math (False for sites that write prices)
     translate: bool = True  # False for sites already in Chinese
     drop: list[str] = field(default_factory=list)
     cut: str | None = None  # regex: a block whose whole text matches it, and everything after, is removed
@@ -125,9 +126,13 @@ def latex_images_to_tex(soup: BeautifulSoup) -> None:
     for dm in soup.find_all("d-math"):
         tex = dm.get_text()
         dm.replace_with(f"\\[{tex}\\]" if dm.has_attr("block") else f"\\({tex}\\)")
+    # WordPress KaTeX plugin: <span class="katex-eq" data-katex-display="false">TeX</span> (Colfax).
+    for sp in soup.select("span.katex-eq"):
+        tex = sp.get_text()
+        sp.replace_with(f"\\[{tex}\\]" if sp.get("data-katex-display") == "true" else f"\\({tex}\\)")
 
 
-def tidy(html: str, base_url: str, drop: list[str], math: bool, cut: str | None = None) -> str:
+def tidy(html: str, base_url: str, drop: list[str], math: bool, cut: str | None = None, dollars: bool = True) -> str:
     soup = BeautifulSoup(html, "html.parser")
     for c in soup.find_all(string=lambda t: isinstance(t, Comment)):
         c.extract()
@@ -158,7 +163,7 @@ def tidy(html: str, base_url: str, drop: list[str], math: bool, cut: str | None 
     clean_html(soup, base_url)
     out = soup.decode_contents()
     if math:
-        out = render_math(out)
+        out = render_math(out, dollars)
     out = re.sub(r"\x00M(\d+)\x00", lambda m: kept[int(m.group(1))], out)
     # Empty wrappers left behind by removed chrome.
     return re.sub(r"<(div|span|p)>\s*</\1>", "", out)
@@ -256,7 +261,7 @@ class MultiSource:
                     raw = page_body(s, it.link, site.selector, site.join)
                 else:
                     raw = it.html
-                body = tidy(raw, it.link, site.drop, site.math, site.cut)
+                body = tidy(raw, it.link, site.drop, site.math, site.cut, site.dollars)
                 if len(BeautifulSoup(body, "html.parser").get_text(strip=True)) < 200:
                     raise ValueError("article body is (nearly) empty")
                 title = it.title
@@ -372,9 +377,9 @@ FEEDS = [
          Site("Lilian Weng", "https://lilianweng.github.io/posts/index.xml", selector=".post-content", math=True,
               drop=[".post-meta", "#TableOfContents", ".toc"])),
     feed("sander-dieleman", "Sander Dieleman", "https://sander.ai/",
-         Site("Sander Dieleman", "https://sander.ai/feed.xml", math=True)),
+         Site("Sander Dieleman", "https://sander.ai/feed.xml", math=True, rev=1)),
     feed("francis-bach", "Francis Bach · Machine Learning Research Blog", "https://francisbach.com/",
-         Site("Francis Bach", "https://francisbach.com/feed/", math=True, reject=r"\bmy book\b")),
+         Site("Francis Bach", "https://francisbach.com/feed/", math=True, reject=r"\bmy book\b", rev=1)),
     feed("gregory-gundersen", "Gregory Gundersen", "https://gregorygundersen.com/",
          Site("Gregory Gundersen", "https://gregorygundersen.com/feed.xml")),
     feed("karpathy", "Andrej Karpathy", "https://karpathy.bearblog.dev/",
@@ -422,7 +427,7 @@ FEEDS = [
     feed("alpha-architect", "Alpha Architect", "https://alphaarchitect.com/blog/",
          Site("Alpha Architect", "https://alphaarchitect.com/feed/")),
     feed("elm-wealth", "Elm Wealth", "https://elmwealth.com/",
-         Site("Elm Wealth", "https://www.elmwealth.com/feed/",
+         Site("Elm Wealth", "https://www.elmwealth.com/feed/", math=True, dollars=False, rev=1,
               reject=r"^(CNBC|ETF Edge|Rational Reminder|Bloomberg|Podcast|Interview)\b|Podcast|Network:|Haghani (on|’s|'s)\b")),
     feed("behavioural-investment", "Behavioural Investment", "https://behaviouralinvestment.com/",
          Site("Joe Wiggins", "https://behaviouralinvestment.com/feed/")),
@@ -447,14 +452,14 @@ FEEDS = [
     feed("chips-and-cheese", "Chips and Cheese", "https://chipsandcheese.com/",
          Site("Chips and Cheese", "https://chipsandcheese.com/feed", drop=SUBSTACK_DROP)),
     feed("nvidia-technical-blog", "NVIDIA Technical Blog · GPU 编程", "https://developer.nvidia.com/blog/",
-         Site("NVIDIA", "https://developer.nvidia.com/blog/feed/", selector=".entry-content",
+         Site("NVIDIA", "https://developer.nvidia.com/blog/feed/", selector=".entry-content", math=True, dollars=False, rev=1,
               # GPU programming and performance only: most posts are product and platform news
               category=r"CUDA|CUDA-X|CUTLASS|cuBLAS|cuDNN|CUDA Tile|cuTile|NVFP4|Inference Performance|Nsight.*"
                        r"|NVLink|Tensor Cores?|Triton|PTX",
               reject=r"MLPerf|Kubernetes|\bAgents?\b|Agentic|\bDSX\b|Robot|Cosmos|\bGame|Q&A|Jetson|Holoscan"
                      r"|AI Factory|NeMo|Nemotron|Get Started|How to Run|^\d+ Ways\b|Build Local")),
     feed("colfax-research", "Colfax Research", "https://research.colfax-intl.com/",
-         Site("Colfax Research", "https://research.colfax-intl.com/feed/", selector=".entry-content", math=True,
+         Site("Colfax Research", "https://research.colfax-intl.com/feed/", selector=".entry-content", math=True, rev=1,
               drop=[".sharedaddy", ".jp-relatedposts"])),
     feed("tri-dao", "Tri Dao", "https://tridao.me/blog/",
          Site("Tri Dao", "https://tridao.me/feed.xml", math=True)),

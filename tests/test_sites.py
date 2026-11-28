@@ -15,6 +15,28 @@ ATOM = b"""<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom">
 
 
 class SitesTest(unittest.TestCase):
+    def test_formulas_katex_would_reject(self):
+        from rssbuild.mathml import render_math
+
+        cases = [
+            r"<p>$$\begin{array}{c}<br/>\text{tiktoken o200k_base} \\<br/>\end{array}$$</p>",  # _ in \text
+            r"<p>$$a \quad<br/>H_d = 1$$</p>",  # line break between \quad and H
+            r"<p>\(\nabla_\tilde{\mathbf{x}} + t_\max\)</p>",  # command as a subscript
+        ]
+        for html in cases:
+            out = render_math(html)
+            self.assertIn("<math", out, html)
+            self.assertNotIn("\\", out.split("<annotation")[0], html)  # no source left before the MathML
+
+    def test_katex_plugin_spans(self):
+        html = '<p>Rescale <span class="katex-eq" data-katex-display="false">O_j = e^{m}</span> then</p>'
+        self.assertIn("<math", tidy(html, "https://ex.com/", [], True))
+
+    def test_prices_are_not_math_when_dollars_off(self):
+        out = tidy(r"<p>Costs $5 and $10; rate \(r\).</p>", "https://ex.com/", [], True, dollars=False)
+        self.assertIn("$5 and $10", out)
+        self.assertEqual(out.count("<math"), 1)
+
     def test_feed_categories(self):
         (atom,) = feed_items(ATOM)
         self.assertEqual(atom.categories, ["CUDA", "Gaming"])

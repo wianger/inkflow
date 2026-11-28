@@ -17,14 +17,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 _NUMBERED_ENVS = "equation|align|gather|multline|eqnarray|alignat|flalign"
-_MATH_RE = re.compile(
+_MATH_PATTERNS = (
     r"\\begin\{(?P<env>" + _NUMBERED_ENVS + r")(?P<star>\*?)\}(?P<envbody>.*?)\\end\{(?P=env)(?P=star)\}"
     r"|\$\$(?P<dd>.+?)\$\$"
     r"|\\\[(?P<br>.+?)\\\]"
     r"|\\\((?P<pr>.+?)\\\)"
-    r"|(?<![\\$])\$(?P<d>[^$]+?)(?<!\\)\$",
-    re.S,
 )
+_MATH_RE = re.compile(_MATH_PATTERNS + r"|(?<![\\$])\$(?P<d>[^$]+?)(?<!\\)\$", re.S)
+_MATH_RE_NO_DOLLAR = re.compile(_MATH_PATTERNS + r"|(?P<d>(?!))", re.S)  # same groups, no `$...$`
 _PROTECT_RE = re.compile(r"<(pre|code|script|style)\b.*?</\1>", re.S | re.I)
 _LABEL_RE = re.compile(r"\\label\{([^}]*)\}")
 _TAG_RE = re.compile(r"\\tag\*?\{([^}]*)\}")
@@ -33,9 +33,68 @@ _REF_RE = re.compile(r"\\(eqref|ref)\{([^}]*)\}")
 
 
 def _clean_tex(s: str) -> str:
-    s = re.sub(r"<br\s*/?>", "", s, flags=re.I)
+    s = re.sub(r"<br\s*/?>", "\n", s, flags=re.I)  # a line break is whitespace: "\\quad<br>H" is not "\\quadH"
     s = re.sub(r"</?(p|span|em|strong|i|b)\b[^>]*>", "", s, flags=re.I)
-    return html.unescape(s).replace("\xa0", " ").strip()
+    return html.unescape(s).replace("\xa0", " ").replace("\u200b", "").strip()
+
+
+_TEXT_CMD_RE = re.compile(r"\\(?:text|textbf|textit|textrm|textsf|texttt|textup|mbox)\s*\{")
+
+
+def _escape_text_underscores(tex: str) -> str:
+    """MathJax prints a bare `_` inside \\text{...} as an underscore; KaTeX
+    rejects it and the whole formula fails. Escape those (math nested in the
+    text, `$...$`, is left alone)."""
+    out, pos = [], 0
+    while (m := _TEXT_CMD_RE.search(tex, pos)) is not None:
+        out.append(tex[pos : m.end()])
+        depth, i, in_math, buf = 1, m.end(), False, []
+        while i < len(tex) and depth:
+            c = tex[i]
+            if c == "\\" and i + 1 < len(tex):
+                buf.append(tex[i : i + 2])
+                i += 2
+                continue
+            if c == "$":
+                in_math = not in_math
+            elif c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+            elif c == "_" and not in_math:
+                c = "\\_"
+            buf.append(c)
+            i += 1
+        out.append("".join(buf))
+        pos = i
+    out.append(tex[pos:])
+    return "".join(out)
+
+
+_SCRIPT_CMD_RE = re.compile(r"(?<!\\)([_^])\\([A-Za-z]+)")  # not an escaped \\_
+_TWO_ARGS = {"frac", "dfrac", "tfrac", "binom"}
+
+
+def _brace_scripts(tex: str) -> str:
+    """MathJax accepts a command right after `_`/`^` (`t_\\max`,
+    `\\nabla_\\tilde{x}`); KaTeX wants it braced (`t_{\\max}`,
+    `\\nabla_{\\tilde{x}}`). Brace the command with its arguments."""
+    out, pos = [], 0
+    while (m := _SCRIPT_CMD_RE.search(tex, pos)) is not None:
+        out.append(tex[pos : m.start()])
+        end, args = m.end(), 2 if m.group(2) in _TWO_ARGS else 1
+        while args and end < len(tex) and tex[end] == "{":  # the command's {argument}s, if any
+            depth, j = 0, end
+            while j < len(tex):
+                depth += {"{": 1, "}": -1}.get(tex[j], 0)
+                j += 1
+                if depth == 0:
+                    break
+            end, args = j, args - 1
+        out.append(f"{m.group(1)}{{\\{m.group(2)}{tex[m.end():end]}}}")
+        pos = end
+    out.append(tex[pos:])
+    return "".join(out)
 
 
 _NEWCMD_RE = re.compile(r"\\(?:re)?newcommand\s*\{?\s*\\?([A-Za-z]+)\s*\}?\s*(?:\[(\d)\])?\s*\{")
@@ -73,8 +132,9 @@ def _render_batch(items: list[dict], macros: dict[str, str]) -> list[str | None]
     return json.loads(proc.stdout)
 
 
-def render_math(fragment: str) -> str:
-    """Replace every LaTeX formula in an HTML fragment with MathML."""
+def render_math(fragment: str, dollars: bool = True) -> str:
+    """Replace every LaTeX formula in an HTML fragment with MathML. With
+    `dollars=False`, `$...$` is left as text (sites that write prices)."""
     protected: list[str] = []
 
     def protect(m: re.Match) -> str:
@@ -82,7 +142,7 @@ def render_math(fragment: str) -> str:
         return f"\x00P{len(protected) - 1}\x00"
 
     text = _PROTECT_RE.sub(protect, fragment)
-    matches = list(_MATH_RE.finditer(text))
+    matches = list((_MATH_RE if dollars else _MATH_RE_NO_DOLLAR).finditer(text))
 
     # Pass 1: assign equation numbers and collect labels.
     labels: dict[str, str] = {}
@@ -126,7 +186,7 @@ def render_math(fragment: str) -> str:
     items = []
     macros: dict[str, str] = {}
     for _, body, display, tag in plans:
-        tex = _extract_macros(resolve_refs(body), macros)
+        tex = _brace_scripts(_escape_text_underscores(_extract_macros(resolve_refs(body), macros)))
         if display:
             # Inside KaTeX's tag table, cells default to text style (small ∑ limits).
             tex = r"\displaystyle " + tex
