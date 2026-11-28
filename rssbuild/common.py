@@ -10,7 +10,7 @@ from urllib.parse import urljoin
 from xml.sax.saxutils import escape
 
 import requests
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, Comment, Tag
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -89,7 +89,11 @@ KEEP_ATTRS = {"a": {"href", "title"}, "img": {"src", "alt", "title", "width", "h
 def clean_html(root: Tag, base_url: str) -> None:
     """Strip site chrome from an article body in place: scripts, buttons,
     inline SVG icons, styling attributes; make URLs absolute."""
-    for t in root.find_all(["script", "style", "button", "svg", "noscript", "iframe", "form", "input"]):
+    # Comments (e.g. React's <!--$!--> streaming markers): str() of a Comment
+    # drops the <!-- --> and would leave "$!" in the text.
+    for c in root.find_all(string=lambda t: isinstance(t, Comment)):
+        c.extract()
+    for t in root.find_all(["script", "style", "button", "svg", "noscript", "iframe", "form", "input", "template"]):
         t.decompose()
     for pre in root.find_all("pre"):
         code_text = pre.get_text()

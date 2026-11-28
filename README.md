@@ -9,7 +9,7 @@
 AI labs, researchers' blogs, GPU engineering, podcast transcripts and investment memos: fetched in full, math pre-rendered, translated into Chinese, updated daily.
 
 [![build feeds](https://github.com/wianger/inkflow/actions/workflows/build.yml/badge.svg)](https://github.com/wianger/inkflow/actions/workflows/build.yml)
-![feeds](https://img.shields.io/badge/feeds-35-c8372d)
+![feeds](https://img.shields.io/badge/feeds-36-c8372d)
 ![python](https://img.shields.io/badge/python-3.11+-3776ab)
 [![license](https://img.shields.io/badge/license-MIT-2b2b2b)](LICENSE)
 
@@ -48,6 +48,7 @@ AI labs, researchers' blogs, GPU engineering, podcast transcripts and investment
 | [Epoch AI](https://epoch.ai/) | AI compute and trends, charts as vector graphics | [`epoch-ai.xml`](https://wianger.github.io/inkflow/epoch-ai.xml) |
 | [Transformer Circuits](https://transformer-circuits.pub/) | Anthropic interpretability papers in full | [`transformer-circuits.xml`](https://wianger.github.io/inkflow/transformer-circuits.xml) |
 | [Hazy Research](https://hazyresearch.stanford.edu/blog) | Stanford Hazy Research (no official feed) | [`hazy-research.xml`](https://wianger.github.io/inkflow/hazy-research.xml) |
+| [AI Futures Project](https://blog.ai-futures.org/) | AI timelines forecasts and policy research from the AI 2027 team | [`ai-futures-project.xml`](https://wianger.github.io/inkflow/ai-futures-project.xml) |
 
 ### Researchers' blogs
 

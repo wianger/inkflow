@@ -37,6 +37,14 @@ class SitesTest(unittest.TestCase):
         self.assertIn("$5 and $10", out)
         self.assertEqual(out.count("<math"), 1)
 
+    def test_html_comments_leave_no_text(self):
+        from bs4 import BeautifulSoup
+        from rssbuild.common import clean_html
+
+        body = BeautifulSoup("<div><p>a</p><!--$!--><template></template><!--/$--><p>b</p></div>", "html.parser").div
+        clean_html(body, "https://ex.com/")
+        self.assertEqual("".join(str(c) for c in body.contents), "<p>a</p><p>b</p>")
+
     def test_feed_categories(self):
         (atom,) = feed_items(ATOM)
         self.assertEqual(atom.categories, ["CUDA", "Gaming"])

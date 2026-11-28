@@ -9,7 +9,7 @@
 AI 实验室、研究者博客、GPU 技术、播客文字稿和投资备忘录：抓取全文，预渲染公式，翻译成中文，每天自动更新。
 
 [![build feeds](https://github.com/wianger/inkflow/actions/workflows/build.yml/badge.svg)](https://github.com/wianger/inkflow/actions/workflows/build.yml)
-![feeds](https://img.shields.io/badge/订阅源-35-c8372d)
+![feeds](https://img.shields.io/badge/订阅源-36-c8372d)
 ![python](https://img.shields.io/badge/python-3.11+-3776ab)
 [![license](https://img.shields.io/badge/license-MIT-2b2b2b)](LICENSE)
 
@@ -48,6 +48,7 @@ AI 实验室、研究者博客、GPU 技术、播客文字稿和投资备忘录�
 | [Epoch AI](https://epoch.ai/) | AI 算力与趋势研究，图表为矢量图 | [`epoch-ai.xml`](https://wianger.github.io/inkflow/epoch-ai.xml) |
 | [Transformer Circuits](https://transformer-circuits.pub/) | Anthropic 可解释性论文全文 | [`transformer-circuits.xml`](https://wianger.github.io/inkflow/transformer-circuits.xml) |
 | [Hazy Research](https://hazyresearch.stanford.edu/blog) | 斯坦福 Hazy Research（官方无 RSS） | [`hazy-research.xml`](https://wianger.github.io/inkflow/hazy-research.xml) |
+| [AI Futures Project](https://blog.ai-futures.org/) | 《AI 2027》团队的 AI 时间线预测与政策研究 | [`ai-futures-project.xml`](https://wianger.github.io/inkflow/ai-futures-project.xml) |
 
 ### 研究者博客
 

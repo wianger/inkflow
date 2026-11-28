@@ -443,6 +443,9 @@ FEEDS = [
     feed("transformer-circuits", "Transformer Circuits", "https://transformer-circuits.pub/",
          Site("Anthropic Interpretability", "https://transformer-circuits.pub/feed.xml", selector="d-article", limit=6,
               math=True, snapshot="figure", rev=3)),
+    feed("ai-futures-project", "AI Futures Project", "https://blog.ai-futures.org/",
+         Site("AI Futures Project", "https://blog.ai-futures.org/feed", limit=20, drop=SUBSTACK_DROP,
+              min_chars=1200)),  # short posts only link out or announce surveys
     feed("hazy-research", "Hazy Research", "https://hazyresearch.stanford.edu/blog",
          Site("Hazy Research", lister=list_page("https://hazyresearch.stanford.edu/blog", "/blog/20",
                                                 "div[class^=Post_content]"))),

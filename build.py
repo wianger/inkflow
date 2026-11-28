@@ -35,7 +35,7 @@ THEMES = [("铅字", "qianzi")]
 # How feeds are grouped on the subscribe page and in the OPML file (as folders).
 GROUPS = [
     ("AI 实验室", ["anthropic-research", "openai-research", "deepmind", "thinking-machines", "epoch-ai",
-                  "transformer-circuits", "hazy-research"]),
+                  "transformer-circuits", "hazy-research", "ai-futures-project"]),
     ("研究者博客", ["kexue", "lilianweng", "sander-dieleman", "francis-bach", "gregory-gundersen", "karpathy",
                   "terence-tao", "ahead-of-ai", "interconnects", "horace-he"]),
     ("GPU 与加速器", ["chips-and-cheese", "nvidia-technical-blog", "colfax-research", "tri-dao", "gau-nernst"]),
