@@ -9,7 +9,7 @@
 AI 实验室、研究者博客、GPU 技术、播客文字稿和投资备忘录：抓取全文，预渲染公式，翻译成中文，每天自动更新。
 
 [![build feeds](https://github.com/wianger/inkflow/actions/workflows/build.yml/badge.svg)](https://github.com/wianger/inkflow/actions/workflows/build.yml)
-![feeds](https://img.shields.io/badge/订阅源-36-c8372d)
+![feeds](https://img.shields.io/badge/订阅源-38-c8372d)
 ![python](https://img.shields.io/badge/python-3.11+-3776ab)
 [![license](https://img.shields.io/badge/license-MIT-2b2b2b)](LICENSE)
 
@@ -74,6 +74,8 @@ AI 实验室、研究者博客、GPU 技术、播客文字稿和投资备忘录�
 | [Colfax Research](https://research.colfax-intl.com/) | CUTLASS 与 FlashAttention 内核优化 | [`colfax-research.xml`](https://wianger.github.io/inkflow/colfax-research.xml) |
 | [Tri Dao](https://tridao.me/blog/) | FlashAttention、Mamba 与硬件友好的算法 | [`tri-dao.xml`](https://wianger.github.io/inkflow/tri-dao.xml) |
 | [gau-nernst](https://gau-nernst.github.io/) | Blackwell 内核实战（tcgen05、TMA） | [`gau-nernst.xml`](https://wianger.github.io/inkflow/gau-nernst.xml) |
+| [vLLM Blog](https://vllm.ai/blog) | vLLM 推理引擎：投机解码、PD 分离、KV 缓存、内核 | [`vllm-blog.xml`](https://wianger.github.io/inkflow/vllm-blog.xml) |
+| [LMSYS Org](https://www.lmsys.org/blog/) | SGLang 与 Miles：推理服务优化、强化学习基础设施 | [`lmsys.xml`](https://wianger.github.io/inkflow/lmsys.xml) |
 
 ### 播客文字稿
 
@@ -108,6 +110,7 @@ AI 实验室、研究者博客、GPU 技术、播客文字稿和投资备忘录�
 - Substack 付费文章在 RSS 里只有开头，不收。
 - 产品发布、招聘、新书和活动公告、赞助帖、媒体采访转载，按各源的标题规则过滤（`rssbuild/sites.py` 中的 `reject`）。正文太短的条目也不收（`min_chars`）。
 - NVIDIA 技术博客按文章分类筛选（`category`），只留 GPU 编程与性能相关的文章。
+- vLLM 和 LMSYS 博客去掉新模型 Day-0 适配公告、活动回顾和合作发布。
 - 过滤掉的条目仍在缓存里，放宽规则就能恢复。
 
 **未收录的**：SemiAnalysis 几乎全是付费文章。Irrational Analysis、More Than Moore 这类 `*.substack.com` 地址拒绝 GitHub Actions 访问。雪球、知乎等需要登录的站点不抓取。

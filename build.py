@@ -38,7 +38,7 @@ GROUPS = [
                   "transformer-circuits", "hazy-research", "ai-futures-project"]),
     ("研究者博客", ["kexue", "lilianweng", "sander-dieleman", "francis-bach", "gregory-gundersen", "karpathy",
                   "terence-tao", "ahead-of-ai", "interconnects", "horace-he"]),
-    ("GPU 与加速器", ["chips-and-cheese", "nvidia-technical-blog", "colfax-research", "tri-dao", "gau-nernst"]),
+    ("GPU 与加速器", ["chips-and-cheese", "nvidia-technical-blog", "colfax-research", "tri-dao", "gau-nernst", "vllm-blog", "lmsys"]),
     ("播客文字稿", ["dwarkesh", "conversations-with-tyler", "80000-hours"]),
     ("投资", ["howard-marks", "damodaran", "morgan-housel", "of-dollars-and-data", "a-wealth-of-common-sense",
             "aqr-perspectives", "verdad", "alpha-architect", "elm-wealth", "behavioural-investment"]),

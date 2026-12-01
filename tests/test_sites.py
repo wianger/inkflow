@@ -122,6 +122,20 @@ class SitesTest(unittest.TestCase):
         self.assertEqual(out.count("<math"), 2)
         self.assertIn('display="block"', out)
 
+    def test_lmsys_index_json(self):
+        from unittest import mock
+        from rssbuild.sites import list_lmsys
+        import json
+        posts = [{"slug": "2026-11-27-sglang-intel", "title": 'SGLang on Intel & "Xeon"', "author": "A", "date": "November 27, 2026"},
+                 {"slug": "2023-03-30-vicuna", "title": "Vicuna", "date": "March 30, 2023"}]
+        page = f"<script>self.__next_f.push([1,{json.dumps(json.dumps(posts, separators=(",", ":")))}])</script>"
+        with mock.patch("rssbuild.sites.get", return_value=mock.Mock(text=page)):
+            items = list_lmsys(None)
+        self.assertEqual([i.link for i in items], ["https://www.lmsys.org/blog/2026-11-27-sglang-intel/",
+                                                    "https://www.lmsys.org/blog/2023-03-30-vicuna/"])
+        self.assertEqual(items[0].title, 'SGLang on Intel & "Xeon"')
+        self.assertEqual(items[1].published[:10], "2023-03-30")
+
 
 if __name__ == "__main__":
     unittest.main()

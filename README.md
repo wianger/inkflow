@@ -9,7 +9,7 @@
 AI labs, researchers' blogs, GPU engineering, podcast transcripts and investment memos: fetched in full, math pre-rendered, translated into Chinese, updated daily.
 
 [![build feeds](https://github.com/wianger/inkflow/actions/workflows/build.yml/badge.svg)](https://github.com/wianger/inkflow/actions/workflows/build.yml)
-![feeds](https://img.shields.io/badge/feeds-36-c8372d)
+![feeds](https://img.shields.io/badge/feeds-38-c8372d)
 ![python](https://img.shields.io/badge/python-3.11+-3776ab)
 [![license](https://img.shields.io/badge/license-MIT-2b2b2b)](LICENSE)
 
@@ -74,6 +74,8 @@ AI labs, researchers' blogs, GPU engineering, podcast transcripts and investment
 | [Colfax Research](https://research.colfax-intl.com/) | CUTLASS and FlashAttention kernel optimization | [`colfax-research.xml`](https://wianger.github.io/inkflow/colfax-research.xml) |
 | [Tri Dao](https://tridao.me/blog/) | FlashAttention, Mamba and hardware-aware algorithms | [`tri-dao.xml`](https://wianger.github.io/inkflow/tri-dao.xml) |
 | [gau-nernst](https://gau-nernst.github.io/) | Hands-on Blackwell kernels (tcgen05, TMA) | [`gau-nernst.xml`](https://wianger.github.io/inkflow/gau-nernst.xml) |
+| [vLLM Blog](https://vllm.ai/blog) | vLLM inference engine: speculative decoding, disaggregated serving, KV cache, kernels | [`vllm-blog.xml`](https://wianger.github.io/inkflow/vllm-blog.xml) |
+| [LMSYS Org](https://www.lmsys.org/blog/) | SGLang and Miles: serving optimizations, RL infrastructure | [`lmsys.xml`](https://wianger.github.io/inkflow/lmsys.xml) |
 
 ### Podcast transcripts
 
@@ -108,6 +110,7 @@ AI labs, researchers' blogs, GPU engineering, podcast transcripts and investment
 - Paid Substack posts carry only their opening in RSS and are left out.
 - Product launches, job posts, book and event notices, sponsored posts and media reposts are filtered by per-source title rules (`reject` in `rssbuild/sites.py`); entries with too little text are dropped (`min_chars`).
 - The NVIDIA blog is filtered by post category (`category`), keeping GPU programming and performance.
+- The vLLM and LMSYS blogs skip day-0 model support notes, event recaps and partnership announcements.
 - Filtered entries stay in the cache; relaxing a rule brings them back.
 
 **Not included**: SemiAnalysis is almost entirely paywalled. `*.substack.com` addresses such as Irrational Analysis and More Than Moore refuse GitHub Actions. Sites behind a login (Xueqiu, Zhihu) are not fetched.
