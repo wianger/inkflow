@@ -491,11 +491,11 @@ FEEDS = [
          Site("Thien Tran", "https://gau-nernst.github.io/index.xml", selector="article", math=True, drop=["header:has(> h1)", "nav"])),
     # Inference engines: deep systems posts, minus day-0 model support notes and partner/event PR.
     feed("vllm-blog", "vLLM Blog", "https://vllm.ai/blog",
-         Site("vLLM", "https://vllm.ai/blog/rss.xml", limit=15, selector="article", math=True, dollars=False, min_chars=3000,
+         Site("vLLM", "https://vllm.ai/blog/rss.xml", limit=15, selector="article", math=True, dollars=False, min_chars=1000,
               drop=["header", "footer", ".lg\\:hidden"],
               reject=INFERENCE_PR)),
     feed("lmsys", "LMSYS Org Blog", "https://www.lmsys.org/blog/",
-         Site("LMSYS", lister=list_lmsys, limit=15, selector="article", math=True, min_chars=3000,
+         Site("LMSYS", lister=list_lmsys, limit=15, selector="article", math=True, min_chars=1000,
               drop=["header", ".toc-mobile", "nav.toc"],  # some posts redirect to the Miles site (nav.toc)
               reject=INFERENCE_PR)),
 ]
