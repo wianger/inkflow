@@ -374,11 +374,14 @@ class TranslationMarkupTest(unittest.TestCase):
             body = translate.translate_html(html)
         self.assertEqual(body, '<p>详见<em>代码</em>和<a href="https://a.org/x?y=1&amp;z=2">论文</a>。</p>')
 
-    def test_lost_markers_or_english_replies_fail_the_article(self):
-        with self.fake_model(lambda s: "丢了链接"), patch.object(translate.time, "sleep"):
-            with self.assertRaises(translate.TranslationError):
-                translate.translate_html('<p>A sentence with <a href="u">a link</a> in it.</p>')
-        with self.fake_model(lambda s: s + " (still English)"), patch.object(translate.time, "sleep"):
+    def test_lost_markers_fall_back_to_plain_text_and_english_replies_fail(self):
+        html = '<p>A sentence with <a href="u">a link</a> and <code>x</code> in it.</p>'
+        with (
+            self.fake_model(lambda s: "丢了链接，保留<t1/>。" if "<t0>" not in s else "丢了链接"),
+            patch.object(translate.time, "sleep"),
+        ):
+            self.assertEqual(translate.translate_html(html), "<p>丢了链接，保留<code>x</code>。</p>")
+        with self.fake_model(lambda s: "Something else entirely, said in English words."), patch.object(translate.time, "sleep"):
             with self.assertRaises(translate.TranslationError):
                 translate.translate_html("<p>This English sentence has more than six words in it.</p>")
 
@@ -386,6 +389,9 @@ class TranslationMarkupTest(unittest.TestCase):
         html = "<p>Jared Kaplan, Sam McCandlish, Tom Henighan, Tom Brown, Benjamin Chess</p>"
         with self.fake_model(lambda s: s):
             self.assertEqual(translate.translate_html(html), html)
+        ref = "<p>[3] Smith, J. &amp; Doe, A. “Scaling laws for neural language models.” arXiv, 2020.</p>"
+        with self.fake_model(lambda s: s.replace("&amp;", "&").replace("“", '"').replace("”", '"')):
+            self.assertIn("Scaling laws", translate.translate_html(ref))
 
 
 if __name__ == "__main__":

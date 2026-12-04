@@ -18,6 +18,7 @@ import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
+from difflib import SequenceMatcher
 
 import requests
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
@@ -105,10 +106,11 @@ def _translate_batch(segments: list[str], system: str) -> list[str]:
     return got
 
 
-def translate_strings(strings: list[str], system: str, valid=lambda src, zh: True) -> list[str | None]:
+def translate_strings(strings: list[str], system: str, valid=lambda src, zh: True, rejected=None) -> list[str | None]:
     """Translate in batches. A batch that fails (or has invalid segments) is
     retried; its bad segments are then tried one at a time. None marks a
-    segment that never came back valid."""
+    segment that never came back valid; `rejected` collects the last invalid
+    reply for each (for error messages)."""
     batches, cur, size = [], [], 0
     for i, s in enumerate(strings):
         if cur and (size + len(s) > BATCH_CHARS or len(cur) >= BATCH_ITEMS):
@@ -140,6 +142,8 @@ def translate_strings(strings: list[str], system: str, valid=lambda src, zh: Tru
                         result[i] = zh
                     else:
                         todo.append(i)
+                        if rejected is not None:
+                            rejected[i] = zh
 
     with ThreadPoolExecutor(CONCURRENCY) as pool:
         list(pool.map(run, batches))
@@ -248,11 +252,18 @@ class _Segment:
                 parts.append(f"<t{n}/>")
         return "".join(parts)
 
-    def valid(self, zh: str) -> bool:
+    def flat_source(self) -> str:
+        """The source without the inline-formatting markers (only code, formulas
+        and images stay marked): the last resort when the model keeps
+        mangling the markers. That paragraph loses its links and emphasis."""
+        return re.sub(r"</?t(\d+)>", lambda m: "" if not self.opaque[int(m.group(1))] else m.group(0), self.source)
+
+    def valid(self, zh: str, flat: bool = False) -> bool:
         stack, seen = [], set()
+        expected = {n for n, o in enumerate(self.opaque) if o or not flat}
         for m in _MARK.finditer(zh):
             closing, n, void = m.group(1), int(m.group(2)), m.group(3)
-            if n >= len(self.marks) or (void and not self.opaque[n]) or (not void and self.opaque[n]):
+            if n not in expected or (void and not self.opaque[n]) or (not void and self.opaque[n]):
                 return False
             if closing:
                 if not stack or stack.pop() != n:
@@ -263,12 +274,16 @@ class _Segment:
                 seen.add(n)
                 if not void:
                     stack.append(n)
-        if stack or len(seen) != len(self.marks):
+        if stack or seen != expected:
             return False
-        # English prose must come back as Chinese. Names, numbers and references may
-        # stay as they are, which the model signals by returning the segment unchanged.
-        words = _LETTERS.findall(_MARK.sub(" ", self.source))
-        return len(words) < 6 or bool(_CJK.search(zh)) or zh.strip() == self.source.strip()
+        # English prose must come back as Chinese. Names, references and paper
+        # titles may stay in English, which the model signals by returning them
+        # (nearly) unchanged; a reply in different English is a failure.
+        words = _LETTERS.findall(html.unescape(_MARK.sub(" ", self.source)))
+        if len(words) < 6 or _CJK.search(zh):
+            return True
+        kept = _LETTERS.findall(html.unescape(_MARK.sub(" ", zh)))
+        return SequenceMatcher(None, words, kept, autojunk=False).ratio() >= 0.9
 
     def apply(self, zh: str, soup: BeautifulSoup) -> None:
         def build(text: str, parent: Tag, pos: int, stop: int | None) -> int:
@@ -353,10 +368,22 @@ def translate_html(fragment: str, glossary: str = "") -> str:
         by_source.setdefault(s.source, s)
     sources = list(by_source)
     result = translate_strings(sources, system, valid=lambda src, zh: by_source[src].valid(zh))
-    missing = sum(r is None for r in result)
-    if missing:
-        raise TranslationError(f"{missing} of {len(sources)} segments could not be translated")
-    zh_of = dict(zip(sources, result, strict=True))
+    zh_of = {src: zh for src, zh in zip(sources, result, strict=True) if zh is not None}
+    missing = [by_source[src] for src in sources if src not in zh_of]
+    if missing:  # last resort: without the formatting markers
+        flat = [s.flat_source() for s in missing]
+        rejected: dict[int, str] = {}
+        got = translate_strings(
+            flat, system, valid=lambda src, zh: missing[flat.index(src)].valid(zh, flat=True), rejected=rejected
+        )
+        for i, (s, zh) in enumerate(zip(missing, got, strict=True)):
+            if zh is None:
+                n = sum(g is None for g in got)
+                raise TranslationError(
+                    f"{n} of {len(sources)} segments could not be translated, e.g. "
+                    f"{flat[i][:100]!r} -> {rejected.get(i, '(no reply)')[:100]!r}"
+                )
+            zh_of[s.source] = zh
     for s in segs:
         s.apply(zh_of[s.source], soup)
     return re.sub(r'<inkflow-keep n="(\d+)"></inkflow-keep>', lambda m: kept[int(m.group(1))], soup.decode())

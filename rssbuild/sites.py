@@ -504,7 +504,9 @@ def list_anthropic(s) -> list[Item]:
     href = re.compile(r'href="(/research/[a-z0-9][a-z0-9-]*)"')
     paths: list[str] = []
     for page in (_ANTHROPIC + "/research", _ANTHROPIC + "/engineering"):
-        paths += [p for p in href.findall(get(s, page).text) if _ANTHROPIC_PATH.match(p) and p not in paths]
+        for p in href.findall(get(s, page).text):
+            if _ANTHROPIC_PATH.match(p) and p not in paths:
+                paths.append(p)
     locs = re.findall(
         r"<loc>https://www\.anthropic\.com(/research/[^<]+)</loc>\s*(?:<lastmod>([^<]+)</lastmod>)?",
         get(s, _ANTHROPIC + "/sitemap.xml").text,
