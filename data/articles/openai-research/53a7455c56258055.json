@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/gpts-are-gpts",
+ "title": "GPT也是GPT：大型语言模型对劳动力市场影响潜力的初步观察",
+ "link": "https://openai.com/index/gpts-are-gpts",
+ "published": "2023-03-17T07:00:00+00:00",
+ "content": "<p>2023年3月17日</p>\n<p><a href=\"https://arxiv.org/abs/2303.10130\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们研究了生成式预训练 Transformer（GPT）模型及相关技术对美国劳动力市场的潜在影响。我们采用一套新的评估标准，基于职业与 GPT 能力的对应程度对职业进行评估，并融合了人类专家判断与 GPT‑4 的分类结果。研究发现，约 80% 的美国劳动力可能至少有 10% 的工作任务会受到 GPT 引入的影响，而约 19% 的劳动者可能至少有 50% 的任务受到影响。这一影响覆盖所有工资水平，其中高收入岗位可能面临更大的暴露风险。值得注意的是，影响并不局限于近期生产率增长较快的行业。我们得出结论：生成式预训练 Transformer 展现出通用目的技术（GPT）的特征，这表明这些模型可能具有显著的经济、社会和政策影响。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=gpt\">GPT</a></li><li><a href=\"https://openai.com/research/index/?tags=language\">语言</a></li><li><a href=\"https://openai.com/research/index/?tags=reasoning-policy\">推理与政策</a></li></ul>\n<h2>报告作者</h2>\n<p>Tyna Eloundou（OpenAI）、Sam Manning（OpenAI、OpenResearch）、Pamela Mishkin（OpenAI）、Daniel Rock（宾夕法尼亚大学）</p>",
+ "title_en": "GPTs are GPTs: An early look at the labor market impact potential of large language models",
+ "updated": "2023-03-17T07:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

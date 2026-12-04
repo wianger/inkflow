@@ -1,12 +1,12 @@
-"""Full-text sites translated to Chinese, one feed per site.
+"""Every feed: where its articles come from, how they are cleaned, and the one
+pipeline that fetches, translates and caches them.
 
-Each site gives its articles either through its RSS/Atom feed (full text in the
-feed, or a page selector to fetch the full text from the article page) or, for
-sites without a feed, through a list-page function. The site name becomes the
-entry's author (the byline).
-
-Math: LaTeX (MathJax-style, or WordPress latex.php images whose alt text is the
-TeX) is rendered to MathML; MathML already in the page (KaTeX output) is kept.
+A site lists its articles through its RSS/Atom feed or, without one, a lister
+function. The body comes from the feed, from the article page (`selector` or
+`extract`), from a headless browser (`snapshot`), or from a site-specific
+`fetch`. Math: LaTeX (MathJax-style, WordPress latex.php images, KaTeX plugin
+spans, Distill <d-math>) is rendered to MathML; MathML already in the page is
+kept.
 """
 
 from __future__ import annotations
@@ -14,41 +14,58 @@ from __future__ import annotations
 import json
 import re
 import threading
+import time
 import xml.etree.ElementTree as ET
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from html import escape
-from typing import Callable
 from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup, Comment
 
-from .common import Entry, clean_html, get, is_paid_preview, session, text_length
+from . import openai
+from .common import REPORT, Entry, clean_html, get, is_paid_preview, now_iso, session, text_length
 from .mathml import render_math
 from .openai import svg_markup
-from .translate import translate_article, translate_labels
+from .translate import GLOSSARIES, translate_article, translate_labels
 
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
 ATOM = "{http://www.w3.org/2005/Atom}"
 
-# Substack page chrome (same set as Ahead of AI).
+# Substack page chrome.
 SUBSTACK_DROP = [
-    ".subscription-widget-wrap", ".subscription-widget", ".subscribe-widget",
-    ".button-wrapper", ".captioned-button-wrap", ".image-link-expand",
-    ".post-ufi", ".share-dialog", "source",
+    ".subscription-widget-wrap",
+    ".subscription-widget",
+    ".subscribe-widget",
+    ".button-wrapper",
+    ".captioned-button-wrap",
+    ".image-link-expand",
+    ".post-ufi",
+    ".share-dialog",
+    "source",
 ]
 # Always dropped: KaTeX's visual HTML (its <math> twin is kept), heading anchors.
 COMMON_DROP = [".katex-html", "a.anchor", "a.headerlink", "a.heading-anchor"]
+
+# Feed groups: subscribe page sections, OPML folders, translation glossaries.
+GROUPS = {
+    "AI 实验室": "AI labs",
+    "研究者博客": "Researchers' blogs",
+    "GPU 与加速器": "GPUs and accelerators",
+    "播客文字稿": "Podcast transcripts",
+    "投资": "Investing",
+}
 
 
 @dataclass
 class Item:
     id: str
-    title: str
-    link: str
-    published: str
+    title: str = ""  # filled from the page when the lister doesn't know it
+    link: str = ""
+    published: str = ""  # likewise
     html: str = ""
     categories: list[str] = field(default_factory=list)
 
@@ -57,22 +74,28 @@ class Item:
 class Site:
     author: str
     feed: str | None = None
-    limit: int = 10  # only the newest N items are considered
-    selector: str | None = None  # take the full text from the article page instead of the feed
-    join: bool = False  # the article is split over several `selector` blocks: join them all
+    lister: Callable[[object], list[Item]] | None = None  # for sites without a feed
+    limit: int | None = 10  # only the newest N listed items are considered (None: all)
+    selector: str | None = None  # take the body from the article page: the largest match
+    join: bool = False  # the body is split over several `selector` blocks: join them all
+    extract: Callable[[BeautifulSoup], str | None] | None = None  # the body from the article page, custom
+    fetch: Callable[[object, Item], str] | None = None  # the finished body, site-specific (no tidy)
+    date: str | None = None  # selector where the page writes its date, when it has no date markup
     accept: str | None = None  # regex the link must match
-    category: str | None = None  # regex one of the feed's categories (tags) for the item must fully match
-    reject: str | None = None  # regex on the (original) title: announcements, sponsored posts, media reposts
+    category: str | None = None  # regex one of the item's feed categories must fully match
+    reject: str | None = None  # regex on the original title: announcements, sponsored posts, reposts
     min_chars: int = 0  # entries with less (translated) text stay out of the feed
     snapshot: str | None = None  # selector of script-drawn figures: render the page and screenshot them
     snapshot_svg: bool = False  # export single-SVG figures as SVG (vector, translatable labels) instead
     rev: int = 0  # bump to rebuild this site's cached entries
     math: bool = False  # render LaTeX in the text
-    dollars: bool = True  # with math: `$...$` is inline math (False for sites that write prices)
+    dollars: bool = False  # with math: `$...$` is inline math too (off: sites that write prices)
     translate: bool = True  # False for sites already in Chinese
     drop: list[str] = field(default_factory=list)
     cut: str | None = None  # regex: a block whose whole text matches it, and everything after, is removed
-    lister: Callable[[object], list[Item]] | None = None  # for sites without a feed
+
+
+# --- feeds and pages ------------------------------------------------------------------
 
 
 def _date(text: str) -> str:
@@ -83,20 +106,33 @@ def _date(text: str) -> str:
         return datetime.fromisoformat(text.replace("Z", "+00:00")).isoformat()
 
 
+def _parse_xml(content: bytes) -> ET.Element:
+    try:
+        return ET.fromstring(content)
+    except ET.ParseError:
+        # Common breakage: a bare "&", control characters. Repair and try once more.
+        text = content.decode("utf-8", "replace")
+        text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", text)
+        text = re.sub(r"&(?!#\d+;|#x[0-9a-fA-F]+;|\w+;)", "&amp;", text)
+        return ET.fromstring(text.encode())
+
+
 def feed_items(content: bytes) -> list[Item]:
     """RSS 2.0 or Atom -> items, newest first as the feed lists them."""
-    root = ET.fromstring(content)
+    root = _parse_xml(content)
     items = []
     for it in root.iter("item"):
         link = (it.findtext("link") or "").strip()
-        items.append(Item(
-            id=(it.findtext("guid") or link).strip(),
-            title=(it.findtext("title") or "").strip(),
-            link=link,
-            published=_date(it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date") or ""),
-            html=it.findtext(CONTENT) or it.findtext("description") or "",
-            categories=[(c.text or "").strip() for c in it.findall("category")],
-        ))
+        items.append(
+            Item(
+                id=(it.findtext("guid") or link).strip(),
+                title=(it.findtext("title") or "").strip(),
+                link=link,
+                published=_date(it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date") or ""),
+                html=it.findtext(CONTENT) or it.findtext("description") or "",
+                categories=[(c.text or "").strip() for c in it.findall("category")],
+            )
+        )
     for it in root.iter(f"{ATOM}entry"):
         link_el = it.find(f"{ATOM}link[@rel='alternate']")
         if link_el is None:
@@ -105,15 +141,94 @@ def feed_items(content: bytes) -> list[Item]:
         content = it.find(f"{ATOM}content")
         if content is None:
             content = it.find(f"{ATOM}summary")
-        items.append(Item(
-            id=(it.findtext(f"{ATOM}id") or link).strip(),
-            title="".join(it.find(f"{ATOM}title").itertext()).strip(),
-            link=link,
-            published=_date(it.findtext(f"{ATOM}published") or it.findtext(f"{ATOM}updated") or ""),
-            html=(content.text or "") if content is not None else "",
-            categories=[c.get("term", "").strip() for c in it.findall(f"{ATOM}category")],
-        ))
+        items.append(
+            Item(
+                id=(it.findtext(f"{ATOM}id") or link).strip(),
+                title="".join(it.find(f"{ATOM}title").itertext()).strip(),
+                link=link,
+                published=_date(it.findtext(f"{ATOM}published") or it.findtext(f"{ATOM}updated") or ""),
+                html=(content.text or "") if content is not None else "",
+                categories=[c.get("term", "").strip() for c in it.findall(f"{ATOM}category")],
+            )
+        )
     return items
+
+
+_MONTH_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}),? (20\d\d)\b")
+_CN_DATE = re.compile(r"(20\d\d)年(\d{1,2})月(\d{1,2})日?")
+
+
+def page_date(text: str) -> str | None:
+    """First "Mon D, YYYY" or "YYYY年M月D日" in the text, as ISO 8601 (UTC)."""
+    m, cn = _MONTH_DATE.search(text), _CN_DATE.search(text)
+    if cn and (not m or cn.start() < m.start()):
+        d = datetime(*map(int, cn.groups()), tzinfo=UTC)
+    elif m:
+        d = datetime.strptime(" ".join(m.groups()), "%b %d %Y").replace(tzinfo=UTC)
+    else:
+        return None
+    return d.isoformat()
+
+
+def published_on(page: BeautifulSoup, date_selector: str | None = None) -> str | None:
+    """A page's publication date: machine-readable markup first, then the
+    first date written out in `date_selector` (or anywhere on the page)."""
+    meta = page.find("meta", property="article:published_time") or page.find("meta", itemprop="datePublished")
+    if meta and meta.get("content"):
+        c = meta["content"]
+        return _date(c) if "T" in c else page_date(c.replace("-", "年", 1).replace("-", "月", 1))
+    m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', str(page))
+    if m:
+        return _date(m.group(1))
+    t = page.find("time", datetime=True)
+    m = re.search(r"(20\d\d)-(\d\d)-(\d\d)", t["datetime"]) if t and not date_selector else None
+    if m:
+        return datetime(*map(int, m.groups()), tzinfo=UTC).isoformat()
+    scope = page.select_one(date_selector) if date_selector else None
+    return page_date((scope or page).get_text(" "))
+
+
+def select_body(soup: BeautifulSoup, selector: str, join: bool = False) -> str | None:
+    """The largest block matching `selector`, or with `join` every outermost
+    match in page order."""
+    found = soup.select(selector)
+    if not found:
+        return None
+    if join:
+        outer = [t for t in found if not any(p in found for p in t.parents)]
+        return "".join(t.decode() for t in outer)
+    return max(found, key=lambda t: len(t.get_text())).decode_contents()
+
+
+def fetch_page(s, site: Site, it: Item) -> str:
+    """The article body from its page; fills in the item's title and date if
+    the listing didn't have them. Some sites answer the first request with a
+    403 or a stub that sets a cookie, so a missing body is retried."""
+    last: Exception = LookupError("no body")
+    for attempt in range(3):
+        if attempt:
+            time.sleep(2 * attempt)
+        try:
+            soup = BeautifulSoup(get(s, it.link).content, "html.parser")
+        except Exception as e:
+            last = e
+            continue
+        body = site.extract(soup) if site.extract else select_body(soup, site.selector or "body", site.join)
+        if body is None:
+            last = LookupError(f"no {site.selector!r} on the page")
+            continue
+        if not it.title:
+            og = soup.find("meta", property="og:title")
+            it.title = og["content"].strip() if og and og.get("content") else soup.title.get_text(strip=True)
+        if not it.published:
+            it.published = published_on(soup, site.date) or ""
+            if not it.published:
+                raise LookupError("no publication date on the page")
+        return body
+    raise last
+
+
+# --- cleanup --------------------------------------------------------------------------
 
 
 def latex_images_to_tex(soup: BeautifulSoup) -> None:
@@ -133,7 +248,7 @@ def latex_images_to_tex(soup: BeautifulSoup) -> None:
         sp.replace_with(f"\\[{tex}\\]" if sp.get("data-katex-display") == "true" else f"\\({tex}\\)")
 
 
-def tidy(html: str, base_url: str, drop: list[str], math: bool, cut: str | None = None, dollars: bool = True) -> str:
+def tidy(html: str, base_url: str, drop: list[str], math: bool, cut: str | None = None, dollars: bool = False) -> str:
     soup = BeautifulSoup(html, "html.parser")
     for c in soup.find_all(string=lambda t: isinstance(t, Comment)):
         c.extract()
@@ -141,8 +256,10 @@ def tidy(html: str, base_url: str, drop: list[str], math: bool, cut: str | None 
         for t in soup.select(sel):
             t.decompose()
     if cut:
-        mark = next((t for t in soup.find_all(["p", "h1", "h2", "h3", "h4", "div"])
-                     if re.fullmatch(cut, t.get_text(" ", strip=True))), None)
+        mark = next(
+            (t for t in soup.find_all(["p", "h1", "h2", "h3", "h4", "div"]) if re.fullmatch(cut, t.get_text(" ", strip=True))),
+            None,
+        )
         if mark is not None:
             for t in list(mark.find_all_next()):
                 t.decompose()
@@ -170,24 +287,11 @@ def tidy(html: str, base_url: str, drop: list[str], math: bool, cut: str | None 
     return re.sub(r"<(div|span|p)>\s*</\1>", "", out)
 
 
-def select_body(soup: BeautifulSoup, selector: str, join: bool = False) -> str | None:
-    """The largest block matching `selector`, or with `join` every outermost
-    match in page order."""
-    found = soup.select(selector)
-    if not found:
-        return None
-    if join:
-        outer = [t for t in found if not any(p in found for p in t.parents)]
-        return "".join(t.decode() for t in outer)
-    return max(found, key=lambda t: len(t.get_text())).decode_contents()
-
-
 _SVG_TEXT = re.compile(r"(<(text|tspan)\b[^>]*>)([^<]*[A-Za-z]{2,}[^<]*)(</\2>)")
 
 
 def translate_chart_text(html: str) -> str:
-    """Translate the labels inside exported charts (translate_article leaves
-    SVG alone)."""
+    """Translate the labels inside exported charts (translate_html leaves SVG alone)."""
     charts = re.findall(r"<svg\b[^>]*data-chart[^>]*>.*?</svg>", html, flags=re.S)
     labels = sorted({m.group(3).strip() for c in charts for m in _SVG_TEXT.finditer(c)})
     if not labels:
@@ -195,173 +299,180 @@ def translate_chart_text(html: str) -> str:
     zh = translate_labels(labels)
 
     def fix(chart: re.Match) -> str:
-        return _SVG_TEXT.sub(lambda m: m.group(1) + escape(zh.get(m.group(3).strip(), m.group(3)), quote=False) + m.group(4),
-                             chart.group(0))
+        return _SVG_TEXT.sub(
+            lambda m: m.group(1) + escape(zh.get(m.group(3).strip(), m.group(3)), quote=False) + m.group(4), chart.group(0)
+        )
 
     return re.sub(r"<svg\b[^>]*data-chart[^>]*>.*?</svg>", fix, html, flags=re.S)
 
 
-def page_body(s, url: str, selector: str, join: bool = False) -> str:
-    body = select_body(BeautifulSoup(get(s, url).content, "html.parser"), selector, join)
-    if body is None:
-        raise LookupError(f"no {selector!r} on the page")
-    return body
+# --- the pipeline ------------------------------------------------------------------------
 
 
 @dataclass
-class MultiSource:
-    NAME: str
-    TITLE: str
-    SITE: str
-    SITES: list[Site]
-    FEED_LIMIT: int = 50
-    PARALLEL: int = 2
+class Feed:
+    name: str
+    title: str
+    home: str
+    group: str
+    desc: str  # one line, Chinese (subscribe page, README)
+    desc_en: str  # one line, English (README)
+    site: Site
+    parallel: int = 2
 
     def keep(self, e: Entry) -> bool:
-        site = next((x for x in self.SITES if x.author == e.author), None)
-        return site is None or text_length(e.content) >= site.min_chars
+        return text_length(e.content) >= self.site.min_chars
+
+    def ready(self, e: Entry, translate: bool) -> bool:
+        """Published in the feed. Translated sources hold entries back until they
+        are translated: readers keep the first version they see."""
+        return bool(e.content) and self.keep(e) and (e.translated or not translate or not self.site.translate)
+
+    def _done(self, e: Entry | None, translate: bool) -> bool:
+        return bool(e and e.content and e.rev >= self.site.rev and (e.translated or not translate or not self.site.translate))
+
+    def list_items(self, s) -> list[Item]:
+        site = self.site
+        items = site.lister(s) if site.lister else feed_items(get(s, site.feed).content)
+        if site.accept:
+            items = [i for i in items if re.search(site.accept, i.link)]
+        if site.category:
+            items = [i for i in items if any(re.fullmatch(site.category, c) for c in i.categories)]
+        if site.reject:
+            items = [i for i in items if not re.search(site.reject, i.title)]
+        return items[: site.limit] if site.limit else items
 
     def update(self, cache: dict[str, Entry], translate: bool = True, max_new: int = 40, log=print) -> dict[str, Entry]:
-        s = session()
-        todo: list[tuple[Site, Item]] = []
-        for site in self.SITES:
-            try:
-                items = site.lister(s) if site.lister else feed_items(get(s, site.feed).content)
-            except Exception as ex:  # one broken site shouldn't stop the others
-                log(f"[{self.NAME}] FAILED listing {site.author}: {ex}")
+        site, s = self.site, session()
+        try:
+            items = self.list_items(s)
+        except Exception as ex:  # one broken site shouldn't stop the others
+            log(f"[{self.name}] FAILED listing: {ex}")
+            REPORT.listing_failed(self.name, str(ex))
+            return cache
+        if site.reject:  # drop entries cached before the rule existed
+            for k, e in list(cache.items()):
+                if e.content and re.search(site.reject, e.title_en or e.title):
+                    del cache[k]
+        todo = []
+        for it in items:
+            if is_paid_preview(it.html):  # paid post: only a teaser in the feed
+                cache.pop(it.id, None)
                 continue
-            if site.accept:
-                items = [i for i in items if re.search(site.accept, i.link)]
-            if site.category:
-                items = [i for i in items if any(re.fullmatch(site.category, c) for c in i.categories)]
-            if site.reject:
-                items = [i for i in items if not re.search(site.reject, i.title)]
-                # Also drop ones cached before the filter existed (title is "中文｜English").
-                for k, e in list(cache.items()):
-                    if e.author == site.author and re.search(site.reject, e.title.split("｜")[-1]):
-                        del cache[k]
-            for it in items[: site.limit]:
-                if is_paid_preview(it.html):  # paid post: only a teaser in the feed
-                    cache.pop(it.id, None)
-                    continue
-                e = cache.get(it.id)
-                if not (e and (e.translated or not translate) and e.rev >= site.rev):
-                    todo.append((site, it))
-        todo.sort(key=lambda t: t[1].published, reverse=True)
+            e = cache.get(it.id)
+            if not self._done(e, translate) and not (e and e.waiting()):
+                todo.append(it)
+        if all(it.published for it in todo):
+            todo.sort(key=lambda it: it.published, reverse=True)
         todo = todo[:max_new]
-        log(f"[{self.NAME}] {len(todo)} articles to process")
-        todo = self._render_snapshots(todo, log)
+        log(f"[{self.name}] {len(todo)} articles to process")
+        todo = self._render_snapshots(todo, cache, log)
         lock = threading.Lock()
 
-        def work(job: tuple[Site, Item]) -> None:
-            site, it = job
+        def work(it: Item) -> None:
             try:
-                if site.snapshot:
-                    raw = it.html  # rendered with snapshots by _render_snapshots
-                elif site.selector:
-                    raw = page_body(s, it.link, site.selector, site.join)
-                else:
-                    raw = it.html
-                body = tidy(raw, it.link, site.drop, site.math, site.cut, site.dollars)
-                if len(BeautifulSoup(body, "html.parser").get_text(strip=True)) < 200:
-                    raise ValueError("article body is (nearly) empty")
-                title = it.title
-                if translate and site.translate:
-                    title_zh, body = translate_article(it.title, body, log=lambda *_: None)
-                    body = translate_chart_text(body)
-                    title = f"{title_zh}｜{it.title}"
+                body = self.process(s, it, translate)
             except Exception as ex:
-                log(f"[{self.NAME}] FAILED {it.link}: {ex}")
+                log(f"[{self.name}] FAILED {it.link}: {type(ex).__name__}: {ex}")
+                with lock:
+                    self._failed(cache, it, f"{type(ex).__name__}: {ex}")
                 return
-            log(f"[{self.NAME}] {it.published[:10]} {site.author}: {title}")
+            if body is None:  # rejected once its title was known
+                with lock:
+                    cache[it.id] = Entry(
+                        id=it.id, title=it.title, link=it.link, published=it.published, content="", retry_after="9999"
+                    )
+                return
+            title, title_en = body[1], body[2]
             with lock:
-                cache[it.id] = Entry(id=it.id, title=title, link=it.link, published=it.published,
-                                     content=body, translated=translate, author=site.author, rev=site.rev)
+                prev = cache.get(it.id)
+                cache[it.id] = Entry(
+                    id=it.id,
+                    title=title,
+                    title_en=title_en,
+                    link=it.link,
+                    published=it.published,
+                    content=body[0],
+                    updated=prev.updated if prev and prev.content == body[0] else now_iso(),
+                    translated=translate and site.translate,
+                    rev=site.rev,
+                    author=site.author,
+                )
+            REPORT.ok(self.name)
+            log(f"[{self.name}] {it.published[:10]} {title}")
 
-        with ThreadPoolExecutor(self.PARALLEL) as pool:
+        with ThreadPoolExecutor(self.parallel) as pool:
             list(pool.map(work, todo))
         return cache
 
-    def _render_snapshots(self, todo: list[tuple[Site, Item]], log) -> list[tuple[Site, Item]]:
-        """Fetch snapshot sites' articles through a browser, one at a time
-        (Playwright's sync API is single-threaded). Failures wait for the next run."""
-        jobs = [(site, it) for site, it in todo if site.snapshot]
-        if not jobs:
+    def process(self, s, it: Item, translate: bool) -> tuple[str, str, str] | None:
+        """(body, title, original title) of one article, or None when its title,
+        only known from the page, is rejected."""
+        site = self.site
+        if site.fetch:
+            body = site.fetch(s, it)
+        else:
+            if site.snapshot:
+                raw = it.html  # rendered with snapshots by _render_snapshots
+            elif site.selector or site.extract:
+                raw = fetch_page(s, site, it)
+            else:
+                raw = it.html
+            body = tidy(raw, it.link, site.drop, site.math, site.cut, site.dollars)
+        if site.reject and re.search(site.reject, it.title):
+            return None
+        if len(BeautifulSoup(body, "html.parser").get_text(strip=True)) < 200:
+            raise LookupError("article body is (nearly) empty")
+        if not (translate and site.translate):
+            return body, it.title, ""
+        title_zh, body = translate_article(it.title, body, GLOSSARIES.get(self.group, ""))
+        return translate_chart_text(body), title_zh, it.title
+
+    def _failed(self, cache: dict[str, Entry], it: Item, error: str) -> None:
+        e = cache.get(it.id) or Entry(id=it.id, title=it.title, link=it.link, published=it.published, content="")
+        e.failed()
+        cache[it.id] = e
+        REPORT.fail(self.name, it.link, error)
+
+    def _render_snapshots(self, todo: list[Item], cache: dict[str, Entry], log) -> list[Item]:
+        """Fetch a snapshot site's articles through a browser, one at a time
+        (Playwright's sync API is single-threaded)."""
+        if not (self.site.snapshot and todo):
             return todo
         from .snapshots import Snapshotter
 
-        failed = set()
+        ok = []
         shooter = Snapshotter()
         try:
-            for site, it in jobs:
+            for it in todo:
                 try:
-                    it.html = shooter.render(it.link, site.selector or "body", site.snapshot, self.NAME,
-                                             svg=site.snapshot_svg)
+                    it.html = shooter.render(
+                        it.link, self.site.selector or "body", self.site.snapshot, self.name, svg=self.site.snapshot_svg
+                    )
+                    ok.append(it)
                 except Exception as ex:
-                    log(f"[{self.NAME}] FAILED rendering {it.link}: {ex}")
-                    failed.add(it.id)
+                    log(f"[{self.name}] FAILED rendering {it.link}: {ex}")
+                    self._failed(cache, it, f"rendering: {ex}")
         finally:
             shooter.close()
-        return [(site, it) for site, it in todo if it.id not in failed]
+        return ok
 
 
-# --- sites without a feed ----------------------------------------------------
-
-_MONTH_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}),? (20\d\d)\b")
-_CN_DATE = re.compile(r"(20\d\d)年(\d{1,2})月(\d{1,2})日?")
+# --- listers and extractors for sites without a feed ---------------------------------------
 
 
-def page_date(text: str) -> str | None:
-    """First "Mon D, YYYY" or "YYYY年M月D日" in the text, as ISO 8601 (UTC)."""
-    m, cn = _MONTH_DATE.search(text), _CN_DATE.search(text)
-    if cn and (not m or cn.start() < m.start()):
-        d = datetime(*map(int, cn.groups()), tzinfo=timezone.utc)
-    elif m:
-        d = datetime.strptime(" ".join(m.groups()), "%b %d %Y").replace(tzinfo=timezone.utc)
-    else:
-        return None
-    return d.isoformat()
-
-
-def published_on(page: BeautifulSoup, date_selector: str | None = None) -> str | None:
-    """A page's publication date: machine-readable markup first, then the
-    first date written out in `date_selector` (or anywhere on the page)."""
-    meta = page.find("meta", property="article:published_time") or page.find("meta", itemprop="datePublished")
-    if meta and meta.get("content"):
-        return _date(meta["content"]) if "T" in meta["content"] else page_date(meta["content"].replace("-", "年", 1).replace("-", "月", 1))
-    m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', str(page))
-    if m:
-        return _date(m.group(1))
-    scope = page.select_one(date_selector) if date_selector else None
-    return page_date((scope or page).get_text(" "))
-
-
-def list_page(index: str, link_prefix: str, body: str, max_pages: int = 12,
-              date: str | None = None, join: bool = False) -> Callable[[object], list[Item]]:
-    """Lister for a site without a feed: links under `link_prefix` on the index
-    page (newest first), then each article page for its title, date (see
-    published_on; `date` is a selector for where the site writes it) and body
-    (largest match of `body`)."""
+def list_page(index: str, link_prefix: str) -> Callable[[object], list[Item]]:
+    """Links under `link_prefix` on an index page, newest first as listed. Title,
+    date and body come from each article page (Site.selector, Site.date)."""
 
     def lister(s) -> list[Item]:
         listing = BeautifulSoup(get(s, index).content, "html.parser")
-        links = []
+        links: list[str] = []
         for a in listing.select(f'a[href*="{link_prefix}"]'):
             url = urljoin(index, a["href"]).split("#")[0]
-            if url.rstrip("/") != index.rstrip("/") and url not in links:
+            if url.split(link_prefix, 1)[-1].strip("/") and url.rstrip("/") != index.rstrip("/") and url not in links:
                 links.append(url)
-        items = []
-        for url in links[:max_pages]:
-            page = BeautifulSoup(get(s, url).content, "html.parser")
-            og = page.find("meta", property="og:title")
-            title = og["content"].strip() if og else page.title.get_text(strip=True)
-            published = published_on(page, date)
-            html = select_body(page, body, join)
-            if not published or html is None:
-                continue
-            items.append(Item(id=url, title=title, link=url, published=published, html=html))
-        items.sort(key=lambda i: i.published, reverse=True)
-        return items
+        return [Item(id=url, link=url) for url in links]
 
     return lister
 
@@ -372,130 +483,546 @@ def list_lmsys(s) -> list[Item]:
     index = "https://www.lmsys.org/blog/"
     chunks = re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', get(s, index).text)
     text = "".join(json.loads(c) for c in chunks)  # each chunk is a JS string literal holding JSON
-    items = []
+    items: list[Item] = []
     for m in re.finditer(r'"slug":"([^"]+)","title":("(?:[^"\\]|\\.)*")(?:(?!"slug").){0,2000}?"date":"([^"]+)"', text):
         slug, title, date = m.groups()
         url = urljoin(index, slug + "/")
         published = page_date(date)
         if published and all(i.id != url for i in items):
-            items.append(Item(id=url, title=json.loads(title), link=url, published=published, html=""))
+            items.append(Item(id=url, title=json.loads(title), link=url, published=published))
     items.sort(key=lambda i: i.published, reverse=True)
     return items
 
 
-INFERENCE_PR = (r"Day[- ]?0|Recap|Consortium|Partnership|Meetup|Security Update|\bLaunch(es)?\b|in Production\b"
-                r"|\bNIM\b|Hiring|Office Hours")
-
-# --- feeds ---------------------------------------------------------------------
-
-def feed(name: str, title: str, home: str, site: Site) -> MultiSource:
-    return MultiSource(NAME=name, TITLE=title, SITE=home, SITES=[site])
+_ANTHROPIC = "https://www.anthropic.com"
+_ANTHROPIC_PATH = re.compile(r"^/research/(?!team/)[a-z0-9][a-z0-9-]*$")
 
 
-# One feed per site.
+def list_anthropic(s) -> list[Item]:
+    """Anthropic research and engineering posts (no official feed): the index
+    pages (newest posts) first, then the sitemap by lastmod."""
+    href = re.compile(r'href="(/research/[a-z0-9][a-z0-9-]*)"')
+    paths: list[str] = []
+    for page in (_ANTHROPIC + "/research", _ANTHROPIC + "/engineering"):
+        paths += [p for p in href.findall(get(s, page).text) if _ANTHROPIC_PATH.match(p) and p not in paths]
+    locs = re.findall(
+        r"<loc>https://www\.anthropic\.com(/research/[^<]+)</loc>\s*(?:<lastmod>([^<]+)</lastmod>)?",
+        get(s, _ANTHROPIC + "/sitemap.xml").text,
+    )
+    for p, _ in sorted(locs, key=lambda x: x[1] or "", reverse=True):
+        if _ANTHROPIC_PATH.match(p) and p not in paths:
+            paths.append(p)
+    return [Item(id=_ANTHROPIC + p, link=_ANTHROPIC + p) for p in paths]
+
+
+def anthropic_body(soup: BeautifulSoup) -> str | None:
+    body = soup.find(attrs={"data-article-body": True})
+    if body is None:
+        return None
+    extra = ""  # authors and acknowledgements live in a section after the body
+    for h in soup.find_all(["h2", "h3"]):
+        if h.get_text(strip=True) == "Acknowledgements":
+            rich = h.find_next(attrs={"data-component": "RichTextWrapper"})
+            if rich:
+                extra = "<h3>Acknowledgements</h3>" + rich.decode_contents()
+            break
+    return body.decode_contents() + extra
+
+
+INFERENCE_PR = (
+    r"Day[- ]?0|Recap|Consortium|Partnership|Meetup|Security Update|\bLaunch(es)?\b|in Production\b"
+    r"|\bNIM\b|Hiring|Office Hours"
+)
+
+
+# --- feeds -----------------------------------------------------------------------------------
+
+
+def feed(name: str, title: str, home: str, group: str, desc: str, desc_en: str, site: Site) -> Feed:
+    assert group in GROUPS, group
+    return Feed(name=name, title=title, home=home, group=group, desc=desc, desc_en=desc_en, site=site)
+
+
+LABS, RESEARCHERS, GPUS, PODCASTS, INVESTING = GROUPS
+
 FEEDS = [
-    feed("lilianweng", "Lil'Log", "https://lilianweng.github.io/",
-         Site("Lilian Weng", "https://lilianweng.github.io/posts/index.xml", selector=".post-content", math=True,
-              drop=[".post-meta", "#TableOfContents", ".toc"])),
-    feed("sander-dieleman", "Sander Dieleman", "https://sander.ai/",
-         Site("Sander Dieleman", "https://sander.ai/feed.xml", math=True, rev=1)),
-    feed("francis-bach", "Francis Bach · Machine Learning Research Blog", "https://francisbach.com/",
-         Site("Francis Bach", "https://francisbach.com/feed/", math=True, reject=r"\bmy book\b", rev=1)),
-    feed("gregory-gundersen", "Gregory Gundersen", "https://gregorygundersen.com/",
-         Site("Gregory Gundersen", "https://gregorygundersen.com/feed.xml")),
-    feed("karpathy", "Andrej Karpathy", "https://karpathy.bearblog.dev/",
-         Site("Andrej Karpathy", "https://karpathy.bearblog.dev/feed/")),
-    feed("thinking-machines", "Thinking Machines · Connectionism", "https://thinkingmachines.ai/blog/",
-         Site("Thinking Machines", lister=list_page("https://thinkingmachines.ai/blog/", "/blog/", "article", 30))),
-    feed("terence-tao", "陶哲轩 · What's new", "https://terrytao.wordpress.com/",
-         Site("Terence Tao", "https://terrytao.wordpress.com/feed/", math=True, dollars=False,  # math comes as latex images; $ is money
-              drop=["#jp-post-flair", ".sharedaddy", ".jp-relatedposts"],
-              # job ads, book and site notices, link-only posts
-              reject=r"\bpositions?\b|\bpostdoc|\bnow available\b|\bopinion pieces\b|\bbook\b|\bworkshop\b",
-              min_chars=800)),
-    feed("interconnects", "Interconnects", "https://www.interconnects.ai/",
-         Site("Nathan Lambert", "https://www.interconnects.ai/feed", drop=SUBSTACK_DROP)),
-    feed("dwarkesh", "Dwarkesh Podcast", "https://www.dwarkesh.com/",
-         Site("Dwarkesh Patel", "https://www.dwarkesh.com/feed", drop=SUBSTACK_DROP)),
-    feed("conversations-with-tyler", "Conversations with Tyler", "https://conversationswithtyler.com/",
-         Site("Conversations with Tyler", "https://conversationswithtyler.com/episodes/feed/", limit=6,
-              selector=".text-block")),
-    feed("80000-hours", "80,000 Hours Podcast", "https://80000hours.org/podcast/",
-         Site("80,000 Hours", "https://80000hours.org/feed/", limit=6, accept=r"/podcast/episodes/",
-              selector=".collapse-gradient__target")),
-    # Investing
-    feed("howard-marks", "Howard Marks · Memos", "https://www.oaktreecapital.com/insights/memos",
-         Site("Howard Marks", lister=list_page("https://www.oaktreecapital.com/insights/memos", "/insights/memo/",
-                                               "div.col-md-8"), drop=["h1"], cut=r"Legal Information and Disclosures")),
-    feed("damodaran", "Musings on Markets", "https://aswathdamodaran.blogspot.com/",
-         Site("Aswath Damodaran", "https://aswathdamodaran.blogspot.com/feeds/posts/default")),
-    feed("morgan-housel", "Morgan Housel", "https://www.collaborativefund.com/blog/authors/morgan/",
-         Site("Morgan Housel", lister=list_page("https://www.collaborativefund.com/blog/authors/morgan/", "/blog/",
-                                                "section.longform", 10), drop=[".post__sidebar"],
-              reject=r"\bMy New Book\b")),
-    feed("of-dollars-and-data", "Of Dollars And Data", "https://ofdollarsanddata.com/",
-         Site("Nick Maggiulli", "https://ofdollarsanddata.com/feed/")),
-    feed("a-wealth-of-common-sense", "A Wealth of Common Sense", "https://awealthofcommonsense.com/",
-         Site("Ben Carlson", "https://awealthofcommonsense.com/feed/", selector=".entry-content",
-              reject=r"^(Talk Your Book|Animal Spirits)\b")),
-    # Investing, advanced
-    feed("aqr-perspectives", "Cliff's Perspectives · AQR", "https://www.aqr.com/Insights/Perspectives",
-         Site("Cliff Asness", lister=list_page("https://www.aqr.com/Insights/Perspectives", "/Insights/Perspectives/",
-                                               "div.article-page-body__wrapper",
-                                               date=".article-page__header__article-date"))),
-    feed("verdad", "Verdad Research", "https://verdadcap.com/archive",
-         Site("Verdad", "https://verdadcap.com/archive/rss.xml")),
-    feed("alpha-architect", "Alpha Architect", "https://alphaarchitect.com/blog/",
-         Site("Alpha Architect", "https://alphaarchitect.com/feed/")),
-    feed("elm-wealth", "Elm Wealth", "https://elmwealth.com/",
-         Site("Elm Wealth", "https://www.elmwealth.com/feed/", math=True, dollars=False, rev=1,
-              reject=r"^(CNBC|ETF Edge|Rational Reminder|Bloomberg|Podcast|Interview)\b|Podcast|Network:|Haghani (on|’s|'s)\b")),
-    feed("behavioural-investment", "Behavioural Investment", "https://behaviouralinvestment.com/",
-         Site("Joe Wiggins", "https://behaviouralinvestment.com/feed/")),
-    # AI labs whose feeds carry only summaries (or that have no feed)
-    feed("deepmind", "Google DeepMind Blog", "https://deepmind.google/blog/",
-         Site("Google DeepMind", "https://deepmind.google/blog/rss.xml", selector="main",
-              drop=["section.section-cover", "section.section--grey", "video", ".video"],
-              # product launches, not research
-              reject=r"\bGemini\b|\bGenie\b|\bis now available\b|\bVeo\b|\bImagen\b|\bcollaborat|\bpartner")),
-    feed("epoch-ai", "Epoch AI", "https://epoch.ai/",
-         Site("Epoch AI", "https://epoch.ai/atom.xml", selector=".content-body", snapshot="figure",
-              snapshot_svg=True, rev=2)),
-    feed("transformer-circuits", "Transformer Circuits", "https://transformer-circuits.pub/",
-         Site("Anthropic Interpretability", "https://transformer-circuits.pub/feed.xml", selector="d-article", limit=6,
-              math=True, snapshot="figure", rev=3)),
-    feed("ai-futures-project", "AI Futures Project", "https://blog.ai-futures.org/",
-         Site("AI Futures Project", "https://blog.ai-futures.org/feed", limit=20, drop=SUBSTACK_DROP,
-              min_chars=1200)),  # short posts only link out or announce surveys
-    feed("hazy-research", "Hazy Research", "https://hazyresearch.stanford.edu/blog",
-         Site("Hazy Research", lister=list_page("https://hazyresearch.stanford.edu/blog", "/blog/20",
-                                                "div[class^=Post_content]"))),
-    feed("horace-he", "Thonk From First Principles · Horace He", "https://www.thonking.ai/",
-         Site("Horace He", "https://www.thonking.ai/feed", drop=SUBSTACK_DROP)),
+    # AI labs
+    feed(
+        "anthropic-research",
+        "Anthropic Research",
+        "https://www.anthropic.com/research",
+        LABS,
+        "研究与工程文章（官方无 RSS）",
+        "Research and engineering posts (no official feed)",
+        Site("Anthropic", lister=list_anthropic, extract=anthropic_body, limit=None, min_chars=600),
+    ),  # abstract-only paper stubs: the full text lives on transformer-circuits.pub
+    feed(
+        "openai-research",
+        "OpenAI Research",
+        "https://openai.com/research/index/",
+        LABS,
+        "研究文章，交互图表还原为 SVG",
+        "Research posts, interactive charts rebuilt as SVG",
+        Site(
+            "OpenAI", lister=openai.list_items, fetch=openai.fetch_item, limit=None, reject=r"(?i)\bsystem card\b", min_chars=600
+        ),
+    ),  # paper pages that are just an abstract and a PDF link
+    feed(
+        "deepmind",
+        "Google DeepMind Blog",
+        "https://deepmind.google/blog/",
+        LABS,
+        "研究文章，不含 Gemini 等产品发布",
+        "Research posts, without product launches",
+        Site(
+            "Google DeepMind",
+            "https://deepmind.google/blog/rss.xml",
+            selector="main",
+            drop=["section.section-cover", "section.section--grey", "video", ".video"],
+            # product launches, not research
+            reject=r"\bGemini\b|\bGenie\b|\bis now available\b|\bVeo\b|\bImagen\b|\bcollaborat|\bpartner",
+        ),
+    ),
+    feed(
+        "thinking-machines",
+        "Thinking Machines · Connectionism",
+        "https://thinkingmachines.ai/blog/",
+        LABS,
+        "Connectionism 研究博客（官方无 RSS）",
+        "Connectionism research blog (no official feed)",
+        Site("Thinking Machines", lister=list_page("https://thinkingmachines.ai/blog/", "/blog/"), limit=30, selector="article"),
+    ),
+    feed(
+        "epoch-ai",
+        "Epoch AI",
+        "https://epoch.ai/",
+        LABS,
+        "AI 算力与趋势研究，图表为矢量图",
+        "AI compute and trends, charts as vector graphics",
+        Site("Epoch AI", "https://epoch.ai/atom.xml", selector=".content-body", snapshot="figure", snapshot_svg=True, rev=2),
+    ),
+    feed(
+        "transformer-circuits",
+        "Transformer Circuits",
+        "https://transformer-circuits.pub/",
+        LABS,
+        "Anthropic 可解释性论文全文",
+        "Anthropic interpretability papers in full",
+        Site(
+            "Anthropic Interpretability",
+            "https://transformer-circuits.pub/feed.xml",
+            selector="d-article",
+            limit=6,
+            math=True,
+            snapshot="figure",
+            rev=3,
+        ),
+    ),
+    feed(
+        "hazy-research",
+        "Hazy Research",
+        "https://hazyresearch.stanford.edu/blog",
+        LABS,
+        "斯坦福 Hazy Research（官方无 RSS）",
+        "Stanford Hazy Research (no official feed)",
+        Site(
+            "Hazy Research",
+            lister=list_page("https://hazyresearch.stanford.edu/blog", "/blog/20"),
+            limit=12,
+            selector="div[class^=Post_content]",
+        ),
+    ),
+    feed(
+        "ai-futures-project",
+        "AI Futures Project",
+        "https://blog.ai-futures.org/",
+        LABS,
+        "《AI 2027》团队的 AI 时间线预测与政策研究",
+        "AI timelines forecasts and policy research from the AI 2027 team",
+        Site("AI Futures Project", "https://blog.ai-futures.org/feed", limit=20, drop=SUBSTACK_DROP, min_chars=1200),
+    ),  # short posts only link out or announce surveys
+    # Researchers' blogs
+    feed(
+        "kexue",
+        "科学空间|Scientific Spaces",
+        "https://spaces.ac.cn/",
+        RESEARCHERS,
+        "苏剑林，中文原文，公式预渲染",
+        "Su Jianlin, in Chinese, math pre-rendered",
+        Site(
+            "苏剑林",
+            "https://spaces.ac.cn/feed",
+            limit=None,
+            selector="#PostContent",
+            translate=False,
+            math=True,
+            dollars=True,
+            cut=r"(?s)转载到请包括本文地址.*",
+            drop=[f"{h} > a[href^='#']" for h in ("h1", "h2", "h3", "h4")],
+        ),
+    ),  # heading permalinks
+    feed(
+        "lilianweng",
+        "Lil'Log",
+        "https://lilianweng.github.io/",
+        RESEARCHERS,
+        "Lilian Weng 的长篇综述",
+        "Lilian Weng's long-form surveys",
+        Site(
+            "Lilian Weng",
+            "https://lilianweng.github.io/posts/index.xml",
+            selector=".post-content",
+            math=True,
+            dollars=True,
+            drop=[".post-meta", "#TableOfContents", ".toc"],
+        ),
+    ),
+    feed(
+        "sander-dieleman",
+        "Sander Dieleman",
+        "https://sander.ai/",
+        RESEARCHERS,
+        "扩散模型与生成模型",
+        "Diffusion and generative models",
+        Site("Sander Dieleman", "https://sander.ai/feed.xml", math=True, rev=1),
+    ),
+    feed(
+        "francis-bach",
+        "Francis Bach · Machine Learning Research Blog",
+        "https://francisbach.com/",
+        RESEARCHERS,
+        "机器学习理论与优化",
+        "Machine learning theory and optimization",
+        Site("Francis Bach", "https://francisbach.com/feed/", math=True, reject=r"\bmy book\b", rev=1),
+    ),
+    feed(
+        "gregory-gundersen",
+        "Gregory Gundersen",
+        "https://gregorygundersen.com/",
+        RESEARCHERS,
+        "统计与机器学习推导",
+        "Statistics and ML derivations",
+        Site("Gregory Gundersen", "https://gregorygundersen.com/feed.xml"),
+    ),
+    feed(
+        "karpathy",
+        "Andrej Karpathy",
+        "https://karpathy.bearblog.dev/",
+        RESEARCHERS,
+        "Karpathy 的博客",
+        "Karpathy's blog",
+        Site("Andrej Karpathy", "https://karpathy.bearblog.dev/feed/"),
+    ),
+    feed(
+        "terence-tao",
+        "陶哲轩 · What's new",
+        "https://terrytao.wordpress.com/",
+        RESEARCHERS,
+        "数学研究与讲义，不含公告类短帖",
+        "Mathematics research and notes, without notices",
+        Site(
+            "Terence Tao",
+            "https://terrytao.wordpress.com/feed/",
+            math=True,  # math comes as latex images
+            drop=["#jp-post-flair", ".sharedaddy", ".jp-relatedposts"],
+            # job ads, book and site notices, link-only posts
+            reject=r"\bpositions?\b|\bpostdoc|\bnow available\b|\bopinion pieces\b|\bbook\b|\bworkshop\b",
+            min_chars=800,
+        ),
+    ),
+    feed(
+        "ahead-of-ai",
+        "Ahead of AI",
+        "https://magazine.sebastianraschka.com/",
+        RESEARCHERS,
+        "Sebastian Raschka 的 LLM 研究通讯",
+        "Sebastian Raschka on LLM research",
+        Site("Sebastian Raschka", "https://magazine.sebastianraschka.com/feed", drop=SUBSTACK_DROP),
+    ),
+    feed(
+        "interconnects",
+        "Interconnects",
+        "https://www.interconnects.ai/",
+        RESEARCHERS,
+        "Nathan Lambert 谈后训练与开源模型",
+        "Nathan Lambert on post-training and open models",
+        Site("Nathan Lambert", "https://www.interconnects.ai/feed", drop=SUBSTACK_DROP),
+    ),
+    feed(
+        "horace-he",
+        "Thonk From First Principles · Horace He",
+        "https://www.thonking.ai/",
+        RESEARCHERS,
+        "从第一性原理理解深度学习系统",
+        "Deep learning systems from first principles",
+        Site("Horace He", "https://www.thonking.ai/feed", drop=SUBSTACK_DROP),
+    ),
     # GPUs and other accelerators
-    feed("chips-and-cheese", "Chips and Cheese", "https://chipsandcheese.com/",
-         Site("Chips and Cheese", "https://chipsandcheese.com/feed", drop=SUBSTACK_DROP)),
-    feed("nvidia-technical-blog", "NVIDIA Technical Blog · GPU 编程", "https://developer.nvidia.com/blog/",
-         Site("NVIDIA", "https://developer.nvidia.com/blog/feed/", selector=".entry-content", math=True, dollars=False, rev=1,
-              # GPU programming and performance only: most posts are product and platform news
-              category=r"CUDA|CUDA-X|CUTLASS|cuBLAS|cuDNN|CUDA Tile|cuTile|NVFP4|Inference Performance|Nsight.*"
-                       r"|NVLink|Tensor Cores?|Triton|PTX",
-              reject=r"MLPerf|Kubernetes|\bAgents?\b|Agentic|\bDSX\b|Robot|Cosmos|\bGame|Q&A|Jetson|Holoscan"
-                     r"|AI Factory|NeMo|Nemotron|Get Started|How to Run|^\d+ Ways\b|Build Local")),
-    feed("colfax-research", "Colfax Research", "https://research.colfax-intl.com/",
-         Site("Colfax Research", "https://research.colfax-intl.com/feed/", selector=".entry-content", math=True, rev=1,
-              drop=[".sharedaddy", ".jp-relatedposts"])),
-    feed("tri-dao", "Tri Dao", "https://tridao.me/blog/",
-         Site("Tri Dao", "https://tridao.me/feed.xml", math=True)),
-    feed("gau-nernst", "gau-nernst's blog", "https://gau-nernst.github.io/",
-         Site("Thien Tran", "https://gau-nernst.github.io/index.xml", selector="article", math=True, drop=["header:has(> h1)", "nav"])),
+    feed(
+        "chips-and-cheese",
+        "Chips and Cheese",
+        "https://chipsandcheese.com/",
+        GPUS,
+        "CPU / GPU 微架构深度评测与架构师访谈",
+        "CPU / GPU microarchitecture deep dives and interviews",
+        Site("Chips and Cheese", "https://chipsandcheese.com/feed", drop=SUBSTACK_DROP),
+    ),
+    feed(
+        "nvidia-technical-blog",
+        "NVIDIA Technical Blog · GPU 编程",
+        "https://developer.nvidia.com/blog/",
+        GPUS,
+        "只收 CUDA、CUTLASS、NVFP4 等 GPU 编程与性能文章",
+        "Only CUDA, CUTLASS, NVFP4 and other GPU programming posts",
+        Site(
+            "NVIDIA",
+            "https://developer.nvidia.com/blog/feed/",
+            selector=".entry-content",
+            math=True,
+            rev=1,
+            # GPU programming and performance only: most posts are product and platform news
+            category=r"CUDA|CUDA-X|CUTLASS|cuBLAS|cuDNN|CUDA Tile|cuTile|NVFP4|Inference Performance|Nsight.*"
+            r"|NVLink|Tensor Cores?|Triton|PTX",
+            reject=r"MLPerf|Kubernetes|\bAgents?\b|Agentic|\bDSX\b|Robot|Cosmos|\bGame|Q&A|Jetson|Holoscan"
+            r"|AI Factory|NeMo|Nemotron|Get Started|How to Run|^\d+ Ways\b|Build Local",
+        ),
+    ),
+    feed(
+        "colfax-research",
+        "Colfax Research",
+        "https://research.colfax-intl.com/",
+        GPUS,
+        "CUTLASS 与 FlashAttention 内核优化",
+        "CUTLASS and FlashAttention kernel optimization",
+        Site(
+            "Colfax Research",
+            "https://research.colfax-intl.com/feed/",
+            selector=".entry-content",
+            math=True,
+            rev=1,
+            drop=[".sharedaddy", ".jp-relatedposts"],
+        ),
+    ),
+    feed(
+        "tri-dao",
+        "Tri Dao",
+        "https://tridao.me/blog/",
+        GPUS,
+        "FlashAttention、Mamba 与硬件友好的算法",
+        "FlashAttention, Mamba and hardware-aware algorithms",
+        Site("Tri Dao", "https://tridao.me/feed.xml", math=True, dollars=True),
+    ),
+    feed(
+        "gau-nernst",
+        "gau-nernst's blog",
+        "https://gau-nernst.github.io/",
+        GPUS,
+        "Blackwell 内核实战（tcgen05、TMA）",
+        "Hands-on Blackwell kernels (tcgen05, TMA)",
+        Site(
+            "Thien Tran",
+            "https://gau-nernst.github.io/index.xml",
+            selector="article",
+            math=True,
+            dollars=True,
+            drop=["header:has(> h1)", "nav"],
+        ),
+    ),
     # Inference engines: deep systems posts, minus day-0 model support notes and partner/event PR.
-    feed("vllm-blog", "vLLM Blog", "https://vllm.ai/blog",
-         Site("vLLM", "https://vllm.ai/blog/rss.xml", limit=15, selector="article", math=True, dollars=False, min_chars=1000,
-              drop=["header", "footer", ".lg\\:hidden"],
-              reject=INFERENCE_PR)),
-    feed("lmsys", "LMSYS Org Blog", "https://www.lmsys.org/blog/",
-         Site("LMSYS", lister=list_lmsys, limit=15, selector="article", math=True, min_chars=1000,
-              drop=["header", ".toc-mobile", "nav.toc"],  # some posts redirect to the Miles site (nav.toc)
-              reject=INFERENCE_PR)),
+    feed(
+        "vllm-blog",
+        "vLLM Blog",
+        "https://vllm.ai/blog",
+        GPUS,
+        "vLLM 推理引擎：投机解码、PD 分离、KV 缓存、内核",
+        "vLLM inference engine: speculative decoding, disaggregated serving, KV cache, kernels",
+        Site(
+            "vLLM",
+            "https://vllm.ai/blog/rss.xml",
+            limit=15,
+            selector="article",
+            math=True,
+            min_chars=1000,
+            drop=["header", "footer", ".lg\\:hidden"],
+            reject=INFERENCE_PR,
+        ),
+    ),
+    feed(
+        "lmsys",
+        "LMSYS Org Blog",
+        "https://www.lmsys.org/blog/",
+        GPUS,
+        "SGLang 与 Miles：推理服务优化、强化学习基础设施",
+        "SGLang and Miles: serving optimizations, RL infrastructure",
+        Site(
+            "LMSYS",
+            lister=list_lmsys,
+            limit=15,
+            selector="article",
+            math=True,
+            min_chars=1000,
+            drop=["header", ".toc-mobile", "nav.toc"],  # some posts redirect to the Miles site (nav.toc)
+            reject=INFERENCE_PR,
+        ),
+    ),
+    # Podcast transcripts
+    feed(
+        "dwarkesh",
+        "Dwarkesh Podcast",
+        "https://www.dwarkesh.com/",
+        PODCASTS,
+        "AI、历史与科学的长访谈",
+        "Long interviews on AI, history and science",
+        Site("Dwarkesh Patel", "https://www.dwarkesh.com/feed", drop=SUBSTACK_DROP),
+    ),
+    feed(
+        "conversations-with-tyler",
+        "Conversations with Tyler",
+        "https://conversationswithtyler.com/",
+        PODCASTS,
+        "Tyler Cowen 的访谈",
+        "Tyler Cowen's interviews",
+        Site("Conversations with Tyler", "https://conversationswithtyler.com/episodes/feed/", limit=6, selector=".text-block"),
+    ),
+    feed(
+        "80000-hours",
+        "80,000 Hours Podcast",
+        "https://80000hours.org/podcast/",
+        PODCASTS,
+        "重要问题与职业选择",
+        "The world's most pressing problems and careers",
+        Site(
+            "80,000 Hours",
+            "https://80000hours.org/feed/",
+            limit=6,
+            accept=r"/podcast/episodes/",
+            selector=".collapse-gradient__target",
+        ),
+    ),
+    # Investing
+    feed(
+        "howard-marks",
+        "Howard Marks · Memos",
+        "https://www.oaktreecapital.com/insights/memos",
+        INVESTING,
+        "橡树资本备忘录（官方无 RSS）",
+        "Oaktree memos (no official feed)",
+        Site(
+            "Howard Marks",
+            lister=list_page("https://www.oaktreecapital.com/insights/memos", "/insights/memo/"),
+            limit=12,
+            selector="div.col-md-8",
+            drop=["h1"],
+            cut=r"Legal Information and Disclosures",
+        ),
+    ),
+    feed(
+        "damodaran",
+        "Musings on Markets",
+        "https://aswathdamodaran.blogspot.com/",
+        INVESTING,
+        "Aswath Damodaran 谈估值",
+        "Aswath Damodaran on valuation",
+        Site("Aswath Damodaran", "https://aswathdamodaran.blogspot.com/feeds/posts/default"),
+    ),
+    feed(
+        "morgan-housel",
+        "Morgan Housel",
+        "https://www.collaborativefund.com/blog/authors/morgan/",
+        INVESTING,
+        "金钱心理学",
+        "The psychology of money",
+        Site(
+            "Morgan Housel",
+            lister=list_page("https://www.collaborativefund.com/blog/authors/morgan/", "/blog/"),
+            limit=10,
+            selector="section.longform",
+            drop=[".post__sidebar"],
+            reject=r"\bMy New Book\b",
+        ),
+    ),
+    feed(
+        "of-dollars-and-data",
+        "Of Dollars And Data",
+        "https://ofdollarsanddata.com/",
+        INVESTING,
+        "Nick Maggiulli，用数据谈理财",
+        "Nick Maggiulli, personal finance with data",
+        Site("Nick Maggiulli", "https://ofdollarsanddata.com/feed/"),
+    ),
+    feed(
+        "a-wealth-of-common-sense",
+        "A Wealth of Common Sense",
+        "https://awealthofcommonsense.com/",
+        INVESTING,
+        "Ben Carlson，市场历史与常识",
+        "Ben Carlson on market history",
+        Site(
+            "Ben Carlson",
+            "https://awealthofcommonsense.com/feed/",
+            selector=".entry-content",
+            reject=r"^(Talk Your Book|Animal Spirits)\b",
+        ),
+    ),
+    feed(
+        "aqr-perspectives",
+        "Cliff's Perspectives · AQR",
+        "https://www.aqr.com/Insights/Perspectives",
+        INVESTING,
+        "Cliff Asness 谈因子投资（进阶）",
+        "Cliff Asness on factor investing (advanced)",
+        Site(
+            "Cliff Asness",
+            lister=list_page("https://www.aqr.com/Insights/Perspectives", "/Insights/Perspectives/"),
+            limit=12,
+            selector="div.article-page-body__wrapper",
+            date=".article-page__header__article-date",
+        ),
+    ),
+    feed(
+        "verdad",
+        "Verdad Research",
+        "https://verdadcap.com/archive",
+        INVESTING,
+        "量化价值研究（进阶）",
+        "Quantitative value research (advanced)",
+        Site("Verdad", "https://verdadcap.com/archive/rss.xml"),
+    ),
+    feed(
+        "alpha-architect",
+        "Alpha Architect",
+        "https://alphaarchitect.com/blog/",
+        INVESTING,
+        "因子与学术研究解读（进阶）",
+        "Factor research, explained (advanced)",
+        Site("Alpha Architect", "https://alphaarchitect.com/feed/"),
+    ),
+    feed(
+        "elm-wealth",
+        "Elm Wealth",
+        "https://elmwealth.com/",
+        INVESTING,
+        "仓位与决策（进阶）",
+        "Position sizing and decisions (advanced)",
+        Site(
+            "Elm Wealth",
+            "https://www.elmwealth.com/feed/",
+            math=True,
+            rev=1,
+            reject=r"^(CNBC|ETF Edge|Rational Reminder|Bloomberg|Podcast|Interview)\b|Podcast|Network:|Haghani (on|’s|'s)\b",
+        ),
+    ),
+    feed(
+        "behavioural-investment",
+        "Behavioural Investment",
+        "https://behaviouralinvestment.com/",
+        INVESTING,
+        "Joe Wiggins 谈行为金融（进阶）",
+        "Joe Wiggins on behavioural finance (advanced)",
+        Site("Joe Wiggins", "https://behaviouralinvestment.com/feed/"),
+    ),
 ]
+
+
+def feed_by_name(name: str) -> Feed:
+    return next(f for f in FEEDS if f.name == name)

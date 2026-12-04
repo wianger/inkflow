@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/competitive-self-play",
+ "title": "竞争性自我对弈",
+ "link": "https://openai.com/index/competitive-self-play",
+ "published": "2017-10-11T07:00:00+00:00",
+ "content": "<p>2017年10月11日</p>\n<p><a href=\"https://github.com/openai/multiagent-competition\">查看代码</a></p>\n<p><a href=\"https://arxiv.org/abs/1710.03748\">阅读论文</a></p>\n<p>我们发现，自博弈（self-play）能让模拟的 AI 自行发现诸如擒抱、闪避、假动作、踢球、接球和扑球等身体技能，而无需在设计环境时明确考虑这些技能。自博弈确保环境始终处于适合 AI 提升的恰当难度。结合我们在 Dota 2 上的自博弈结果，我们越来越确信自博弈将成为未来强大 AI 系统的核心组成部分。</p>\n<img alt=\"两个人物在圆形平台上进行身体对抗的 3D 渲染图\" src=\"https://images.ctfassets.net/kftzwdyauwt9/42058dd1-57f6-4ec6-4498bbd6d2db/997fdb20c7fb64c15a60f361d05dbecf/competitive-self-play-poster.jpg?w=3840&amp;q=50&amp;fm=webp\"/>\n<p>00:00</p>\n<p>我们让多个模拟的 3D 机器人在一系列基础游戏中进行对抗，用简单的目标训练每个智能体（把对手推出相扑圈、抢先到达圆环另一侧同时阻止对方做到同样的事、把球踢进网中或阻止对方做到，等等），然后分析涌现出的不同策略。</p>\n<p>智能体最初会因有助于探索的行为（如站立和向前移动）获得稠密奖励，这些奖励最终会退火至零，转而只以胜负作为奖励。尽管奖励很简单，智能体却学会了擒抱、闪避、假动作、踢球和接球、扑球等微妙行为。每个智能体的神经网络策略都使用<a href=\"https://arxiv.org/abs/1707.06347\">近端策略优化（Proximal Policy Optimization）⁠</a>独立训练。</p>\n<video></video>\n<p>为了理解复杂行为如何通过简单目标与竞争压力的结合而涌现，我们来分析一下相扑任务。在这里，我们采用了<a href=\"https://arxiv.org/abs/1506.02438\">先前工作⁠</a>中为训练人形机器人行走而定义的稠密奖励，去掉了速度项，加上了到圆环中心的负 L2 距离，并将其作为相扑智能体的稠密探索奖励。智能体最初可以在圆环中利用这一奖励进行探索，随后我们将其缓慢退火至零，使智能体在剩余的训练迭代中学会针对竞争奖励（把对手推出圆环）进行优化。</p>\n<video></video>\n<p>尽管可以设计出需要上述每项技能的任务和环境，但这需要人类设计者付出努力和巧思，而且智能体的行为复杂度会受限于人类设计者能为它们设置的问题。通过让智能体经历数千轮与自身 successively 更强版本的对抗来培养它们，我们可以创建出能够不断自我提升性能的 AI 系统；我们在<a href=\"https://openai.com/index/more-on-dota-2/\">Dota 2 项目⁠</a>中也看到了类似的现象，自博弈让我们创建出了一个强化学习智能体，它能在该电子竞技的 1v1 版本中击败顶尖人类玩家。</p>\n<h2>迁移学习</h2>\n<video></video>\n在相扑任务上训练、随后经受可变且未知的“风”力的智能体。\n<p>这些智能体还展现出了迁移学习能力，能将在一个情境中学到的技能应用于在另一个从未见过的情境中取得成功。在一个案例中，我们将经过自博弈相扑任务训练的智能体置于需要站立并承受“风”力扰动的任务中。尽管从未见过有风的环境，也未曾观测过风力，该智能体仍设法保持直立，而使用经典强化学习训练行走的智能体则会立刻摔倒。</p>\n<video></video>\n使用经典强化学习训练行走、随后经受可变且未知的“风”力的智能体。\n<h2>过拟合</h2>\n<p>我们的智能体曾出现过拟合问题：它们通过协同学习，掌握了针对特定对手精确定制的策略，但在面对具有不同特征的新对手时就会失败。我们通过让每个智能体与多个不同对手对抗而非仅与一个对手对抗来解决这一问题。这些可能的对手来自一组并行训练的策略集合，以及训练过程早期阶段的策略。鉴于对手的多样性，智能体需要学习通用策略，而非仅针对特定对手的策略。</p>\n<p>此外，我们<a href=\"https://github.com/openai/multiagent-competition\">公开⁠</a>了本工作中使用的 MuJoCo 环境和训练好的策略，以便他人可以对这些系统进行实验。如果你有兴趣研究自博弈系统，我们正在<a href=\"https://openai.com/careers/\">招聘⁠</a>！</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=simulated-environments\">模拟环境</a></li><li><a href=\"https://openai.com/research/index/?tags=exploration-game\">探索与游戏</a></li><li><a href=\"https://openai.com/research/index/?tags=transformers\">Transformers</a></li><li><a href=\"https://openai.com/research/index/?tags=multi-agent\">多智能体</a></li></ul>\n<h2>作者</h2>\nTrapit Bansal, Igor Mordatch, Jakub Pachocki, Ilya Sutskever, Szymon Sidor",
+ "title_en": "Competitive self-play",
+ "updated": "2017-10-11T07:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

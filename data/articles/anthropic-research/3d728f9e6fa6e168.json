@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/introducing-anthropic-science",
+ "title": "介绍我们的科学博客",
+ "link": "https://www.anthropic.com/research/introducing-anthropic-science",
+ "published": "2026-03-23T00:00:00.000Z",
+ "content": "<p>加快科学进步的步伐是 Anthropic 使命的核心部分。<a href=\"https://www.darioamodei.com/essay/machines-of-loving-grace\"><em>Machines of Loving Grace</em></a> 描绘了“压缩的 21 世纪”这一前景：原本需要数十年才能取得的科学进展，将在短短几年内发生。我们已开始看到这种压缩的早期形态：AI 正在帮助数学家<a href=\"https://www-cs-faculty.stanford.edu/~knuth/papers/claude-cycles.pdf\">发现</a><a href=\"https://www.math.inc/sphere-packing\">新的证明</a>，帮助单个研究者<a href=\"https://scottdodelson.substack.com/p/evolving-dark-energy-and-ai\">开展计算分析</a>——这类工作过去需要专门的团队才能完成，还帮助生物学家在数百万细胞的数据集中<a href=\"https://www.biorxiv.org/content/10.1101/2025.05.26.656231v1.full.pdf\">识别功能性基因关系</a>。</p>\n<p>正如计算机承担了计算任务一样，AI 如今正在承担部分<em>认知</em>工作。作为这一转变的附带效应，过去需要多年专业训练才能完成的工作，如今借助 AI 可以越来越快速、低成本地完成。这样的进展速度引发了关于科学实践方式和科学机构角色的社会学问题：科研学徒制应当是什么样子？当 AI 在文献产出中扮演更核心的角色时，我们如何维持对文献的信任？当瓶颈从执行转向管理时，作为一名科学家究竟意味着什么？</p>\n<p>尽管改进速度很快，其中一些问题在今天看来或许为时过早——AI 的科学能力在许多方面仍处于 beta 阶段。模型虽然在某些科学工作流程中已显得超越人类，但它们也会捏造结果、过度迎合，并在领域从业者看来微不足道的问题上卡住。菲尔兹奖得主 Timothy Gowers 很好地捕捉到了这种张力，他<a href=\"https://x.com/wtgowers/status/1984340187003175298?s=20\">写道</a>：“看起来我们已进入一个短暂却令人愉快的时代：AI 大幅加速了我们的研究，但 AI 仍然需要我们。”<br/><br/>AI 将以一些刚刚开始显现的方式改变科学进程。本博客将讨论当下 AI 与科学的利与弊，并在其发展过程中持续探索其中的兴奋之处。</p>\n<h2>我们将涵盖的内容</h2>\n<p>在本博客中，我们将分享三类主要文章：</p>\n<ul><li><strong>专题（Features）：</strong>针对某一具体成果或研究方向的深度文章，细节足以同时理解其中的科学内容以及 AI 在产出过程中所起的作用。我们将发布来自 Anthropic 研究人员以及客座撰稿人和合作者的故事。</li><li><strong>工作流（Workflows）：</strong>面向希望在自然与形式科学各领域工作中使用 AI 的研究者的实用指南。</li><li><strong>领域笔记（Field notes）：</strong>领域动态综述，包括值得关注的成果、新工具和开放问题。</li></ul>\n<p>我们在发布本导言的同时还推出两篇文章：Matthew Schwartz 的“<a href=\"https://www.anthropic.com/research/vibe-physics\">Vibe physics: The AI grad student</a>”，聚焦于指导 Claude 完成一次真实的理论物理计算；以及<a href=\"https://www.anthropic.com/research/long-running-Claude\">关于为科学计算编排长时间运行任务的教程</a>。</p>\n<h2>Anthropic 的科学工作</h2>\n<p>Anthropic 有多项旨在加速科学进步的举措。我们的 <a href=\"https://www.anthropic.com/news/ai-for-science-program\">AI for Science</a> 计划为在生物学、物理学、化学及其他领域开展高影响力项目的研究者提供 API 额度。<a href=\"https://www.anthropic.com/news/claude-for-life-sciences\">Claude for Life Sciences</a> 致力于让 Claude 对生命科学研究者和研发团队更有用，并与研究机构、制药企业和生物技术公司建立了合作关系。我们最近分享了这些计划的一些早期<a href=\"https://www.anthropic.com/news/accelerating-scientific-research\">成果</a>。同时，我们还是 <a href=\"http://genesis.energy.gov/\">Genesis Mission</a> 的<a href=\"https://www.anthropic.com/news/genesis-mission-partnership\">核心合作伙伴</a>——这是一项耗资数十亿美元、汇集产业界、学术界和政府力量的计划，旨在用 AI 加速美国科学的发展。</p>\n<p>除了这些专门举措之外，Anthropic 各地研究人员也在努力提升我们模型的核心科学能力，并安全地加速 AI 辅助的科学发现。他们中许多人来自生物物理学、化学和神经科学领域。我们将报道他们的工作以及该领域的其他相关努力。</p>\n<p>如果你希望在这里看到某些内容，请通过 scienceblog@anthropic.com 联系我们。</p>",
+ "title_en": "Introducing our Science Blog",
+ "updated": "2026-03-23T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

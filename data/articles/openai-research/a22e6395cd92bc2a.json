@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/large-scale-study-of-curiosity-driven-learning",
+ "title": "大规模好奇心驱动学习研究",
+ "link": "https://openai.com/index/large-scale-study-of-curiosity-driven-learning",
+ "published": "2018-08-13T07:00:00+00:00",
+ "content": "<p>2018年8月13日</p>\n<p><a href=\"https://arxiv.org/abs/1808.04355\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>强化学习算法依赖于精心设计的、外在于智能体的环境奖励。然而，为每个环境手工设计稠密奖励标注并不具备可扩展性，这促使我们需要开发内在于智能体的奖励函数。好奇心是一种内在奖励函数，它使用预测误差作为奖励信号。本文中：(a) 我们首次在54个标准基准环境（包括 Atari 游戏套件）上，对纯粹由好奇心驱动的学习（即不使用任何外在奖励）进行了大规模研究。结果显示出令人惊讶的良好性能，并且内在好奇心目标与许多游戏环境中手工设计的外在奖励之间具有高度一致性。(b) 我们研究了使用不同特征空间计算预测误差的影响，结果表明随机特征对于许多流行的强化学习游戏基准已经足够，但学习得到的特征似乎具有更好的泛化能力（例如泛化到《超级马里奥兄弟》中的新关卡）。(c) 我们展示了基于预测的奖励在随机环境中的局限性。游戏视频和代码见<a href=\"https://pathak22.github.io/large-scale-curiosity/\">此 https URL⁠</a>。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nYura Burda, Harri Edwards, Deepak Pathak, Amos Storkey, Trevor Darrell, Alexei A. Efros",
+ "title_en": "Large-scale study of curiosity-driven learning",
+ "updated": "2018-08-13T07:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "墨流 Inkflow: full-text, Chinese-translated RSS feeds of long-form technical writing, with server-rendered math"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "requests>=2.31",
     "beautifulsoup4>=4.12",
@@ -12,3 +12,17 @@ dependencies = [
     "playwright>=1.48",
     "pillow>=10.0",
 ]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]  # long regexes and HTML templates read better unwrapped

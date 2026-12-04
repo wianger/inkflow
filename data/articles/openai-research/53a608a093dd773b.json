@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/dota-2",
+ "title": "Dota 2",
+ "link": "https://openai.com/index/dota-2",
+ "published": "2017-08-11T07:00:00+00:00",
+ "content": "<p>2017年8月11日</p>\n<p>我们创造了一个机器人，在标准锦标赛规则下的 1v1 Dota 2 比赛中击败了世界顶尖职业选手。该机器人通过自我对弈从零开始学习游戏，不使用模仿学习或树搜索。这是朝着构建能够在涉及真实人类的混乱、复杂情境中完成明确定义目标的 AI 系统迈出的一步。</p>\n\n\n\n<p>今天我们在 <a href=\"http://www.dota2.com/international/overview/\">The International</a> 的主舞台上与 <a href=\"http://wiki.teamliquid.net/dota2/Dendi\">Dendi⁠</a> 对战，赢得了三局两胜的比赛。在过去一周里，我们的机器人在对阵众多顶尖职业选手时保持不败，包括 <a href=\"http://wiki.teamliquid.net/dota2/SumaiL\">SumaiL⁠</a>（世界排名第一的 1v1 选手）和 <a href=\"http://wiki.teamliquid.net/dota2/Arteezy\">Arteezy⁠</a>（世界综合排名第一的选手）。</p>\n<p>Dota 1v1 是一款包含隐藏信息的复杂游戏。智能体必须学会规划、攻击、欺骗和迷惑对手。玩家技能与每分钟操作数之间的相关性并不强，事实上，我们 AI 的每分钟操作数与普通人类玩家相当。</p>\n\n\n\n<p>要在 Dota 中取得成功，玩家需要培养对对手的直觉并据此制定计划。在上面的视频中，你可以看到我们的机器人——完全通过自我对弈——学会了预测其他玩家的移动方向、在面对不熟悉的情况时随机应变，以及如何影响其他玩家的友方单位来帮助自己取得成功。</p>\n<p>完整的 Dota 游戏由两支五人队伍进行。每位玩家从一百个英雄和数百个物品中进行选择。我们的下一步是创建一支 Dota 2 机器人队伍，能够与顶尖人类队伍竞争和协作。如果你有兴趣参与项目的下一阶段，可以考虑<a href=\"https://openai.com/careers/\">加入 OpenAI⁠</a>。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=openai-five\">OpenAI Five</a></li><li><a href=\"https://openai.com/research/index/?tags=exploration-game\">探索与游戏</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "Dota 2",
+ "updated": "2017-08-11T07:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

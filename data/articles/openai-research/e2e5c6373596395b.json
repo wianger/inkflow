@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/dall-e-3-system-card",
+ "title": "DALL·E 3 系统卡",
+ "link": "https://openai.com/index/dall-e-3-system-card",
+ "published": "2023-10-03T07:00:00+00:00",
+ "content": "<p>2023年10月3日</p>\n<p><a href=\"https://cdn.openai.com/papers/DALL_E_3_System_Card.pdf\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>DALL·E 3 是一个人工智能系统，它以文本提示词作为输入，并生成新图像作为输出。DALL·E 3 在 DALL·E 2 的基础上构建，提升了字幕保真度和图像质量。在本系统卡片中，我们分享了为部署 DALL·E 3 所做的准备工作，包括外部专家红队测试、关键风险评估，以及用于降低模型所带来风险、减少不良行为的缓解措施。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=dall-e\">DALL·E</a></li><li><a href=\"https://openai.com/research/index/?tags=language\">语言</a></li><li><a href=\"https://openai.com/research/index/?tags=ethics-safety\">伦理与安全</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li><li><a href=\"https://openai.com/research/index/?tags=system-cards\">系统卡片</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "DALL·E 3 system card",
+ "updated": "2023-10-03T07:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

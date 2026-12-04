@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/variance-reduction-for-policy-gradient-with-action-dependent-factorized-baselines",
+ "title": "基于动作相关因子化基线的策略梯度方差缩减",
+ "link": "https://openai.com/index/variance-reduction-for-policy-gradient-with-action-dependent-factorized-baselines",
+ "published": "2018-03-20T07:00:00+00:00",
+ "content": "<p>2018年3月20日</p>\n<p><a href=\"https://arxiv.org/abs/1803.07246\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>策略梯度方法在深度强化学习中取得了巨大成功，但受到梯度估计高方差的困扰。高方差问题在长时程或高维动作空间的问题中尤为严重。为缓解这一问题，我们推导出一种无偏的、依赖于动作的基线用于方差缩减，它充分利用了随机策略本身的结构形式，并且不对 MDP 作任何额外假设。我们通过理论分析和数值结果展示并量化了依赖于动作的基线的优势，其中包括对最优状态依赖基线次优性的分析。最终得到一种计算高效的策略梯度算法，可扩展到高维控制问题，这一点通过一个合成的 2000 维目标匹配任务得到了验证。我们的实验结果表明，依赖于动作的基线能够在标准强化学习基准以及高维手部操作和合成任务上实现更快的学习。最后，我们表明，在基线中引入额外信息以改进方差缩减这一总体思路，可以扩展到部分可观测任务和多智能体任务。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nCathy Wu, Aravind Rajeswaran, Yan Duan, Vikash Kumar, Alexandre M Bayen, Sham Kakade, Igor Mordatch, Pieter Abbeel",
+ "title_en": "Variance reduction for policy gradient with action-dependent factorized baselines",
+ "updated": "2018-03-20T07:00:00+00:00",
+ "translated": true,
+ "rev": 1,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

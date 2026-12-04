@@ -14,7 +14,6 @@ import subprocess
 import threading
 import time
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor
 from email.utils import parsedate_to_datetime
 from html import escape
 from pathlib import Path
@@ -24,9 +23,8 @@ import requests
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
 
-from .common import Entry, clean_html, get, session, text_length
+from .common import clean_html, get
 from .mathml import render_math
-from .translate import translate_article, translate_title
 
 NAME = "openai-research"
 TITLE = "OpenAI Research"
@@ -152,12 +150,16 @@ def svg_markup(svg) -> str:
 def mark_missing_charts(article, url: str, note: str) -> None:
     """Some charts are drawn by page scripts only when scrolled into view, so the
     fetched page has just their caption. Point to the original instead."""
+    media = ("img", "svg", "math", "table", "video", "iframe", "picture", "canvas")
     for figure in article.find_all("figure"):
-        media = ("img", "svg", "math", "table", "video", "iframe", "picture", "canvas")
         if figure.find(lambda t: t.name in media or t.name.startswith("openai-figure-")):
             continue
         caption = figure.find("figcaption")
-        rest = figure.get_text(" ", strip=True).replace(caption.get_text(" ", strip=True), "") if caption else figure.get_text(" ", strip=True)
+        rest = (
+            figure.get_text(" ", strip=True).replace(caption.get_text(" ", strip=True), "")
+            if caption
+            else figure.get_text(" ", strip=True)
+        )
         if rest.strip():
             continue
         p = BeautifulSoup(f'<p class="chart-missing"><a href="{escape(url)}">{escape(note)}</a></p>', "html.parser")
@@ -176,9 +178,14 @@ VEGA_CONFIG = {
     "font": '-apple-system, "Helvetica Neue", "PingFang SC", sans-serif',
     "view": {"stroke": None},
     "axis": {
-        "labelColor": "currentColor", "titleColor": "currentColor", "domainColor": "currentColor",
-        "tickColor": "currentColor", "gridColor": "color-mix(in srgb, currentColor 15%, transparent)",
-        "labelFontSize": 12, "titleFontSize": 12, "titleFontWeight": "normal",
+        "labelColor": "currentColor",
+        "titleColor": "currentColor",
+        "domainColor": "currentColor",
+        "tickColor": "currentColor",
+        "gridColor": "color-mix(in srgb, currentColor 15%, transparent)",
+        "labelFontSize": 12,
+        "titleFontSize": 12,
+        "titleFontWeight": "normal",
     },
     "legend": {"labelColor": "currentColor", "titleColor": "currentColor", "labelFontSize": 12, "orient": "bottom"},
     "header": {"labelColor": "currentColor", "titleColor": "currentColor"},
@@ -220,7 +227,7 @@ def _flight_rows(payload: str) -> dict[str, object]:
     data = payload.encode()
     # Work on bytes, since text row lengths count UTF-8 bytes.
     while pos < len(data):
-        m = row.match(data[pos:pos + 40].decode("utf-8", "ignore"))
+        m = row.match(data[pos : pos + 40].decode("utf-8", "ignore"))
         if not m:
             nl = data.find(b"\n", pos)
             if nl < 0:
@@ -260,6 +267,7 @@ def _resolve_refs(value, rows: dict, depth: int = 0):
 def theme_colors(spec, theme, tokens=None) -> object:
     """Replace the site's colour tokens (theme1, theme4_blue, light_blue, ...)
     with colours. `tokens` (dataColorTokens) names the colours of theme1..N."""
+
     def color(token: str) -> str:
         m = _THEME_TOKEN.fullmatch(token)
         if not m:
@@ -294,7 +302,9 @@ def render_vega(items: list[dict]) -> list[str | None]:
     proc = subprocess.run(
         ["node", str(root / "rssbuild" / "vega2svg.mjs")],
         input=json.dumps({"items": items, "config": VEGA_CONFIG}).encode(),
-        capture_output=True, cwd=root, timeout=300,
+        capture_output=True,
+        cwd=root,
+        timeout=300,
     )
     if proc.returncode:
         return [None] * len(items)
@@ -318,13 +328,16 @@ def rebuild_vega_charts(soup, article, html: str) -> int:
         if config.get("labelCharLimit"):
             # The site wraps long category labels in script; do it in Vega.
             n = int(config["labelCharLimit"])
-            job["config"] = {"axisBand": {"labelLimit": 0, "labelExpr": (
-                f"split(trim(replace(datum.label, regexp('(.{{1,{n}}})(\\\\s+|$)', 'g'), '$1\\n')), '\\n')"
-            )}}
+            job["config"] = {
+                "axisBand": {
+                    "labelLimit": 0,
+                    "labelExpr": (f"split(trim(replace(datum.label, regexp('(.{{1,{n}}})(\\\\s+|$)', 'g'), '$1\\n')), '\\n')"),
+                }
+            }
         jobs.append((slot, title, job))
     svgs = render_vega([job for _, _, job in jobs])
     done = 0
-    for (slot, title, _), svg in zip(jobs, svgs):
+    for (slot, title, _), svg in zip(jobs, svgs, strict=True):
         if not svg:
             continue
         # Keep the title as text outside the SVG, so it gets translated.
@@ -372,21 +385,21 @@ def rebuild_videos(article, html: str, url: str) -> int:
     # Twitch past broadcasts: link to the video at the embedded timestamp.
     streams = re.findall(r'"data":\{"videoId":"(\d+)","time":"(\w*)"[^\n]{0,400}?"reactComponent":"TwitchDirectEmbed"', payload)
     if len(streams) == len(twitch_boxes):
-        for box, (video, at) in zip(twitch_boxes, streams):
+        for box, (video, at) in zip(twitch_boxes, streams, strict=True):
             link = f"https://www.twitch.tv/videos/{video}" + (f"?t={at}" if at else "")
-            box.replace_with(BeautifulSoup(f'<p data-video="1"><a href="{escape(link)}">{escape(VIDEO_NOTE)}</a></p>', "html.parser"))
+            box.replace_with(
+                BeautifulSoup(f'<p data-video="1"><a href="{escape(link)}">{escape(VIDEO_NOTE)}</a></p>', "html.parser")
+            )
             done += 1
     embeds = list(dict.fromkeys(e.replace("&amp;", "&") for e in re.findall(r'"videoEmbedUrl":"([^"]+)"', payload)))
     if not boxes or len(embeds) != len(boxes):
         return done
-    for box, embed in zip(boxes, embeds):
+    for box, embed in zip(boxes, embeds, strict=True):
         m = re.search(r"player\.vimeo\.com/video/(\d+)(?:\?h=(\w+))?", embed)
         link = f"https://vimeo.com/{m[1]}" + (f"/{m[2]}" if m[2] else "") if m else embed
         thumb = vimeo_thumbnail(embed) if m else None
         image = f'<img src="{escape(thumb)}" alt="">' if thumb else ""
-        video = BeautifulSoup(
-            f'<p data-video="1"><a href="{escape(link)}">{image}{escape(VIDEO_NOTE)}</a></p>', "html.parser"
-        )
+        video = BeautifulSoup(f'<p data-video="1"><a href="{escape(link)}">{image}{escape(VIDEO_NOTE)}</a></p>', "html.parser")
         box.replace_with(video)
     return done + len(boxes)
 
@@ -457,9 +470,6 @@ def parse_article(html: str, url: str) -> str:
     if _ERROR_PAGE.search(text[:3000]):
         raise LookupError(f"error page instead of article body in {url}")
     inner = "".join(str(c) for c in article.contents)
-    # OpenAI uses dollar signs for pricing; formulas use MathML, \(...\),
-    # \[...\] or $$...$$. Don't mistake two currency amounts for inline math.
-    inner = re.sub(r"(?<!\$)\$(?!\$)", "&#36;", inner)
     content = render_math(inner)
     for i, figure in enumerate(figures):
         content = content.replace(f"<openai-figure-{i}></openai-figure-{i}>", figure)
@@ -523,156 +533,13 @@ def fetch_article(s, url: str) -> str:
     raise RuntimeError(f"could not fetch full article {url}: {last}")
 
 
-# Bump to re-process cached entries' charts (see upgrade_charts).
-def keep(e: Entry) -> bool:
-    """Feed only real articles: paper pages that are just an abstract and a
-    PDF link, and system cards (a PDF), have no full text to read here."""
-    return not re.search(r"system card", e.title, re.I) and text_length(e.content) >= 600
+def list_items(s) -> list:
+    """Lister for the pipeline (sites.Site): every research article the RSS dates."""
+    from .sites import Item
+
+    return [Item(id=url, title=title, link=url, published=published) for url, title, published in list_articles(s)]
 
 
-CHARTS_REV = 4
-_MISSING_NOTES = ("chart-missing", "图表未能获取", "Figure not available here")
-_SITE_DRAWN_CHART = re.compile(r'<svg\b(?=[^>]*class="marks")(?![^>]*data-vega)[^>]*>')
-
-
-def needs_chart_upgrade(e: Entry, translate: bool) -> bool:
-    if e.rev >= CHARTS_REV or not e.content or e.translated != translate:
-        return False
-    return bool(_SITE_DRAWN_CHART.search(e.content)) or any(n in e.content for n in _MISSING_NOTES)
-
-
-def _caption_tokens(figure) -> set[str]:
-    caption = figure.find("figcaption")
-    return set(re.findall(r"[A-Za-z][\w.’'-]*|\d[\d.,]*", caption.get_text(" ")) if caption else ())
-
-
-def _rebuilt(tag) -> bool:
-    """Contains media this parser rebuilt (a Vega chart or a video thumbnail)."""
-    return bool(tag.find("svg", attrs={"data-vega": True}) or tag.find(attrs={"data-video": True}))
-
-
-def _match_figures(old_figs, new_figs):
-    """Pair each fresh figure that has a rebuilt chart with its cached
-    (translated) figure. Translated captions keep names and numbers, so match on
-    those first; fall back to position when the figure counts agree."""
-    charts = [n for n in new_figs if _rebuilt(n)]
-    pairs, used, left = [], set(), []
-    for new in charts:
-        tokens, best, score = _caption_tokens(new), None, 0.0
-        for i, old in enumerate(old_figs):
-            other = _caption_tokens(old)
-            if i in used or not tokens or not other:
-                continue
-            # Share of the translation's names/numbers found in the English caption.
-            s = len(tokens & other) / len(other)
-            if s > score:
-                best, score = i, s
-        if best is not None and score >= 0.6:
-            used.add(best)
-            pairs.append((old_figs[best], new))
-        else:
-            left.append(new)
-    if len(old_figs) == len(new_figs):
-        for new in left:
-            i = new_figs.index(new)
-            if i not in used:
-                used.add(i)
-                pairs.append((old_figs[i], new))
-    return pairs
-
-
-def transplant_charts(cached: str, fresh: str, translate: bool) -> str | None:
-    """Put the rebuilt charts of a freshly parsed (English) article into the
-    cached, already translated one, figure by figure; captions stay as they
-    are. Returns None when no chart could be matched to a cached figure."""
-    old_soup, new_soup = BeautifulSoup(cached, "html.parser"), BeautifulSoup(fresh, "html.parser")
-    old_figs, new_figs = old_soup.find_all("figure"), new_soup.find_all("figure")
-    pairs = _match_figures(old_figs, new_figs)
-    if not pairs:
-        return None
-    changed = False
-    for old, new in pairs:
-        parts = [c for c in new.contents if getattr(c, "name", None) != "figcaption"]
-        if translate:
-            for tag in (t for c in parts if getattr(c, "name", None) == "p" for t in c.find_all(["strong", "span"])):
-                tag.string = translate_title(tag.get_text())
-        for c in [c for c in old.contents if getattr(c, "name", None) != "figcaption"]:
-            c.extract()
-        for i, c in enumerate(parts):
-            old.insert(i, c.extract())
-        changed = True
-    return str(old_soup) if changed else cached
-
-
-def _missing(html: str) -> int:
-    return sum(html.count(n) for n in ("图表未能获取", "Figure not available here"))
-
-
-def upgrade_charts(s, cache: dict[str, Entry], translate: bool, budget: int, log=print) -> None:
-    """Re-fetch cached articles whose figures were captured blank or missing, and
-    put the rebuilt charts/videos into the existing translation. If figures can't
-    be matched one to one, translate the fresh article again."""
-    urls = [u for u, e in cache.items() if needs_chart_upgrade(e, translate)][:max(0, budget)]
-    if urls:
-        log(f"[openai] {len(urls)} cached articles to upgrade charts")
-    lock = threading.Lock()
-
-    def work(url: str) -> None:
-        entry = cache[url]
-        try:
-            fresh = fetch_article(s, url)
-            if not _rebuilt(BeautifulSoup(fresh, "html.parser")) and _missing(fresh):
-                # Probably a copy without the page data (e.g. Reader's Markdown);
-                # leave the entry as it is and try again on the next run.
-                raise LookupError("fetched copy has no chart data")
-            content = transplant_charts(entry.content, fresh, translate)
-            how = "upgraded"
-            if content is None or _missing(content) > _missing(fresh):
-                if translate:
-                    title_en = entry.title.split("｜", 1)[-1]
-                    content = translate_article(title_en, fresh, log=lambda *_: None)[1]
-                else:
-                    content = fresh
-                how = "re-translated"
-        except Exception as e:
-            log(f"[openai] FAILED chart upgrade {url}: {e}")
-            return  # retry on the next run
-        with lock:
-            entry.content = content
-            entry.rev = CHARTS_REV
-        log(f"[openai] charts {how}: {url}")
-
-    with ThreadPoolExecutor(PARALLEL_ARTICLES) as pool:
-        list(pool.map(work, urls))
-
-
-def update(cache: dict[str, Entry], translate: bool = True, max_new: int = 40, log=print) -> dict[str, Entry]:
-    s = session()
-    todo = [
-        a for a in list_articles(s)
-        if not (a[0] in cache and (cache[a[0]].translated or not translate))
-    ][:max_new]
-    log(f"[openai] {len(todo)} full articles to process")
-    lock = threading.Lock()
-
-    def work(job: tuple[str, str, str]) -> None:
-        url, title_en, published = job
-        try:
-            content = fetch_article(s, url)
-            if translate:
-                title_zh, content = translate_article(title_en, content, log=lambda *_: None)
-                title = f"{title_zh}｜{title_en}"
-            else:
-                title = title_en
-        except Exception as e:
-            log(f"[openai] FAILED {url}: {e}")
-            return  # no summary or challenge-page cache; retry on the next run
-        with lock:
-            cache[url] = Entry(id=url, title=title, link=url, published=published, content=content, translated=translate, rev=CHARTS_REV)
-        log(f"[openai] {published[:10]} {title}")
-
-    with ThreadPoolExecutor(PARALLEL_ARTICLES) as pool:
-        list(pool.map(work, todo))
-    # Upgrades have their own budget, so they don't wait for the backlog of new articles.
-    upgrade_charts(s, cache, translate, max_new, log)
-    return cache
+def fetch_item(s, item) -> str:
+    """Fetcher for the pipeline: the finished article body."""
+    return fetch_article(s, item.link)

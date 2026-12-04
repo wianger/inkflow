@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import re
+import threading
 import time
-from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from dataclasses import asdict, dataclass, field
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urljoin
 from xml.sax.saxutils import escape
@@ -14,25 +16,39 @@ from bs4 import BeautifulSoup, Comment, Tag
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
+ARTICLE_DIR = DATA_DIR / "articles"
 PUBLIC_DIR = ROOT / "public"
 
-UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/130.0 Safari/537.36"
-)
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+
+
+def now_iso() -> str:
+    return datetime.now(UTC).replace(microsecond=0).isoformat()
 
 
 @dataclass
 class Entry:
     id: str
-    title: str
+    title: str  # Chinese when translated, else the original
     link: str
     published: str  # ISO 8601
-    content: str  # HTML
-    summary: str = ""
+    content: str  # HTML; empty while the article has never been fetched successfully
+    title_en: str = ""  # the original title, when `title` is a translation
+    updated: str = ""  # ISO 8601: when `content` last changed
     translated: bool = False
-    rev: int = 0  # processing revision, for sources that upgrade cached entries
-    author: str = ""  # shown as the byline; used where one feed mixes several authors
+    rev: int = 0  # processing revision; a site's `rev` above it reprocesses the entry
+    author: str = ""
+    fails: int = 0  # consecutive failed attempts
+    retry_after: str = ""  # ISO 8601: don't try again before this
+
+    def failed(self) -> None:
+        """Back off 1, 2, 4, 8, 14, 14, ... days after consecutive failures."""
+        self.fails += 1
+        wait = timedelta(days=min(2 ** (self.fails - 1), 14))
+        self.retry_after = (datetime.now(UTC) + wait).replace(microsecond=0).isoformat()
+
+    def waiting(self) -> bool:
+        return bool(self.retry_after) and self.retry_after > now_iso()
 
 
 def text_length(html: str) -> int:
@@ -55,35 +71,138 @@ def session() -> requests.Session:
     return s
 
 
+class HTTPError(RuntimeError):
+    def __init__(self, status: int, url: str):
+        super().__init__(f"HTTP {status} for {url}")
+        self.status = status
+
+
 def get(s: requests.Session, url: str, tries: int = 3, **kw) -> requests.Response:
-    last = None
+    """GET, retrying only what may pass on its own: network errors, 429 and 5xx."""
+    last: Exception | None = None
     for i in range(tries):
         try:
             r = s.get(url, timeout=30, **kw)
             if r.status_code == 200:
                 return r
-            last = RuntimeError(f"HTTP {r.status_code} for {url}")
+            last = HTTPError(r.status_code, url)
+            if r.status_code != 429 and r.status_code < 500:
+                break
         except requests.RequestException as e:
             last = e
-        time.sleep(2 * (i + 1))
+        if i < tries - 1:
+            time.sleep(2 * (i + 1))
     raise last  # type: ignore[misc]
 
 
-def load_cache(name: str) -> dict[str, Entry]:
-    p = DATA_DIR / f"{name}.json"
-    if not p.exists():
-        return {}
-    return {k: Entry(**v) for k, v in json.loads(p.read_text("utf-8")).items()}
+# --- cache: data/articles/<feed>/<hash of id>.json, one file per article -----------
 
 
-def save_cache(name: str, entries: dict[str, Entry]) -> None:
-    DATA_DIR.mkdir(exist_ok=True)
-    p = DATA_DIR / f"{name}.json"
-    data = {k: asdict(v) for k, v in sorted(entries.items(), key=lambda kv: kv[1].published, reverse=True)}
-    p.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
+def _entry_path(feed: str, entry_id: str) -> Path:
+    return ARTICLE_DIR / feed / (hashlib.sha1(entry_id.encode()).hexdigest()[:16] + ".json")
 
 
-KEEP_ATTRS = {"a": {"href", "title"}, "img": {"src", "alt", "title", "width", "height"}, "td": {"colspan", "rowspan"}, "th": {"colspan", "rowspan"}}
+def _dump(e: Entry) -> str:
+    return json.dumps(asdict(e), ensure_ascii=False, indent=1) + "\n"
+
+
+def load_cache(feed: str) -> dict[str, Entry]:
+    out = {}
+    for p in sorted((ARTICLE_DIR / feed).glob("*.json")):
+        e = Entry(**json.loads(p.read_text("utf-8")))
+        out[e.id] = e
+    return out
+
+
+def save_cache(feed: str, entries: dict[str, Entry]) -> None:
+    """Write the entries whose file changed; delete files of removed entries."""
+    keep = set()
+    for e in entries.values():
+        p = _entry_path(feed, e.id)
+        keep.add(p)
+        text = _dump(e)
+        if not p.exists() or p.read_text("utf-8") != text:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text, "utf-8")
+    for p in (ARTICLE_DIR / feed).glob("*.json"):
+        if p not in keep:
+            p.unlink()
+
+
+# --- build report (GitHub Actions job summary) ----------------------------------------
+
+
+@dataclass
+class FeedReport:
+    new: int = 0
+    failed: list[tuple[str, str]] = field(default_factory=list)  # (url, error)
+    listing_error: str = ""
+
+
+class Report:
+    def __init__(self) -> None:
+        self.feeds: dict[str, FeedReport] = {}
+        self.models: set[str] = set()  # model names the translation API answered with
+        self.problem = ""  # something that stopped the whole run
+        self._lock = threading.Lock()
+
+    def _get(self, feed: str) -> FeedReport:
+        return self.feeds.setdefault(feed, FeedReport())
+
+    def ok(self, feed: str) -> None:
+        with self._lock:
+            self._get(feed).new += 1
+
+    def fail(self, feed: str, url: str, error: str) -> None:
+        with self._lock:
+            self._get(feed).failed.append((url, error))
+
+    def listing_failed(self, feed: str, error: str) -> None:
+        with self._lock:
+            self._get(feed).listing_error = error
+
+    def model(self, name: str) -> None:
+        with self._lock:
+            self.models.add(name)
+
+    def markdown(self, counts: dict[str, int]) -> str:
+        new = sum(r.new for r in self.feeds.values())
+        failed = sum(len(r.failed) for r in self.feeds.values())
+        broken = [n for n, r in self.feeds.items() if r.listing_error]
+        lines = (
+            ["## 墨流 Inkflow build", ""]
+            + ([f"> **{self.problem}**", ""] if self.problem else [])
+            + [
+                f"{new} new or updated articles, {failed} failed, {len(broken)} sources not reachable. "
+                f"Translation model: {', '.join(sorted(self.models)) or '—'}.",
+                "",
+                "| Feed | Articles | New | Failed |",
+                "|---|---:|---:|---:|",
+            ]
+        )
+        for name, n in counts.items():
+            r = self.feeds.get(name, FeedReport())
+            failed_cell = "listing: " + r.listing_error[:80] if r.listing_error else (str(len(r.failed)) if r.failed else "")
+            lines.append(f"| {name} | {n} | {r.new or ''} | {failed_cell} |")
+        if failed:
+            lines += ["", "### Failed articles (retried later, with backoff)", ""]
+            for name, r in self.feeds.items():
+                for url, err in r.failed:
+                    lines.append(f"- **{name}** {url}: {err[:200]}")
+        return "\n".join(lines) + "\n"
+
+
+REPORT = Report()
+
+
+# --- HTML -------------------------------------------------------------------------
+
+KEEP_ATTRS = {
+    "a": {"href", "title"},
+    "img": {"src", "alt", "title", "width", "height"},
+    "td": {"colspan", "rowspan"},
+    "th": {"colspan", "rowspan"},
+}
 
 
 def clean_html(root: Tag, base_url: str) -> None:
@@ -118,30 +237,30 @@ def clean_html(root: Tag, base_url: str) -> None:
         root.attrs = {}
 
 
-def write_atom(path: Path, *, title: str, site: str, self_url: str, entries: list[Entry], subtitle: str = "") -> None:
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    updated = entries[0].published if entries else now
+def write_atom(path: Path, *, title: str, site: str, self_url: str, entries: list[Entry]) -> None:
+    updated = max((e.updated or e.published for e in entries), default=now_iso())
     parts = [
         '<?xml version="1.0" encoding="utf-8"?>',
         '<feed xmlns="http://www.w3.org/2005/Atom">',
         f"<title>{escape(title)}</title>",
-        f"<subtitle>{escape(subtitle)}</subtitle>" if subtitle else "",
         f'<link href="{escape(site)}"/>',
         f'<link rel="self" href="{escape(self_url)}"/>',
         f"<id>{escape(self_url)}</id>",
         f"<updated>{updated}</updated>",
     ]
     for e in entries:
+        content = e.content
+        if e.title_en:  # the original title heads the article, linked to it
+            content = f'<p class="inkflow-original"><a href="{escape(e.link)}">{escape(e.title_en)}</a></p>' + content
         parts += [
             "<entry>",
             f"<title>{escape(e.title)}</title>",
             f'<link href="{escape(e.link)}"/>',
             f"<id>{escape(e.id)}</id>",
             f"<published>{e.published}</published>",
-            f"<updated>{e.published}</updated>",
+            f"<updated>{e.updated or e.published}</updated>",
             f"<author><name>{escape(e.author)}</name></author>" if e.author else "",
-            f'<summary type="html">{escape(e.summary)}</summary>' if e.summary else "",
-            f'<content type="html">{escape(e.content)}</content>',
+            f'<content type="html">{escape(content)}</content>',
             "</entry>",
         ]
     parts.append("</feed>")

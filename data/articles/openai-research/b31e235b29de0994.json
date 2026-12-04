@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/extensions-and-limitations-of-the-neural-gpu",
+ "title": "神经GPU的扩展与局限",
+ "link": "https://openai.com/index/extensions-and-limitations-of-the-neural-gpu",
+ "published": "2016-11-02T07:00:00+00:00",
+ "content": "<p>2016年11月2日</p>\n<p><a href=\"https://arxiv.org/abs/1611.00736\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>Neural GPU 是近期提出的一种模型，能够学习多位数二进制加法和二进制乘法等算法，并可泛化到任意长度的输入。我们展示了两种提升 Neural GPU 性能的简单方法：精心设计课程学习（curriculum），以及增大模型规模。后者需要内存高效的实现，因为 Neural GPU 的朴素实现非常消耗内存。我们发现，这些技术扩大了 Neural GPU 可求解的算法问题范围：当参数以十进制表示给出时，我们已能学习执行所有算术运算（并泛化到任意长度的数字）——令人惊讶的是，此前这一直无法实现。我们还能够训练 Neural GPU 对包含多个操作数、且需要遵循操作数优先级顺序的长算术表达式进行求值，不过这些仅在二进制表示下取得了成功，且尚未达到完全准确。此外，我们通过研究 Neural GPU 的失败模式对其获得了更深入的理解。我们发现，能够正确泛化到任意长度数字的 Neural GPU，在高度对称、非典型的输入上仍会计算出错误答案：例如，一个在长达 100 位的十进制乘法上几乎完美泛化的 Neural GPU，在计算 000000…002×000000…002 时可能失败，而在 2×2 上却能成功。这些失败模式令人联想到对抗样本。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nEric Price、Wojciech Zaremba、Ilya Sutskever",
+ "title_en": "Extensions and limitations of the neural GPU",
+ "updated": "2016-11-02T07:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

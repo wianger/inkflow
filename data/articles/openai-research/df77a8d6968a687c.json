@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/equivalence-between-policy-gradients-and-soft-q-learning",
+ "title": "策略梯度与软Q学习之间的等价性",
+ "link": "https://openai.com/index/equivalence-between-policy-gradients-and-soft-q-learning",
+ "published": "2017-04-21T07:00:00+00:00",
+ "content": "<p>2017年4月21日</p>\n<p><a href=\"https://arxiv.org/abs/1704.06440\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>无模型强化学习的两大主流方法是策略梯度方法和 Q-learning 方法。Q-learning 方法在有效时能够高效利用样本，然而其有效性的原因尚不明确，因为从经验上看，它们估计的 Q 值非常不准确。一种部分解释可能是：Q-learning 方法实际上在暗中执行策略梯度更新——我们证明，在熵正则化强化学习的设定下，Q-learning 与策略梯度方法之间存在精确等价关系，即“软”（熵正则化）Q-learning 与策略梯度方法完全等价。我们还指出了 Q-learning 方法与自然策略梯度方法之间的联系。在实验中，我们探索了 Q-learning 和策略梯度的熵正则化版本，发现它们在 Atari 基准上表现与标准变体相当（或略优）。我们还通过构造一种 Q-learning 方法，在不使用目标网络或 ϵ-greedy 探索调度的情况下紧密匹配 A3C 的学习动态，证明了该等价关系在实际设定下同样成立。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nJohn Schulman, Xi Chen, Pieter Abbeel",
+ "title_en": "Equivalence between policy gradients and soft Q-learning",
+ "updated": "2017-04-21T07:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

@@ -1,0 +1,14 @@
+{
+ "id": "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/",
+ "title": "利用AI加速规划决策",
+ "link": "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/",
+ "published": "2026-10-30T14:18:30+00:00",
+ "content": "<section><div><div><p>PlanAssist 已证明，它可以将规划官员评估住宅类申请所花费的时间最多缩短 58%。</p><p>PlanAssist 是一款 AI 规划工具，它承担常规申请中的繁重工作，让官员能够将专业知识聚焦于最关键之处。该工具将向英格兰另外 12 个地方规划机构开放使用。</p><p>在 Barnet、Camden 和 Dorset 的早期试点测试中，PlanAssist 显示其可将规划官员在住宅评估任务上的平均耗时降低 58%。该工具旨在辅助人类判断，加快常规核查速度，同时确保规划官员对每一份申请保留最终决定权。</p><p>规划瓶颈会带来实实在在的成本。对经济而言，它们拖慢了英国政府到 2029 年建造 150 万套新住房目标的进展。对家庭而言，这可能意味着仅仅是为了阁楼改造、阳光房或扩建这样的简单事项，就要等待数月的审批。PlanAssist 基于 Gemini 构建，是 Google DeepMind 与英国政府更广泛合作的一部分，旨在探索 AI 如何帮助变革规划及其他公共服务。</p></div></div></section>\n<section><div><div><h2>PlanAssist 如何为官员提供支持</h2><p>常规住宅类申请最多占规划官员工作量的 70%。这些申请通常很容易批准，却占用了他们不成比例的时间。</p><p>PlanAssist 由 Google DeepMind 与英国政府、Google Cloud 和 Faculty 合作开发，可简化这项工作，为规划官员处理申请和起草评估建议提供自动化支持。</p><p>首先，它会验证申请文件和建筑图纸，检查所需信息是否已提交，以便申请能够继续推进。接下来，它会对照遗产保护限制（如树木保护令）以及地方和国家规划政策来核查申请。它还会检查此前是否提出过任何问题或异议，例如来自当地居民的反对意见。最后，它会起草附有完整引用的报告，规划官员可在做出最终决定前对这些报告进行编辑。</p><p>自 6 月以来，该工具已在 Barnet、Camden 和 Dorset 议会进行试点，并显示出令人鼓舞的早期结果。除了将每份申请的官员评估时间缩短一半以上之外，该工具生成的报告中超过 70%（包括申请是否符合当地规划规则、申请人是否提交了所有必需文件等内容）获得了官员批准，无需任何编辑。</p></div></div></section>\n<section><div><div><figure><figure><div><div><div><div><img alt=\"\" src=\"https://deepmind.google/static/images/fallback/video_poster_fallback_light.57b61d57842a.jpg\"/><img alt=\"\" src=\"https://deepmind.google/static/images/fallback/video_poster_fallback_dark.4d55bc99efa6.jpg\"/></div></div></div></div></figure><figcaption><div><p>了解 Plan Assist 如何运作。</p></div></figcaption></figure></div></div></section>\n<section><div><div><h2>从试点走向规模化</h2><p>PlanAssist 现在正进入为期 12 个月的 Beta 阶段，使用真实申请，先从部分议会开始。另有 12 个议会将分三批接入，使参与总数达到 15 个。这些议会涵盖全国各地的都市区和乡村区，使我们能够在多样化的社区中测试 PlanAssist 的能力。</p><p>若测试成功，政府计划在 2027 年将该工具向英格兰所有议会开放，且每项评估在任何决定做出之前都由合格的规划官员审查和批准。</p><h2>AI 服务社区</h2><p>规划决策塑造着日常生活，从家庭添建婴儿房到房主为过冬做准备，皆是如此。通过处理耗时的行政事务，并确保规划官员对每项决定保留最终决定权，PlanAssist 展示了 AI 如何帮助减少积压、加快申请审批。</p><p>向这些新议会提供访问权限是顺理成章的下一步，我们期待继续支持英国政府建造更多住房、释放全国经济增长潜力的努力。</p></div></div></section>",
+ "title_en": "Speeding up planning decisions with AI",
+ "updated": "2026-10-30T14:18:30+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "Google DeepMind",
+ "fails": 0,
+ "retry_after": ""
+}

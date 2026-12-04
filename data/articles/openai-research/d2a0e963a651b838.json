@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/o3-o4-mini-system-card",
+ "title": "OpenAI o3 与 o4-mini 系统卡",
+ "link": "https://openai.com/index/o3-o4-mini-system-card",
+ "published": "2025-04-16T10:00:00+00:00",
+ "content": "<p>OpenAI o3 和 OpenAI o4-mini 将最先进的推理能力与完整的工具能力相结合——包括网页浏览、Python、图像与文件分析、图像生成、canvas、自动化、文件搜索和记忆。这些模型在解决复杂的数学、编程和科学难题方面表现出色，同时展现出强大的视觉感知与分析能力。模型会在思维链中使用工具来增强自身能力；例如，在思考过程中裁剪或变换图像、搜索网页，或使用 Python 分析数据。</p>\n<p>OpenAI o 系列模型基于思维链进行大规模强化学习训练。这些先进的推理能力为提升模型的安全性和稳健性提供了新途径。特别是，通过审慎对齐（deliberative alignment），模型在回应潜在不安全的提示词时，能够结合上下文对安全策略进行推理。</p>\n<p>这是首个依据我们 <a href=\"https://openai.com/index/updating-our-preparedness-framework/\">Preparedness Framework⁠</a> 第 2 版发布的模型及系统卡。OpenAI 安全咨询小组（SAG）审查了我们的 Preparedness 评估结果，并判定 OpenAI o3 和 o4-mini 在我们的三个跟踪类别——生物与化学能力、网络安全、AI 自我改进——中均未达到“高”阈值。我们将在下文描述这些评估，并介绍我们在这些领域降低风险的工作进展。</p>\n<p>阅读 o3 和 o4-mini 系统卡附录：Codex <a href=\"https://openai.com/index/o3-o4-mini-codex-system-card-addendum/\">点击此处</a>。</p>\n<p>阅读 o3 和 o4-mini 系统卡附录：OpenAI o3 Operator <a href=\"https://openai.com/index/o3-o4-mini-system-card-addendum-operator-o3/\">点击此处</a>。</p>",
+ "title_en": "OpenAI o3 and o4-mini System Card",
+ "updated": "2025-04-16T10:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

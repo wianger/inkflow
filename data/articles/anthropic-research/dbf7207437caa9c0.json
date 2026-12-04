@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/open-source-circuit-tracing",
+ "title": "开源电路追踪工具",
+ "link": "https://www.anthropic.com/research/open-source-circuit-tracing",
+ "published": "2025-05-29T00:00:00.000Z",
+ "content": "<p>在我们近期的可解释性研究中，我们提出了一种新方法来<a href=\"https://www.anthropic.com/research/tracing-thoughts-language-model\">追踪大型语言模型的思维</a>。今天，我们将该方法开源，以便任何人都能在我们的研究基础上继续推进。</p>\n<p>我们的方法是生成<em>归因图</em>（attribution graph），它能（部分地）揭示模型在内部做出某个特定输出时所经历的步骤。我们发布的这个开源<a href=\"https://github.com/safety-research/circuit-tracer\">库</a>支持在流行的开放权重模型上生成归因图，而由 Neuronpedia 托管的前端则让你可以交互式地探索这些图。</p>\n<p>该项目由我们 <a href=\"https://alignment.anthropic.com/2024/anthropic-fellows-program/\">Anthropic Fellows</a> 项目的参与者主导，并与 <a href=\"https://www.decoderesearch.org/\">Decode Research</a> 合作完成。</p>\n<figure><img alt=\"\" height=\"1748\" src=\"https://assets.claude.com/e62c861eeef58676ba5b5143cc5fd549f0698463.png?w=3840&amp;q=75&amp;fm=webp&amp;fit=max\" width=\"3790\"/><figcaption>Neuronpedia 上交互式图探索界面的概览。</figcaption></figure>\n<p>要开始使用，你可以访问 <a href=\"https://www.neuronpedia.org/gemma-2-2b/graph\">Neuronpedia 界面</a>，为你选择的提示词生成并查看自己的归因图。如需更复杂的用法和研究用途，你可以查看<a href=\"https://github.com/safety-research/circuit-tracer\">代码仓库</a>。本次发布使研究人员能够：</p>\n<ol><li><strong>追踪电路</strong>：在受支持的模型上生成自己的归因图；</li><li><strong>可视化、标注和分享</strong>：在交互式前端中对图进行操作；</li><li><strong>检验假设</strong>：通过修改特征值并观察模型输出如何变化来进行验证。</li></ol>\n<p>我们已经使用这些工具研究了 Gemma-2-2b 和 Llama-3.2-1b 中的一些有趣行为，例如多步推理和多语言表征——示例与分析请参见我们的演示<a href=\"https://github.com/safety-research/circuit-tracer/blob/main/demos/circuit_tracing_tutorial.ipynb\">笔记本</a>。我们也邀请社区帮助我们寻找更多有趣的电路——作为灵感，我们在演示笔记本和 Neuronpedia 上提供了另外一些我们尚未分析的归因图。</p>\n<p>我们的 CEO Dario Amodei <a href=\"https://www.darioamodei.com/post/the-urgency-of-interpretability\">近期撰文</a>谈到了可解释性研究的紧迫性：目前，我们对 AI 内部运作机制的理解远远落后于我们在 AI 能力方面取得的进展。通过开源这些工具，我们希望让更广泛的社区更容易研究语言模型内部正在发生的事情。我们期待看到这些工具在理解模型行为方面的应用，以及改进工具本身的扩展工作。</p>\n<p><em>这个开源电路发现库由 <a href=\"https://alignment.anthropic.com/2024/anthropic-fellows-program/\">Anthropic Fellows</a> 的 Michael Hanna 和 Mateusz Piotrowski 在 Emmanuel Ameisen 和 Jack Lindsey 的指导下开发。Neuronpedia 集成由 <a href=\"https://www.decoderesearch.org/\">Decode Research</a> 实现（Neuronpedia 负责人：Johnny Lin；科学负责人/主管：Curt Tigges）。我们的 Gemma 图基于 <a href=\"https://ai.google.dev/gemma/docs/gemma_scope\">GemmaScope</a> 项目中训练的解码器（transcoder）。如有问题或反馈，请在 GitHub 上提交 issue。</em></p>",
+ "title_en": "Open-sourcing circuit-tracing tools",
+ "updated": "2025-05-29T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

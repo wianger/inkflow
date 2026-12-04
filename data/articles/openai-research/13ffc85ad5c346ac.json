@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/a-hazard-analysis-framework-for-code-synthesis-large-language-models",
+ "title": "代码合成大型语言模型的危害分析框架",
+ "link": "https://openai.com/index/a-hazard-analysis-framework-for-code-synthesis-large-language-models",
+ "published": "2022-07-25T07:00:00+00:00",
+ "content": "<p>2022年7月25日</p>\n<p><a href=\"https://arxiv.org/abs/2207.14157\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>Codex 是一个在多种代码库上训练的大型语言模型（LLM），其在代码合成与生成方面的能力超越了此前的最先进水平。尽管 Codex 带来了诸多益处，但能够以如此规模生成代码的模型也存在显著局限性、对齐问题、被滥用的潜在风险，并且可能加快某些技术领域的进展速度，而这些领域本身可能具有破坏性影响或被滥用的潜力。然而，此类安全影响尚不为人所知，或仍有待探索。在本文中，我们概述了在 OpenAI 构建的一个危害分析框架，用于揭示部署 Codex 这类模型可能在技术、社会、政治和经济层面带来的危害或安全风险。该分析基于一个新颖的评估框架，该框架衡量先进代码生成技术应对规范提示词的复杂性与表达力的能力，以及相对于人类能力理解和执行这些提示词的能力。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=codex\">Codex</a></li><li><a href=\"https://openai.com/research/index/?tags=ethics-safety\">伦理与安全</a></li><li><a href=\"https://openai.com/research/index/?tags=reasoning-policy\">推理与政策</a></li><li><a href=\"https://openai.com/research/index/?tags=software-engineering\">软件与工程</a></li></ul>\n<h2>作者</h2>\nHeidy Khlaaf, Pamela Mishkin, Joshua Achiam, Gretchen Krueger, Miles Brundage",
+ "title_en": "A hazard analysis framework for code synthesis large language models",
+ "updated": "2022-07-25T07:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

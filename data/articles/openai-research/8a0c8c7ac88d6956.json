@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/gpt-5-3-codex-system-card",
+ "title": "GPT-5.3-Codex 系统卡",
+ "link": "https://openai.com/index/gpt-5-3-codex-system-card",
+ "published": "2026-02-05T00:00:00+00:00",
+ "content": "<p>2026年2月5日</p>\n<h2>引言</h2>\n<p>GPT‑5.3‑Codex 是迄今为止能力最强的智能体编程模型，它将 GPT‑5.2‑Codex 的前沿编程性能与 GPT‑5.2 的推理能力和专业知识能力相结合。这使其能够承担涉及研究、工具使用和复杂执行的长时间运行任务。就像一位同事一样，你可以在 GPT‑5.3‑Codex 工作过程中引导它并与之交互，而不会丢失上下文。</p>\n<p>与其他近期模型一样，它在生物学领域被视为高能力，并配备了我们在 GPT‑5 系列其他模型上使用的相应防护措施。它在 AI 自我改进方面未达到高能力。</p>\n<p>这是我们在《防范框架》下首次将某次发布在网络安全领域视为高能力，并激活相关防护措施。我们尚无确凿证据表明该模型达到了我们的高能力阈值，但我们采取预防性做法，因为无法排除其能力足以达到该阈值的可能性。我们在网络安全领域的高能力防护依赖于一套分层安全栈，旨在阻挠和扰乱威胁行为者，同时我们努力让网络防御者尽可能方便地获得这些相同的能力。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=2026\">2026</a></li><li><a href=\"https://openai.com/research/index/?tags=codex\">Codex</a></li><li><a href=\"https://openai.com/research/index/?tags=system-cards\">System Cards</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "GPT-5.3-Codex System Card",
+ "updated": "2026-02-05T00:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

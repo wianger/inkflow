@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/variational-option-discovery-algorithms",
+ "title": "变分选项发现算法",
+ "link": "https://openai.com/index/variational-option-discovery-algorithms",
+ "published": "2018-07-26T07:00:00+00:00",
+ "content": "<p>2018年7月26日</p>\n<p><a href=\"https://arxiv.org/abs/1807.10299\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们探索了基于变分推断的选项发现方法，并做出两项算法贡献。第一：我们强调了变分选项发现方法与变分自编码器之间的紧密联系，并由此联系衍生出一种新方法——通过强化学习进行变分自编码的选项学习（VALOR）。在 VALOR 中，策略将来自噪声分布的上下文编码为轨迹，而解码器则从完整轨迹中恢复出上下文。第二：我们提出了一种课程学习方法，即每当智能体在当前上下文集合上的表现足够强（以解码器衡量）时，就增加智能体所见的上下文数量。我们表明，这一简单技巧能够稳定 VALOR 及先前变分选项发现方法的训练，使单个智能体能够学习到比固定上下文分布下多得多的行为模式。最后，我们研究了与变分选项发现相关的其他主题，包括该通用方法的根本局限性，以及所学选项在下游任务中的适用性。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nJoshua Achiam, Harri Edwards, Dario Amodei, Pieter Abbeel",
+ "title_en": "Variational option discovery algorithms",
+ "updated": "2018-07-26T07:00:00+00:00",
+ "translated": true,
+ "rev": 1,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

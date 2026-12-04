@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/swe-lancer",
+ "title": "介绍 SWE-Lancer 评估基准",
+ "link": "https://openai.com/index/swe-lancer",
+ "published": "2025-02-18T10:00:00+00:00",
+ "content": "<p>我们推出 SWE-Lancer，这是一个包含来自 Upwork 的 1,400 多个自由职业软件工程任务的基准，这些任务在真实世界中的报酬总额高达 100 万美元。SWE-Lancer 既涵盖独立工程任务——从 50 美元的缺陷修复到 32,000 美元的功能实现——也涵盖管理类任务，即由模型在技术实现方案之间做出选择。独立任务通过由经验丰富的软件工程师三重验证的端到端测试进行评分，而管理决策则对照原始受聘工程经理的选择进行评估。我们评估了模型表现，发现前沿模型仍无法解决大多数任务。为促进未来研究，我们开源了一个统一的 Docker 镜像和一个公开评估集 SWE-Lancer Diamond。通过将模型表现映射到货币价值，我们希望 SWE-Lancer 能推动对 AI 模型开发经济影响的更深入研究。</p>\n<hr/>\n<p><em><strong>2025 年 7 月 28 日更新：</strong></em> <em>数据集和结果已于 2025 年 7 月 17 日更新，可在以下地址获取：</em><a href=\"https://github.com/openai/preparedness\">_https://github.com/openai/preparedness_⁠（在新窗口中打开）</a><a href=\"https://github.com/openai/preparedness%E2%81%A0\">_⁠_⁠（在新窗口中打开）</a><em>以及我们的系统卡中。更新后的数据集取消了执行期间对互联网连接的要求，从而消除了模型表现变异的一个主要来源。</em></p>",
+ "title_en": "Introducing the SWE-Lancer benchmark",
+ "updated": "2025-02-18T10:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/semi-supervised-knowledge-transfer-for-deep-learning-from-private-training-data",
+ "title": "用于深度学习的半监督知识迁移：基于私有训练数据",
+ "link": "https://openai.com/index/semi-supervised-knowledge-transfer-for-deep-learning-from-private-training-data",
+ "published": "2016-10-18T07:00:00+00:00",
+ "content": "<p>2016年10月18日</p>\n<p><a href=\"https://arxiv.org/abs/1610.05755\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>某些机器学习应用涉及敏感的训​​练数据，例如临床试验中患者的病史。模型可能会无意中隐式地存储部分训练数据；因此，对模型进行细致分析可能会泄露敏感信息。</p>\n<p>为解决这一问题，我们展示了一种普遍适用的方法，为训练数据提供强有力的隐私保障：教师集成私有聚合（Private Aggregation of Teacher Ensembles，PATE）。该方法以黑盒方式，将多个在不同数据集（例如来自不同用户子集的记录）上训练的模型组合起来。由于这些模型直接依赖敏感数据，因此不会被公开发布，而是作为“教师”用于训练一个“学生”模型。学生模型学习预测由所有教师经噪声投票选出的输出，并且无法直接访问单个教师，也无法访问底层数据或参数。学生模型的隐私特性既可以从直觉上理解（因为没有任何单个教师、因而也没有任何单个数据集能决定学生模型的训练），也可以从差分隐私的角度进行形式化理解。即使攻击者不仅能查询学生模型，还能检查其内部运作，这些特性依然成立。</p>\n<p>与以往工作相比，该方法对教师的训练方式仅施加了较弱的假设：它适用于任何模型，包括 DNN 等非凸模型。得益于改进的隐私分析和半监督学习，我们在 MNIST 和 SVHN 上实现了最先进的隐私/效用权衡。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=ethics-safety\">伦理与安全</a></li></ul>\n<h2>作者</h2>\nNicolas Papernot、Martín Abadi、Úlfar Erlingsson、Ian Goodfellow、Kunal Talwar",
+ "title_en": "Semi-supervised knowledge transfer for deep learning from private training data",
+ "updated": "2016-10-18T07:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

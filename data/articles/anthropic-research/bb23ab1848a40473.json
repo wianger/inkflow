@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/language-models-mostly-know-what-they-know",
+ "title": "语言模型（大体上）知道自己知道什么",
+ "link": "https://www.anthropic.com/research/language-models-mostly-know-what-they-know",
+ "published": "2022-07-11T00:00:00.000Z",
+ "content": "<h3>摘要</h3>\n<p>我们研究语言模型能否评估其自身主张的有效性，并预测它们能够正确回答哪些问题。我们首先表明，当以正确的格式提供多样化的多项选择题和判断题时，更大的模型具有良好的校准性。因此，我们可以通过在开放式采样任务中要求模型先提出答案，然后评估其答案正确的概率“P(True)”，来接近自我评估。我们在多样化的任务阵列上发现 P(True) 具有令人鼓舞的性能、校准性和扩展性。当我们允许模型在预测某个特定可能性的有效性之前考虑其自身的许多样本时，自我评估的性能进一步提升。接下来，我们研究模型能否被训练来预测“P(IK)”，即“我知道”问题答案的概率，而不参考任何特定的提议答案。模型在预测 P(IK) 方面表现良好，并在任务之间部分泛化，尽管它们在新任务上的 P(IK) 校准方面存在困难。当上下文中存在相关源材料时，以及在存在指向数学应用题解决方案的提示时，预测的 P(IK) 概率也会适当增加。我们希望这些观察结果为训练更诚实的模型奠定基础，并为研究诚实性如何泛化到模型在模仿人类写作以外的目标上训练的情况奠定基础。</p>",
+ "title_en": "Language models (mostly) know what they know",
+ "updated": "2022-07-11T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/microscope",
+ "title": "OpenAI Microscope",
+ "link": "https://openai.com/index/microscope",
+ "published": "2020-04-14T07:00:00+00:00",
+ "content": "<p>2020年4月14日</p>\n<p>我们推出 <a href=\"https://microscope.openai.com/\">OpenAI Microscope⁠</a>，它汇集了八个视觉“模式生物”中每个重要层和神经元的可视化，这些模型常在可解释性研究中被使用。Microscope 让分析这些神经网络内部形成的特征变得更加容易，我们希望它能在我们逐步理解这些复杂系统的过程中为研究社区提供帮助。</p>\n<p>现代神经网络的能力源于数千个神经元（有时是数万个甚至更多！）的相互作用。为了理解它们的行为，我们希望能够快速、轻松地详细研究这些神经元之间的交互，并分享这些观察结果。这在协作环境中尤为重要。例如，一位研究者可能会推测：</p>\n<blockquote><p>InceptionV1 <a href=\"https://microscope.openai.com/models/inceptionv1/mixed4c_0/447\">4c:447⁠</a> 是一个汽车检测器，它由车轮检测器（<a href=\"https://microscope.openai.com/models/inceptionv1/mixed4b_0/373\">4b:373⁠</a>）和车窗检测器（<a href=\"https://microscope.openai.com/models/inceptionv1/mixed4b_0/237\">4b:237⁠</a>）组合而成。</p></blockquote>\n<p>当有人提出这样的论断时，如果其他人能够快速探索这些神经元、评估该论断并发现新东西，那将非常有用。这正是 OpenAI Microscope 的目标。</p>\n<img alt=\"以堆叠层形式呈现的模型可视化\" height=\"1250\" src=\"https://images.ctfassets.net/kftzwdyauwt9/1a544545-fc75-48de-12d36267c100/89b7f5eb277bde769f8824a5eaafe7cd/models.jpg?w=3840&amp;q=90&amp;fm=webp\" width=\"2000\"/>\n<img alt=\"特征可视化\" height=\"1178\" src=\"https://images.ctfassets.net/kftzwdyauwt9/0678e6ec-c8c9-46a2-ef0f2416f032/1538a84a9e9781315f5546a1c980c4d3/feature-vis.jpg?w=3840&amp;q=90&amp;fm=webp\" width=\"1886\"/>\n<p>Microscope 系统性地可视化了几个常用视觉模型中的每一个神经元，并使所有这些神经元都可以通过链接访问。我们希望这能从以下几个方面支持可解释性社区：</p>\n<ol><li><p>尽管这些模型和可视化已经开源（我们协助维护 <a href=\"https://github.com/tensorflow/lucid/\">lucid 库⁠</a>，Microscope 中的所有可视化都由它生成），但可视化神经元仍然十分繁琐。Microscope 将探索神经元的反馈循环从几分钟缩短到几秒钟。这个快速反馈循环对我们发现一些意想不到的特征至关重要，例如在正在进行的 <a href=\"https://distill.pub/2020/circuits/zoom-in/\">circuits 项目⁠</a>中发现的高低频检测器。</p></li><li><p>让模型和神经元可以通过链接访问，使得人们能够立即审视并进一步探索那些对这些神经元做出论断的研究。它还消除了关于所讨论的是哪个模型和哪个神经元的潜在混淆（我们说的到底是 InceptionV1 五个版本中的哪一个？）。这对协作非常有帮助，尤其是当研究人员身处不同机构时。</p></li><li><p>可解释性作为机器学习的一个领域，其美妙之处之一在于它的可及性。与许多其他领域相比，它所需的算力相对较少。但系统性地可视化神经网络仍可能需要数百个 GPU 小时。我们希望，通过分享我们的可视化结果，能够帮助保持可解释性研究的高度可及性。</p></li></ol>\n<p>正如生物学家常常聚焦于少数“模式生物”的研究，Microscope 也专注于深入探索少量模型。我们的初始版本包含九个常被研究的视觉模型，以及若干我们在研究它们时发现特别有用的可视化技术。我们计划在未来几个月内扩展到其他模型和技术。</p>\n<p>我们很期待看到社区将如何使用 Microscope，并鼓励大家复用这些资源。特别是，我们认为它在支持 <a href=\"https://distill.pub/2020/circuits/zoom-in/\">Circuits 协作项目⁠</a>——一个通过分析单个神经元及其连接来逆向工程神经网络的项目——或类似工作方面具有很大潜力。</p>\n<h2>主要贡献者</h2>\nLudwig Schubert, Michael Petrov, Shan Carter\n<h2>贡献者</h2>\nNick Cammarata, Gabriel Goh, Chris Olah",
+ "title_en": "OpenAI Microscope",
+ "updated": "2020-04-14T07:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

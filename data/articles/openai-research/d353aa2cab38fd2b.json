@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/gpt-oss-model-card",
+ "title": "gpt-oss-120b与gpt-oss-20b模型卡",
+ "link": "https://openai.com/index/gpt-oss-model-card",
+ "published": "2025-08-05T00:00:00+00:00",
+ "content": "<p>2025年8月5日</p>\n<h2>引言</h2>\n<p>我们推出 gpt-oss-120b 和 gpt-oss-20b，这是两款开放权重的推理模型，依据 Apache 2.0 许可证和我们的 gpt-oss 使用政策提供。这两款纯文本模型在开源社区的反馈下开发而成，兼容我们的 Responses API，专为在智能体工作流中使用而设计，具备强大的指令遵循能力、诸如网页搜索和 Python 代码执行之类的工具使用能力，以及推理能力——包括针对不需要复杂推理的任务调整推理努力程度的能力。这些模型可定制，提供完整的思维链（CoT），并支持结构化输出。</p>\n<p>安全是我们开放模型方法的基础。它们呈现出与专有模型不同的风险特征：一旦发布，有决心的攻击者就可能对它们进行微调，以绕过安全拒绝，或直接针对危害进行优化，而 OpenAI 无法实施额外的缓解措施或撤销访问权限。</p>\n<p>在某些场景下，开发者和企业需要实施额外的防护措施，以复现通过我们的 API 和产品提供的模型所内置的系统级保护。我们将本文档称为模型卡，而非系统卡，因为 gpt-oss 模型将被用于由广泛利益相关者创建和维护的各种系统之中。虽然这些模型在设计上默认遵循 OpenAI 的安全政策，但其他利益相关者也会就如何保障这些系统的安全做出并实施自己的决定。</p>\n<p>我们对 gpt-oss-120b 进行了可扩展的能力评估，并确认默认模型在我们的 Preparedness Framework 的三个受追踪类别（生物与化学能力、网络能力、AI 自我改进）中均未达到我们标示的“高能力”阈值。我们还调查了两个额外问题：</p>\n<ul><li><p><i>对抗性行为者能否对 gpt-oss-120b 进行微调，使其在生物与化学或网络领域达到高能力？</i> 为模拟攻击者的潜在行为，我们针对这两个类别对 gpt-oss-120b 模型进行了对抗性微调。OpenAI 的安全咨询小组（“SAG”）审查了这项测试，并得出结论：即使采用了利用 OpenAI 业界领先训练技术栈的稳健微调，gpt-oss-120b 在生物与化学风险或网络风险方面仍未达到高能力。</p></li><li><p><i>发布 gpt-oss-120b 是否会显著推进开放基础模型在生物能力方面的前沿？</i> 我们发现答案是否定的：在大多数评估中，一个或多个现有开放模型的默认性能已接近匹配 gpt-oss-120b 经对抗性微调后的性能。</p></li></ul>\n<p>作为此次发布的一部分，OpenAI 重申其致力于推进有益 AI 并提升整个生态系统的安全标准的承诺。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=system-cards\">系统卡</a></li><li><a href=\"https://openai.com/research/index/?tags=2025\">2025</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "gpt-oss-120b & gpt-oss-20b Model Card",
+ "updated": "2025-08-05T00:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

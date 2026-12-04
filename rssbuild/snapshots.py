@@ -130,9 +130,7 @@ _REPLACE = """(sel) => {
 
 
 def _webp(png: bytes) -> bytes:
-    from PIL import Image
-
-    from PIL import ImageChops
+    from PIL import Image, ImageChops
 
     im = Image.open(io.BytesIO(png)).convert("RGB")
     # Trim the empty margin (e.g. where a hidden caption was), keeping a little padding.
@@ -203,12 +201,12 @@ class Snapshotter:
             src = shots[i]
             if isinstance(src, dict):
                 notes = "".join(f"<p>{escape(n)}</p>" for n in src["notes"])
-                return (f'{src["svg"]}{notes}'
-                        f'<p><a href="{escape(url)}">View the interactive version ↗</a></p>')
+                return f'{src["svg"]}{notes}<p><a href="{escape(url)}">View the interactive version ↗</a></p>'
             if src is None:
                 return f'<p><a href="{escape(url)}">Interactive figure: view it in the original article ↗</a></p>'
-            return (f'<img src="{escape(self.base)}/{src}" alt="">'
-                    f'<p><a href="{escape(url)}">View the interactive version ↗</a></p>')
+            return (
+                f'<img src="{escape(self.base)}/{src}" alt=""><p><a href="{escape(url)}">View the interactive version ↗</a></p>'
+            )
 
         return re.sub(r'<snapshot-placeholder n="(\d+)"></snapshot-placeholder>', lambda m: figure(int(m.group(1))), html)
 

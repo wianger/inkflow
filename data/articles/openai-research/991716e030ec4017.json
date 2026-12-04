@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/gym-retro",
+ "title": "Gym Retro",
+ "link": "https://openai.com/index/gym-retro",
+ "published": "2018-05-25T07:00:00+00:00",
+ "content": "<p>2018年5月25日</p>\n<p>我们发布了 <a href=\"https://github.com/openai/retro\">Gym Retro⁠</a> 的完整版本，这是一个用于游戏强化学习研究的平台。这将我们公开发布的游戏数量从约70款Atari游戏和30款Sega游戏扩展到涵盖多种后端模拟器的超过1,000款游戏。我们同时发布了用于向平台添加新游戏的工具。</p>\n<p>我们使用 Gym Retro 进行强化学习算法研究并研究泛化能力。此前的强化学习研究大多集中于优化智能体以解决单一任务。借助 Gym Retro，我们可以研究在概念相似但外观不同的游戏之间进行泛化的能力。</p>\n<p>本次发布包含来自 Sega Genesis 和 Sega Master System，以及任天堂 NES、SNES 和 Game Boy 主机的游戏。它还包含对 Sega Game Gear、Nintendo Game Boy Color、Nintendo Game Boy Advance 和 NEC TurboGrafx 的初步支持。部分已发布的游戏集成（包括 Gym Retro 的 <code>data/experimental</code> 文件夹中的游戏）处于测试阶段——请试用并告知我们是否遇到任何错误。由于涉及的变更规模较大，代码暂时仅在<a href=\"https://github.com/openai/retro\">分支⁠</a>上提供。为避免破坏参赛者的代码，我们将在比赛结束后才合并该分支。</p>\n<p>正在进行的<a href=\"https://contest.openai.com/\">Retro Contest⁠</a>（还有几周就结束！）以及我们近期的<a href=\"https://arxiv.org/abs/1804.03720\">技术报告⁠</a>聚焦于一个较容易的问题：在同一游戏（Sonic The Hedgehog™）的不同关卡之间进行泛化。完整的 Gym Retro 数据集将这一思路推进一步，使得研究不同游戏之间泛化这一更难的问题成为可能。数据集的规模和各个游戏的难度使其成为一项艰巨的挑战，我们期待在未来一年分享我们的研究进展。我们也希望 Retro Contest 参赛者开发的一些解决方案能够扩展并应用于完整的 Gym Retro 数据集。</p>\n<h2>集成工具</h2>\n加载中...\n<p>我们还发布了用于集成新游戏的工具。只要你拥有某款游戏的 ROM，该工具就能让你轻松创建存档状态、查找内存位置，并设计强化学习智能体可以解决的情景。我们为希望添加新游戏支持的人编写了一份<a href=\"https://retro.readthedocs.io/en/latest/integration.html\">集成者指南⁠</a>。</p>\n<p>该集成工具还支持录制和播放保存所有游戏按钮输入的影片文件。这些文件很小，因为它们只需要起始状态和按钮按下序列，而不需要存储输出的每一帧。此类影片文件可用于可视化强化学习智能体的行为，以及存储人类输入以用作训练数据。</p>\n加载中...\n<h2>奖励刷取</h2>\n<p>在开发 Gym Retro 的过程中，我们发现了大量游戏案例：智能体学会刷取奖励（定义为游戏分数的增加），而非完成隐含任务。在上面的片段中，<i>Cheese Cat-Astrophe（左）</i>和<i>Blades of Vengeance（右）</i>中的角色陷入无限循环，因为它们能够通过这种方式快速累积奖励。这凸显了我们之前讨论过的一种<a href=\"https://blog.openai.com/faulty-reward-functions/\">现象⁠</a>：我们给予当代强化学习算法的相对简单的奖励函数——例如通过最大化游戏分数——可能导致不良行为。</p>\n加载中...\n<p>对于具有密集（频繁且增量）奖励、且大部分难度来自需要快速反应时间的游戏，PPO 等强化学习算法表现非常好。</p>\n<p>在诸如 Gradius（右图）这样的游戏中，你每击落一个敌人就能获得分数，因此很容易获得奖励并开始学习。在这类游戏中生存取决于你躲避敌人的能力，这对强化学习算法来说不成问题，因为它们逐帧进行游戏。</p>\n<p>对于奖励稀疏或需要规划未来数秒以上的游戏，现有算法则难以应对。Gym Retro 数据集中的许多游戏具有稀疏奖励或需要规划，因此攻克完整数据集很可能需要尚未开发的新技术。</p>\n<p>如果你对使用前所未有的大规模数据集进行迁移学习和元学习研究感兴趣，欢迎考虑<a href=\"https://openai.com/careers/\">加入 OpenAI⁠</a>。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=community-collaboration\">社区与合作</a></li><li><a href=\"https://openai.com/research/index/?tags=exploration-game\">探索与游戏</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li><li><a href=\"https://openai.com/research/index/?tags=software-engineering\">软件与工程</a></li><li><a href=\"https://openai.com/research/index/?tags=simulated-environments\">模拟环境</a></li></ul>\n<h2>作者</h2>\nVicki Pfau, Alex Nichol, Christopher Hesse, Larissa Schiavo, John Schulman, Oleg Klimov",
+ "title_en": "Gym Retro",
+ "updated": "2018-05-25T07:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

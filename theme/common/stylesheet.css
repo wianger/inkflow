@@ -272,3 +272,11 @@ body a.footnote, body a.footnote:visited { background: var(--secondary-color); c
 	.xlargeText { font-size: 21px; }
 	.xxlargeText { font-size: 23px; }
 }
+
+/* 文章开头的英文原标题（墨流在正文前加的一行） */
+.inkflow-original {
+	margin: 0 0 1.4em;
+	font-size: 0.9em;
+	line-height: 1.4;
+}
+.inkflow-original a { color: var(--secondary-color); }

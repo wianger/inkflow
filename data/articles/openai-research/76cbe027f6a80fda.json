@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/gpt-5-5-instant-system-card",
+ "title": "GPT-5.5 Instant 系统卡",
+ "link": "https://openai.com/index/gpt-5-5-instant-system-card",
+ "published": "2026-05-05T10:00:00+00:00",
+ "content": "<p>2026 年 5 月 5 日</p>\n<h2>引言</h2>\n<p>GPT‑5.5 Instant 是我们最新的 Instant 模型，详情已在我们的<a href=\"https://openai.com/index/gpt-5-5-instant/\">博客⁠</a>中说明。该模型的综合安全缓解方案与此前同系列模型类似，但这是我们首个在网络安全以及生物与化学准备度类别中被我们视为高能力（High capability）的 Instant 模型，并为此实施了相应的防护措施。</p>\n<p>在本卡片中，我们也用 gpt-5.5-instant 指代 GPT‑5.5 Instant。请注意，并不存在名为 GPT‑5.4 Instant 的模型，用于基线对比的主要模型是 GPT‑5.3 Instant。此外，为避免与 Instant 模型混淆，我们将 <a href=\"https://deploymentsafety.openai.com/gpt-5-5\">GPT‑5.5⁠</a> 称为 GPT‑5.5 Thinking。</p>",
+ "title_en": "GPT-5.5 Instant System Card",
+ "updated": "2026-05-05T10:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

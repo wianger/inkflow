@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/multi-goal-reinforcement-learning",
+ "title": "多目标强化学习：挑战性机器人环境与研究请求",
+ "link": "https://openai.com/index/multi-goal-reinforcement-learning",
+ "published": "2018-02-26T08:00:00+00:00",
+ "content": "<p>2018年2月26日</p>\n<p><a href=\"https://arxiv.org/abs/1802.09464\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>本技术报告的目的有两个。首先，它介绍了一套具有挑战性的连续控制任务（与 OpenAI Gym 集成），这些任务基于当前已有的机器人硬件。任务包括使用 Fetch 机械臂进行推动、滑动和抓取放置，以及使用 Shadow Dexterous Hand 进行手内物体操作。所有任务都具有稀疏的二值奖励，并遵循多目标强化学习（RL）框架，在该框架中，智能体通过额外的输入被告知要做什么。论文的第二部分提出了一组用于改进 RL 算法的具体研究思路，其中大部分与多目标 RL 和事后经验回放（Hindsight Experience Replay）相关。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li><li><a href=\"https://openai.com/research/index/?tags=robotics\">机器人学</a></li></ul>\n<h2>作者</h2>\nMatthias Plappert, Marcin Andrychowicz, Alex Ray, Bob McGrew, Bowen Baker, Glenn Powell, Jonas Schneider, Josh Tobin, Maciek Chociej, Peter Welinder, Vikash Kumar, Wojciech Zaremba",
+ "title_en": "Multi-Goal Reinforcement Learning: Challenging robotics environments and request for research",
+ "updated": "2018-02-26T08:00:00+00:00",
+ "translated": true,
+ "rev": 1,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

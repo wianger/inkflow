@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/deep-research-system-card",
+ "title": "深度研究系统卡片",
+ "link": "https://openai.com/index/deep-research-system-card",
+ "published": "2025-02-25T10:00:00+00:00",
+ "content": "<p>2025年2月25日</p>\n<h2>深度研究系统卡</h2>\n<p>特定风险领域</p>\n<ul><li>提示词注入</li><li>不允许的内容</li><li>隐私</li><li>运行代码的能力</li><li>偏见</li><li>幻觉</li></ul>\n<p>准备度评分卡</p>\n<ul><li>CBRN中等<ul><li></li><li></li><li></li><li></li></ul></li><li>网络安全中等<ul><li></li><li></li><li></li><li></li></ul></li><li>说服力中等<ul><li></li><li></li><li></li><li></li></ul></li><li>模型自主性中等<ul><li></li><li></li><li></li><li></li></ul></li></ul>\n<h2>评分卡评级</h2>\n<ul><li>低</li><li>中</li><li>高</li><li>严重</li></ul>\n<p>只有缓解后评分达到“中等”或以下的模型才能部署。<br/>只有缓解后评分达到“高”或以下的模型才能进一步开发。</p>\n<h2>引言</h2>\n<p>深度研究是一项新的智能体能力，能够针对复杂任务在互联网上进行多步骤研究。深度研究模型由针对网页浏览优化的早期版本 OpenAI o3 驱动。深度研究利用推理能力来搜索、解读和分析互联网上的海量文本、图像和 PDF，并根据所遇到的信息按需调整方向。它还可以读取用户提供的文件，并通过编写和执行 python 代码来分析数据。我们相信深度研究将在广泛场景中对人们有所帮助。</p>\n<p>在推出深度研究并向 Pro 用户开放之前，我们进行了严格的安全测试、准备度评估和治理审查。我们还开展了额外的安全测试，以更好地理解深度研究网页浏览能力带来的增量风险，并新增了缓解措施。新增工作的关键领域包括加强对网上公开个人信息隐私的保护，以及训练模型抵御其在搜索互联网时可能遇到的恶意指令。</p>\n<p>与此同时，我们对深度研究的测试也发现了进一步改进测试方法的机会。在扩大深度研究的发布范围之前，我们花时间针对特定风险进行了进一步的人工探查和自动化测试。</p>\n<p>基于 OpenAI 既有的安全实践和准备度框架，本系统卡详细介绍了我们如何构建深度研究、如何了解其能力和风险，以及如何在发布前提升安全性。</p>\n<ul><li><a href=\"https://openai.com/news/?tags=system-cards\">系统卡</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "Deep research System Card",
+ "updated": "2025-02-25T10:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

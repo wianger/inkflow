@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/on-the-quantitative-analysis-of-decoder-based-generative-models",
+ "title": "基于解码器的生成模型的定量分析",
+ "link": "https://openai.com/index/on-the-quantitative-analysis-of-decoder-based-generative-models",
+ "published": "2016-11-14T08:00:00+00:00",
+ "content": "<p>2016年11月14日</p>\n<p><a href=\"https://arxiv.org/abs/1611.04273\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>过去几年，生成模型取得了显著进展，能够生成令人信服的图像及其他模态样本。许多强大生成模型的一个共同组件是解码器网络，即一个定义生成分布的参数化深度神经网络。其示例包括变分自编码器、生成对抗网络和生成矩匹配网络。遗憾的是，由于对数似然估计难以处理，量化这些模型的性能可能很困难，而检查样本可能会产生误导。我们提出使用退火重要性采样来评估基于解码器的模型的对数似然，并使用双向蒙特卡洛验证其准确性。评估代码见<a href=\"https://github.com/tonywu95/eval_gen\">此 https URL⁠</a>。利用该技术，我们分析了基于解码器的模型的性能、现有对数似然估计器的有效性、过拟合程度，以及这些模型遗漏数据分布重要模态的程度。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=generative-models\">生成模型</a></li></ul>\n<h2>作者</h2>\nYuhuai Wu, Yura Burda, Ruslan Salakhutdinov, Roger Grosse",
+ "title_en": "On the quantitative analysis of decoder-based generative models",
+ "updated": "2016-11-14T08:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

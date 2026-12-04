@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/gpt-5-system-card-addendum-gpt-5-codex",
+ "title": "GPT-5系统卡附录：GPT-5-Codex",
+ "link": "https://openai.com/index/gpt-5-system-card-addendum-gpt-5-codex",
+ "published": "2025-09-15T00:00:00+00:00",
+ "content": "<p>2025年9月15日</p>\n<p>GPT‑5‑Codex 是 GPT‑5 的一个版本，针对 Codex 中的智能体编程进行了优化。与其前身 codex-1 一样，该模型在多种环境中基于真实世界的编程任务使用强化学习进行训练，以生成高度贴近人类风格和 PR 偏好的代码、精确遵循指令，并迭代运行测试直至获得通过的结果。</p>\n<p>该模型可通过 Codex CLI 和 IDE 扩展在本地终端或 IDE 中使用，也可通过 Codex 网页版、GitHub 和 ChatGPT 移动应用在云端使用。</p>\n<p>本附录概述了为 GPT‑5‑Codex 实施的全面安全措施。它详细介绍了模型层面的缓解措施（例如针对有害任务和提示词注入的专项安全训练），以及产品层面的缓解措施（例如智能体沙箱和可配置的网络访问）。</p>\n<ul><li><a href=\"https://openai.com/news/?tags=2025\">2025</a></li><li><a href=\"https://openai.com/news/?tags=system-cards\">系统卡</a></li><li><a href=\"https://openai.com/news/?tags=codex\">Codex</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "Addendum to GPT-5 system card: GPT-5-Codex",
+ "updated": "2025-09-15T00:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

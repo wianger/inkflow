@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/scaling-laws-and-interpretability-of-learning-from-repeated-data",
+ "title": "从重复数据中学习的学习定律",
+ "link": "https://www.anthropic.com/research/scaling-laws-and-interpretability-of-learning-from-repeated-data",
+ "published": "2022-05-21T00:00:00.000Z",
+ "content": "<h3>摘要</h3>\n<p>近期的大语言模型在海量数据集上训练，但训练数据中往往也包含重复数据——这要么是有意为之，目的是对更高质量的数据加权；要么是无意造成的，因为数据去重并不完美，模型会在句子、段落或文档层面接触到重复数据。已有一些工作报告了这类重复数据对性能造成的显著负面影响。本文尝试系统地研究重复数据，并从机制层面理解其影响。为此，我们训练了一组模型，其中大部分数据是唯一的，但有一小部分数据被重复多次。我们发现了一种强烈的双下降（double descent）现象：重复数据可能使测试损失在训练中途上升。一个可预测的重复频率区间会导致出人意料严重的性能退化。例如，将一个 800M 参数模型的 0.1% 数据重复 100 次，尽管其余 90% 的训练 token 仍保持唯一，该模型的性能就可能退化到只有其一半大小的模型（400M 参数）的水平。我们推测，中间存在一个区间，数据可以被记忆，而记忆这些数据会消耗模型能力的很大一部分，性能退化的峰值可能就出现在这里。最后，我们将这些观察与近期的机制可解释性工作（试图逆向工程模型所执行的详细计算）联系起来，表明数据重复会不成比例地损害复制能力以及与泛化相关的内部结构（例如 induction heads），这为从泛化转向记忆提供了一个可能的机制。综合来看，这些结果为“为什么在大语言模型中重复相对较小比例的数据就可能对性能造成不成比例的巨大损害”提供了一个假说。</p>",
+ "title_en": "Scaling laws of learning from repeated data",
+ "updated": "2022-05-21T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

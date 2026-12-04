@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/confidence-building-measures-for-artificial-intelligence",
+ "title": "人工智能的信心建立措施：研讨会论文集",
+ "link": "https://openai.com/index/confidence-building-measures-for-artificial-intelligence",
+ "published": "2023-08-01T07:00:00+00:00",
+ "content": "<p>2023年8月1日</p>\n<p><a href=\"https://arxiv.org/abs/2308.00862\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>基础模型最终可能通过多种途径危及国家安全：事故、无意升级、非故意冲突、武器扩散以及干扰人类外交，这些只是众多风险中的几个例子。由 OpenAI 地缘政治团队与加州大学伯克利分校伯克利风险与安全实验室共同主办的人工智能建立信任措施研讨会汇聚了多方利益相关者，共同探讨缓解基础模型对国际安全潜在风险的工具与策略。建立信任措施（CBM）起源于冷战时期，是指减少敌意、防止冲突升级、增进各方互信的行动。CBM 的灵活性使其成为应对基础模型格局快速变化的关键工具。与会者确定了以下直接适用于基础模型的 CBM，并在本次会议论文集中作了进一步阐述：1. 危机热线 2. 事件共享 3. 模型卡、透明度卡和系统卡 4. 内容溯源与水印 5. 协作式红队演练与桌面推演 6. 数据集与评估共享。由于大多数基础模型开发者是非政府实体，许多 CBM 需要更广泛的利益相关方社区参与。这些措施既可以由 AI 实验室实施，也可以由相关政府主体实施。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=ethics-safety\">伦理与安全</a></li><li><a href=\"https://openai.com/research/index/?tags=reasoning-policy\">推理与政策</a></li><li><a href=\"https://openai.com/research/index/?tags=community-collaboration\">社区与协作</a></li></ul>\n<h2>报告作者（按贡献排序）</h2>\n<p>Sarah Shoker（OpenAI）*，Andrew Reddie（加州大学伯克利分校）**</p>\n<h2>报告作者（按字母顺序）</h2>\n<p>Sarah Barrington（加州大学伯克利分校）</p>\n<p>Ruby Booth（伯克利风险与安全实验室）</p>\n<p>Miles Brundage（OpenAI）</p>\n<p>Husanjot Chahal（OpenAI）</p>\n<p>Michael Depp（新美国安全中心）</p>\n<p>Bill Drexel（新美国安全中心）</p>\n<p>Ritwik Gupta（加州大学伯克利分校）</p>\n<p>Marina Favaro（Anthropic）</p>\n<p>Jake Hecla（加州大学伯克利分校）</p>\n<p>Alan Hickey（OpenAI）</p>\n<p>Margarita Konaev（安全与新兴技术中心）</p>\n<p>Kirthi Kumar（加州大学伯克利分校）</p>\n<p>Nathan Lambert（Hugging Face）</p>\n<p>Andrew Lohn（安全与新兴技术中心）</p>\n<p>Cullen O'Keefe（OpenAI）</p>\n<p>Nazneen Rajani（Hugging Face）</p>\n<p>Michael Sellitto（Anthropic）</p>\n<p>Robert Trager（人工智能治理中心）</p>\n<p>Leah Walker（加州大学伯克利分校）</p>\n<p>Alexa Wehsener（安全与技术研究所）</p>\n<p>Jessica Young（Microsoft）</p>\n<p>所有作者均通过作为研讨会参与者分享观点、撰写论文和/或提供编辑反馈与指导，对本论文作出了实质性贡献。前两位作者按贡献排序，其余作者按字母顺序排列。部分研讨会参与者选择匿名。本文中的观点不代表任何作者所属组织的立场。关于本文的疑问，请联系 Sarah Shoker（<a href=\"mailto:sshoker@openai.com\">sshoker@openai.com⁠</a>）和 Andrew Reddie（<a href=\"mailto:areddie@berkeley.edu\">areddie@berkeley.edu⁠</a>）。</p>\n<p>*重要贡献，包括撰写、为论文提供详细意见、研究、研讨会组织以及确定论文方向。</p>\n<p>**重要贡献，包括为论文提供详细意见、研究、研讨会组织以及确定论文方向。</p>",
+ "title_en": "Confidence-Building Measures for Artificial Intelligence: Workshop proceedings",
+ "updated": "2023-08-01T07:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

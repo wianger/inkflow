@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/sharing-ai-progress-in-mathematics",
+ "title": "分享数学领域的人工智能进展",
+ "link": "https://openai.com/index/sharing-ai-progress-in-mathematics",
+ "published": "2026-10-06T12:00:00+00:00",
+ "content": "<p>2026年10月6日</p>\n<p><a href=\"https://github.com/openai/math\">在 GitHub 上查看</a></p>\n<p><b><i>更新，2026年10月15日：</i></b><i>我们希望支持数学界将 AI 的进展转化为更深入的人类理解和新的发现。为实现这一目标，我们向西蒙斯基金会（Simons Foundation）的一项新</i><a href=\"https://www.simonsfoundation.org/news/simons-foundation-launches-15m-effort-to-help-mathematicians-navigate-ai-era/\"><i>计划</i>⁠</a><i>捐赠 500 万美元，帮助数学家审视、理解并基于 AI 产出的成果（包括本文中分享的成果）继续推进工作。这笔资金由西蒙斯基金会管理和发放，将用于支持工作坊、会议和专项项目。我们还将为西蒙斯基金会支持的研究人员提供模型和计算资源的访问权限。</i></p>\n<hr/>\n<p>我们正在发布由<a href=\"https://openai.com/index/navier-stokes-solution/\">内部前沿模型</a>产出的一系列广泛的新数学成果。</p>\n<p>在改进与数学界分享成果的方式时，我们一直与普林斯顿高等研究院（Institute for Advanced Study）的独立<a href=\"https://agmai.org/\">数学与人工智能咨询小组⁠</a>进行磋商，以制定最佳实践，并借鉴了他们的建议和<a href=\"https://agmai.org/general-sep29/\">公开建议⁠</a>来确定这些成果的发布方式。</p>\n<p>本次发布中，我们将成果发布在一个 GitHub 仓库中，并附有论文修订和引用的规范。我们还在探索其他符合委员会指南、由社区托管的替代方案。对于未来的发布，我们承诺通过引用、数学阐述和成果呈现方式进一步提升论文质量，以便更好地理解。</p>\n<p>作为 GitHub 仓库的一部分，我们分享了许多证明的 Lean 形式化版本。Lean 是一种编程语言，可让数学证明由计算机进行检查。我们将在获得更多形式化版本后更新仓库。</p>\n<p>为促进科学透明度和开放性，我们还在仓库中公布了关于如何获得这些成果的更多细节。其中包括 10 份模型推理摘要、按 ChatGPT 中 Pro 使用量估算的计算开销，以及尝试问题数量的统计数据。平均每项成果使用的计算量约相当于 ChatGPT Pro 思考三小时。</p>\n<p>我们希望这一进展能够推动人类知识的前沿，并促进数学的进一步发展。我们将资助一系列工作坊、会议和专项项目，围绕理解 AI 产出的重大成果展开——我们将在不久的将来分享更多信息。</p>\n<p>我们希望直接赋予科学家最先进的能力，并正在努力以负责任的方式发布产出这些成果的模型。正因如此，持续在数学和其他科学领域评估我们的内部前沿模型十分重要，这样我们才能加速开发推动这些领域进步的工具。我们将继续根据社区的反馈采取行动，并更新未来披露重大科学进展的标准。</p>\n<ul><li><a href=\"https://openai.com/news/?tags=2026\">2026</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "Sharing AI progress in mathematics",
+ "updated": "2026-10-06T12:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

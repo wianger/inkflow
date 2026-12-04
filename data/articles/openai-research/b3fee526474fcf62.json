@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/chatgpt-agent-system-card",
+ "title": "ChatGPT 智能体系统卡",
+ "link": "https://openai.com/index/chatgpt-agent-system-card",
+ "published": "2025-07-17T10:00:00+00:00",
+ "content": "<p>2025年7月17日</p>\n<p>ChatGPT agent 是与 OpenAI o3 同属一个家族的新型智能体模型，融合了 deep research 和 Operator 的优势。它集成了：</p>\n<ul><li><p>Deep Research 执行多步骤研究并生成高质量报告的能力</p></li><li><p>Operator 通过远程可视化浏览器环境执行任务的能力</p></li><li><p>具备有限网络访问权限的终端工具，用于执行代码、进行数据分析以及生成幻灯片或电子表格</p></li><li><p>通过第一方 Connectors 访问外部数据源和应用程序（例如 Google Drive）。</p></li></ul>\n<p>从一开始，我们就把安全性作为系统固有的一部分优先考虑，在 Operator 研究预览版既有稳健控制措施的基础上进行了扩展，并增加了额外的防护措施，以应对更广泛的用户覆盖范围和终端访问等新风险。详情请参阅下文“产品特定的风险缓解措施”一节。</p>\n<p>我们已决定根据<a href=\"https://openai.com/index/updating-our-preparedness-framework/\"><u>Preparedness Framework</u>⁠</a>，将此次发布在生物与化学领域定为 High capability，并启用相关防护措施。虽然我们尚无确凿证据表明该模型能够实质性地帮助新手造成严重的生物危害——即我们<a href=\"https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf\"><u>所定义的</u>⁠</a> High capability 门槛——但我们仍选择采取预防性措施。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=2025\">2025</a></li><li><a href=\"https://openai.com/research/index/?tags=system-cards\">System Cards</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "ChatGPT agent System Card",
+ "updated": "2025-07-17T10:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

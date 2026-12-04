@@ -1,0 +1,14 @@
+{
+ "id": "https://www.aqr.com/Insights/Perspectives/There-Aint-No-Such-Thing-as-a-Free-Lunch",
+ "title": "天下没有免费的午餐",
+ "link": "https://www.aqr.com/Insights/Perspectives/There-Aint-No-Such-Thing-as-a-Free-Lunch",
+ "published": "2025-08-11T00:00:00+00:00",
+ "content": "<p>作为股票投资者并不容易。波动性可能很高，回撤可能持续很久，而且没有人能确切说出回报何时会好、何时会坏。难怪多年来，那么多金融“创新”都被成功地包装和销售为让股票风险变得稍微容易承受一些的手段。<span>\n<a>1</a>\n<span>\n<a>1</a>\n<a>Close</a>\n<span>我们自己也不回避这样做，因为我们相信要加入低相关性的回报来源，尤其注意到趋势跟踪策略<a href=\"https://www.aqr.com/Insights/Research/White-Papers/Tail-Risk-Hedging-Contrasting-Put-and-Trend-Strategies\">在股票回撤中</a>的历史贡献。不同之处在于，与缓冲基金不同，我们相信证据、理论和实证都表明我们的想法是有效的。：）</span>\n<i></i>\n</span>\n</span>\n</p>\n<p>一个例子是结构化产品，它们通常使用期权的组合来定制某一资产的回报分布——例如，领口策略，它买入看跌期权以缓解下行风险，并通过卖出看涨期权来为这一保护付费（同时放弃部分上行收益）。这类策略已经存在了几十年，但近来又以“缓冲基金”的形式重新兴起（它们只是比老式领口策略稍微复杂一点）。很多人（显然尤其是，呃好吧，<a href=\"https://www.wsj.com/finance/investing/retirees-boomer-candy-investing-fund-62454210\">婴儿潮一代</a>）似乎真的很喜欢这些基金。</p>\n<p>但它们有效吗？</p>\n<p>不有效。</p>\n<p>我们关于缓冲基金的<a href=\"https://www.aqr.com/Insights/Research/Journal-Article/Rebuffed-An-Empirical-Review-of-Buffer-Funds\">最新文章</a>发表在最新一期的《投资组合管理杂志》上。再一次，而且比我们之前关于该主题的两篇<a href=\"https://www.aqr.com/Insights/Perspectives/Rebuffed-A-Closer-Look-at-Options-Based-Strategies\">文章</a> <a href=\"https://www.aqr.com/Insights/Perspectives/Buffer-Madness\">博文</a>做了更多分析（也有更多合著者），我们发现这些产品无论在实证上还是理论上都经不起审视。这并不令人意外，因为缓冲基金（以及<a href=\"https://www.aqr.com/Insights/Research/Journal-Article/Risk-and-Return-of-Equity-Index-Collar-Strategies\">类似产品</a>）从根本上可以被认为有一项有利因素、三项不利因素：</p>\n<ul>\n<li>标的资产（通常称为“参考资产”）的正预期回报；</li>\n<li>（通常）做多<a href=\"https://www.aqr.com/Insights/Research/White-Papers/Understanding-the-Volatility-Risk-Premium\">波动率风险溢价</a>带来的负回报；</li>\n<li>期权交易成本带来的负回报；以及</li>\n<li>费用带来的负回报。</li>\n</ul>\n<p>这篇论文不短，所以这里是结果的 TL;DR 版本：</p>\n<ul>\n<li>缓冲基金总体上提供的风险调整后回报比其参考资产更差；</li>\n<li>这种恶化通常随时间加剧；</li>\n<li>除标的期权被买入和卖出的确切日期外，所有期间的实际回报都可能与收益图大相径庭；</li>\n<li>在过去十年最大的三次回撤中，这些基金的表现总体上不如简单的贝塔匹配的股票/现金组合（因此，一个优于缓冲基金的简单策略是持有比现金略少的股票）；以及</li>\n<li>这些较差的结果不仅在税前成立，在税后也成立。</li>\n</ul>\n<p>缓冲基金大体上向投资者兜售了舒适的承诺，披着复杂性的外衣，代价是风险调整后回报。我们的论文表明，有更简单、更便宜、更有效的方法来应对股票市场的风险。再一次，Robert Heinlein 和他的 <a href=\"https://www.goodreads.com/quotes/8573524-oh-tanstaafl-means-there-ain-t-no-such-thing-as-a\">TANSTAAFL</a>，为投资者提供的价值超过了我们行业中（不断增长的）一部分人。</p>",
+ "title_en": "There Ain’t No Such Thing as a Free Lunch",
+ "updated": "2025-08-11T00:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "Cliff Asness",
+ "fails": 0,
+ "retry_after": ""
+}

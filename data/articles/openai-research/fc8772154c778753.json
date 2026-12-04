@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/robust-adversarial-inputs",
+ "title": "鲁棒对抗输入",
+ "link": "https://openai.com/index/robust-adversarial-inputs",
+ "published": "2017-07-17T07:00:00+00:00",
+ "content": "<p>2017年7月17日</p>\n<p><a href=\"https://arxiv.org/abs/1707.07397\">阅读论文</a></p>\n<p>我们生成的图像在多种尺度和视角下都能稳定地欺骗神经网络分类器。这挑战了上周的一个说法：由于自动驾驶汽车会从多个尺度、角度、视角等捕获图像，因此很难被恶意欺骗。</p>\nLoading...\n<p>开箱即用的<a href=\"https://blog.openai.com/adversarial-example-research/\">对抗样本⁠</a>在图像变换下确实会失效。下面，我们展示同一张猫的图片，经过对抗性扰动后，被在<a href=\"http://www.image-net.org/\">ImageNet⁠</a>上训练的<a href=\"https://arxiv.org/abs/1512.00567\">Inception v3⁠</a>错误地分类为台式电脑。仅1.002倍的缩放就会使正确标签虎斑猫的分类概率超过对抗标签<code>desktop computer</code>。</p>\nLoading...\n<p>然而，我们怀疑主动施加努力可以产生鲁棒的对抗样本，因为对抗样本已被证明可以<a href=\"https://arxiv.org/pdf/1607.02533.pdf\">迁移⁠</a>到物理世界。</p>\n<h2>尺度不变的对抗样本</h2>\n<p>对抗样本可以通过一种称为投影梯度下降的优化方法来创建，该方法寻找对图像的微小扰动，从而任意地欺骗分类器。</p>\n<p>我们不是针对单一视角寻找对抗性输入进行优化，而是针对一个大型的<a href=\"https://people.eecs.berkeley.edu/~liuchang/paper/transferability_iclr_2017.pdf\">集成⁠</a>进行优化，该集成由在分类前随机重新缩放输入的随机分类器组成。针对这种集成进行优化可以产生鲁棒的、尺度不变的对抗样本。</p>\nLoading...\n<p>即使我们限制自己只修改对应猫的像素，我们也能创建一张单一的扰动图像，它在所有期望的尺度上同时具有对抗性。</p>\n<h2>变换不变的对抗样本</h2>\n<p>通过在我们的训练扰动中添加随机旋转、平移、缩放、噪声和均值偏移，同样的技术可以产生一个单一的输入，它在任何这些变换下都保持对抗性。</p>\nLoading...\n<p>我们的变换是在测试时随机采样的，这表明我们的样本对整个变换分布都具有不变性。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=ethics-safety\">伦理与安全</a></li></ul>\n<h2>作者</h2>\nAnish Athalye",
+ "title_en": "Robust adversarial inputs",
+ "updated": "2017-07-17T07:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

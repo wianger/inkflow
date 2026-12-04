@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/on-first-order-meta-learning-algorithms",
+ "title": "关于一阶元学习算法",
+ "link": "https://openai.com/index/on-first-order-meta-learning-algorithms",
+ "published": "2018-03-08T08:00:00+00:00",
+ "content": "<p>2018年3月8日</p>\n<p><a href=\"https://arxiv.org/abs/1803.02999\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>本文研究元学习问题：存在一个任务分布，我们希望获得一个智能体，当面对从该分布中采样的、此前未见过的任务时能够表现良好（即快速学习）。我们分析了一类用于学习参数初始化的算法，该初始化可以在新任务上快速微调，且元学习更新仅使用一阶导数。这一类算法包含并推广了一阶 MAML——即通过忽略二阶导数得到的 MAML 近似。它还包括我们在此提出的新算法 Reptile，其工作方式是反复采样一个任务、在该任务上训练，并将初始化向该任务上训练得到的权重移动。我们扩展了 Finn 等人的结果，表明一阶元学习算法在一些成熟的少样本分类基准上表现良好，并提供了旨在理解这些算法为何有效的理论分析。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nAlex Nichol、Joshua Achiam、John Schulman",
+ "title_en": "On first-order meta-learning algorithms",
+ "updated": "2018-03-08T08:00:00+00:00",
+ "translated": true,
+ "rev": 1,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

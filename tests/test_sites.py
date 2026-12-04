@@ -39,6 +39,7 @@ class SitesTest(unittest.TestCase):
 
     def test_html_comments_leave_no_text(self):
         from bs4 import BeautifulSoup
+
         from rssbuild.common import clean_html
 
         body = BeautifulSoup("<div><p>a</p><!--$!--><template></template><!--/$--><p>b</p></div>", "html.parser").div
@@ -61,9 +62,11 @@ class SitesTest(unittest.TestCase):
         self.assertEqual((atom.id, atom.title, atom.link, atom.html), ("tag:a", "Atom post", "https://ex.com/a", "<p>body</p>"))
 
     def test_existing_mathml_survives_cleanup(self):
-        html = ('<p class="x">a <span class="katex"><math display="block"><semantics><mi mathvariant="bold">x</mi>'
-                '<annotation encoding="application/x-tex">x</annotation></semantics></math>'
-                '<span class="katex-html">x</span></span></p>')
+        html = (
+            '<p class="x">a <span class="katex"><math display="block"><semantics><mi mathvariant="bold">x</mi>'
+            '<annotation encoding="application/x-tex">x</annotation></semantics></math>'
+            '<span class="katex-html">x</span></span></p>'
+        )
         out = tidy(html, "https://ex.com/", [], math=False)
         self.assertIn('<math display="block">', out)
         self.assertIn('mathvariant="bold"', out)
@@ -73,29 +76,44 @@ class SitesTest(unittest.TestCase):
 
     def test_reject_filters_titles_and_cached_entries(self):
         from unittest import mock
+
         from rssbuild.common import Entry
-        from rssbuild.sites import MultiSource, Site
-        feed = b"""<?xml version="1.0"?><rss><channel>
+        from rssbuild.sites import Site, feed
+
+        rss = b"""<?xml version="1.0"?><rss><channel>
 <item><title>Introducing Gemini 9</title><link>https://ex.com/g</link><pubDate>Tue, 03 Nov 2026 10:00:00 GMT</pubDate><description>x</description></item>
 </channel></rss>"""
-        src = MultiSource("t", "T", "https://ex.com/", [Site("Lab", "https://ex.com/feed", reject=r"\bGemini\b")])
-        old = Entry(id="old", title="介绍｜Introducing Gemini 8", link="https://ex.com/o", published="2026-01-01", content="c",
-                    translated=True, author="Lab")
-        with mock.patch("rssbuild.sites.get", return_value=mock.Mock(content=feed)):
+        src = feed("t", "T", "https://ex.com/", "AI 实验室", "", "", Site("Lab", "https://ex.com/feed", reject=r"\bGemini\b"))
+        old = Entry(
+            id="old",
+            title="介绍",
+            title_en="Introducing Gemini 8",
+            link="https://ex.com/o",
+            published="2026-01-01",
+            content="c",
+            translated=True,
+            author="Lab",
+        )
+        with mock.patch("rssbuild.sites.get", return_value=mock.Mock(content=rss)):
             cache = src.update({"old": old}, translate=False, log=lambda *_: None)
         self.assertEqual(cache, {})
 
     def test_paid_preview_detection(self):
         from rssbuild.common import is_paid_preview
+
         teaser = '<p>Intro</p><p class="button-wrapper"><a class="button primary" href="https://x.substack.com/p/a"><span>Read more</span></a></p>'
         self.assertTrue(is_paid_preview(teaser))
         self.assertFalse(is_paid_preview("<p>Read more about it <a href='x'>here</a>.</p>"))
 
     def test_chart_labels_translated_inside_exported_svg_only(self):
         from unittest import mock
+
         from rssbuild import sites
-        html = ('<p>Growth</p><svg data-chart="1" viewBox="0 0 10 10"><text x="1">Growth since 2025</text>'
-                '<text>4.6×</text><tspan>Other chips</tspan></svg>')
+
+        html = (
+            '<p>Growth</p><svg data-chart="1" viewBox="0 0 10 10"><text x="1">Growth since 2025</text>'
+            "<text>4.6×</text><tspan>Other chips</tspan></svg>"
+        )
         fake = {"Growth since 2025": "自 2025 年以来的增长", "Other chips": "其他芯片"}
         with mock.patch.object(sites, "translate_labels", side_effect=lambda labels: {k: fake[k] for k in labels}) as tl:
             out = sites.translate_chart_text(html)
@@ -123,16 +141,22 @@ class SitesTest(unittest.TestCase):
         self.assertIn('display="block"', out)
 
     def test_lmsys_index_json(self):
-        from unittest import mock
-        from rssbuild.sites import list_lmsys
         import json
-        posts = [{"slug": "2026-11-27-sglang-intel", "title": 'SGLang on Intel & "Xeon"', "author": "A", "date": "November 27, 2026"},
-                 {"slug": "2023-03-30-vicuna", "title": "Vicuna", "date": "March 30, 2023"}]
-        page = f"<script>self.__next_f.push([1,{json.dumps(json.dumps(posts, separators=(",", ":")))}])</script>"
+        from unittest import mock
+
+        from rssbuild.sites import list_lmsys
+
+        posts = [
+            {"slug": "2026-11-27-sglang-intel", "title": 'SGLang on Intel & "Xeon"', "author": "A", "date": "November 27, 2026"},
+            {"slug": "2023-03-30-vicuna", "title": "Vicuna", "date": "March 30, 2023"},
+        ]
+        page = f"<script>self.__next_f.push([1,{json.dumps(json.dumps(posts, separators=(',', ':')))}])</script>"
         with mock.patch("rssbuild.sites.get", return_value=mock.Mock(text=page)):
             items = list_lmsys(None)
-        self.assertEqual([i.link for i in items], ["https://www.lmsys.org/blog/2026-11-27-sglang-intel/",
-                                                    "https://www.lmsys.org/blog/2023-03-30-vicuna/"])
+        self.assertEqual(
+            [i.link for i in items],
+            ["https://www.lmsys.org/blog/2026-11-27-sglang-intel/", "https://www.lmsys.org/blog/2023-03-30-vicuna/"],
+        )
         self.assertEqual(items[0].title, 'SGLang on Intel & "Xeon"')
         self.assertEqual(items[1].published[:10], "2023-03-30")
 

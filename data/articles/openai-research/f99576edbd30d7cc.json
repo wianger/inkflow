@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/meta-learning-for-wrestling",
+ "title": "用于摔跤的元学习",
+ "link": "https://openai.com/index/meta-learning-for-wrestling",
+ "published": "2017-10-11T07:00:00+00:00",
+ "content": "<p>2017年10月11日</p>\n<p><a href=\"https://github.com/openai/robosumo\">查看代码</a></p>\n<p><a href=\"https://arxiv.org/abs/1710.03641\">阅读论文</a></p>\n<p>我们展示了在模拟机器人摔跤任务中，元学习智能体能够学会快速击败更强的非元学习智能体，并且还展示了元学习智能体能够适应身体机能故障。</p>\n加载中...\n<p>我们扩展了<a href=\"https://arxiv.org/abs/1703.03400\">模型无关元学习（MAML）⁠</a>算法，将其目标函数建立在针对环境对的优化之上，而不是像原始 MAML 那样针对单一环境。MAML 对我们的智能体策略进行初始化，使得在新环境（或任务）上执行时只需少量参数更新，智能体就能学会在该环境中表现更好。执行时的策略参数更新是通过对新环境初始交互的少数几个回合中收集的奖励进行梯度上升步骤来完成的。通过在环境对上训练，我们能够创建出快速适应先前未见环境的策略，只要该环境与之前的环境差异不太大。</p>\n加载中...\n<p>为了测试我们的持续适应方法，我们设计了 3 种类型的智能体——Ant（4 条腿）、Bug（6 条腿）和 Spider（8 条腿）——并设置了一个多轮游戏，每个智能体与同一对手进行多场比赛，并在轮次之间调整其策略参数，以更好地对抗对手的策略。在测试中，我们发现能够调整战术的智能体比使用固定策略的智能体竞争力强得多。在训练了一百多个智能体之后（其中一些学会了固定策略，另一些学会了适应），我们评估了每个智能体的适应度。</p>\n<p>即时学习还能让智能体应对自身身体的异常变化，比如适应自己某些肢体随时间推移而丧失功能的情况。这表明我们可以使用这类技术来开发能够同时应对外部环境变化和自身身体或内部状态变化的智能体。</p>\n加载中...\n<p>我们正在将元学习作为大规模多智能体研究工作的一部分进行探索。此外，我们<a href=\"https://github.com/openai/robosumo\">发布了本工作中使用的 MuJoCo 环境和训练好的策略⁠</a>，以便其他人可以在这些系统上进行实验。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li><li><a href=\"https://openai.com/research/index/?tags=multi-agent\">多智能体</a></li><li><a href=\"https://openai.com/research/index/?tags=exploration-game\">探索与游戏</a></li><li><a href=\"https://openai.com/research/index/?tags=simulated-environments\">模拟环境</a></li></ul>\n<h2>作者</h2>\nMaruan Al-Shedivat, Trapit Bansal, Ilya Sutskever, Yura Burda, Igor Mordatch, Pieter Abbeel",
+ "title_en": "Meta-learning for wrestling",
+ "updated": "2017-10-11T07:00:00+00:00",
+ "translated": true,
+ "rev": 1,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

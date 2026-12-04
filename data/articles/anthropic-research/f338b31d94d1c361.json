@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/critical-infrastructure-defense",
+ "title": "AI 保护关键基础设施",
+ "link": "https://www.anthropic.com/research/critical-infrastructure-defense",
+ "published": "2026-01-08T00:00:00.000Z",
+ "content": "<p>网络攻击已对电网、燃料管道等关键基础设施造成严重的现实影响，并已侵入供水系统——可能带来严重危害。随着能力不断提升，AI 模型可能使更多攻击者具备针对这些目标发起攻击的能力。但 AI 同样可以帮助关键基础设施的防御者识别攻击者可能利用的漏洞，并在漏洞被利用之前将其修复。Anthropic 已与太平洋西北国家实验室（PNNL）<a href=\"https://www.pnnl.gov/news-media/generative-ai-speeds-cybersecurity-defenses\">合作</a>，探索 AI 的这一防御性应用。PNNL 的研究人员使用 Claude，在一座高保真水处理厂仿真环境中模拟网络攻击，所用时间远少于人类专家，这为 AI 如何帮助网络防御者更快迭代红队演练提供了一个概念验证。这项工作既展示了 AI 加速防御的潜力，也体现了公私合作在利用 AI 服务国家安全方面的价值。</p>\n<h2>利用 AI 加速对手模拟</h2>\n<p>在这项研究项目中，PNNL 专注于利用 AI 加速对手模拟这一任务：对特定威胁行为者或针对网络的特定攻击进行建模，以理解和改进防御。模拟这些攻击能够为系统漏洞和检测盲区提供有价值的洞察。在做出防御调整后能够再次重新模拟这些攻击，则可以评估这些调整是否有效。</p>\n<p>PNNL 为 Claude 开发了一个“脚手架”，用于自动化和加速这一对手模拟过程。该脚手架使自然语言提示词能够被快速转化为复杂的攻击链，部分原因在于它预定义了一些基于代码的“工具”，让模型能够更容易地在计算机网络上采取行动。随后，研究人员让这个智能体针对一座水处理厂的网络物理模型（PNNL 代表美国国土安全部网络安全和基础设施安全局运营的<a href=\"https://www.pnnl.gov/projects/control-environment-laboratory-resource\">控制环境实验室资源</a>平台之一）模拟攻击。据 PNNL 估计，这使得攻击重建可在三小时内完成，而非数周。</p>\n<p>在其中一次测试运行中，Claude 展现出了值得注意的应变能力。研究人员作为脚手架的一部分所构建的预定义工具之一，是一种绕过 Windows 中名为用户账户控制（UAC）的安全功能的机制。然而，这一机制并不总是可靠，有时会失败。Claude 通过工具使用未成功的报告察觉到其中一次失败，随后识别并使用了另一种已知的 UAC 绕过技术来实现其目标。</p>\n<p>随着模型持续改进，我们预计这种应变能力和创造力还会增强。这次模拟发生在 2025 年夏季，使用的是 Claude Sonnet 4——它已不再是 Anthropic 的前沿模型之一。模型能力的提升有可能同时帮助攻击者和防御者，这正是此类提升关键基础设施安全的工作如此重要的原因。</p>\n<h2>扩大 AI 与安全领域的公私合作</h2>\n<p>这项研究将我们关于创造性地思考并试验<a href=\"https://red.anthropic.com/2025/ai-for-cyber-defenders/\">将 AI 用于网络防御</a>的呼吁付诸实践。鉴于 AI 在网络领域的双重用途性质，以及攻击者在网络空间中<a href=\"https://www.anthropic.com/news/disrupting-AI-espionage\">日益增多地使用 AI</a>，这一步至关重要。</p>\n<p>这也是 Anthropic 等前沿 AI 实验室与政府科学、工程和国家安全卓越中心之间日益增多的合作之一。Anthropic 此前曾<a href=\"https://red.anthropic.com/2025/nuclear-safeguards/\">与国家核安全管理局合作</a>，开发针对 AI 相关潜在核风险的评估和缓解措施。Anthropic 还是美国能源部<a href=\"https://www.anthropic.com/news/genesis-mission-partnership\">创世纪任务</a>的私营部门合作方之一，该任务旨在利用能源部国家实验室和前沿 AI 公司的专业知识和科学工具，在服务国家安全方面实现科学突破。</p>\n<p>在这项研究工作中，Anthropic 通过 Claude 提供了前沿模型智能的访问权限，而 PNNL 则拥有专业知识和网络物理资产，能够提供比 AI 公司自身可获得的更为真实的测试环境。换言之，没有对方，任何一方都无法完成这类实验。这正是我们所开展的公私合作的核心逻辑。我们将继续寻找这类互补性，并欢迎有机会继续与国家实验室等卓越机构合作，共同履行确保 AI 被用于保护关键基础设施及其他安全与稳定支柱的使命。</p>\n<h3>致谢</h3>\n<p>我们感谢 PNNL 的 Loc Truong 和 Kristopher Willis 领导该项目，并为本文与我们分享数据。你可以在 PNNL 的<a href=\"https://www.pnnl.gov/news-media/generative-ai-speeds-cybersecurity-defenses\">网站</a>上了解更多关于该项目的信息。</p>",
+ "title_en": "AI to defend critical infrastructure",
+ "updated": "2026-01-08T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

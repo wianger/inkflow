@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/learning-a-hierarchy",
+ "title": "学习层级结构",
+ "link": "https://openai.com/index/learning-a-hierarchy",
+ "published": "2017-10-26T07:00:00+00:00",
+ "content": "<p>2017年10月26日</p>\n<p><a href=\"https://arxiv.org/abs/1710.09767\">阅读论文</a></p>\n<p>我们开发了一种分层强化学习算法，它能够学习对解决一系列任务有用的高层动作，从而快速解决需要数千个时间步的任务。当将该算法应用于一组导航问题时，它发现了一组用于向不同方向行走和爬行的高层动作，使智能体能够快速掌握新的导航任务。</p>\n\n\n\n<p>人类通过将复杂的挑战分解为小而可控的组成部分来解决它们。煎薄饼由一系列高层动作组成，例如量面粉、打鸡蛋、将混合物倒入锅中、打开炉灶等等。人类能够通过将学到的这些组成部分按顺序组合来快速学习新任务，即使该任务可能需要数百万个低层动作，即单个肌肉收缩。</p>\n<p>另一方面，当今的强化学习方法通过对低层动作进行暴力搜索来运作，需要大量尝试才能解决一个新任务。这些方法在解决需要大量时间步的任务时变得非常低效。</p>\n<p>我们的解决方案基于分层强化学习的思想，其中智能体将复杂行为表示为一系列简短的高层动作。这使我们的智能体能够解决更困难的任务：虽然解决方案可能需要2000个低层动作，但分层策略将其转化为10个高层动作的序列，而搜索10步序列比搜索2000步序列要高效得多。</p>\n<h2>元学习共享分层结构</h2>\n<img alt=\"Flow diagram of observations undergoing policy and converting to action\" height=\"664\" src=\"https://images.ctfassets.net/kftzwdyauwt9/16c8cb5b-efed-4d35-4c864147f91e/204673a0d5d446dcb88be8b68ff4adc1/MLSH.gif?w=3840&amp;q=90&amp;fm=webp\" width=\"1258\"/>\n<p>我们的算法——<i>元学习共享分层结构</i>（MLSH）——学习一种分层策略，其中主策略在一组子策略之间切换。主策略每N个时间步选择一个动作，我们可能取N=200。执行N个时间步的子策略构成一个高层动作，而对于我们的导航任务，子策略对应于向不同方向行走或爬行。</p>\n<p>在大多数先前的工作中，分层策略是显式手工设计的。相反，我们的目标是通过与环境的交互自动发现这种分层结构。从元学习的角度出发，我们将良好的分层结构定义为在训练未见任务时能够快速达到高奖励的结构。因此，MLSH算法旨在学习能够在先前未见的任务上实现快速学习的子策略。</p>\n<p>我们在任务分布上进行训练，共享子策略，同时在每个采样任务上学习新的主策略。通过反复训练新的主策略，这一过程会自动找到适应主策略学习动态的子策略。</p>\n<h2>实验</h2>\n加载中...\n<p>在我们的AntMaze环境中，一个Mujoco Ant机器人被放置到9个不同迷宫的分布中，必须从起始位置导航到目标位置。我们的算法仅通过与环境的交互，就成功找到了一组多样化的子策略，这些子策略可以按顺序组合来解决迷宫任务。这组子策略随后可用于掌握比它们训练时更大的任务（参见本文开头的视频）。</p>\n加载中...\n<h2>代码</h2>\n<p>我们发布了用于训练MLSH智能体的<a href=\"https://github.com/openai/mlsh\">代码⁠</a>，以及我们为评估这些算法而构建的MuJoCo环境。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=simulated-environments\">模拟环境</a></li><li><a href=\"https://openai.com/research/index/?tags=exploration-game\">探索与游戏</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nKevin Frans、Jonathan Ho、Peter Chen、Pieter Abbeel",
+ "title_en": "Learning a hierarchy",
+ "updated": "2017-10-26T07:00:00+00:00",
+ "translated": true,
+ "rev": 1,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

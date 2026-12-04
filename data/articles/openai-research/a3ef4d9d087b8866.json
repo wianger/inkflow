@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/advancing-independent-research-ai-alignment",
+ "title": "推进AI对齐的独立研究",
+ "link": "https://openai.com/index/advancing-independent-research-ai-alignment",
+ "published": "2026-02-19T10:00:00+00:00",
+ "content": "<p>2026年2月19日</p>\n<p>随着 AI 系统能力不断增强、自主性日益提升，对齐研究既需要跟上发展步伐，也需要扩大多样性。在 OpenAI，我们对前沿对齐与安全研究投入大量资源，因为这对我们的使命至关重要。我们也相信，确保 AGI 安全且惠及所有人，无法仅靠任何单一组织实现，因此我们希望支持能够在前沿实验室之外开展的独立研究与概念性探索。</p>\n<p>今天，我们宣布向<a href=\"https://alignmentproject.aisi.gov.uk\">The Alignment Project<!-- -->⁠</a>提供 750 万美元资助。该项目是由英国 AI 安全研究所（UK AISI）发起的独立对齐研究全球基金，由 Renaissance Philanthropy 协助管理。这笔捐助使 The Alignment Project 成为迄今为止规模最大的独立对齐研究专项资助计划之一，并有助于强化更广泛的独立生态。</p>\n<p>像 OpenAI 这样的前沿实验室处于独特位置，能够开展依赖前沿模型访问权限和大量算力的对齐研究——这类工作往往难以由独立研究者探索。我们将大部分内部对齐工作投入到开发可扩展方法上，以使对齐进展跟上能力进展。<a href=\"https://openai.com/safety/how-we-think-about-safety-alignment/\">我们相信迭代部署<!-- -->⁠</a>——在逐步提升能力的同时加强保障措施——有助于尽早暴露问题，并为我们提供关于哪些方法在实践中有效的具体证据；同时，负责任的开发需要大量对齐与安全工作，并与模型构建和部署紧密结合。</p>\n<p>与此同时，整个领域也受益于对独立探索性研究的持续投入——这可以拓展想法空间并发现新方向。独立研究仍然至关重要；在许多有价值的研究中，实验室并不具备比较优势。一个健康的对齐生态依赖于独立团队检验多样化假设、开发替代性框架，并探索那些可能与任何单一组织路线图并不完全契合的概念性、理论性和蓝天想法。</p>\n<p>而且，由于通往 AGI 的进展最终可能取决于根本性突破，而这些突破会改变对齐问题的形态以及哪些方法最有用，因此支持这样的研究很重要：即使当今主流方法最终并未像我们预期那样实现扩展，这类研究仍然有意义。在那些情形下，拥有一个强大的外部生态来从事基础性、概念性和非相关性工作就尤为重要。AI 对齐与安全问题具有前所未有的重要性，而随着能力持续进步，我们尚不知道哪些方法会被证明最为持久，因此我们需要齐心协力。</p>\n<p>我们的资助——按当前汇率约合 560 万英镑——将与其他公共、慈善和行业支持者<a href=\"https://www.gov.uk/government/news/openai-and-microsoft-join-uks-international-coalition-to-safeguard-ai-development\">共同资助 The Alignment Project<!-- -->⁠</a>。该基金总额超过 2700 万英镑，旨在支持全球范围内广泛的对齐研究项目组合，涵盖计算复杂性理论、经济理论与博弈论、认知科学，以及信息论与密码学等多样主题。单个项目通常获得 5 万至 100 万英镑资助，还可能获得可选的算力资源和专家支持。</p>\n<p>我们的资助不会创建新项目或遴选流程，也不会影响现有流程；它增加了当前轮次中可获资助的、已经过审核的高质量<a href=\"http://www.aisi.gov.uk/blog/funding-60-projects-to-advance-ai-alignment-research\">项目<!-- -->⁠</a>数量。</p>\n<p>UK AISI 处于有利位置，能够在这一规模和范围上引导对齐资助。它带来了一个既有的跨部门联盟，覆盖政府、学术界、慈善界和产业界，并拥有已经启动的资助 pipeline 以及大量经过专家评审的提案。作为英国科学、创新与技术部（DSIT）下属的英国政府研究机构，它还肩负着聚焦严重 AI 风险的使命，并拥有运行研究资助项目的经验。</p>\n<p>由于 AI 的未来不会完全按照任何人的预测展开——而且可能推进得非常快——我们认为民主化、“AI 韧性”和迭代部署至关重要。在我们继续推进 OpenAI 前沿对齐与安全研究的同时，随着能力进步，一个强大、多样、独立的生态 pursuing 互补方法将使进展受益。这笔资助是朝着该目标迈出的一步。我们期待随着领域发展，继续与更广泛的研究社区合作。</p>\n<ul><li><a href=\"https://openai.com/news/?tags=alignment\">对齐</a></li><li><a href=\"https://openai.com/news/?tags=2026\">2026</a></li></ul>",
+ "title_en": "Advancing independent research on AI alignment",
+ "updated": "2026-02-19T10:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

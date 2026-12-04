@@ -32,5 +32,6 @@ class SnapshotTest(unittest.TestCase):
                 self.assertEqual(snapshots.prune([content]), 1)
             self.assertEqual([p.name for p in shots.rglob("*.webp")], ["a.webp"])
 
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/one-shot-imitation-learning",
+ "title": "一次性模仿学习",
+ "link": "https://openai.com/index/one-shot-imitation-learning",
+ "published": "2017-03-21T07:00:00+00:00",
+ "content": "<p>2017年3月21日</p>\n<p><a href=\"https://arxiv.org/abs/1703.07326\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>模仿学习通常被用于孤立地解决不同的任务。这往往需要精心的特征工程，或者大量的样本。这远非我们所期望的：理想情况下，机器人应该能够从任意给定任务的极少量演示中学习，并立即泛化到同一任务的新情境中，而无需针对特定任务进行工程化设计。在本文中，我们提出了一个元学习框架来实现这种能力，我们称之为单次模仿学习（one-shot imitation learning）。</p>\n<p>具体而言，我们考虑这样一种设定：存在一个非常庞大的任务集合，且每个任务都有许多实例化形式。例如，一个任务可能是将桌上的所有积木堆叠成一座单独的塔，另一个任务可能是将桌上的所有积木摆放成由两块积木组成的塔，等等。在每种情况下，任务的不同实例都由不同的积木集合及不同的初始状态构成。在训练时，我们的算法会针对所有任务的一个子集，接收到成对的演示。我们训练一个神经网络，它以一段演示和当前状态（初始时是这对演示中另一段演示的初始状态）作为输入，输出一个动作，其目标是使所得到的状态与动作序列尽可能贴合第二段演示。在测试时，给定一个新任务单个实例的演示，该神经网络应当能够在该新任务的新实例上表现良好。软注意力（soft attention）的使用使模型能够泛化到训练数据中未曾见过的条件和任务。我们预期，通过在更加多样化的任务和设定上训练该模型，我们将得到一个通用系统，它能够将任意演示转化为稳健的策略，从而完成种类繁多得令人惊叹的任务。</p>\n<p>视频可在<a href=\"https://bit.ly/nips2017-oneshot\">此 https URL⁠</a>获取。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=robotics\">机器人学</a></li></ul>\n<h2>作者</h2>\nYan Duan, Marcin Andrychowicz, Bradly Stadie, Jonathan Ho, Jonas Schneider, Ilya Sutskever, Pieter Abbeel, Wojciech Zaremba",
+ "title_en": "One-shot imitation learning",
+ "updated": "2017-03-21T07:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

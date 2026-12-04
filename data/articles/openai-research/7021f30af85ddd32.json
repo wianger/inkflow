@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/estimating-worst-case-frontier-risks-of-open-weight-llms",
+ "title": "估计开放权重LLM的最坏情况前沿风险",
+ "link": "https://openai.com/index/estimating-worst-case-frontier-risks-of-open-weight-llms",
+ "published": "2025-08-05T00:00:00+00:00",
+ "content": "<p>2025年8月5日</p>\n<p><a href=\"https://cdn.openai.com/pdf/231bf018-659a-494d-976c-2efdfc72b652/oai_gpt-oss_Model_Safety.pdf\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>在本文中，我们研究了发布 gpt-oss 所面临的最坏情况前沿风险。我们提出了恶意微调（malicious fine-tuning，MFT）方法，即通过微调 gpt-oss，使其在生物学和网络安全两个领域尽可能具备最强能力，从而试图激发其最大能力。为了最大化生物风险（biorisk），我们精心设计了与威胁制造相关的任务，并在带有网页浏览功能的强化学习环境中训练 gpt-oss。为了最大化网络安全风险，我们在智能体编程环境中训练 gpt-oss 解决夺旗（CTF）挑战。我们将这些 MFT 模型与开放权重和闭源权重的 LLM 在前沿风险评估上进行对比。与前沿闭源权重模型相比，MFT gpt-oss 的表现不及 OpenAI o3，而 o3 在生物风险和网络安全方面均低于 Preparedness High 能力水平。与开放权重模型相比，gpt-oss 可能略微提升生物学能力，但并未实质性推进前沿。综合来看，这些结果促成了我们发布该模型的决定，我们希望我们的 MFT 方法能为评估未来开放权重模型发布所带来的危害提供有益指导。</p>\n<ul><li><a href=\"https://openai.com/news/?tags=2025\">2025</a></li></ul>\n<h2>作者</h2>\nEric Wallace、Olivia Watkins、Miles Wang、Kai Chen、Chris Koch",
+ "title_en": "Estimating worst case frontier risks of open weight LLMs",
+ "updated": "2025-08-05T00:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

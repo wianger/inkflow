@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/gpt-5-system-card",
+ "title": "GPT-5 系统卡",
+ "link": "https://openai.com/index/gpt-5-system-card",
+ "published": "2025-08-07T00:00:00+00:00",
+ "content": "<p>2025 年 8 月 7 日</p>\n<p>GPT‑5 是一个统一系统，包含一个可回答大多数问题的智能且快速的模型、一个用于处理更难问题的更深层推理模型，以及一个实时路由器，它根据对话类型、复杂度、工具需求和明确意图（例如，你在提示词中说“仔细想想这个问题”）快速决定使用哪个模型。该路由器持续基于真实信号进行训练，包括用户切换模型的时机、响应的偏好率以及实测正确性，并随时间不断改进。一旦达到使用上限，每个模型的 mini 版本将处理剩余查询。在不久的将来，我们计划将这些能力整合到单个模型中。</p>\n<p>在本系统卡中，我们将快速、高吞吐量的模型标记为 gpt-5-main 和 gpt-5-main-mini，将思考模型标记为 gpt-5-thinking 和 gpt-5-thinking-mini。在 API 中，我们提供对思考模型、其 mini 版本，以及一个更小、更快的思考模型 nano 版本（面向开发者，gpt-5-thinking-nano）的直接访问。在 ChatGPT 中，我们还通过一个利用并行测试时计算的设置提供对 gpt-5-thinking 的访问；我们将其称为 gpt-5-thinking-pro。</p>\n<p><br/>将 GPT‑5 模型视为先前模型的继任者会有所帮助：</p>\n<table><tbody><tr><th><p><b>先前模型 </b></p></th><th><p><b>GPT‑5<!-- --> 模型</b></p></th></tr><tr><td><p>GPT‑4o</p></td><td><p>gpt-5-main</p></td></tr><tr><td><p>GPT‑4o‑mini</p></td><td><p>gpt-5-main-mini</p></td></tr><tr><td><p>OpenAI o3</p></td><td><p>gpt-5-thinking</p></td></tr><tr><td><p>OpenAI o4-mini</p></td><td><p>gpt-5-thinking-mini</p></td></tr><tr><td><p>GPT‑4.1‑nano</p></td><td><p>gpt-5-thinking-nano</p></td></tr><tr><td><p>OpenAI o3 Pro</p></td><td><p>gpt-5-thinking-pro</p></td></tr></tbody></table>\n<p></p>\n<p>本系统卡主要聚焦于 gpt-5-thinking 和 gpt-5-main，其他模型的评估见附录。GPT‑5 系统不仅在基准测试中优于先前模型、回答问题更快，更重要的是，它对真实世界查询更有用。我们在减少幻觉、改进指令遵循和尽量减少谄媚方面取得了重大进展，并提升了 GPT‑5 在 ChatGPT 三种最常见用途中的表现：写作、编程和健康。所有 GPT‑5 模型还具备安全补全（safe-completions）功能，这是我们为防止不允许内容而进行安全训练的最新方法。</p>\n<p><br/>与 ChatGPT agent 类似，我们决定在我们的 <a href=\"https://openai.com/index/updating-our-preparedness-framework/\">Preparedness Framework</a> 下将 gpt-5-thinking 在生物和化学领域视为高能力（High capability），并激活相关保障措施。虽然我们没有确凿证据表明该模型能切实帮助新手造成严重的生物危害——即我们<a href=\"https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf\">定义的高能力阈值⁠</a>——但我们选择采取预防性措施。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=2025\">2025</a></li><li><a href=\"https://openai.com/research/index/?tags=system-cards\">System Cards</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "GPT-5 System Card",
+ "updated": "2025-08-07T00:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/gpt-5-system-card-addendum-gpt-5-1",
+ "title": "GPT-5.1 Instant 和 GPT-5.1 Thinking 系统卡附录",
+ "link": "https://openai.com/index/gpt-5-system-card-addendum-gpt-5-1",
+ "published": "2025-11-12T00:00:00+00:00",
+ "content": "<p>2025年11月12日</p>\n<h2>引言</h2>\n<p>正如我们在<a href=\"https://openai.com/index/gpt-5-1\"><u>博客</u>⁠</a>中所述，GPT‑5.1 Instant 和 GPT‑5.1 Thinking 是我们 GPT‑5 模型的下一个迭代版本。GPT‑5.1 Instant 比我们此前的聊天模型更具对话感，指令遵循能力更强，并具备自适应推理能力，使其能够决定何时在回答前进行思考。GPT‑5.1 Thinking 能够更精确地根据每个问题调整思考时间。GPT‑5.1 Auto 将继续把每个查询路由到最适合的模型，因此在大多数情况下，用户完全无需选择模型。</p>\n<p>这些模型的全面安全缓解措施与我们之前在<a href=\"https://openai.com/index/gpt-5-system-card/\"><u>GPT‑5 系统卡</u>⁠</a>中描述的基本相同。本系统卡附录提供了这些新模型版本的更新基线安全指标。正如我们在近期 GPT‑5 系统卡<a href=\"https://cdn.openai.com/pdf/3da476af-b937-47fb-9931-88a851620101/addendum-to-gpt-5-system-card-sensitive-conversations.pdf\"><u>敏感对话附录</u>⁠</a>中所指出的，我们已扩展了在部署前安全审查中开展的基线安全评估，新增了心理健康评估（涵盖有迹象表明用户可能正在经历孤立性妄想、精神病或躁狂的情形）和情感依赖评估（涵盖与对 ChatGPT 产生不健康情感依赖或依恋相关的输出）。</p>\n<p>在本卡片中，我们也将 GPT‑5.1 Instant 称为 gpt-5.1-instant，将 GPT‑5.1 Thinking 称为 gpt-5.1-thinking。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=2025\">2025</a></li><li><a href=\"https://openai.com/research/index/?tags=system-cards\">系统卡</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "GPT-5.1 Instant and GPT-5.1 Thinking System Card Addendum",
+ "updated": "2025-11-12T00:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

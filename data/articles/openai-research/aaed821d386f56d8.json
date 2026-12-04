@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/reptile",
+ "title": "Reptile：一种可扩展的元学习算法",
+ "link": "https://openai.com/index/reptile",
+ "published": "2018-03-07T08:00:00+00:00",
+ "content": "<p>元学习是学习如何学习的过程。元学习算法接收一个任务分布，其中每个任务都是一个学习问题，并产出一个快速学习器——一种能够从少量样本中泛化的学习器。一个被深入研究过的元学习问题是小样本分类，其中每个任务都是一个分类问题，学习器只能看到每个类别 1–5 个输入-输出样本，然后必须对新输入进行分类。下面，你可以试用我们使用 Reptile 实现的单样本分类交互式演示。</p>\n<p>试着点击“Edit All”按钮，绘制三个不同的形状或符号，然后在右侧的输入区域再次绘制其中一个，看看 Reptile 能多好地对其进行分类。前三个绘图是带标签的样本：每个绘图定义了一个类别。最后一个绘图代表未知样本，Reptile 会输出它属于每个类别的概率。</p>\n<p>初始化 $\\Phi$，即初始参数向量\n<strong>for</strong> 迭代 $1 , 2 , 3 , \\ldots$ <strong>do</strong>\n随机采样一个任务 $T$\n以参数 $\\Phi$ 为起点，在任务 $T$ 上执行 $k &gt; 1$ 步 SGD，得到参数 $W$\n更新：$\\Phi \\leftarrow \\Phi + \\epsilon \\left(\\right. W - \\Phi \\left.\\right)$\n<strong>end for</strong>\n返回 $\\Phi$</p>\n<p>作为最后一步的替代方案，我们可以把 $\\Phi - W$ 视为梯度，并将其传入更复杂的优化器，例如<a href=\"https://arxiv.org/abs/1412.6980\">Adam⁠（在新窗口中打开）</a>。</p>\n<p>乍看之下，这个方法竟然有效，令人惊讶。如果 $k = 1$，该算法就等同于“联合训练”——在所有任务的混合上执行 SGD。虽然联合训练在某些情况下可以学到一个有用的初始化，但当零样本学习不可行时（例如输出标签被随机置换时），它学到的非常有限。Reptile 要求 $k &gt; 1$，此时更新依赖于损失函数的高阶导数；正如我们在论文中所展示的，这与 $k = 1$（联合训练）的行为非常不同。</p>\n<p>为了分析 Reptile 为何有效，我们使用<a href=\"https://en.wikipedia.org/wiki/Taylor_series\">泰勒级数⁠（在新窗口中打开）</a>来近似该更新。我们证明，Reptile 更新会最大化同一任务中不同小批量梯度之间的内积，这对应于更好的泛化。这一发现可能对解释 SGD 的泛化性质具有超出元学习场景的意义。我们的分析表明，Reptile 和 MAML 执行的更新非常相似，包含相同的两个项，只是权重不同。</p>\n<p>在我们的实验中，我们表明 Reptile 和 MAML 在小样本分类的<a href=\"https://github.com/brendenlake/omniglot\">Omniglot⁠（在新窗口中打开）</a>和<a href=\"https://arxiv.org/abs/1606.04080\">Mini-ImageNet⁠（在新窗口中打开）</a>基准上取得了相似的性能。Reptile 还能更快地收敛到解，因为其更新具有更低的方差。</p>\n<p>我们对 Reptile 的分析表明，通过 SGD 梯度的不同组合，我们可以得到大量不同的算法。在下图中，假设我们在每个任务上使用不同的小批量执行 k 步 SGD，产生梯度 $\\textrm{ } g_{1} , g_{2} , \\ldots , g_{k}$。下图展示了在 Omniglot 上使用每个和作为元梯度所得到的学习曲线。$\\textrm{ } g_{2}$​对应于一阶 MAML，这是原始 MAML 论文中提出的算法。包含更多梯度会由于方差降低而带来更快的学习。注意，仅使用 $\\textrm{ } g_{1}$​（对应于 $k = 1$）不会带来任何进展，正如对该任务的预测那样，因为零样本性能无法被改善。</p>",
+ "title_en": "Reptile: A scalable meta-learning algorithm",
+ "updated": "2018-03-07T08:00:00+00:00",
+ "translated": true,
+ "rev": 1,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

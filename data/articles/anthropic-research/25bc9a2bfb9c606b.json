@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/economic-index-survey-announcement",
+ "title": "宣布 Anthropic 经济指数调查",
+ "link": "https://www.anthropic.com/research/economic-index-survey-announcement",
+ "published": "2026-04-22T00:00:00.000Z",
+ "content": "<p><a href=\"https://www.anthropic.com/research/team/economic-research\">Economic Research</a> 团队正在推出 Anthropic Economic Index Survey，这是一项通过 <a href=\"https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data\">Anthropic Interviewer</a> 开展的月度调查。</p>\n<p>要理解 AI 的经济影响，仅靠我们今天掌握的定量数据是不够的。使用率和普及度指标告诉我们 AI 正如何被部署，而传统劳动力市场指标——如就业率、工资趋势和裁员情况——追踪的是已经发生的事，且往往存在明显滞后。两者都不可或缺，但都无法反映人们如何经历 AI 带来的经济变化，也无法反映随着 AI 能力进步，他们预期会发生什么。</p>\n<p>尽管 AI 有望产生巨大影响，但 AI 将如何影响就业、生产率和失业（以及在什么时间线上），仍存在相当大的不确定性。要预测一场仍在展开的转型，我们需要倾听正在经历这场转型的人们的声音，并且需要以能够及时发现变化的节奏持续进行。</p>\n<p>在 Anthropic Economic Index Survey 中，我们旨在获取一个丰富的新定性数据语料库。这项工作是对一份<a href=\"https://www.anthropic.com/research/81k-economics\">配套报告</a>的补充，该报告从经济学视角分析了 12 月通过 Anthropic Interviewer 收集的 <a href=\"https://www.anthropic.com/features/81k-interviews\">81,000 份开放式</a>调查回答。我们将询问 Claude 用户：AI 如今是否正在改变他们的工作——他们可能正在移交哪些任务、是否看到了生产率提升、是否观察到招聘和岗位方面的变化——他们对未来的预期，以及他们希望一场得到妥善处理的转型是什么样子。</p>\n<p>每月收集这些数据，将使我们不仅能衡量人们的经历和预期，还能衡量随着 AI 能力演进，他们的看法变化有多快。这些数据与 Claude 使用数据以<a href=\"https://www.anthropic.com/research/clio\">保护隐私的方式</a>结合后，这些第一手叙述可以在变化出现在总体劳动力市场数据之前就将其揭示出来。</p>\n<p>该调查于今日启动。每个月，我们将邀请一小群随机抽取的 Claude 用户：任何拥有至少两周的个人账户的用户都可能被邀请。我们将每月轮换样本，以便随着时间推移听到尽可能广泛的人群的声音。如果你被邀请，你会在 <a href=\"http://claude.ai\">claude.ai</a> 上看到横幅，或者如果你主要在移动端使用 Claude，会收到一封邮件。我们非常希望你能参与。我们计划在未来的 Anthropic Economic Index 报告和其他研究简报中发布相关洞察。更多信息，请参阅下方的常见问题解答。</p>\n<h3>常见问题解答</h3>\n<p><strong>我如何参与这项研究？</strong></p>\n<p>从今天起，一小群随机抽取的、账户至少已满两周的 Claude 用户将在 <a href=\"http://claude.ai\">claude.ai</a>、Cowork 桌面应用中看到邀请，或者如果你仅在移动端使用 Claude，会收到一封邮件。我们每月邀请一批新的 Claude 用户，所以如果你这次未被选中，请继续留意。</p>\n<p><strong>这项研究会问我什么？</strong></p>\n<p>我们将使用 Anthropic Interviewer 询问你的工作、你在自己的岗位或组织中注意到的变化、你预期未来一年会如何变化，以及你希望十年后由 AI 塑造的经济是什么样子。</p>\n<p><strong>你们将如何使用这些数据？</strong></p>\n<p>我们将把这项研究中的洞察作为经济研究的一部分进行分析，发布我们的发现，并以此改进我们的模型和服务，使其反映我们所学到的内容。我们通过这项研究收集的数据将按照我们的<a href=\"https://privacy.claude.com/en/articles/14139821-supplemental-anthropic-interviewer-privacy-policy\">补充隐私政策</a>处理。对于选择加入的用户，我们还可能在发布的发现中包含去标识化的回答。<a href=\"https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data\">了解更多。</a></p>\n<p><em>如果你有更多问题，请通过我们<a href=\"https://support.claude.com/en/articles/9015913-how-to-get-support\">帮助中心</a>右下角的消息图标联系我们。</em></p>",
+ "title_en": "Announcing the Anthropic Economic Index Survey",
+ "updated": "2026-04-22T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

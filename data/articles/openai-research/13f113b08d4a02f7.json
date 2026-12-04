@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/computational-limitations-in-robust-classification-and-win-win-results",
+ "title": "鲁棒分类中的计算局限性及双赢结果",
+ "link": "https://openai.com/index/computational-limitations-in-robust-classification-and-win-win-results",
+ "published": "2019-02-04T08:00:00+00:00",
+ "content": "<h2>摘要</h2>\n<p>我们延续 Bubeck、Lee、Price 和 Razenshteyn 近期的工作，继续研究学习鲁棒分类器中的统计/计算权衡。他们给出了若干分类任务的例子，其中 (a) 在小扰动情形下存在高效的鲁棒分类器；(b) 非鲁棒分类器可以被高效学习；(c) 但假设大数分解是困难的，则学习鲁棒分类器在计算上是困难的。对于他们的任务，在大扰动情形下是否存在鲁棒分类器，这一问题似乎与计算数论中一些重要的未解问题相关。在本工作中，我们从三个方向扩展了他们的研究。</p>\n<p>首先，我们展示了这样一类分类任务：即使存在计算能力不受限的鲁棒分类器，计算高效的鲁棒分类也是不可能的。为此，我们依赖于平均情况困难函数的存在性。</p>\n<p>其次，我们展示了大扰动情形下难以鲁棒学习的分类任务。具体而言，我们表明，即使存在一个对大扰动鲁棒的高效分类器，学习任何非平凡的鲁棒分类器在计算上仍然是困难的。我们的第一个构造依赖于单向函数的存在性，第二个则依赖于带噪声学习奇偶性问题（learning parity with noise）的困难性。在后一种情形中，不仅存在非鲁棒分类器，而且存在一种高效算法，在给定多项式数量训练样本的情况下能够生成全新的有标签样本（Kearns 等人 (1994) 将其称为 generation）。</p>\n<p>第三，我们表明任何此类反例都蕴含单向函数等密码学原语的存在性。这使我们得到一个双赢的情形：要么我们能够学习一个高效的鲁棒分类器，要么我们能够构造出密码学原语的新实例。</p>",
+ "title_en": "Computational limitations in robust classification and win-win results",
+ "updated": "2019-02-04T08:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

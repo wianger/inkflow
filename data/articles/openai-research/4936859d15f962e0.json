@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/point-e",
+ "title": "Point-E：一个从复杂提示词生成3D点云的系统",
+ "link": "https://openai.com/index/point-e",
+ "published": "2022-12-16T08:00:00+00:00",
+ "content": "<p>2022年12月16日</p>\n<p><a href=\"https://arxiv.org/abs/2212.08751\">阅读论文</a></p>\n<p><a href=\"https://github.com/openai/point-e\">查看代码</a></p>\n<h2>摘要</h2>\n<p>尽管近期在文本条件 3D 物体生成方面的研究已展现出令人期待的结果，但最先进的方法通常需要多个 GPU 小时才能生成单个样本。这与最先进的生成式图像模型形成鲜明对比——后者只需数秒或数分钟即可生成样本。在本文中，我们探索了一种替代的 3D 物体生成方法，仅需在单块 GPU 上花费 1-2 分钟即可生成 3D 模型。我们的方法首先使用文本到图像扩散模型生成单个合成视图，然后使用第二个扩散模型以生成的图像为条件生成 3D 点云。虽然我们的方法在样本质量上仍不及最先进水平，但其采样速度快一到两个数量级，为某些用例提供了实用的权衡方案。我们在<a href=\"https://github.com/openai/point-e\">此 https URL⁠</a>发布了预训练的点云扩散模型，以及评估代码和模型。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=point-e\">Point-E</a></li><li><a href=\"https://openai.com/research/index/?tags=generative-models\">生成模型</a></li><li><a href=\"https://openai.com/research/index/?tags=software-engineering\">软件与工程</a></li></ul>\n<h2>作者</h2>\nAlex Nichol, Heewoo Jun, Prafulla Dhariwal, Pamela Mishkin, Mark Chen",
+ "title_en": "Point-E: A system for generating 3D point clouds from complex prompts",
+ "updated": "2022-12-16T08:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

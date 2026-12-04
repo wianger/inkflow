@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/a-holistic-approach-to-undesired-content-detection-in-the-real-world",
+ "title": "在现实世界中全面检测不良内容的方法",
+ "link": "https://openai.com/index/a-holistic-approach-to-undesired-content-detection-in-the-real-world",
+ "published": "2024-06-20T00:00:00+00:00",
+ "content": "<p>2024年6月20日</p>\n<p><a href=\"https://arxiv.org/abs/2208.03274\">阅读论文</a></p>\n<p>我们提出了一套整体性方法，用于构建稳健且实用的自然语言分类系统，以服务于真实场景中的内容审核。此类系统的成功依赖于一系列精心设计与执行的步骤，包括内容分类体系与标注说明的设计、数据质量控制、用于捕捉罕见事件的主动学习流程，以及多种提升模型稳健性并避免过拟合的方法。我们的审核系统经过训练，可检测多种不良内容类别，包括色情内容、仇恨内容、暴力、自残和骚扰。该方法可推广到各种不同的内容分类体系，并可用于创建高质量的内容分类器，其表现优于现成的模型。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=language\">语言</a></li><li><a href=\"https://openai.com/research/index/?tags=ethics-safety\">伦理与安全</a></li></ul>\n<h2>作者</h2>\nTodor Markov, Chong Zhang, Sandhini Agarwal, Tyna Eloundou, Teddy Lee, Steven Adler, Angela Jiang, Lilian Weng",
+ "title_en": "A Holistic Approach to Undesired Content Detection in the Real World",
+ "updated": "2024-06-20T00:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

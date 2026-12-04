@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/spam-detection-in-the-physical-world",
+ "title": "物理世界中的垃圾信息检测",
+ "link": "https://openai.com/index/spam-detection-in-the-physical-world",
+ "published": "2017-04-01T07:00:00+00:00",
+ "content": "<p>2017年4月1日</p>\n<img alt=\"机械臂在小方桌上抓取混合物品的视频录像截图\" height=\"361\" src=\"https://images.ctfassets.net/kftzwdyauwt9/b61dd248-b0d5-4831-adf1bacb244a/0089f28a12c4ff9c3ea95d6351cc07e4/fetch_spam_wide_shot5.gif?w=3840&amp;q=90&amp;fm=webp\" width=\"480\"/>\n<h2>从仿真到现实的迁移</h2>\n<p>深度学习驱动的机器人系统受制于数据收集：仅训练感知系统就需要数十万张图像，获取成本极其高昂。生成仿真数据成本低廉，但仿真与现实的差距足够大，以至于人们在迁移到物理世界时通常需要从头重新训练模型。</p>\n<p>我们<a href=\"https://arxiv.org/abs/1703.06907\">已经证明⁠</a>，域随机化——一种让在仿真图像上训练出的检测器迁移到真实图像的现有思路——在杂乱场景中效果良好。方法很简单：我们在仿真场景中随机改变颜色、纹理、光照条件和相机设置。由此生成的数据集具有足够的多样性，使得在其上训练的深度神经网络能够泛化到现实世界。</p>\n<img alt=\"训练\" height=\"288\" src=\"https://images.ctfassets.net/kftzwdyauwt9/3f839582-2a5d-43b5-e1b423f4a827/9a2b78f1c202b06e80cc435dbe5ea1f0/train.gif?w=3840&amp;q=90&amp;fm=webp\" width=\"493\"/>\n<p>随机生成的场景。每一帧都包含 Spam，通常隐藏在干扰物体之中。我们的 Spam 模型来自 YCB 数据集。</p>\n<h2>我们的实现</h2>\n<p>该检测器是一个基于 <a href=\"https://www.cs.toronto.edu/~frossard/post/vgg16/\">VGG16⁠</a> 架构的神经网络，用于预测 Spam 在仿真图像中的精确三维位置。尽管它仅在仿真场景上训练，但所得网络能够在真实图像中检测出 Spam，即使面对以随机配置排列、此前从未见过的“干扰”物品也不例外。</p>\n<p>下面的视频演示了该系统的实际运行情况：</p>\n\n\n\n<h2>未来工作</h2>\n<p>未来，我们计划将这项工作扩展到检测<a href=\"https://en.wikipedia.org/wiki/Phishing\">钓鱼⁠</a>攻击，并防御<a href=\"https://openai.com/index/attacking-machine-learning-with-adversarial-examples/\">对抗性⁠</a> Spam。</p>\n<img alt=\"一罐金枪鱼旁边放着一罐戴着道具眼镜的 Spam 的视频录像截图\" height=\"830\" src=\"https://images.ctfassets.net/kftzwdyauwt9/f7c0c175-3ca4-48c0-2475f257d3dc/9ed40202322e75180679bbf4c98a7427/future-work-still-sm.jpg?w=3840&amp;q=90&amp;fm=webp\" width=\"1280\"/>\n<p>如果你想深入钻研像 Spam 检测这样引人入胜的应用研究问题，欢迎<a href=\"https://openai.com/careers/\">加入我们⁠</a>，在 OpenAI 一展身手。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=simulated-environments\">仿真环境</a></li><li><a href=\"https://openai.com/research/index/?tags=robotics\">机器人技术</a></li></ul>\n<h2>作者</h2>\nRachel Fong, Josh Tobin, Jack Clark, Alex Ray, Jonas Schneider, Pieter Abbeel, Wojciech Zaremba",
+ "title_en": "Spam detection in the physical world",
+ "updated": "2017-04-01T07:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

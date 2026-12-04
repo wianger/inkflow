@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/language-models-are-few-shot-learners",
+ "title": "语言模型是少样本学习器",
+ "link": "https://openai.com/index/language-models-are-few-shot-learners",
+ "published": "2020-05-28T07:00:00+00:00",
+ "content": "<p>2020年5月28日</p>\n<p><a href=\"https://arxiv.org/abs/2005.14165\">阅读论文</a></p>\n<p>近期研究表明，通过在大规模文本语料上预训练，再针对特定任务进行微调，可以在众多 NLP 任务和基准测试上取得显著提升。尽管这种方法在架构上通常与任务无关，但仍需要数千乃至数万个样本的任务特定微调数据集。相比之下，人类通常只需少量示例或简单指令就能完成一项新的语言任务——而当前的 NLP 系统在很大程度上仍难以做到这一点。本文表明，扩大语言模型规模可大幅提升与任务无关的少样本性能，有时甚至能与此前最先进的微调方法相媲美。具体而言，我们训练了 GPT‑3——一个拥有 1750 亿参数的自回归语言模型，参数量是此前任何非稀疏语言模型的 10 倍，并在少样本设置下测试其性能。在所有任务中，GPT‑3 均不进行任何梯度更新或微调，任务与少样本示例完全通过文本交互的方式指定给模型。GPT‑3 在许多 NLP 数据集上取得了强劲表现，包括翻译、问答和完形填空任务，以及若干需要即时推理或领域适应的任务，例如打乱单词重排、在句子中使用新词，或进行三位数算术运算。与此同时，我们也发现了一些 GPT‑3 的少样本学习仍难以应对的数据集，以及一些 GPT‑3 面临与大规模网络语料训练相关的方法论问题的数据集。最后，我们发现 GPT‑3 能够生成新闻文章样本，人类评估者难以将其与人类撰写的文章区分开来。我们讨论了这一发现以及 GPT‑3 整体上更广泛的社会影响。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=gpt\">GPT</a></li><li><a href=\"https://openai.com/research/index/?tags=language\">语言</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li><li><a href=\"https://openai.com/research/index/?tags=transformers\">Transformers</a></li></ul>\n<h2>作者</h2>\nTom Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh\n<h2>作者</h2>\nDaniel Ziegler, Jeffrey Wu, Clemens Winter, Christopher Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever, Dario Amodei",
+ "title_en": "Language models are few-shot learners",
+ "updated": "2020-05-28T07:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

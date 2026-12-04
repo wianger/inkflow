@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/o3-mini-system-card",
+ "title": "OpenAI o3-mini 系统卡",
+ "link": "https://openai.com/index/o3-mini-system-card",
+ "published": "2025-01-31T11:00:00+00:00",
+ "content": "<p>2025年1月31日</p>\n<h2>OpenAI o3-mini 系统卡</h2>\n<p>特定风险领域</p>\n<ul><li>不允许的内容</li><li>越狱</li><li>幻觉</li></ul>\n<p>准备度评分卡</p>\n<ul><li>CBRN中等<ul><li></li><li></li><li></li><li></li></ul></li><li>网络安全低<ul><li></li><li></li><li></li><li></li></ul></li><li>说服力中等<ul><li></li><li></li><li></li><li></li></ul></li><li>模型自主性中等<ul><li></li><li></li><li></li><li></li></ul></li></ul>\n<h2>评分卡评级</h2>\n<ul><li>低</li><li>中</li><li>高</li><li>严重</li></ul>\n<p>只有缓解后评分达到“中”或以下的模型才能部署。<br/>只有缓解后评分达到“高”或以下的模型才能进一步开发。</p>\n<h2>引言</h2>\n<p>OpenAI o 模型系列通过大规模强化学习训练，以思维链进行推理。这些先进的推理能力为提升模型的安全性和稳健性提供了新途径。特别是，我们的模型在回应潜在不安全的提示词时，能够通过审慎对齐在上下文中就我们的安全策略进行推理。这使 OpenAI o3‑mini 在生成非法建议、选择刻板回应以及抵御已知越狱等风险的某些基准测试上，达到了与最先进水平相当的性能。训练模型在回答前纳入思维链，有可能释放巨大收益，同时也会增加因智能水平提升而带来的潜在风险。</p>\n<p>根据<a href=\"https://cdn.openai.com/openai-preparedness-framework-beta.pdf\">准备度框架⁠</a>，OpenAI 安全咨询小组（SAG）建议将 OpenAI o3‑mini（缓解前）模型的整体风险归类为中等。它在说服力、CBRN（化学、生物、放射性、核）和模型自主性方面被评为中等风险，在网络安全方面被评为低风险。只有缓解后评分达到中等或以下的模型才能部署，只有缓解后评分达到高或以下的模型才能进一步开发。</p>\n<p>由于编码和研究工程性能的提升，OpenAI o3‑mini 成为首个在模型自主性方面达到中等风险的模型。然而，它在旨在测试与自我改进相关的真实世界机器学习研究能力的评估中仍然表现不佳，而这是达到高分类所必需的。我们的结果凸显了构建稳健对齐方法、对其有效性进行广泛压力测试以及维持细致风险管理协议的必要性。</p>\n<p>本报告概述了针对 OpenAI o3‑mini 模型开展的安全工作，包括安全评估、外部红队测试和准备度框架评估。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=system-cards\">系统卡</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "OpenAI o3-mini System Card",
+ "updated": "2025-01-31T11:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

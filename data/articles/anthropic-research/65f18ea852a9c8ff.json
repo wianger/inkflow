@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/donating-open-source-petri",
+ "title": "捐赠我们的开源对齐工具",
+ "link": "https://www.anthropic.com/research/donating-open-source-petri",
+ "published": "2026-05-07T00:00:00.000Z",
+ "content": "<p>2025 年 10 月，我们推出了 <a href=\"https://www.anthropic.com/research/petri-open-source-auditing\">Petri</a>，这是一个开源的对齐测试工具箱，可应用于任何大型语言模型。Petri 是作为我们 Anthropic Fellows 计划的一部分开发的，可用于快速、便捷地测试 AI 模型是否存在令人担忧的倾向，例如欺骗、谄媚以及配合有害请求。这是我们努力开发开放且对整个 AI 开发社区有用的对齐工具的一部分。</p>\n<p>自 Claude Sonnet 4.5 以来，Petri 一直是我们对每个 Claude 模型进行对齐评估的一部分。它会比较新模型在一系列与对齐相关的场景中的行为表现，这些场景由另一个“审计者”模型模拟。随后，再由一个“评判者”模型对生成的对话记录进行打分，以识别不对齐行为。</p>\n<p>我们很高兴看到 Petri 被外部组织使用：例如，英国 AI 安全研究所（AISI）将其作为评估模型破坏 AI 研究倾向的<a href=\"https://arxiv.org/abs/2604.00788\">主要手段</a>。</p>\n<p>现在我们正在将 Petri 更新至第三个版本。以下是一些最重要的变化：</p>\n<ul><li><em>适应性。</em>Petri 3.0 包含重大架构变更，使用户能够将其适配更多用途，特别是将审计者模型和目标模型拆分为可分别调整的独立组件；</li><li><em>真实性。</em>尽管对齐研究人员努力让测试看起来真实，但模型往往能从设置中的各种人为痕迹推断出自己实际上正处于测试之中。而如果模型意识到自己正在被评估，研究人员就无法再看到模型<em>在一般情况下</em>的行为表现。我们为 Petri 增加了一个名为“Dish”的附加组件，使测试设置更加真实，例如使用模型真实的系统提示词，以及在真实模型部署中会使用的真实“scaffold”（包裹在模型周围、帮助其达成目标的软件）来运行测试；</li><li><em>深度</em>。我们已将 Petri 与我们的另一个开源对齐工具 <a href=\"https://www.anthropic.com/research/bloom\">Bloom</a> 集成，后者可以对特定选定的行为进行深入得多的评估（相比之下，Petri 的方法覆盖面更广）。</li></ul>\n<p>我们还为 Petri 安排了一个新家。我们已将其开发工作移交给 <a href=\"https://meridianlabs.ai/\">Meridian Labs</a>，一家 AI 评估非营利组织。这一举措——类似于我们将 Model Context Protocol（MCP）<a href=\"https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation\">捐赠</a>给 Linux 基金会——将有助于确保 Petri 独立于任何 AI 实验室，使其结果被整个行业内外的人视为中立且可信。</p>\n<p>作为 Meridian Labs 的一部分，Petri 与 <a href=\"https://inspect.aisi.org.uk/\">Inspect</a> 和 <a href=\"https://meridianlabs-ai.github.io/inspect_scout/\">Scout</a> 等其他工具一起，构建了一个对实验室、独立研究人员和政府同样开放的技术栈，而此时对 AI 模型行为的可靠测试比以往任何时候都更加重要。</p>\n<p>你可以在 <a href=\"https://meridianlabs.ai/blog/posts/introducing-petri-3/\">Meridian Labs 博客</a>上了解更多关于 Petri 3.0 的信息。</p>\n<p>安装和使用 Petri 的说明可在 <a href=\"https://meridianlabs-ai.github.io/inspect_petri/\">Petri 网站</a>上找到。</p>",
+ "title_en": "Donating our open-source alignment tool",
+ "updated": "2026-05-07T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

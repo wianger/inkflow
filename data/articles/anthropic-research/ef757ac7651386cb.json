@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/distributed-representations-composition-superposition",
+ "title": "分布式表示：组合与叠加",
+ "link": "https://www.anthropic.com/research/distributed-representations-composition-superposition",
+ "published": "2023-05-04T00:00:00.000Z",
+ "content": "<h3>摘要</h3>\n<p>分布式表示是神经科学和联结主义 AI 方法中的一个经典思想。我们经常被问到，我们在叠加表示方面的工作与它有何关联。自从发表关于叠加表示的<a href=\"https://transformer-circuits.pub/2022/toy_model/index.html\">原始论文</a>以来，我们有了更多时间反思这两个主题之间的关系，并与他人进行讨论，因此希望扩展我们在相关工作部分中的<a href=\"https://transformer-circuits.pub/2022/toy_model/index.html#related-codes\">早期讨论</a>，并分享一些想法。（我们非常关注叠加表示和分布式表示的结构，因为将表示分解为独立组件<a href=\"https://transformer-circuits.pub/2022/mech-interp-essay/index.html\">是摆脱维度灾难并理解神经网络所必需的</a>。）<br/><br/>在我们看来，“分布式表示”可能被理解为包含两个不同的概念，我们将其称为“组合”和“叠加”。1 这两种不同的分布式表示概念在泛化能力以及可以从中线性计算哪些函数方面具有非常不同的性质。虽然一个表示可以同时使用两者，但存在一种权衡，使它们从根本上处于张力之中！2<br/><br/>为了使这一点更具体，我们将考虑神经元可能表示不同颜色形状的几种潜在方式。这些有趣的例子借自 <a href=\"https://persee.fr/doc/intel_0769-4113_1989_num_8_2_873\">Thorpe (1989)</a>，他创建这些例子是为了展示神经科学中“局部编码”和“分布式编码”概念之间的各种可能性。Thorpe 提供了四种示例编码——“局部”、“半局部”、“半分布式”和“高度分布式”。传统上，这些可能被视为处于“局部”和“分布式”之间的一个谱系上。我们将再次考虑这些例子，并提供一种替代视角，其中这些例子实际上在叠加和组合这两个不同维度上有所变化。<br/><br/>遵循 Thorpe 的做法，本笔记将聚焦于神经元具有二值激活的示例。这显著简化了可能性空间，但它仍然是一个足够丰富的空间，可以提出有趣的问题</p>",
+ "title_en": "Distributed representations: Composition and superposition",
+ "updated": "2023-05-04T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

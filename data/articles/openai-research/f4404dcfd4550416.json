@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/learning-policy-representations-in-multiagent-systems",
+ "title": "在多智能体系统中学习策略表示",
+ "link": "https://openai.com/index/learning-policy-representations-in-multiagent-systems",
+ "published": "2018-06-17T07:00:00+00:00",
+ "content": "<p>2018年6月17日</p>\n<p><a href=\"https://arxiv.org/abs/1806.06464\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>对智能体行为进行建模是理解多智能体系统中复杂现象涌现的核心。以往的智能体建模工作大多针对特定任务，并依赖人工设计的领域特定先验知识。我们提出了一个通用的学习框架，仅使用少量交互数据即可对任意多智能体系统中的智能体行为进行建模。该框架将智能体建模视为一个表示学习问题。因此，我们构建了一个受模仿学习和智能体识别启发的新颖目标函数，并设计了一种用于无监督学习智能体策略表示的算法。我们通过实验证明了该框架的实用性，具体包括：(i) 一个用于连续控制的具有挑战性的高维竞争环境，以及 (ii) 一个用于通信的合作环境，涉及监督预测任务、无监督聚类以及使用深度强化学习的策略优化。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li><li><a href=\"https://openai.com/research/index/?tags=multi-agent\">多智能体</a></li></ul>\n<h2>作者</h2>\nAditya Grover, Maruan Al-Shedivat, Jayesh K. Gupta, Yura Burda, Harri Edwards",
+ "title_en": "Learning policy representations in multiagent systems",
+ "updated": "2018-06-17T07:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

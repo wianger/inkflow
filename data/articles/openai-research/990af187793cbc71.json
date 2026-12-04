@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/gpt-oss-safeguard-technical-report",
+ "title": "gpt-oss-safeguard 技术报告",
+ "link": "https://openai.com/index/gpt-oss-safeguard-technical-report",
+ "published": "2025-10-29T00:00:00+00:00",
+ "content": "<p>2025年10月29日</p>\n<h2>引言</h2>\n<p>gpt-oss-safeguard-120b 和 gpt-oss-safeguard-20b 是两个开放权重推理模型，它们基于 gpt-oss 模型进行后训练，并被训练为根据所提供的策略进行推理，从而依据该策略对内容进行标注。它们依据 Apache 2.0 许可证和我们的 gpt-oss 使用政策提供。这两个纯文本模型在开源社区的反馈下开发，兼容我们的 Responses API。这些模型可定制，提供完整的思维链（CoT），可配合不同的推理强度（低、中、高）使用，并支持结构化输出。</p>\n<p>在本报告中，我们描述了 gpt-oss-safeguard 的能力，并提供了我们对 gpt-oss-safeguard 模型的基线安全评估，以底层 gpt-oss 模型作为基线。有关底层 gpt-oss 模型开发和架构的更多信息，请参阅原始的 <a href=\"https://openai.com/index/gpt-oss-model-card/\">gpt-oss 模型模型卡⁠</a>。</p>\n<p>我们建议使用这些模型依据所提供的策略对内容进行分类，而不是将其作为最终用户交互的核心功能；原始 gpt-oss 模型更适合这类应用。下文提供的安全指标描述了 gpt-oss-safeguard 模型在聊天场景中的表现。gpt-oss-safeguard 模型并非为此用途而设计，但由于它们是开放模型，仍有可能有人以这种方式使用这些模型。正因存在这种可能性，我们希望验证它们在此类使用中是否符合我们的安全标准；本报告分享了这些测试的结果。我们还分享了聊天场景下多语言性能的初步评估；请注意，这并不直接评估在依据所提供策略进行内容分类时的性能。</p>\n<p>gpt-oss-safeguard 模型是其 gpt-oss 对应模型的微调版本，训练时未使用任何额外的生物或网络安全数据。因此，我们认定，此前在 gpt-oss 发布时<a href=\"https://openai.com/index/estimating-worst-case-frontier-risks-of-open-weight-llms/\">估算最坏情况场景⁠</a>的工作可交叉适用于这些新模型。</p>\n<ul><li><a href=\"https://openai.com/news/?tags=2025\">2025</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "gpt-oss-safeguard technical report",
+ "updated": "2025-10-29T00:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

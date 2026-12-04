@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/superposition-memorization-and-double-descent",
+ "title": "叠加、记忆与双下降",
+ "link": "https://www.anthropic.com/research/superposition-memorization-and-double-descent",
+ "published": "2023-01-05T00:00:00.000Z",
+ "content": "<h3>摘要</h3>\n<p>在<a href=\"https://transformer-circuits.pub/2022/toy_model/index.html\">最近的一篇论文</a>中，我们发现，在玩具任务上训练的简单神经网络常常表现出一种称为叠加（superposition）的现象，即它们所表示的特征数量多于其神经元数量。我们的研究仅限于无限数据、欠拟合的情形。但我们有理由相信，如果希望在机制可解释性上取得成功，理解过拟合可能很重要，而叠加可能是其中的核心部分。<br/><br/>为什么机制可解释性应该关注过拟合？尽管过拟合是机器学习的核心问题，但对于深度学习模型在过拟合或记忆样本时究竟发生了什么，我们的机制性理解还很少。此外，先前的工作暗示，过拟合与学习可解释特征之间可能存在重要联系。<br/><br/>因此，理解过拟合很重要，但它为什么应与叠加相关？考虑一个逐字记忆文本的语言模型。它如何做到这一点？一个朴素的想法是，它可能利用神经元构建一张查找表，将序列映射到任意续写。对于它想要记忆的每一个 token 序列，它可以专门分配一个神经元来检测该序列，然后在该神经元激活时实现任意行为。这种方法的问题在于效率极低——但它似乎是叠加的完美候选，因为每种情况都是互斥的，不会相互干扰。<br/><br/>在本笔记中，我们对在有限数据集上训练前一篇论文中的相同玩具模型进行了非常初步的研究。尽管极其简单，这个玩具模型却成为过拟合研究中一个出人意料地丰富的案例。具体而言，我们发现：</p>\n<ul><li>过拟合对应于在叠加中存储数据点，而非特征。</li><li>取决于数据集大小，我们的模型会落入两种不同的情形：过拟合情形（以在叠加中存储数据点为特征）和泛化情形（以在叠加中存储特征为特征）。<br/></li><li>我们观察到，随着模型在这两种情形之间转换，会出现双下降（double descent）现象。</li></ul>",
+ "title_en": "Superposition, memorization, and double descent",
+ "updated": "2023-01-05T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

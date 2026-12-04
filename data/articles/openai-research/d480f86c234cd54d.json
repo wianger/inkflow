@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/scaling-social-science-research",
+ "title": "扩展社会科学研究",
+ "link": "https://openai.com/index/scaling-social-science-research",
+ "published": "2026-02-13T09:00:00+00:00",
+ "content": "<p>2026年2月13日</p>\n<p><a href=\"https://cdn.openai.com/pdf/7517a586-5bfa-4b87-bd3d-6ea0e9e844c7/GPT-as-a-measurement-tool.pdf\">阅读我们的论文</a></p>\n<p>我们在 OpenAI 工作的一个核心部分，是帮助科学家更快地推进研究、解决更难的问题。今天，我们的经济研究团队发布 GABRIEL：一个开源工具包，利用 GPT 将非结构化文本和图像转化为定量测量。它专为经济学家、社会科学家和数据科学家设计，用于大规模研究定性数据。</p>\n<p>定性数据讲述着关于这个世界最丰富的故事——人们说什么、写什么、教什么、争论什么、经历什么。它涵盖从教学大纲、访谈记录到社交媒体和照片的一切。这类数据量极其庞大。但要把这类数据转化为严谨的证据，却极其耗时，往往根本不可行。在很多情况下，社会科学家被迫放弃重要的研究方向，不是因为数据不存在，而是因为无法对其进行分析。</p>\n<p>GABRIEL 的构建目标就是让定性数据变得更容易获取。它允许研究人员用日常语言描述自己想要测量的内容——比如“这份招聘启事对家庭有多友好？”——然后将同一个问题一致地应用于数千份（甚至数百万份）文档，为每一份返回一个分数。这让研究人员能够减少在重复性数据标注上的时间，把更多时间投入到真正需要专业判断的工作上：选择测量什么、验证结果，以及得出审慎的结论。</p>\n<p>例如，GABRIEL 可以分析大量科学论文，了解其中使用了哪些具体方法，以及这些方法如何随时间演变。它可以查看课程大纲，测量不同学科或技能受到的关注程度。它可以为欧洲每一个小镇提取结构化的历史细节，或者检查大量客户评论，发现人们最看重什么的模式。在<a href=\"https://cdn.openai.com/pdf/7517a586-5bfa-4b87-bd3d-6ea0e9e844c7/GPT-as-a-measurement-tool.pdf\">我们的论文⁠</a>中，我们在众多用例上对 GPT 标注定性数据的能力进行了基准测试，发现它具有很高的准确率。</p>\n<p>除了这类测量之外，GABRIEL 还提供研究人员常常需要的实用工具。这些工具包括：即使列不匹配也能合并数据集、智能去重、段落编码、构思新的科学理论，以及从文本中去除个人身份信息以保护隐私。</p>\n<p>GABRIEL 现已作为<a href=\"https://github.com/openai/GABRIEL\"><u>开源 Python 库</u>⁠</a>提供，并附有<a href=\"https://colab.research.google.com/drive/1RMUeAWACpViqiUMlPMMwPTKyGU-OX756?usp=sharing\"><u>教程 notebook</u>⁠</a>供入门使用。它的设计目标是尽可能降低技术门槛。我们将根据学术界的反馈持续改进 GABRIEL。我们希望这个工具能帮助更多研究人员将定性数据和人类故事的丰富性融入他们的工作。</p>\n<h2>引用</h2>\n<h4>引用</h4>\n<code><pre><code>1@techreport{openaiecon2026measurement,2  author = {Hemanth Asirvatham and Elliott Mokski and Andrei Shleifer},3  title = {{GPT} as a Measurement Tool},4  date = {2026-02},5  year = {2026},6  institution = {National Bureau of Economic Research},7  type = {Working paper},8  number = {34834},9  doi = {10.3386/w34834},10  url = {https://cdn.openai.com/pdf/7517a586-5bfa-4b87-bd3d-6ea0e9e844c7/GPT-as-a-measurement-tool.pdf},11}</code></pre></code>\n<ul><li><a href=\"https://openai.com/news/?tags=2026\">2026</a></li><li><a href=\"https://openai.com/news/?tags=economic-research\">经济研究</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "Scaling social science research",
+ "updated": "2026-02-13T09:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

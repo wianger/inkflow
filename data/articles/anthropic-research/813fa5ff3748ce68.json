@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/predictability-and-surprise-in-large-generative-models",
+ "title": "大型生成模型中的可预测性与意外性",
+ "link": "https://www.anthropic.com/research/predictability-and-surprise-in-large-generative-models",
+ "published": "2022-02-15T00:00:00.000Z",
+ "content": "<h3>摘要</h3>\n<p>大规模预训练近来已成为一种用于构建能力强大、通用型生成模型的技术，例如 GPT-3、Megatron-Turing NLG、Gopher 等。在本文中，我们着重探讨此类模型的一个反直觉特性，并讨论该特性所带来的政策影响。具体而言，这些生成模型具有一种不同寻常的组合：在广泛的训练分布上，其损失是可预测的（体现在其“缩放定律”中），而具体的模型能力、输入和输出却是不可预测的。我们认为，宏观层面的可预测性以及有用能力的显现，推动了此类模型的快速发展；而不可预测的特性，则使得人们难以预判模型部署后的后果。我们结合文献中的案例与现实世界的观察，逐一说明这种组合如何可能导致对社会有害的行为，并开展了两项新颖的实验，以阐明我们关于不可预测性所带来危害的观点。此外，我们分析了这些相互冲突的特性如何共同作用，既为模型开发者提供了多种部署动机，也带来了可能阻碍部署的挑战。最后，我们列出了 AI 社区可采取的一系列可能的干预措施，以提高这些模型产生有益影响的可能性。我们希望本文能够为希望理解和监管 AI 系统的政策制定者、关心自身工作潜在政策影响的技术人员，以及希望分析、批判并可能开发大型生成模型的学者提供帮助。</p>\n<h4>政策备忘录</h4>\n<p><a href=\"https://assets.claude.com/4ff80d7f8a98bf096cd543ec61ddc50de3ad8b16.pdf\">可预测性与意外性备忘录</a></p>",
+ "title_en": "Predictability and surprise in large generative models",
+ "updated": "2022-02-15T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

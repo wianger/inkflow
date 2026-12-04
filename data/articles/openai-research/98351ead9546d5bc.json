@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/o3-o4-mini-system-card-addendum-operator-o3",
+ "title": "OpenAI o3 和 o4-mini 系统卡附录：OpenAI o3 Operator",
+ "link": "https://openai.com/index/o3-o4-mini-system-card-addendum-operator-o3",
+ "published": "2025-05-23T00:00:00+00:00",
+ "content": "<p>2025 年 1 月，我们推出了 Operator，这是一款以研究预览形式提供我们 Computer Using Agent（CUA）模型服务的产品。CUA 是一个智能体模型，能够利用网页为用户执行任务。它使用自己的浏览器查看网页，并像人类一样通过输入、点击、滚动等操作与网页交互。</p>\n<p>我们正在用基于 OpenAI o3 的版本替换 Operator 现有的基于 GPT‑4o 的模型。API 版本仍将基于 4o。</p>\n<p>o3 Operator 采用与 4o 版 Operator 相同的多层安全方案，该方案已在我们最初的 <a href=\"https://cdn.openai.com/operator_system_card.pdf\">Operator System Card⁠（在新窗口中打开）</a>中做了说明。与 o3 系列中的其他模型相比，o3 Operator 针对计算机使用场景使用额外安全数据进行了微调，其中包括旨在教会模型在确认与拒绝方面决策边界的安全数据集。</p>\n<p>尽管 o3 Operator 继承了 o3 的编码能力，但它无法原生访问编码环境或 Terminal。</p>",
+ "title_en": "Addendum to OpenAI o3 and o4-mini system card: OpenAI o3 Operator",
+ "updated": "2025-05-23T00:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

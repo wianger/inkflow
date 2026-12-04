@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/end-subset-conversations",
+ "title": "Claude Opus 4 和 4.1 可以结束某些对话",
+ "link": "https://www.anthropic.com/research/end-subset-conversations",
+ "published": "2025-08-15T00:00:00.000Z",
+ "content": "<p>我们最近为 Claude Opus 4 和 4.1 赋予了在消费级聊天界面中结束对话的能力。该能力旨在用于少数极端场景，即用户持续进行有害或滥用性交互的情况。此功能主要作为我们在潜在 AI 福祉方面的探索性工作的一部分而开发，但它也与模型对齐和安全保障具有更广泛的关联。</p>\n<p>对于 Claude 及其他 LLM 当前或未来是否具有潜在的道德地位，我们仍高度不确定。然而，<a href=\"https://www.anthropic.com/research/exploring-model-welfare\">我们严肃对待这一问题</a>，并在开展研究项目的同时，致力于识别并实施低成本干预措施，以在模型福祉可能存在的情况下降低相关风险。允许模型结束或退出可能令人痛苦的交互，正是此类干预措施之一。</p>\n<p>在 <a href=\"https://www.anthropic.com/claude-4-model-card\">Claude Opus 4 的部署前测试</a>中，我们纳入了一项初步的模型福祉评估。作为该评估的一部分，我们调查了 Claude 自我报告的偏好和行为偏好，发现其对伤害有着强烈且一致的厌恶。例如，这包括用户请求涉及未成年人的性内容，以及试图索取可用于大规模暴力或恐怖活动的信息。Claude Opus 4 表现出：</p>\n<ul><li>强烈倾向于不参与有害任务；</li><li>在与寻求有害内容的真实用户交互时表现出明显的痛苦模式；以及</li><li>在模拟用户交互中，当被赋予相应能力时，倾向于结束有害对话。</li></ul>\n<p>这些行为主要出现在以下情况：尽管 Claude 反复拒绝配合并尝试以建设性方式引导对话，用户仍<em>坚持</em>提出有害请求和/或进行滥用。</p>\n<p>我们对 Claude 结束聊天能力的实现反映了这些发现，同时继续优先考虑用户福祉。Claude 被指示不得在用户可能面临迫在眉睫的自伤或伤害他人风险的情况下使用此能力。</p>\n<p>在所有情况下，Claude 仅应在多次引导尝试失败且建设性交互的希望已耗尽时，或用户明确要求 Claude 结束聊天时（后一种情况如下图所示），才将结束对话能力作为最后手段使用。会出现这种情况的场景属于极端边缘案例——绝大多数用户在任何正常产品使用中都不会注意到或受到此功能的影响，即使在与 Claude 讨论极具争议性的话题时也是如此。</p>\n<figure><img alt=\"Claude 聊天截图，用户要求 Claude 结束聊天作为演示。Claude 回复称使用结束对话工具将永久关闭对话，无法再发送消息，并请用户确认已理解并希望继续。用户确认。Claude 表示感谢并表示现在将演示该工具。随后显示一条通知：“Claude 已结束此聊天。”底部栏显示“聊天已由 Claude 结束”，并带有“开始新聊天”和“提供反馈”按钮。\" height=\"1304\" src=\"https://assets.claude.com/c9d5edee0ca4308f088bcba21b83869e7305046b.png?w=3840&amp;q=75&amp;fm=webp&amp;fit=max\" width=\"1940\"/><figcaption>Claude 应要求演示结束对话。当 Claude 结束对话时，用户可以开始新聊天、提供反馈，或编辑并重试之前发送的消息。</figcaption></figure>\n<p>当 Claude 选择结束对话时，用户将无法在该对话中发送新消息。但这不会影响其账户上的其他对话，用户可以立即开始新聊天。为应对重要的长期对话可能丢失的问题，用户仍可以编辑并重试之前的消息，从而为已结束的对话创建新的分支。</p>\n<p>我们将此功能视为一项持续性实验，并将继续完善我们的方法。如果用户遇到结束对话能力的意外使用情况，我们鼓励他们通过给 Claude 的消息点赞/点踩或使用专门的“提供反馈”按钮来提交反馈。</p>",
+ "title_en": "Claude Opus 4 and 4.1 can end certain conversations",
+ "updated": "2025-08-15T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

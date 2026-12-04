@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/gpt-5-4-thinking-system-card",
+ "title": "GPT-5.4 Thinking 系统卡",
+ "link": "https://openai.com/index/gpt-5-4-thinking-system-card",
+ "published": "2026-03-05T10:00:00+00:00",
+ "content": "<p>2026年3月5日</p>\n<h2>引言</h2>\n<p>GPT‑5.4 Thinking 是 GPT‑5 系列中最新的推理模型，相关说明见我们的<a href=\"https://openai.com/index/introducing-gpt-5-4/\">博客⁠</a>。该模型的综合安全缓解方案与同系列此前的模型类似，但 5.4 Thinking 是首个在网络安全领域针对 High 能力等级实施了缓解措施的通用模型。其网络安全方案建立在 GPT‑5.3 Codex 在 ChatGPT 和 API 中实施的最新方案之上。</p>\n<p>在本卡片中，我们也用 gpt-5.4-thinking 指代 GPT‑5.4 Thinking。请注意，并不存在名为 GPT‑5.3 Thinking 的模型，因此主要的基线对比模型是 GPT‑5.2 Thinking。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=2026\">2026</a></li><li><a href=\"https://openai.com/research/index/?tags=system-cards\">System Cards</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "GPT-5.4 Thinking System Card",
+ "updated": "2026-03-05T10:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

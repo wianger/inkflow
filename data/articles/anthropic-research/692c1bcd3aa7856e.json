@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/studying-large-language-model-generalization-with-influence-functions",
+ "title": "LLM 泛化与影响函数",
+ "link": "https://www.anthropic.com/research/studying-large-language-model-generalization-with-influence-functions",
+ "published": "2023-08-08T00:00:00.000Z",
+ "content": "<h3>摘要</h3>\n<p>在试图更好地洞察机器学习模型以理解和缓解相关风险时，一个潜在有价值的证据来源是：哪些训练样本对给定行为贡献最大？影响函数旨在回答一个反事实问题：如果将某个序列加入训练集，模型的参数（以及由此产生的输出）会如何变化？尽管影响函数已为小型模型带来了洞见，但由于计算逆 Hessian 向量积（IHVP）的困难，它们难以扩展到大型语言模型（LLM）。我们使用特征值校正的 Kronecker 因子近似曲率（EK-FAC）近似，将影响函数扩展到多达 520 亿参数的 LLM。在我们的实验中，尽管 IHVP 的计算速度快了数个数量级，EK-FAC 仍达到了与传统影响函数估计器相似的精度。我们研究了两种降低候选训练序列梯度计算成本的算法技术：TF-IDF 过滤和查询批处理。我们使用影响函数来研究 LLM 的泛化模式，包括影响模式的稀疏性、随规模增长的抽象能力提升、数学与编程能力、跨语言泛化以及角色扮演行为。尽管存在许多看似复杂的泛化形式，我们发现了一个令人惊讶的局限：当关键短语的顺序被翻转时，影响会衰减至接近零。总体而言，影响函数为我们研究 LLM 的泛化特性提供了一个强大的新工具。</p>",
+ "title_en": "LLM generalization with influence functions",
+ "updated": "2023-08-08T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

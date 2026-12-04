@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/text-and-code-embeddings-by-contrastive-pre-training",
+ "title": "通过对比预训练的文本和代码嵌入",
+ "link": "https://openai.com/index/text-and-code-embeddings-by-contrastive-pre-training",
+ "published": "2022-01-24T08:00:00+00:00",
+ "content": "<p>2022年1月24日</p>\n<p><a href=\"https://arxiv.org/abs/2201.10005\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>文本嵌入是许多应用中的实用特征，例如语义搜索和文本相似度计算。以往的工作通常针对不同的使用场景训练定制化模型，在数据集选择、训练目标和模型架构上各不相同。在本研究中，我们表明，在大规模无监督数据上进行对比预训练能够产生高质量的文本和代码向量表示。同样的无监督文本嵌入在线性探测分类中取得了新的最先进结果，同时也展现出令人印象深刻的语义搜索能力，有时甚至能与微调模型相媲美。在7个任务上平均的线性探测分类准确率方面，我们最佳的无监督模型相较于此前最佳的无监督和有监督文本嵌入模型分别取得了4%和1.8%的相对提升。同样的文本嵌入在大规模语义搜索评估中，相较于此前最佳的无监督方法，在MSMARCO、Natural Questions和TriviaQA基准上分别取得了23.4%、14.7%和10.6%的相对提升。与文本嵌入类似，我们在（文本，代码）对上训练代码嵌入模型，在代码搜索方面相较于此前最佳工作取得了20.8%的相对提升。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=gpt\">GPT</a></li><li><a href=\"https://openai.com/research/index/?tags=language\">语言</a></li></ul>\n<h2>作者</h2>\nArvind Neelakantan, Tao Xu, Raul Puri, Alec Radford, Jesse Michael Han, Jerry Tworek, Qiming Yuan, Nikolas Tezak, Jong Wook Kim, Chris Hallacy, Johannes Heidecke, Pranav Shyam, Boris Power, Tyna Eloundou, Girish Sastry, Gretchen Krueger, David Schnurr, Felipe Petroski Such, Kenny Hsu, Madeleine Thompson, Tabarak Khan, Toki Sherbakov, Joanne Jang, Peter Welinder, Lilian Weng",
+ "title_en": "Text and code embeddings by contrastive pre-training",
+ "updated": "2022-01-24T08:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

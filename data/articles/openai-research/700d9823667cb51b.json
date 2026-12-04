@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/gpt-4o-image-generation-system-card-addendum",
+ "title": "GPT-4o系统卡附录：4o图像生成",
+ "link": "https://openai.com/index/gpt-4o-image-generation-system-card-addendum",
+ "published": "2025-03-25T11:00:00+00:00",
+ "content": "<p>4o 图像生成是一种全新的、能力显著强于我们早期 DALL·E 3 系列模型的图像生成方法。它能够生成照片级真实感的输出。它可以接收图像作为输入并对其进行变换。它能够遵循详细指令，包括可靠地将文字融入图像中。而且，由于它原生嵌入在我们全模态 GPT‑4o 模型的架构深处，4o 图像生成可以利用它所掌握的一切知识，以细腻而富有表现力的方式运用这些能力，创造出不仅美观而且实用的图像。</p>\n<p>4o 图像生成受益于我们现有的安全基础设施，也受益于我们在部署 DALL·E 和 Sora 过程中汲取的经验教训。与此同时，这些新能力也带来了一些新的风险。这份 GPT‑4o 系统卡的附录描述了我们重点关注的边际风险，以及我们为应对这些风险所做的工作。</p>",
+ "title_en": "Addendum to GPT-4o System Card: 4o image generation",
+ "updated": "2025-03-25T11:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

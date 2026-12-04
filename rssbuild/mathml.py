@@ -91,7 +91,7 @@ def _brace_scripts(tex: str) -> str:
                 if depth == 0:
                     break
             end, args = j, args - 1
-        out.append(f"{m.group(1)}{{\\{m.group(2)}{tex[m.end():end]}}}")
+        out.append(f"{m.group(1)}{{\\{m.group(2)}{tex[m.end() : end]}}}")
         pos = end
     out.append(tex[pos:])
     return "".join(out)
@@ -132,7 +132,7 @@ def _render_batch(items: list[dict], macros: dict[str, str]) -> list[str | None]
     return json.loads(proc.stdout)
 
 
-def render_math(fragment: str, dollars: bool = True) -> str:
+def render_math(fragment: str, dollars: bool = False) -> str:
     """Replace every LaTeX formula in an HTML fragment with MathML. With
     `dollars=False`, `$...$` is left as text (sites that write prices)."""
     protected: list[str] = []
@@ -197,7 +197,7 @@ def render_math(fragment: str, dollars: bool = True) -> str:
 
     # Pass 2: splice MathML back in (from the end so offsets stay valid).
     out = text
-    for (m, body, display, tag), mml in reversed(list(zip(plans, rendered))):
+    for (m, _body, display, _tag), mml in reversed(list(zip(plans, rendered, strict=True))):
         if mml is None:
             repl = html.escape(m.group(0))  # leave the source visible
         elif display:

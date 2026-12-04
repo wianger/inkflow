@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/expectations-for-the-future",
+ "title": "在前沿工作会塑造对未来的预期",
+ "link": "https://www.anthropic.com/research/expectations-for-the-future",
+ "published": "2026-10-16T00:00:00.000Z",
+ "content": "<p>我们分享两份报告：<a href=\"https://www.anthropic.com/research/employment-at-anthropic\">第一份</a>探讨 AI 如何改变 Anthropic 内部的就业情况，<a href=\"https://www.anthropic.com/research/ai-expectations-gap\">第二份</a><strong> </strong>则关注公众与 Anthropic 员工在“AI 将如何影响工作与经济”这一预期上的差距。</p>\n<p>Anthropic 员工与美国劳动者对 AI 影响就业的理论判断似乎并无分歧。真正的差异在于他们对 AI 能力有着不同的切身体验，而这些不同的体验似乎与他们对未来工作走向的看法密切相关。</p>\n<p>Anthropic 是一家处于 AI 应用前沿的公司，而这种应用已经改变了我们的招聘方式。我们发现，过去一年里，我们招聘的初级岗位占比在缩小，从事技术岗位的员工占比也在缩小。与此同时，AI 智能体投入的工作时长急剧上升。到 2026 年 3 月，智能体工作的小时数已超过员工。到 8 月，Anthropic 的智能体数量已是员工的六倍，生产力也随之提升。</p>\n<p>这带来了人均代码产出的增加，但这个指标众所周知并不完美。我们在其他方面也看到了生产力提升的迹象：每位销售代表促成的销售额更多，处理的合同也更多。当我们的研究人员对同一名员工进行长期追踪时，他们发现随着该员工对 AI 工具的使用加深，其产出也在上升。</p>\n<p>所有这些加速意味着，瓶颈正日益变成人的注意力。因此，员工花更多时间去构建更好的方式来监督智能体所做的工作。</p>\n<p>Anthropic 或许可以成为一项领先指标，预示 AI 将如何改变整个经济体的工作组织、招聘和劳动力需求。AI 实验室在将 AI 融入工作方面与传统企业有所不同，但关于我们自身工作场所的<a href=\"https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic\">研究发现</a>，对于更广泛的转型（包括未来 AI 原生公司的动态）仍可能具有启发意义。</p>\n<p>正因为 Anthropic 员工对 AI 影响工作的体验如此不同，他们对于 AI 将如何影响工作的<em>未来</em>也可能有不同预测，这也在情理之中。这正是我们第二份报告所探究的内容。我们调查了 Anthropic 员工，并将其与 Morning Consult 于 8 月开展的一项调查进行对比，该调查覆盖近 11,000 名美国成年人，并按成年人口代表性进行了加权。</p>\n<p>公众预计 AI 能力在未来几年将快速进步；而 Anthropic 员工往往预计进步还会更快。在不少问题上，员工与公众之间存在巨大差距。例如，39% 的美国成年人——以及 91% 的员工——预计到 2030 年 AI 将能够做出诺贝尔奖级别的发现。超过半数的 Anthropic 员工预计到 2030 年 AI 至少能完成他们当前工作的 80%；而只有 5% 的美国人认为 AI 会有这样的能力。</p>\n<p>话虽如此，两个群体内部都存在相当大的差异：每 10 名 Anthropic 员工中就有 2 人的预期与典型美国成年人相近。而且 Anthropic 员工与公众在一些关键问题上也持一致看法。在每一个分组中，那些预计 AI 能承担自己更多工作的人，都预期失业率会有类似的上升。换言之，公众与 Anthropic 员工对 AI 如何影响劳动力市场持有相似的经济模型，但归根结底，他们与 AI 的个人经验不同，导致他们对未来经济的预期也不同。</p>",
+ "title_en": "Working at the frontier shapes expectations for the future",
+ "updated": "2026-10-16T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

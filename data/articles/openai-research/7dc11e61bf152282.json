@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/improving-gans-using-optimal-transport",
+ "title": "利用最优传输改进GAN",
+ "link": "https://openai.com/index/improving-gans-using-optimal-transport",
+ "published": "2018-03-15T07:00:00+00:00",
+ "content": "<p>2018年3月15日</p>\n<p><a href=\"https://arxiv.org/abs/1803.05573\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们提出最优传输 GAN（OT-GAN），这是生成对抗网络的一个变体，它最小化一种新的度量，用于衡量生成器分布与数据分布之间的距离。我们将这一度量称为小批量能量距离，它将原始形式的最优传输与在对抗学习特征空间中定义的能量距离相结合，从而得到一个具有高度判别能力的距离函数，并且其小批量梯度是无偏的。实验表明，OT-GAN 在使用大批量进行训练时高度稳定，并且我们在多个流行的图像生成基准问题上取得了当前最优的结果。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=generative-models\">生成模型</a></li></ul>\n<h2>作者</h2>\nTim Salimans, Han Zhang, Alec Radford, Dimitris Metaxas",
+ "title_en": "Improving GANs using optimal transport",
+ "updated": "2018-03-15T07:00:00+00:00",
+ "translated": true,
+ "rev": 1,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

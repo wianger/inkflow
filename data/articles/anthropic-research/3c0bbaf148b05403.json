@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/golden-gate-claude",
+ "title": "金门 Claude",
+ "link": "https://www.anthropic.com/research/golden-gate-claude",
+ "published": "2024-05-23T00:00:00.000Z",
+ "content": "<p><em>更新：Golden Gate Claude 曾作为研究演示上线 24 小时，现已下线。如果您想进一步了解我们在可解释性以及 Claude 内部特征激活方面的研究，请参阅<a href=\"https://www.anthropic.com/news/mapping-mind-language-model\">这篇文章</a>或我们的<a href=\"https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html\">完整研究论文</a>。</em><br/></p>\n<p>周二，我们<a href=\"https://www.anthropic.com/research/mapping-mind-language-model\">发布了一篇重要的新研究论文</a>，主题是解读大型语言模型，在论文中我们开始绘制 AI 模型 Claude 3 Sonnet 的内部运作机制。在 Claude 的“心智”中，我们发现了数百万个概念，当模型读到相关文本或看到相关图像时，这些概念就会被激活，我们称之为“特征”。</p>\n<p>其中之一就是金门大桥这一概念。我们发现，在 Claude 的神经网络中，存在一组特定的神经元组合，当它遇到这座旧金山最著名地标的提及（或图片）时就会被激活。</p>\n<p>我们不仅能识别这些特征，还能调高或调低它们的激活强度，并识别出 Claude 行为中相应的变化。</p>\n<p>正如我们<a href=\"https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#:~:text=For%20instance%2C%20we%20see%20that%20clamping%20the%20Golden%20Gate%20Bridge%20feature%2034M/31164353%20to%2010%C3%97%20its%20maximum%20activation%20value%20induces%20thematically%2Drelated%20model%20behavior\">在研究论文中所解释的</a>，当我们调高“金门大桥”特征的强度时，Claude 的回复开始聚焦于金门大桥。它对大多数问题的回答都开始提到金门大桥，即使与该问题并不直接相关。</p>\n<p>如果你问这个“Golden Gate Claude”如何花掉 10 美元，它会建议用这笔钱开车过金门大桥并支付过路费。如果你让它写一个爱情故事，它会给你讲一个关于一辆汽车在雾天迫不及待要驶过它心爱的大桥的故事。如果你问它想象自己长什么样，它很可能会告诉你，它想象自己看起来像金门大桥。</p>\n<p>在短时间内，我们将这个模型开放给所有人互动体验。你可以在 <a href=\"https://claude.ai\">claude.ai</a> 上与“Golden Gate Claude”对话（只需点击右侧的金门大桥标志）。请记住，这仅是一个研究演示，这个特定模型可能会以一些出人意料的——甚至令人不适的——方式行事。</p>\n<p>我们的目标是让人们看到我们的可解释性工作能够产生的影响。我们能够在 Claude 内部找到并改变这些特征，这让我们更有信心：我们正开始理解大型语言模型的真正运作方式。这并不是口头要求模型进行某种角色扮演，也不是添加一个新的“系统提示词”，在每次输入时附加额外文本，告诉 Claude 假装自己是一座桥。这也不是传统的“微调”，即用额外的训练数据创建一个新的黑箱来调整旧黑箱的行为。这是对模型内部激活的一些最基本层面所做的精确、外科手术式的改动。</p>\n<p><a href=\"https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html\">正如我们在论文中所描述的</a>，我们可以用同样的技术来改变<em>与安全相关</em>的特征的强度——比如与危险计算机代码、犯罪活动或欺骗相关的特征。通过进一步的研究，我们相信这项工作有助于让 AI 模型更加安全。</p>",
+ "title_en": "Golden Gate Claude",
+ "updated": "2024-05-23T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

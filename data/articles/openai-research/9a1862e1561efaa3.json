@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/generalizing-from-simulation",
+ "title": "从模拟中泛化",
+ "link": "https://openai.com/index/generalizing-from-simulation",
+ "published": "2017-10-19T07:00:00+00:00",
+ "content": "<p>2017年10月19日</p>\n<p><a href=\"https://arxiv.org/abs/1710.06537\">阅读论文（动力学随机化）</a></p>\n<p><a href=\"https://arxiv.org/abs/1710.06542\">阅读论文（基于图像的学习）</a></p>\n<p>我们最新的机器人技术使机器人控制器能够在完全通过模拟训练、并部署到实体机器人上之后，在解决简单任务时对环境中的意外变化做出反应。也就是说，我们利用这些技术构建了闭环系统，而非像以往那样的开环系统。</p>\n<p>模拟器无需在 appearance 或动力学上与真实世界完全匹配；相反，我们对环境的相关方面进行随机化，从摩擦力到动作延迟再到传感器噪声。我们的新结果提供了更多证据，表明通用机器人可以通过完全在模拟中训练、随后在真实世界中进行少量自校准来构建。</p>\n加载中...\n<h2>动力学随机化</h2>\n<p>我们开发了<a href=\"https://arxiv.org/abs/1710.06537\">动力学随机化⁠</a>，用于训练机器人适应未知的真实世界动力学。在训练过程中，我们对九十五个决定环境动力学的属性进行大规模随机化，例如改变机器人身体各连杆的质量；所训练物体的摩擦力和阻尼；物体所在桌子的高度；动作之间的延迟；观测中的噪声；等等。</p>\n<p>我们使用这种方法训练了一个基于<a href=\"http://colah.github.io/posts/2015-08-Understanding-LSTMs/\">LSTM⁠</a>的策略，让它在桌面上推动冰球。我们的前馈网络在该任务上<a href=\"https://openai.com/index/generalizing-from-simulation/#pusher_fail\">失败⁠</a>，而LSTM可以利用过去的观测来分析世界的动力学，并相应地调整其行为。</p>\n<h2>从视觉到动作</h2>\n<p>我们还使用强化学习（RL）在模拟中端到端地训练了一个机器人，并将得到的策略部署到实体机器人上。由此产生的系统无需特殊传感器即可将视觉直接映射到动作，并能适应视觉反馈。</p>\n加载中...\n<p>大量关于模拟机器人的RL成果可能让人以为RL能轻松解决大多数机器人任务。但常见的RL算法只在这样的任务上表现良好：对动作的小扰动能够带来奖励的增量变化。有些机器人任务具有简单的奖励，比如行走，可以按行进距离来评分。但大多数任务<a href=\"https://openai.com/index/learning-from-human-preferences/\">并非如此⁠</a>——要为积木堆叠定义稠密奖励，你需要编码机械臂接近积木、机械臂以正确姿态接近积木、积木被抬离地面、积木到目标位置的距离等等。</p>\n<p>我们花了数月时间尝试让传统RL算法在抓取放置任务上奏效，但未能成功，最终开发了一种新的强化学习算法——<a href=\"https://arxiv.org/pdf/1707.01495.pdf\">事后经验回放⁠</a>（HER），它让智能体能够从二元奖励中学习：假装失败正是它一直想要做的事情，并据此从中学习。（打个比方，想象你去找加油站，结果却到了一家披萨店。你仍然不知道去哪里加油，但你现在知道了去哪里买披萨。）我们还对视觉形状使用了<a href=\"https://openai.com/index/spam-detection-in-the-physical-world/\">域随机化⁠</a>，以学习一个足够鲁棒、可用于真实世界的视觉系统。</p>\n<p>我们的HER实现采用了非对称信息的演员-评论家技术。（<i>演员</i>是策略，<i>评论家</i>是一个接收动作/状态对并估计其Q值（即未来奖励之和）的网络，为演员提供训练信号。）评论家可以访问模拟器的完整状态，而演员只能访问RGB和深度数据。因此，评论家可以提供完全准确的反馈，而演员只使用真实世界中存在的数据。</p>\n<h2>成本</h2>\n<p>这两种技术都增加了计算需求：动力学随机化使训练速度减慢为原来的3倍，而从图像而非状态学习则慢约5–10倍。</p>\n<p>我们认为构建通用机器人有三种途径：在大量实体机器人集群上训练、让模拟器日益逼近真实世界、以及对模拟器进行随机化以使模型能够泛化到真实世界。我们越来越相信第三种将是解决方案中最重要的部分。</p>\n<p>如果你有兴趣帮助我们推进通用机器人的发展，欢迎<a href=\"https://openai.com/careers/\">加入我们在OpenAI的团队⁠</a>。</p>\n加载中...\n<ul><li><a href=\"https://openai.com/research/index/?tags=simulated-environments\">模拟环境</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li><li><a href=\"https://openai.com/research/index/?tags=robotics\">机器人技术</a></li></ul>\n<h2>作者</h2>\nXue Bin Peng, Lerrel Pinto, Alex Ray, Bob McGrew, Jonas Schneider, Josh Tobin, Marcin Andrychowicz, Peter Welinder, Pieter Abbeel, Wojciech Zaremba",
+ "title_en": "Generalizing from simulation",
+ "updated": "2017-10-19T07:00:00+00:00",
+ "translated": true,
+ "rev": 1,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/dota-2-with-large-scale-deep-reinforcement-learning",
+ "title": "Dota 2 与大规模深度强化学习",
+ "link": "https://openai.com/index/dota-2-with-large-scale-deep-reinforcement-learning",
+ "published": "2019-12-13T08:00:00+00:00",
+ "content": "<p>2019年12月13日</p>\n<p><a href=\"https://arxiv.org/abs/1912.06680\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>2019年4月13日，OpenAI Five成为首个在电子竞技游戏中击败世界冠军的AI系统。Dota 2这款游戏为AI系统带来了全新的挑战，例如长时间跨度、不完美信息以及复杂且连续的状态-动作空间，而这些挑战对于能力更强的AI系统而言将愈发核心。OpenAI Five利用了现有的强化学习技术，并将其扩展到每2秒从约200万帧的批次中学习。我们开发了一套分布式训练系统和持续训练工具，使我们能够对OpenAI Five进行长达10个月的训练。通过击败Dota 2世界冠军（Team OG），OpenAI Five证明了自博弈强化学习能够在困难任务上达到超人水平的表现。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=openai-five\">OpenAI Five</a></li><li><a href=\"https://openai.com/research/index/?tags=exploration-game\">探索与游戏</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li><li><a href=\"https://openai.com/research/index/?tags=software-engineering\">软件与工程</a></li></ul>\n<h2>作者</h2>\nChristopher Berner, Greg Brockman, Brooke Chan, Vicki Cheung, Przemysław Dębiak, Christy Dennison, David Farhi, Quirin Fischer, Shariq Hashme, Christopher Hesse, Rafał Józefowicz, Scott Gray, Catherine Olsson\n<h2>作者</h2>\nJakub Pachocki, Michael Petrov, Henrique Pondé, Jonathan Raiman, Tim Salimans, Jeremy Schlatter, Jonas Schneider, Szymon Sidor, Ilya Sutskever, Jie Tang, Filip Wolski, Susan Zhang",
+ "title_en": "Dota 2 with large scale deep reinforcement learning",
+ "updated": "2019-12-13T08:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

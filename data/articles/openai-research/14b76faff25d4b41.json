@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/consistency-models",
+ "title": "一致性模型",
+ "link": "https://openai.com/index/consistency-models",
+ "published": "2024-06-20T00:00:00+00:00",
+ "content": "<p>2024年6月20日</p>\n<p><a href=\"https://arxiv.org/abs/2303.01469\">阅读论文</a></p>\n<p>扩散模型在图像、音频和视频生成领域取得了显著进展，但它们依赖迭代采样过程，导致生成速度缓慢。为克服这一局限，我们提出了 consistency models（一致性模型），这是一类通过直接将噪声映射到数据来生成高质量样本的新模型家族。它们在设计上支持快速的一步生成，同时仍允许多步采样，以计算量换取样本质量。它们还支持零样本数据编辑，例如图像修复、着色和超分辨率，而无需在这些任务上进行显式训练。一致性模型既可以通过蒸馏预训练的扩散模型来训练，也可以完全作为独立的生成模型来训练。通过大量实验，我们证明它们在一到几步采样中优于现有的扩散模型蒸馏技术，在 CIFAR-10 上实现了一步生成的新最先进 FID 3.55，在 ImageNet 64x64 上为 6.20。当独立训练时，一致性模型成为一类新的生成模型，在 CIFAR-10、ImageNet 64x64 和 LSUN 256x256 等标准基准上优于现有的一步、非对抗生成模型。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=generative-models\">生成模型</a></li><li><a href=\"https://openai.com/research/index/?tags=software-engineering\">软件与工程</a></li></ul>\n<h2>作者</h2>\nYang Song, Prafulla Dhariwal, Mark Chen, Ilya Sutskever",
+ "title_en": "Consistency Models",
+ "updated": "2024-06-20T00:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/o3-o4-mini-codex-system-card-addendum",
+ "title": "o3 和 o4-mini 系统卡附录：Codex",
+ "link": "https://openai.com/index/o3-o4-mini-codex-system-card-addendum",
+ "published": "2025-05-16T08:00:00+00:00",
+ "content": "<p>Codex 是一个基于云的编码智能体。Codex 由 codex-1 驱动，codex-1 是 OpenAI o3 针对软件工程优化的版本。codex-1 通过强化学习在各种环境中的真实编码任务上进行训练，以生成高度贴近人类风格和 PR 偏好的代码，精确遵循指令，并迭代运行测试直至获得通过的结果。</p>\n<p>用户可以要求 Codex 执行编码任务或回答关于代码库的问题。每个智能体都在各自独立的云容器中运行，且无法访问互联网。容器中预加载了用户的代码以及用户定义的开发环境，包括用户指定的任何依赖项、配置或工具。设置完成后，互联网访问被禁用，模型轨迹随即开始。在该环境中，Codex 可以读取和编辑文件，还可以执行命令，包括测试、linter 和类型检查器。</p>\n<p>Codex 经过训练，能够通过引用终端日志和文件来提供其操作的可验证证据，使用户能够验证模型的工作。任务完成后，用户可以检查结果、请求改进，或导出生成的 diff——既可以将其转换为 GitHub pull request，也可以复制到本地进行测试和开发。</p>\n<p>在此处阅读完整的 OpenAI o3 和 o4-mini 系统卡<a href=\"https://openai.com/index/o3-o4-mini-system-card/\">⁠</a>。</p>",
+ "title_en": "Addendum to o3 and o4-mini system card: Codex",
+ "updated": "2025-05-16T08:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

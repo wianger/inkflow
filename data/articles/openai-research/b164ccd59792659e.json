@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/transfer-from-simulation-to-real-world-through-learning-deep-inverse-dynamics-model",
+ "title": "通过学习深度逆动力学模型实现从仿真到真实世界的迁移",
+ "link": "https://openai.com/index/transfer-from-simulation-to-real-world-through-learning-deep-inverse-dynamics-model",
+ "published": "2016-10-11T07:00:00+00:00",
+ "content": "<p>2016年10月11日</p>\n<p><a href=\"https://arxiv.org/abs/1610.03518\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>在仿真环境中开发控制策略，通常比直接在真实世界中运行实验更实用、也更安全。这一点适用于通过规划与优化得到的策略，对于通过强化学习得到的策略更是如此，因为强化学习往往对数据的需求量非常大。然而，在仿真中取得成功的策略，在部署到真实机器人上时往往无法奏效。尽管如此，策略在仿真中所做的整体要旨，在真实世界中通常仍然有效。本文研究的就是这类情形：在仿真中所经历的状态序列对真实世界而言仍然合理，即便控制的具体细节并非如此——当关键差异在于细致的摩擦、接触、质量与几何属性时，就可能出现这种情况。在执行过程中，我们的方法在每个时间步都会计算基于仿真的控制策略会做什么，但随后并不在真实机器人上执行这些控制，而是计算仿真所预期的下一个（或若干）状态会是什么，然后依靠一个学习得到的深度逆动力学模型，来决定哪个真实世界动作最适合达成这些后续状态。深度模型的好坏取决于其训练数据，因此我们还提出了一种数据收集方法，用于（增量地）学习该深度逆动力学模型。实验表明，与为应对仿真到真实世界的模型差异而开发的各种基线方法（包括输出误差控制和高斯动力学自适应）相比，我们的方法表现更优。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=robotics\">机器人学</a></li></ul>\n<h2>作者</h2>\nPaul Christiano, Zain Shah, Igor Mordatch, Jonas Schneider, Trevor Blackwell, Josh Tobin, Pieter Abbeel, Wojciech Zaremba",
+ "title_en": "Transfer from simulation to real world through learning deep inverse dynamics model",
+ "updated": "2016-10-11T07:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

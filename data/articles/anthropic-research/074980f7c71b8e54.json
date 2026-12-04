@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/softmax-linear-units",
+ "title": "Softmax 线性单元",
+ "link": "https://www.anthropic.com/research/softmax-linear-units",
+ "published": "2022-06-17T00:00:00.000Z",
+ "content": "<h3>摘要</h3>\n<p>在本文中，我们报告了一项架构改动，它似乎能大幅提高 MLP 神经元中“可解释”（即对输入中可明确表述的属性作出响应）的比例，而对 ML 性能几乎没有影响。具体而言，我们将激活函数替换为 softmax 线性单元（我们称之为 SoLU），并通过随机化和盲测实验表明，这显著提高了 MLP 层中在快速调查下似乎对应着易于人类理解的概念、短语或类别的神经元比例。随后我们研究了 SoLU 模型，并借助它们获得了关于 transformer 中信息处理方式的若干新见解。然而，我们也发现了一些证据表明叠加假说成立，且天下没有免费的午餐：SoLU 可能是通过“隐藏”其他特征、使其变得更加难以理解，从而让某些特征变得更可解释。尽管如此，SoLU 似乎仍是净收益，因为从实际角度看，它大幅提高了我们能够理解的神经元比例。<br/></p>",
+ "title_en": "Softmax linear units",
+ "updated": "2022-06-17T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

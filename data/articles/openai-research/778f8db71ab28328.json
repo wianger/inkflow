@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/gpt-5-1-codex-max-system-card",
+ "title": "GPT-5.1-Codex-Max 系统卡",
+ "link": "https://openai.com/index/gpt-5-1-codex-max-system-card",
+ "published": "2025-11-19T00:00:00+00:00",
+ "content": "<p>2025年11月19日</p>\n<h2>引言</h2>\n<p>GPT‑5.1‑Codex‑Max 是我们全新的前沿智能体编程模型。它基于我们基础推理模型的更新版本构建，该模型在软件工程、数学、科研、医学、计算机操作等领域的智能体任务上进行了训练。它是我们首个通过名为 compaction 的过程、原生训练为可在多个上下文窗口间运行的模型，能够在单个任务中连贯地处理数百万个 token。与其前代模型一样，GPT‑5.1‑Codex‑Max 在真实世界的软件工程任务上进行了训练，例如 PR 创建、代码审查、前端编码和问答。</p>\n<p>本系统卡概述了为 GPT‑5.1-Codex-Max 实施的全面安全措施。它详细介绍了模型层面的缓解措施（例如针对有害任务和提示词注入的专门安全训练）以及产品层面的缓解措施（例如智能体沙箱和可配置的网络访问）。</p>\n<p>GPT‑5.1‑Codex‑Max 已根据我们的 Preparedness Framework 进行评估。它在网络安全领域能力很强，但未达到网络安全的 High 能力等级。我们预计当前能力快速提升的趋势将持续下去，模型将在不久的将来跨过 High 网络安全阈值。与其他近期模型一样，它在生物学方面被视为 High 能力，并正以我们为 GPT‑5 使用的相应保障措施套件进行部署。它在 AI 自我改进方面未达到 High 能力。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=2025\">2025</a></li><li><a href=\"https://openai.com/research/index/?tags=system-cards\">System Cards</a></li></ul>\n<h2>作者</h2>\nOpenAI",
+ "title_en": "GPT-5.1-Codex-Max System Card",
+ "updated": "2025-11-19T00:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

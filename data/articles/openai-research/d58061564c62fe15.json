@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/sora-2-system-card",
+ "title": "Sora 2 系统卡",
+ "link": "https://openai.com/index/sora-2-system-card",
+ "published": "2025-09-30T00:00:00+00:00",
+ "content": "<p>2025 年 9 月 30 日</p>\n<p>Sora 2 是我们全新的最先进视频与音频生成模型。在 Sora 的基础上，这一新模型引入了此前视频模型难以实现的能力——例如更准确的物理表现、更锐利的真实感、同步音频、更强的可控性，以及更广泛的风格范围。该模型能够高保真地遵循用户指令，从而创作出既富有想象力又扎根于现实世界动态的视频。Sora 2 扩展了叙事与创意表达的工具箱，同时也向着能够更准确地模拟物理世界复杂性的模型迈出了一步。Sora 2 将通过 sora.com、全新的独立 iOS Sora 应用提供，未来还将通过我们的 API 提供。<sup>1</sup></p>\n<p>Sora 2 的先进能力要求我们考虑新的潜在风险，包括未经同意使用他人肖像或生成误导性内容。为应对这些问题，我们与内部红队合作，识别新的挑战并为相应的缓解措施提供依据。我们采取迭代式的安全方法，重点关注上下文尤为重要或风险仍在涌现且尚未被充分理解的领域。</p>\n<p>我们的迭代式部署包括通过有限邀请逐步开放 Sora 2 的初始访问权限，限制使用包含逼真人物形象的图像上传以及所有视频上传，并对涉及未成年人的内容设置严格的防护措施和审核阈值。我们将继续从人们使用 Sora 2 的方式中学习，并不断完善系统，在安全与最大化创意潜力之间取得平衡。本系统卡描述了该模型的能力、潜在风险，以及 OpenAI 为安全部署 Sora 2 所制定的安全措施。</p>\n<p><sup>1</sup><i>截至 2026 年 4 月 26 日，Sora 产品已不再提供。</i></p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=2025\">2025</a></li><li><a href=\"https://openai.com/research/index/?tags=system-cards\">System Cards</a></li></ul>\n<h2>Author</h2>\nOpenAI",
+ "title_en": "Sora 2 System Card",
+ "updated": "2025-09-30T00:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

@@ -26,7 +26,7 @@ AI 实验室、研究者博客、GPU 技术、播客文字稿和投资备忘录�
 ## ✨ 特性
 
 - **全文**：RSS 只有摘要的，抓取文章页；没有 RSS 的，从 sitemap 或列表页收集文章。
-- **中文翻译**：英文文章用 DeepSeek 翻译，标题为「中文标题｜English Title」。代码、公式和图表不送给模型，原样保留。
+- **中文翻译**：英文文章用 DeepSeek 翻译。标题为中文，英文原标题放在正文开头并链接到原文。代码、公式和图表不送给模型，原样保留。
 - **公式**：LaTeX 在构建时用 KaTeX 渲染成 MathML，阅读器不用运行 MathJax 也能显示，深色模式下同样清晰。
 - **图表**：OpenAI 的 Vega-Lite 图表渲染成 SVG；Epoch AI 的图表导出为矢量图，图内标签也翻译；其他脚本绘制的交互图用无头浏览器截图。
 - **质量筛选**：去掉付费预览、只有摘要的论文页、产品发布、招聘和活动公告等，只留原创全文。
@@ -37,6 +37,8 @@ AI 实验室、研究者博客、GPU 技术、播客文字稿和投资备忘录�
 
 **一次订阅全部**：下载 [`feeds.opml`](https://wianger.github.io/inkflow/feeds.opml)，在 NetNewsWire 中导入（iPhone：设置 → 导入订阅；Mac：文件 → 导入订阅）。订阅源会按下面的分组放进文件夹。也可以只订阅单个源：把下表「订阅」一列的链接添加到阅读器。
 
+<!-- feeds:start -->
+
 ### AI 实验室
 
 | 订阅源 | 内容 | 订阅 |
@@ -44,7 +46,7 @@ AI 实验室、研究者博客、GPU 技术、播客文字稿和投资备忘录�
 | [Anthropic Research](https://www.anthropic.com/research) | 研究与工程文章（官方无 RSS） | [`anthropic-research.xml`](https://wianger.github.io/inkflow/anthropic-research.xml) |
 | [OpenAI Research](https://openai.com/research/index/) | 研究文章，交互图表还原为 SVG | [`openai-research.xml`](https://wianger.github.io/inkflow/openai-research.xml) |
 | [Google DeepMind Blog](https://deepmind.google/blog/) | 研究文章，不含 Gemini 等产品发布 | [`deepmind.xml`](https://wianger.github.io/inkflow/deepmind.xml) |
-| [Thinking Machines](https://thinkingmachines.ai/blog/) | Connectionism 研究博客（官方无 RSS） | [`thinking-machines.xml`](https://wianger.github.io/inkflow/thinking-machines.xml) |
+| [Thinking Machines · Connectionism](https://thinkingmachines.ai/blog/) | Connectionism 研究博客（官方无 RSS） | [`thinking-machines.xml`](https://wianger.github.io/inkflow/thinking-machines.xml) |
 | [Epoch AI](https://epoch.ai/) | AI 算力与趋势研究，图表为矢量图 | [`epoch-ai.xml`](https://wianger.github.io/inkflow/epoch-ai.xml) |
 | [Transformer Circuits](https://transformer-circuits.pub/) | Anthropic 可解释性论文全文 | [`transformer-circuits.xml`](https://wianger.github.io/inkflow/transformer-circuits.xml) |
 | [Hazy Research](https://hazyresearch.stanford.edu/blog) | 斯坦福 Hazy Research（官方无 RSS） | [`hazy-research.xml`](https://wianger.github.io/inkflow/hazy-research.xml) |
@@ -54,28 +56,28 @@ AI 实验室、研究者博客、GPU 技术、播客文字稿和投资备忘录�
 
 | 订阅源 | 内容 | 订阅 |
 |---|---|---|
-| [科学空间](https://spaces.ac.cn/) | 苏剑林，中文原文，公式预渲染 | [`kexue.xml`](https://wianger.github.io/inkflow/kexue.xml) |
+| [科学空间\|Scientific Spaces](https://spaces.ac.cn/) | 苏剑林，中文原文，公式预渲染 | [`kexue.xml`](https://wianger.github.io/inkflow/kexue.xml) |
 | [Lil'Log](https://lilianweng.github.io/) | Lilian Weng 的长篇综述 | [`lilianweng.xml`](https://wianger.github.io/inkflow/lilianweng.xml) |
 | [Sander Dieleman](https://sander.ai/) | 扩散模型与生成模型 | [`sander-dieleman.xml`](https://wianger.github.io/inkflow/sander-dieleman.xml) |
-| [Francis Bach](https://francisbach.com/) | 机器学习理论与优化 | [`francis-bach.xml`](https://wianger.github.io/inkflow/francis-bach.xml) |
+| [Francis Bach · Machine Learning Research Blog](https://francisbach.com/) | 机器学习理论与优化 | [`francis-bach.xml`](https://wianger.github.io/inkflow/francis-bach.xml) |
 | [Gregory Gundersen](https://gregorygundersen.com/) | 统计与机器学习推导 | [`gregory-gundersen.xml`](https://wianger.github.io/inkflow/gregory-gundersen.xml) |
 | [Andrej Karpathy](https://karpathy.bearblog.dev/) | Karpathy 的博客 | [`karpathy.xml`](https://wianger.github.io/inkflow/karpathy.xml) |
 | [陶哲轩 · What's new](https://terrytao.wordpress.com/) | 数学研究与讲义，不含公告类短帖 | [`terence-tao.xml`](https://wianger.github.io/inkflow/terence-tao.xml) |
 | [Ahead of AI](https://magazine.sebastianraschka.com/) | Sebastian Raschka 的 LLM 研究通讯 | [`ahead-of-ai.xml`](https://wianger.github.io/inkflow/ahead-of-ai.xml) |
 | [Interconnects](https://www.interconnects.ai/) | Nathan Lambert 谈后训练与开源模型 | [`interconnects.xml`](https://wianger.github.io/inkflow/interconnects.xml) |
-| [Horace He](https://www.thonking.ai/) | 从第一性原理理解深度学习系统 | [`horace-he.xml`](https://wianger.github.io/inkflow/horace-he.xml) |
+| [Thonk From First Principles · Horace He](https://www.thonking.ai/) | 从第一性原理理解深度学习系统 | [`horace-he.xml`](https://wianger.github.io/inkflow/horace-he.xml) |
 
 ### GPU 与加速器
 
 | 订阅源 | 内容 | 订阅 |
 |---|---|---|
 | [Chips and Cheese](https://chipsandcheese.com/) | CPU / GPU 微架构深度评测与架构师访谈 | [`chips-and-cheese.xml`](https://wianger.github.io/inkflow/chips-and-cheese.xml) |
-| [NVIDIA Technical Blog](https://developer.nvidia.com/blog/) | 只收 CUDA、CUTLASS、NVFP4 等 GPU 编程与性能文章 | [`nvidia-technical-blog.xml`](https://wianger.github.io/inkflow/nvidia-technical-blog.xml) |
+| [NVIDIA Technical Blog · GPU 编程](https://developer.nvidia.com/blog/) | 只收 CUDA、CUTLASS、NVFP4 等 GPU 编程与性能文章 | [`nvidia-technical-blog.xml`](https://wianger.github.io/inkflow/nvidia-technical-blog.xml) |
 | [Colfax Research](https://research.colfax-intl.com/) | CUTLASS 与 FlashAttention 内核优化 | [`colfax-research.xml`](https://wianger.github.io/inkflow/colfax-research.xml) |
 | [Tri Dao](https://tridao.me/blog/) | FlashAttention、Mamba 与硬件友好的算法 | [`tri-dao.xml`](https://wianger.github.io/inkflow/tri-dao.xml) |
-| [gau-nernst](https://gau-nernst.github.io/) | Blackwell 内核实战（tcgen05、TMA） | [`gau-nernst.xml`](https://wianger.github.io/inkflow/gau-nernst.xml) |
+| [gau-nernst's blog](https://gau-nernst.github.io/) | Blackwell 内核实战（tcgen05、TMA） | [`gau-nernst.xml`](https://wianger.github.io/inkflow/gau-nernst.xml) |
 | [vLLM Blog](https://vllm.ai/blog) | vLLM 推理引擎：投机解码、PD 分离、KV 缓存、内核 | [`vllm-blog.xml`](https://wianger.github.io/inkflow/vllm-blog.xml) |
-| [LMSYS Org](https://www.lmsys.org/blog/) | SGLang 与 Miles：推理服务优化、强化学习基础设施 | [`lmsys.xml`](https://wianger.github.io/inkflow/lmsys.xml) |
+| [LMSYS Org Blog](https://www.lmsys.org/blog/) | SGLang 与 Miles：推理服务优化、强化学习基础设施 | [`lmsys.xml`](https://wianger.github.io/inkflow/lmsys.xml) |
 
 ### 播客文字稿
 
@@ -100,10 +102,12 @@ AI 实验室、研究者博客、GPU 技术、播客文字稿和投资备忘录�
 | [Elm Wealth](https://elmwealth.com/) | 仓位与决策（进阶） | [`elm-wealth.xml`](https://wianger.github.io/inkflow/elm-wealth.xml) |
 | [Behavioural Investment](https://behaviouralinvestment.com/) | Joe Wiggins 谈行为金融（进阶） | [`behavioural-investment.xml`](https://wianger.github.io/inkflow/behavioural-investment.xml) |
 
+<!-- feeds:end -->
+
 <details>
 <summary><b>收录范围与筛选规则</b></summary>
 
-**收录范围**：每个源从最新若干篇开始（多数为 10 篇；Transformer Circuits 和两档播客为 6 篇；Anthropic、OpenAI、Thinking Machines 为全部文章），之后持续累积。订阅源里默认保留最新 30 篇。
+**收录范围**：每个源从最新若干篇开始（多数为 10 篇；Transformer Circuits 和两档播客为 6 篇；Anthropic、OpenAI、科学空间为全部文章），之后持续累积。订阅源不设条数上限，处理过的文章都会保留在订阅源里。
 
 **只收原创全文**：
 - 只有摘要加 PDF 链接的论文页、System Card 不收（OpenAI、Anthropic）。
@@ -125,14 +129,15 @@ flowchart LR
     B --> C[清理页面组件<br/>补全链接与懒加载图片]
     C --> D[公式：KaTeX → MathML<br/>图表：SVG / 截图]
     D --> E[DeepSeek 翻译<br/>代码、公式、图表不送模型]
-    E --> F[(data/*.json 缓存)]
+    E --> F[(data/articles 缓存)]
     F --> G[Atom 订阅源 + OPML]
     G --> H[GitHub Pages]
 ```
 
 - **定时运行**：GitHub Actions 每天北京时间 8:17 运行，14:47 再运行一次作为保险。推送代码或手动运行 `build feeds` 也会触发。
-- **增量处理**：处理过的文章缓存在 `data/*.json`，由 Actions 提交回仓库。只有新文章才会抓取和翻译。
-- **失败重试**：抓取或翻译失败的文章不写入缓存，下次运行时重试。某个站点暂时无法访问时，只跳过这个站点，其他订阅源照常更新。
+- **增量处理**：处理过的文章缓存在 `data/articles/<订阅源>/`，每篇一个 JSON 文件，由 Actions 提交回仓库。只有新文章才会抓取和翻译。
+- **失败重试**：抓取或翻译失败的文章，隔 1、2、4、8 天重试，之后每 14 天一次。同一次运行内只对网络错误、429 和 5xx 重试。某个站点暂时无法访问时，只跳过这个站点，其他订阅源照常更新。
+- **构建报告**：每次运行在 GitHub Actions 页面列出每个订阅源新增和失败的文章，以及实际响应的翻译模型。
 
 <details>
 <summary><b>各个难点怎么处理</b></summary>
@@ -140,7 +145,7 @@ flowchart LR
 - **公式**：MathJax 写法的 `\( \)`、`$$ $$` 在构建时渲染为 MathML。科学空间的自动编号、`\eqref` 引用和作者自定义宏都已处理。页面里已有的 KaTeX MathML 原样保留。陶哲轩博客的公式是图片（`latex.php`），图片的 alt 就是 LaTeX 源码，这里转回公式。Distill 风格的 `<d-math>`（Transformer Circuits）也一并转换。
 - **OpenAI 的交互图表**：官网用 Vega-Lite 在浏览器里绘制。这里从页面数据中取出图表定义，用 Vega 渲染成静态 SVG，配色还原官网主题；宽图在手机上可以左右滑动。视频显示为封面图，点击跳转播放。
 - **脚本绘制的图**：构建时用无头 Chromium 打开原文，等图画完再处理。Epoch AI 的图是单个 SVG，直接导出为矢量图：内联样式，深灰色跟随阅读器主题，图内标签翻译成中文。其他图（如 Transformer Circuits 的 D3 图）逐张截图（WebP，裁掉空白边），图下附原文链接。截图随网页发布，不再被引用的旧截图会自动删除。
-- **翻译**：按段落分块并发翻译。代码块、公式和图表先换成占位符，翻译后再放回；占位符缺失的块保留原文。
+- **翻译**：模型看不到 HTML。每个段落、列表项、表格单元格是一个文本片段；行内格式换成编号标记（`<t3>链接文字</t3>`），代码、公式和图片换成空标记（`<t4/>`）。片段以 JSON 数组分批并发翻译，每个分组有自己的术语表。每条译文都要校验（标记一致、嵌套正确、英文段落译成了中文），不合格的片段逐条重试；仍有失败时整篇文章算失败，之后重试。半中半英的文章不会发布。
 - **只发布译好的文章**：阅读器通常只保留第一次看到的版本，所以未翻译的文章会先留在缓存里，等翻译完成才写进订阅源。
 
 </details>
@@ -173,70 +178,75 @@ Fluent Reader 不支持自定义主题（[issue #335](https://github.com/yang991
 
 ## 🛠 本地开发
 
-需要 Python 3.11+、[uv](https://docs.astral.sh/uv/) 和 Node.js 22。
+需要 Python 3.12+、[uv](https://docs.astral.sh/uv/) 和 Node.js 24。
 
 ```bash
 npm ci                                       # KaTeX（公式）、Vega（图表）
-uv run playwright install chromium           # 截图用的无头浏览器
+uv run playwright install chromium           # 无头浏览器，用于图表截图
 DEEPSEEK_API_KEY=sk-... uv run build.py      # 更新缓存并生成 public/
 uv run build.py --no-fetch                   # 只用缓存重新生成订阅源
-uv run build.py --only lilianweng            # 只处理一个源（名称见 build.py 的 SOURCES）
-uv run python -m unittest discover -s tests  # 运行测试
+uv run build.py --only lilianweng            # 只更新一个订阅源
+uv run build.py --dry-run lilianweng -n 5    # 试跑一个订阅源：不翻译，不保存
+uv run build.py --readme                     # 重新生成两份 README 里的订阅源表格
+uv run python -m unittest discover -s tests  # 测试
+uv run ruff check . && uv run ruff format .  # 代码检查与格式化
 ```
 
-| 环境变量 | 说明 | 默认值 |
+| 环境变量 | 含义 | 默认值 |
 |---|---|---|
 | `DEEPSEEK_API_KEY` | 翻译用的 API key；不设置则不翻译 | — |
-| `DEEPSEEK_MODEL` | 翻译模型 | `deepseek-chat` |
-| `MAX_NEW` | 每个源每次最多处理的新文章数 | `40` |
+| `DEEPSEEK_MODEL` | 翻译模型 | `deepseek-flash` |
+| `MAX_NEW` | 每个订阅源每次最多处理的新文章数 | `40` |
 | `FEED_BASE_URL` | 订阅源、字体和截图的公开地址 | `http://localhost:8000` |
 
-想重新处理某个站点的文章（比如改了清理规则），把它在 `rssbuild/sites.py` 中的 `rev` 加一；只处理单篇，就从 `data/*.json` 删掉对应条目。
+想重新处理某个站点的文章（比如改了清理规则），把它在 `rssbuild/sites.py` 中的 `rev` 加一；只处理单篇，就删掉 `data/articles/<订阅源>/` 下对应的文件。
 
 ### 添加订阅源
 
-大多数博客和播客只需在 `rssbuild/sites.py` 的 `FEEDS` 里加一项：
+每个订阅源是 `rssbuild/sites.py` 中 `FEEDS` 的一项：
 
 ```python
-feed("tri-dao", "Tri Dao", "https://tridao.me/blog/",          # 文件名、订阅源标题、原站首页
-     Site("Tri Dao", "https://tridao.me/feed.xml", math=True)),  # 作者、RSS 地址、选项
+feed("tri-dao", "Tri Dao", "https://tridao.me/blog/", GPUS,          # 文件名、标题、原站首页、分组
+     "FlashAttention、Mamba 与硬件友好的算法",                           # 一句话中文简介（订阅页）
+     "FlashAttention, Mamba and hardware-aware algorithms",           # 一句话英文简介（README）
+     Site("Tri Dao", "https://tridao.me/feed.xml", math=True, dollars=True)),  # 作者、RSS 地址、选项
 ```
 
 | `Site` 选项 | 作用 |
 |---|---|
-| `selector` | RSS 只有摘要时，从文章页的这个 CSS 选择器取正文 |
-| `lister` | 没有 RSS 时，用 `list_page(...)` 从列表页收集文章 |
-| `accept` / `category` / `reject` | 按链接、RSS 分类、标题筛选文章 |
-| `min_chars` | 正文少于这个字数的不收 |
-| `drop` / `cut` | 去掉页面组件；从某段文字起截断（如法律声明） |
-| `math` | 渲染 LaTeX 公式 |
-| `snapshot` / `snapshot_svg` | 用无头浏览器处理脚本绘制的图：截图，或导出 SVG |
-| `limit` | 只看最新的若干篇 |
-| `translate` | 中文原文设为 `False` |
-| `rev` | 加一即重新处理该站已缓存的文章 |
+| `lister` | 没有 RSS 时列出文章的函数，例如 `list_page(index, link_prefix)` |
+| `selector` / `join` / `extract` | 从文章页取正文：最大的 `selector` 匹配、拼接全部匹配，或自定义函数 |
+| `fetch` | 站点专用函数，直接返回处理好的正文（OpenAI） |
+| `date` | 页面没有日期标记时，写日期的位置 |
+| `accept` / `category` / `reject` | 按链接、RSS 分类、标题筛选 |
+| `min_chars` | 正文过短的条目不发布 |
+| `drop` / `cut` | 删除页面组件；从某段起截断（如法律声明） |
+| `math` / `dollars` | 渲染 LaTeX；`dollars` 把 `$...$` 也当公式（写价格的站点关闭） |
+| `snapshot` / `snapshot_svg` | 脚本绘制的图：无头浏览器截图，或导出 SVG |
+| `limit` | 只看列表里最新的 N 篇（`None` 为全部） |
+| `translate` | 中文源设为 `False` |
+| `rev` | 加一即重新处理该站点的缓存文章 |
 
-然后把文件名加进 `build.py` 的 `GROUPS`，订阅页面和 OPML 会把它放进对应分组。结构特殊的站点（如 OpenAI、Anthropic）在 `rssbuild/` 下单独写模块，提供 `NAME`、`TITLE`、`SITE` 和 `update()`，再登记到 `build.py` 的 `SOURCES`。
+用 `uv run build.py --dry-run <名称>` 试跑：列出通过筛选的文章，逐篇显示字数、公式数、图片数、代码块数，以及没渲染出来的 TeX。然后运行 `uv run build.py --readme` 把它加进上面的表格（忘了的话有测试会失败）。
 
 ### 目录结构
 
 ```
-build.py              入口：更新各源 → 生成订阅源、OPML、主题包和订阅页面
+build.py              入口：更新订阅源 → Atom、OPML、主题、订阅页、构建报告
 rssbuild/
-  sites.py            通用站点：博客、播客文字稿、投资备忘录（每站一个订阅源）
-  kexue.py            科学空间
-  anthropic.py        Anthropic Research
-  openai.py           OpenAI Research（含 Vega 图表还原）
-  rssfeed.py          「RSS 全文 + 翻译」源（Ahead of AI）
-  snapshots.py        无头浏览器：交互图截图与 SVG 导出
+  sites.py            所有订阅源，抓取 → 清理 → 翻译流水线，列表抓取函数
+  openai.py           OpenAI Research：页面解析、Vega 图表重建
+  snapshots.py        无头浏览器：图表截图与 SVG 导出
   mathml.py           LaTeX → MathML（编号、引用、宏）
-  translate.py        DeepSeek 翻译（分块、并发、占位保护）
-  common.py           抓取、HTML 清理、Atom 输出
-  tex2mml.mjs         KaTeX 批量渲染（被 mathml.py 调用）
-  vega2svg.mjs        Vega-Lite → SVG（被 openai.py 调用）
+  translate.py        DeepSeek 翻译（片段、标记、校验、术语表）
+  common.py           文章缓存、抓取、HTML 清理、Atom 输出、构建报告
+  tex2mml.mjs         KaTeX 批量渲染（mathml.py 调用）
+  vega2svg.mjs        Vega-Lite → SVG（openai.py 调用）
 theme/                NetNewsWire 主题「铅字」
 fonts/                自托管字体（随 Pages 发布）
-assets/               Logo
-data/                 文章缓存与截图（Actions 自动提交）
+assets/               logo
+data/articles/        文章缓存，每篇一个 JSON 文件（由 Actions 提交）
+data/snapshots/       图表截图（由 Actions 提交）
 tests/                单元测试
 ```
 

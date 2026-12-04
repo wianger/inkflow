@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/practices-for-governing-agentic-ai-systems",
+ "title": "治理智能体AI系统的实践",
+ "link": "https://openai.com/index/practices-for-governing-agentic-ai-systems",
+ "published": "2023-12-14T08:00:00+00:00",
+ "content": "<p>2023年12月14日</p>\n<p><a href=\"https://cdn.openai.com/papers/practices-for-governing-agentic-ai-systems.pdf\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>智能体式 AI 系统——即能够在有限直接监督下追求复杂目标的 AI 系统——若能被负责任地融入社会，很可能具有广泛的实用价值。此类系统在帮助人们更高效、更有效地实现自身目标方面具有巨大潜力，但同时也会带来危害风险。在本白皮书中，我们提出了智能体式 AI 系统的定义以及该系统生命周期中各参与方的界定，并强调各方就一套基线责任与安全最佳实践达成共识的重要性。作为主要贡献，我们提出了一套用于保障智能体运行安全与可问责的初步实践，希望这些实践能成为制定公认基线最佳实践的构建模块。我们列举了在将各项实践付诸实施过程中围绕其操作化所涉及的问题与不确定性，这些问题必须在相关实践被成文之前加以解决。随后，我们重点阐述了智能体式 AI 系统大规模采用所带来的各类间接影响，这些影响很可能需要额外的治理框架。</p>\n<h2>智能体式 AI 研究资助计划</h2>\n<p>我们正在启动一项计划，提供 10,000 至 100,000 美元的资助，用于资助有关智能体式 AI 系统影响以及使其安全的相关实践的研究。</p>\n<p>该资助计划现已截止。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=ethics-safety\">伦理与安全</a></li><li><a href=\"https://openai.com/research/index/?tags=reasoning-policy\">推理与政策</a></li><li><a href=\"https://openai.com/research/index/?tags=community-collaboration\">社区与协作</a></li></ul>\n<h2>主要作者</h2>\nYonadav Shavit, Sandhini Agarwal, Miles Brundage\n<h2>参与作者</h2>\nSteven Adler, Cullen O’Keefe, Rosie Campbell, Teddy Lee, Pamela Mishkin, Tyna Eloundou, Alan Hickey, Katarina Slama, Lama Ahmad, Paul McMillan, Andrea Vallone, Alexandre Passos, David G. Robinson",
+ "title_en": "Practices for Governing Agentic AI Systems",
+ "updated": "2023-12-14T08:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

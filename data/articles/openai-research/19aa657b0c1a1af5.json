@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/plan-online-learn-offline",
+ "title": "在线规划，离线学习：通过基于模型的控制实现高效学习与探索",
+ "link": "https://openai.com/index/plan-online-learn-offline",
+ "published": "2018-11-05T08:00:00+00:00",
+ "content": "<p>2018年11月5日</p>\n<p><a href=\"https://arxiv.org/abs/1811.01848\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们提出了一个“在线规划、离线学习”（plan online and learn offline, POLO）框架，适用于智能体拥有内部模型、需要在世界中持续行动与学习的场景。我们的工作建立在基于局部模型的控制、全局价值函数学习与探索三者之间的协同关系之上。我们研究了局部轨迹优化如何应对价值函数中的近似误差，并能够稳定和加速价值函数学习。反过来，我们也研究了近似价值函数如何帮助缩短规划时域，并在局部解之外获得更好的策略。最后，我们还展示了如何将轨迹优化与价值函数近似中的不确定性估计相结合，以执行时间上协调的探索。这种探索对于价值函数的快速稳定学习至关重要。将这些组件结合起来，使得复杂模拟控制任务（如人形机器人行走和灵巧的手内操作）能够在相当于真实世界中几分钟经验的规模内得到解决。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nKendall Lowrey, Aravind Rajeswaran, Sham Kakade, Emanuel Todorov, Igor Mordatch",
+ "title_en": "Plan online, learn offline: Efficient learning and exploration via model-based control",
+ "updated": "2018-11-05T08:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

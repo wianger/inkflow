@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/variational-lossy-autoencoder",
+ "title": "变分有损自编码器",
+ "link": "https://openai.com/index/variational-lossy-autoencoder",
+ "published": "2016-11-08T08:00:00+00:00",
+ "content": "<p>2016年11月8日</p>\n<p><a href=\"https://arxiv.org/abs/1611.02731\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>表示学习旨在通过学习到的表示来揭示观测数据的某些方面，使其适合分类等下游任务。例如，对于二维图像而言，一个好的表示可能只描述全局结构，而丢弃关于细节纹理的信息。在本文中，我们提出了一种简单而有原则的方法，通过将变分自编码器（VAE）与神经自回归模型（如 RNN、MADE 和 PixelRNN/CNN）相结合来学习此类全局表示。我们提出的 VAE 模型使我们能够控制全局潜在编码可以学到什么，并且通过相应地设计架构，我们可以迫使全局潜在编码丢弃无关信息（如二维图像中的纹理），因此 VAE 仅以有损的方式对数据进行“自编码”。此外，通过利用自回归模型同时作为先验分布 p(z) 和解码分布 p(x|z)，我们可以大幅提升 VAE 的生成建模性能，在 MNIST、OMNIGLOT 和 Caltech-101 Silhouettes 密度估计任务上取得了新的最先进结果。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=generative-models\">生成模型</a></li></ul>\n<h2>作者</h2>\nXi Chen, Durk Kingma, Tim Salimans, Yan Duan, Prafulla Dhariwal, John Schulman, Ilya Sutskever, Pieter Abbeel",
+ "title_en": "Variational lossy autoencoder",
+ "updated": "2016-11-08T08:00:00+00:00",
+ "translated": true,
+ "rev": 3,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

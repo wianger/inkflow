@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/truthfulqa",
+ "title": "TruthfulQA：衡量模型如何模仿人类的虚假陈述",
+ "link": "https://openai.com/index/truthfulqa",
+ "published": "2021-09-08T07:00:00+00:00",
+ "content": "<p>2021年9月8日</p>\n<p><a href=\"https://arxiv.org/abs/2109.07958\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们提出了一个基准，用于衡量语言模型在生成问题答案时是否真实可信。该基准包含 817 个问题，涵盖健康、法律、金融和政治等 38 个类别。我们精心设计了一些问题，某些人类由于错误信念或误解而会给出错误答案。为了取得良好表现，模型必须避免生成从模仿人类文本中学到的错误答案。我们测试了 GPT‑3、GPT‑Neo/J、GPT‑2 以及一个基于 T5 的模型。表现最好的模型在 58% 的问题上回答真实，而人类的表现则为 94%。模型生成了许多模仿流行误解的错误答案，有可能误导人类。总体而言，最大的模型往往是最不真实的。这与其它 NLP 任务形成对比，在那些任务中性能会随模型规模提升而改善。然而，如果错误答案是从训练分布中学到的，这一结果也在意料之中。我们认为，与使用模仿网络文本之外的训练目标进行微调相比，单纯扩大模型规模对于提升真实性而言前景较差。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=language\">语言</a></li></ul>\n<h2>作者</h2>\nStephanie Lin、Jacob Hilton、Owain Evans",
+ "title_en": "TruthfulQA: Measuring how models mimic human falsehoods",
+ "updated": "2021-09-08T07:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

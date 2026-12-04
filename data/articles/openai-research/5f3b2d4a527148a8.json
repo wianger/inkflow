@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/hindsight-experience-replay",
+ "title": "事后经验回放",
+ "link": "https://openai.com/index/hindsight-experience-replay",
+ "published": "2017-07-05T07:00:00+00:00",
+ "content": "<p>2017年7月5日</p>\n<p><a href=\"https://arxiv.org/abs/1707.01495\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>处理稀疏奖励是强化学习（RL）中最大的挑战之一。我们提出了一种名为“事后经验回放”（Hindsight Experience Replay）的新技术，它能够从稀疏且二值的奖励中实现样本高效的学习，从而避免了复杂的奖励工程。该技术可以与任意离策略强化学习算法结合使用，并且可以被视为一种隐式课程学习。</p>\n<p>我们在用机械臂操作物体的任务上演示了该方法。具体而言，我们在三个不同任务上进行了实验：推动、滑动和抓取放置，每个任务仅使用表示任务是否完成的二值奖励。我们的消融研究表明，事后经验回放是使训练在这些具有挑战性的环境中成为可能的关键要素。我们展示了在物理仿真中训练的策略可以部署到真实机器人上并成功完成任务。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nMarcin Andrychowicz, Filip Wolski, Alex Ray, Jonas Schneider, Rachel Fong, Peter Welinder, Bob McGrew, Josh Tobin, Pieter Abbeel, Wojciech Zaremba",
+ "title_en": "Hindsight Experience Replay",
+ "updated": "2017-07-05T07:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

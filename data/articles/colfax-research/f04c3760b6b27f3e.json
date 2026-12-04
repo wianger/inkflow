@@ -1,0 +1,14 @@
+{
+ "id": "https://research.colfax-intl.com/?p=16613",
+ "title": "FlexAttention + FlashAttention-4：快速且灵活（外部）",
+ "link": "https://research.colfax-intl.com/flexattention-flashattention-4-fast-and-flexible-external/",
+ "published": "2026-03-11T02:58:16+00:00",
+ "content": "<p>在这篇我们参与撰写的 PyTorch 博客中，我们介绍了 FlashAttention-4 的 FlexAttention 扩展（或者从另一个角度看，是将 FA-4 作为 PyTorch FlexAttention API 的注意力后端引入）。</p>\n<div><a href=\"https://pytorch.org/blog/flexattention-flashattention-4-fast-and-flexible/\" title=\"FlexAttention + FlashAttention-4: Fast and Flexible – PyTorch\"></a><div><div><img alt=\"\" height=\"94\" src=\"https://i0.wp.com/research.colfax-intl.com/wp-content/uploads/2026/03/flexattn.jpg?fit=150%2C94&amp;ssl=1\" width=\"150\"/></div></div><div><div>FlexAttention + FlashAttention-4：快速且灵活 – PyTorch</div><div>在 Hopper 和 Blackwell GPU 上，FlexAttention 现已具备 FlashAttention-4 后端。<br/>\n<br/>\n我们在 PyTorch 中新增了支持，可自动生成 CuTeDSL 的分数/掩码修改函数，并为自定义注意力变体 JIT 实例化 FlashAttention-4。<br/>\n<br/>\n这使得在计算密集型工作负载上，相比现有的 Triton 实现，性能提升了 1.2 倍到 3.2 倍。</div></div></div>",
+ "title_en": "FlexAttention + FlashAttention-4: Fast and Flexible (External)",
+ "updated": "2026-03-11T02:58:16+00:00",
+ "translated": true,
+ "rev": 1,
+ "author": "Colfax Research",
+ "fails": 0,
+ "retry_after": ""
+}

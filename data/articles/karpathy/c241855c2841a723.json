@@ -1,0 +1,14 @@
+{
+ "id": "https://karpathy.bearblog.dev/hacker-tube/",
+ "title": "HackerTube",
+ "link": "https://karpathy.bearblog.dev/hacker-tube/",
+ "published": "2026-10-31T17:00:00+00:00",
+ "content": "<p>那是周五晚上 11 点，我累了，去 YouTube 想看点什么，结果发现自己面对的是一堵被“恶化”了的垃圾内容之墙。夸张到离谱的缩略图、同一些老掉牙话题的弱智推荐、真正糟糕到《蠢蛋进化论》级别的内容。我确信这套算法对互联网上的中位数用户很管用，但对我绝对不管用。所以今天早上（周六），我拿起我的 Opus 5.5，给它派了个任务：我们来写一个自己的 YouTube 克隆，内容基于 Hacker News 上被推荐过的视频。然后 Opus 交回来的成果是：<a href=\"https://hackertube.org/\">hackertube.org</a>！</p>\n<p><img alt=\"image\" src=\"https://bear-images.sfo2.cdn.digitaloceanspaces.com/karpathy/image-2.webp\"/></p>\n<p>Opus 下载了 <a href=\"https://huggingface.co/datasets/open-index/hacker-news\">HackerNews 的全部评论</a>，对它们做了过滤，在一个 Workflow（Claude Code 的功能）里用 Sonnet 跑了一遍，清掉了垃圾信息，最终把所有内容收窄到 4 万条推荐了某个 YouTube 视频的评论。我们总共得到 6,454 个 YouTube 视频，这些视频在 2007 到 2026 年间被 HN 上的若干人推荐过，横跨 150 个话题。然后我们把它包进一个 YouTube 界面，搞了个域名，推送到 VPS，做安全加固、优化，然后——瞧！</p>\n<p>HackerTube：</p>\n<ul>\n<li>包含高质量内容</li>\n<li>使用视频 50% 处的画面作为缩略图，而不是上传者设置的缩略图</li>\n<li>自定义且优质的 ForYou 推荐，无需任何用户账号，状态存储在本地浏览器会话中</li>\n<li>键盘快捷键</li>\n<li>可导出站点数据，交给你的智能体，轻松创建你自己的版本</li>\n</ul>\n<p>现在这大概只要 2 小时。我又能呼吸了。谢谢你 Opus 5.5 &lt;3。</p>\n<hr/>\n<p><strong>补充说明</strong>：再多说一点我的流程。我用的是 Claude Code（Mac 桌面应用）。我默认用 Medium effort 的 Opus 5.5。我现在实际上已经不做任何类似传统工程的事了（读写代码、在终端里跑命令等等），我只跟 Claude 说话，让它去做一切。在这个案例里，我唯一做的“手动工作”是：1）我得从 Google Cloud UI 里创建某种 API key，用来向 YouTube 查询视频元数据；2）我启动了一台 VPS；3）我买了域名。我是在 Claude 实际干活的间隙做这些的，所以仍然有点像团队协作 :) 机器一启动，我就把 IP 给了 Claude，让它更新、部署、加固、优化代码，它把整件事都做完了。</p>",
+ "title_en": "HackerTube",
+ "updated": "2026-10-31T17:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "Andrej Karpathy",
+ "fails": 0,
+ "retry_after": ""
+}

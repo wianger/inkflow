@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/crosscoder-model-diffing",
+ "title": "关于crosscoder模型差异分析的见解",
+ "link": "https://www.anthropic.com/research/crosscoder-model-diffing",
+ "published": "2025-02-20T00:00:00.000Z",
+ "content": "<p>在上面的链接中，我们报告了 Anthropic 可解释性团队在 Crosscoder Model Diffing 方面的一些进展性工作，这可能对正在该领域积极研究的人员有所帮助。</p>\n<p>一如既往，我们希望读者将这些结果视为同事在实验室会议上花几分钟分享的一些想法或初步实验，而不是一篇成熟的论文。</p>",
+ "title_en": "Insights on crosscoder model diffing",
+ "updated": "2025-02-20T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

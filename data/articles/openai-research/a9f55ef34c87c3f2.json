@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/economic-impacts-research",
+ "title": "评估代码生成模型经济影响的研究议程",
+ "link": "https://openai.com/index/economic-impacts-research",
+ "published": "2022-03-03T08:00:00+00:00",
+ "content": "<p>2022年3月3日</p>\n<p><a href=\"https://cdn.openai.com/papers/Economic_Impacts_Research_Agenda.pdf\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>OpenAI 正在制定一项研究计划，以评估代码生成模型的经济影响，并邀请外部研究人员共同参与。随着基于代码训练的大型语言模型（LLM）能力快速提升，研究其对个人、企业和社会经济影响的重要性日益凸显。Codex 是 OpenAI 通过在 GitHub 上数十亿行公开代码上微调 GPT‑3 开发的 LLM，在评估问题样本中，其生成功能正确代码的比例达到 28.8%（Chen 等，2021）。这可能对编程的未来以及依赖编程的行业经济产生重要影响。在本文档中，我们提出了一项研究议程，旨在评估 Codex 对政策制定者、企业和公众关注的经济因素的影响。我们论证该研究议程的必要性，理由包括：代码生成模型在软件开发中可能具有广泛的适用性；随着模型能力提升，其他 LLM 可能产生显著的社会和经济影响；以及利用 Codex 生成证据并建立方法论的价值，这些方法论可能适用于未来模型经济影响的研究。我们建议学术和政策研究聚焦于代码生成模型及其他 LLM 的研究，以便其经济影响的证据可用于三个关键领域的决策：部署政策、AI 系统设计和公共政策。为引导这项研究，我们列出了经济影响领域内的六个优先成果方向，计划利用 Codex 进行研究：生产力、就业、技能发展、企业间竞争、消费者价格和经济不平等。对于每个方向，我们简要讨论此前关于人工智能对这些成果影响的文献，描述我们认为上述三个决策领域的关键输入问题，并提供可利用 Codex 开展的研究示例。为促进基于这一初步研究议程的工作，我们宣布<a href=\"https://openai.com/index/economic-impacts/\">征集意向书⁠</a>，邀请外部研究人员与 OpenAI 研究人员和客户合作，更好地衡量代码生成模型及其他 LLM 的经济影响。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=codex\">Codex</a></li><li><a href=\"https://openai.com/research/index/?tags=software-engineering\">软件与工程</a></li><li><a href=\"https://openai.com/research/index/?tags=reasoning-policy\">推理与政策</a></li></ul>\n<h2>作者（同等贡献）</h2>\n<p>Sam Manning（OpenResearch）Pamela Mishkin（OpenAI）</p>\n<h2>作者</h2>\n<p>Gillian Hadfield（多伦多大学）Tyna Eloundou（OpenAI）Emily Eisner（加州大学伯克利分校）</p>",
+ "title_en": "A research agenda for assessing the economic impacts of code generation models",
+ "updated": "2022-03-03T08:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

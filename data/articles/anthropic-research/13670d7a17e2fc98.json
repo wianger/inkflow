@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/reviewing-the-evidence-on-worker-retraining-programs",
+ "title": "职业再培训项目的效果如何？",
+ "link": "https://www.anthropic.com/research/reviewing-the-evidence-on-worker-retraining-programs",
+ "published": "2026-08-12T00:00:00.000Z",
+ "content": "<p>我们分享一篇关于劳动者再培训项目的证据综述，由独立研究员 David Roodman 与 Anthropic 的 Maxim Massenkoff 合著。</p>\n<p>在缓解 AI 对劳动力市场冲击的政策选项中，再培训劳动者是最受欢迎的一种。在本报告中，作者研究了面对显著的劳动力市场冲击，这些项目是否能够奏效。</p>\n<p>本综述是我们经济研究团队关于 AI 对经济影响工作的一部分。我们的<a href=\"https://www.anthropic.com/economic-index\">经济指数</a>追踪 AI 在各职业和行业中的使用情况。今年早些时候，我们发布了一个<a href=\"https://www.anthropic.com/research/labor-market-impacts\">框架</a>，用于衡量 AI 对劳动力市场的影响并识别最可能受影响的岗位。我们的<a href=\"https://www.anthropic.com/policy-on-the-ai-exponential/epf\">经济政策框架</a>提出了在一系列情景下可能的政策应对措施，包括劳动者再培训。我们希望理解每一项政策应对措施背后的证据。</p>\n<p>本综述基于 56 项美国随机研究（通过一项新的元分析进行整合），以及来自欧洲的实验证据。平均而言，职业培训项目产生的效果为正但幅度有限：每向一个人提供一个培训名额，就业率上升两到三个百分点，年收入增加约 1,000 美元，而成本约为 13,000 美元。计入增加的税收收入和减少的福利支出，政府可收回其支出的一半以上，项目总体上大致收支平衡。</p>\n<p>一小部分“行业项目”——即与高需求行业的雇主合作、将人员直接安置到该领域岗位的项目——产生的收益要大数倍。但复制这些项目的尝试往往以失败告终。作者得出结论：如果 AI 大规模取代劳动者，现有的再培训项目很可能力有不逮。</p>\n<p>他们的核心建议是现在就投入资源，对最有前景的项目进行示范、评估和推广，包括努力针对特定劳动者群体快速扩展一个领先项目，并严格衡量其结果。我们的<a href=\"https://www.anthropic.com/news/economic-futures-research-fund-agenda\">经济未来研究基金</a>正是为资助此类问题的研究而设立。</p>\n<p><a href=\"https://assets.claude.com/169e4adceebbab066b91e0b45127d73cb2bda24b.pdf\">在此阅读报告</a>。</p>",
+ "title_en": "How well do job retraining programs work?",
+ "updated": "2026-08-12T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback",
+ "title": "用RLHF训练一个有用且无害的助手",
+ "link": "https://www.anthropic.com/research/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback",
+ "published": "2022-04-12T00:00:00.000Z",
+ "content": "<h3>摘要</h3>\n<p>我们将偏好建模与基于人类反馈的强化学习（RLHF）应用于语言模型微调，使其成为有帮助且无害的助手。我们发现，这种对齐训练几乎提升了所有 NLP 评估任务上的表现，并且与针对 Python 编程、摘要等专项技能的训练完全兼容。我们探索了一种迭代式在线训练模式：偏好模型和 RL 策略按照每周一次的节奏，结合新的人类反馈数据进行更新，从而高效地改进我们的数据集和模型。最后，我们研究了 RLHF 训练的稳健性，并发现 RL 奖励与策略同其初始化之间 KL 散度的平方根之间大致呈线性关系。除主要结果外，我们还对校准、相互竞争的目标以及 OOD 检测的使用进行了外围分析，将我们的模型与人类写作者进行了比较，并提供了使用近期相关工作中出现的提示词从我们的模型生成的样本。</p>",
+ "title_en": "Training a helpful and harmless assistant with RLHF",
+ "updated": "2022-04-12T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

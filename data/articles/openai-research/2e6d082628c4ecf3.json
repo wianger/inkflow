@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/solving-math-word-problems",
+ "title": "解决数学应用题",
+ "link": "https://openai.com/index/solving-math-word-problems",
+ "published": "2021-10-29T07:00:00+00:00",
+ "content": "<p>2021年10月29日</p>\n<p><a href=\"http://arxiv.org/abs/2110.14168\">阅读论文</a></p>\n<p>我们训练了一个系统，它在解决小学数学习题时的准确率几乎是经过微调的 GPT‑3 模型的两倍。它的解题能力大约达到了真实儿童水平的九成：在我们数据集的一份测试中，9 至 12 岁儿童的小样本得分为 60%，而我们的系统在相同题目上的得分为 55%。</p>\n<h2>为何重要</h2>\n<p>这一点之所以重要，是因为当今的 AI 在常识性多步推理方面仍然相当薄弱，而这类推理即便对小学生来说也很容易。我们通过训练模型识别自身的错误来实现这些结果，使其能够反复尝试，直到找到可行的解法。</p>\n<h2>引言</h2>\n<p>像 GPT‑3 这样的大型语言模型拥有许多令人印象深刻的能力，包括模仿多种写作风格的能力以及广泛的事实知识。然而，它们在执行需要精确多步推理的任务时表现不佳，例如解决小学数学应用题。尽管模型可以模仿正确解法的节奏，但它们在逻辑上经常犯下关键性错误。</p>\n<p>为了在复杂的逻辑领域达到人类水平，我们的模型必须学会识别自身的错误并谨慎选择每一步。为此，我们训练验证器来评估所提出的解法是否正确。为了求解新问题，我们使用验证器在众多候选解法中选出最佳的一个。我们收集了新的 GSM8K 数据集来评估我们的方法，并公开发布该数据集以促进研究。</p>\n<p>在下面的十个示例中，我们展示了由我们的新方法（验证）以及基线方法（微调）生成的解法。</p>\n加载中...\n<h2>GSM8K 数据集</h2>\n<p>GSM8K 由 8.5K 道高质量的小学数学应用题组成。每道题需要 2 到 8 步才能解出，解法主要是使用基本算术运算（+ − × ÷）执行一系列初等计算以得出最终答案。经过微调的最先进语言模型在该数据集上表现不佳，主要原因是问题的多样性很高。与此同时，GSM8K 的解法仅依赖初等概念，因此实现较高的测试性能是一个可行的目标。</p>\n<p>GSM8K 中的解法以自然语言而非纯数学表达式书写。通过坚持使用自然语言，模型生成的解法更易于人类理解，而且我们的方法保持相对领域无关。</p>\n<h2>训练验证器：从错误中学习的模型</h2>\n<p>数学推理中的一项重大挑战是对个别错误的高度敏感性。自回归模型逐 token 生成每个解法，没有机制来纠正自身的错误。偏离正轨的解法很快就会变得无法挽回，这在所提供的示例中可以看到。</p>\n<p>我们通过训练验证器来评估模型生成解法的正确性，以此解决该问题。验证器会获得许多可能的解法，这些解法全部由模型自身生成，并被训练来判断其中哪些（如果有的话）是正确的。</p>\n<p>为了在测试时求解新问题，我们生成 100 个候选解法，然后选择验证器排名最高的解法。验证器受益于这种固有的可选性，同时也受益于验证通常比生成更简单这一事实。</p>\n加载中...\n<p>我们发现，只要数据集足够大，验证就能带来显著的性能提升。当数据集太小时，我们认为验证器会通过记住训练集中的最终答案而过拟合，而不是学习数学推理中任何更有用的特性。</p>\n<p>在完整训练集上，6B 参数的验证略微优于经过微调的 175B 参数模型，带来的性能提升大约相当于模型规模扩大 30 倍。此外，如果我们根据当前结果进行外推，验证似乎能随着更多数据而更有效地扩展。</p>\n<h2>结论</h2>\n<p>生成正确的论证并识别错误的论证是开发更通用 AI 的关键挑战。小学数学是检验这些能力的理想试验场。GSM8K 中的问题在概念上很简单，但一个细微的错误就足以使整个解法偏离正轨。识别并避免此类错误是我们的模型需要培养的一项关键技能。通过训练验证器，我们教会模型将好的解法与那些不太成功的解法区分开来。随着我们尝试将模型应用于逻辑更复杂的领域，我们预计这些技能将变得越来越重要。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=transformers\">Transformer</a></li><li><a href=\"https://openai.com/research/index/?tags=language\">语言</a></li><li><a href=\"https://openai.com/research/index/?tags=reasoning-policy\">推理与策略</a></li></ul>\n<h2>作者</h2>\nKarl Cobbe, Vineet Kosaraju, John Schulman\n<h2>致谢</h2>\n<p>感谢 Surge AI 团队完成 GSM8K 的数据收集工作。</p>\n<p>感谢我们的论文合著者：Mohammad Bavarian、Mark Chen、Heewoo Jun、Lukasz Kaiser、Matthias Plappert、Jerry Tworek、Jacob Hilton、Reiichiro Nakano 和 Christopher Hesse。</p>\n<p>感谢为本发布提供反馈的人员：Dan Hendrycks、Leo Gao、Alec Radford、Giambattista Parascandolo、Harri Edwards、Yura Burda、Nick Ryder、Ilya Sutskever、Mira Murati、Sam Altman、Aris Konstantinidis、Andrew Mayne、Hannah Wong 和 Steve Dowling。</p>\n<p>感谢自愿参加我们测试的学生们！</p>",
+ "title_en": "Solving math word problems",
+ "updated": "2021-10-29T07:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/in-context-learning-and-induction-heads",
+ "title": "上下文学习与归纳头",
+ "link": "https://www.anthropic.com/research/in-context-learning-and-induction-heads",
+ "published": "2022-03-08T00:00:00.000Z",
+ "content": "",
+ "title_en": "In-context learning and induction heads",
+ "updated": "2022-03-08T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 5,
+ "retry_after": "2026-12-18T19:29:04+00:00"
+}

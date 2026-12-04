@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/measuring-faithfulness-in-chain-of-thought-reasoning",
+ "title": "衡量思维链推理中的忠实度",
+ "link": "https://www.anthropic.com/research/measuring-faithfulness-in-chain-of-thought-reasoning",
+ "published": "2023-07-18T00:00:00.000Z",
+ "content": "<h3>摘要</h3>\n<p>大型语言模型（LLM）在回答问题前生成逐步的“思维链”（Chain-of-Thought，CoT）推理时表现更好，但所陈述的推理是否忠实解释了模型的实际推理过程（即其回答问题的过程）尚不清楚。我们通过考察当对 CoT 进行干预（例如添加错误或对其进行改述）时模型预测如何变化，来研究 CoT 推理可能不忠实的若干假设。模型在不同任务上对 CoT 的依赖程度差异很大：有时在预测答案时严重依赖 CoT，有时则基本忽略它。CoT 带来的性能提升似乎并非仅来自 CoT 所增加的测试时计算量，也并非来自通过 CoT 特定措辞所编码的信息。随着模型变得更大、能力更强，它们在我们研究的大多数任务上产生的推理反而更不忠实。总体而言，我们的结果表明，如果谨慎选择模型规模和任务等条件，CoT 可以是忠实的。</p>",
+ "title_en": "Measuring faithfulness in Chain-of-Thought reasoning",
+ "updated": "2023-07-18T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

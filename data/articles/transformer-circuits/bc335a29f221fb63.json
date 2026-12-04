@@ -1,0 +1,14 @@
+{
+ "id": "https://transformer-circuits.pub/2026/october-update/index.html",
+ "title": "电路更新 — 2026年10月",
+ "link": "https://transformer-circuits.pub/2026/october-update/index.html",
+ "published": "2026-10-29T00:00:00+00:00",
+ "content": "<br/>\n<br/>\n<p>我们汇报 Anthropic 可解释性团队的一些正在发展中的想法，这些想法可能对活跃在该领域的研究人员有所帮助。其中一些是新兴的研究方向，我们预计未来几个月会发表更多相关内容。另一些则是我们希望分享的小点，因为我们不太可能专门为此撰写论文。</p>\n<p>我们希望大家把这些结果当作同事在实验室会议上花几分钟分享的一些想法或初步实验，而非成熟的论文。</p>\n<div>\n<p><span>新文章</span></p>\n<ul><li><a href=\"https://transformer-circuits.pub/2026/october-update/index.html#jpp-lens\">Anthropic Fellows Program：J++ Lens</a></li></ul>\n</div>\n<br/>\n<br/>\n<br/>\n<hr/>\n<br/>\n<br/>\n<h2><a href=\"https://transformer-circuits.pub/2026/october-update/index.html#jpp-lens\">Anthropic Fellows Program：J++ Lens</a></h2>\n<div>Kola Ayonrinde, Jack Lindsey</div>\n<p>在我们近期的<a href=\"https://transformer-circuits.pub/2026/workspace/index.html\">论文</a>中，我们介绍了 Jacobian lens（J-lens），一种用于读出模型在中间层所表示概念的技术。在由 Kola Ayonrinde 领导的一个 Anthropic Fellows Program 项目中，我们开发了 J-lens 的改进版本，称之为 J++ lens。</p>\n<p>J-lens 的计算方式是对大量源 token 位置上的 Jacobian 取平均，所有位置权重相同。在实践中，其中一些位置会产生噪声很大的梯度，从而污染平均值。J++ lens 的主要改动是对每一层的激活进行聚类，并为每个聚类拟合单独的 Jacobian。这些聚类特定的 Jacobian 随后通过学习到的权重进行组合，而在实践中这些权重主要用于丢弃产生较差读出结果的聚类。J++ lens 还融合了 <a href=\"https://www.lesswrong.com/posts/nv8oedrnLXKRzNEL9/r-lens-making-j-lens-more-faithful-on-early-layers\">R-lens</a> 引入的改进（在反向传播计算 Jacobian 时使用逐层相关性传播），以及对虚假读出 token 的事后过滤。最终结果在每一层仍然是一个单一的线性映射，因此 J++ lens 可以直接替代 J-lens 使用。在我们的评估中，J++ lens 比 J-lens 或 R-lens 更可靠地揭示模型推理过程中使用的中间潜变量。</p>\n<p>完整的<a href=\"https://www.lesswrong.com/posts/nc9dHfcB22JdMzGbr/j-lens-jacobian-filtering-enables-more-faithful-workspace\">文章</a>包含更多细节和实验。我们还发布了<a href=\"https://github.com/safety-research/jpp_lens\">代码</a>和<a href=\"https://huggingface.co/koayon/jpp-lenses\">lens</a>，以及一个托管在 Neuronpedia 上的<a href=\"https://www.neuronpedia.org/qwen3.6-27b/jlens?shareId=cmuyz763o0001182xcprl8ar8\">交互式演示</a>。</p>",
+ "title_en": "Circuits Updates — October 2026",
+ "updated": "2026-10-29T00:00:00+00:00",
+ "translated": true,
+ "rev": 3,
+ "author": "Anthropic Interpretability",
+ "fails": 0,
+ "retry_after": ""
+}

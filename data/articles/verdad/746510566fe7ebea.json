@@ -1,0 +1,14 @@
+{
+ "id": "5db0a1cf5426707c71b54450:5e2868ba0ccc4b7ead366db8:6b00a16eb14de321efc0be09",
+ "title": "集中联合投资",
+ "link": "https://verdadcap.com/archive/concentrated-co-investments",
+ "published": "2026-07-06T18:38:00+00:00",
+ "content": "<h2><em>为何对共同投资的乐观情绪过度了</em></h2>\n<p><br/><br/>作者：<a href=\"mailto:brian@verdadcap.com?subject=Re%3A%20Concentrated%20Co-investments\"><span>Brian Chingono</span></a> 和 <a href=\"mailto:dan@verdadcap.com?subject=Re%3A%20Concentrated%20Co-investments\"><span>Daniel Rasmussen</span></a></p>\n<p>如今私募股权配置者圈子里最热门的话题就是共同投资。共同投资承诺了 LP 想从私募股权中获得的一切：更低的费用、更多的控制权、对底层交易更高的透明度，以及最重要的——更高回报的前景。当你可以与最优秀的 GP 并肩投资，通常只需支付很少甚至零管理费、附带收益也被削减或免除，还能把更多资金押在你最看好的交易上，那为什么还要为盲池基金支付 2-and-20 的费用呢？<br/><br/>但标准的共同投资推介存在一个问题。通常的论点几乎完全聚焦于费用节省，却忽视了分散化的丧失。共同投资并不是一个费用更低的多元化私募股权基金，而是对该基金中少数几家公司的一次集中押注。<br/><br/>那么问题就在于：共同投资节省的费用，是否足以抵消集中化带来的业绩惩罚？我们的答案是：大概率不能。<br/><br/>我们采用与<a href=\"https://mailchi.mp/verdadcap/total-concentration\"><span>上一篇文章</span></a>《Total Concentration》相同的方法，模拟了 10,000 组私募股权基金与其共同投资之间的配对结果。每只基金持有 25 项资产，费用结构为 1.5% 管理费和 20% 附带收益。随后我们从基金中随机选取三家公司来代表共同投资组合。因此，这一比较是在扣除费用后的多元化基金与未扣费用的集中型共同投资组合之间进行的。<br/><br/>我们发现，费用优势在很大程度上被集中化带来的波动拖累所抵消。共同投资的结果分布远比基金的结果分布更宽：最好的情况下上行空间更大，但下行风险也大得多。中位数结果几乎没有什么改善。<br/><br/><strong>图 1：10 年回报结果区间：基金（净）vs. 共同投资（毛）</strong></p>\n<figure>\n<img alt=\"\" height=\"498\" src=\"https://images.squarespace-cdn.com/content/v1/5db0a1cf5426707c71b54450/d8a2e3bc-dcab-4569-8660-2f1b385123a7/exhibit+1.png?format=1000w\" width=\"916\"/>\n<figcaption>\n</figcaption>\n</figure>\n<p><em>来源：S&amp;P Capital IQ 与 Verdad 分析</em><br/><br/>基金的中位数结果为 7.1%，而共同投资的中位数结果为 7.4%。<br/><br/>或许更有意义的是，将共同投资的业绩分布与这些投资所来源的基金的业绩分布进行比较。尽管存在可观的费用优势，我们发现在模拟中，共同投资只有 51% 的时间跑赢了其对应的基金。<br/><br/><strong>图 2：10 年结果分布：基金（净）vs. 共同投资（毛）</strong><br/> </p>\n<figure>\n<img alt=\"\" height=\"892\" src=\"https://images.squarespace-cdn.com/content/v1/5db0a1cf5426707c71b54450/b2efb0c5-c75f-4b4b-b31b-dc3359b3ed49/Exhibit+2.png?format=1000w\" width=\"1414\"/>\n<figcaption>\n</figcaption>\n</figure>\n<p><em>来源：S&amp;P Capital IQ 与 Verdad 分析</em><br/><br/>拥有大规模共同投资计划的配置者，其结果往往与我们的模拟非常相似。例如，CalSTRS——全球规模最大、最成熟的私募股权配置者之一——过去 10 年在共同投资上<a href=\"https://www.calstrs.com/files/72501045b/LINKINV2026_03Item05c.00PESemiAnnualReport2025Q3.pdf\"><span>获得</span></a>了 15.6% 的回报，而基金投资为 12.8%；但自成立以来，共同投资仅为 11.7%，基金投资则为 13.3%。配置者经常猜测共同投资中存在逆向选择。我们怀疑私募股权公司是否真的知道自己的哪些交易更好或更差。我们的分析表明，共同投资令人失望的结果更可能是由分散化的丧失所解释的。在我们的模拟中，这种集中度的提高几乎完全抵消了低费用带来的好处。<br/><br/>共同投资或许是当今配置者圈子里最热门的话题。但更低的费用和更接近交易的席位，并不能保证比共同投资所来源的多元化基金获得更好的复利回报。对共同投资的乐观情绪大概率是过度了。</p>\n<a href=\"https://verdadcap.com/weekly-research\">\n    返回资料库\n  </a>",
+ "title_en": "Concentrated Co-Investments",
+ "updated": "2026-07-06T18:38:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "Verdad",
+ "fails": 0,
+ "retry_after": ""
+}

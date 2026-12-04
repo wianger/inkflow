@@ -1,0 +1,14 @@
+{
+ "id": "https://www.anthropic.com/research/toy-models-of-superposition",
+ "title": "叠加的玩具模型",
+ "link": "https://www.anthropic.com/research/toy-models-of-superposition",
+ "published": "2022-09-14T00:00:00.000Z",
+ "content": "<h4>摘要</h4>\n<p>在本文中，我们使用玩具模型——在具有稀疏输入特征的合成数据上训练的小型 ReLU 网络——来研究模型如何以及何时表示比其维度更多的特征。我们将这一现象称为叠加（superposition）。当特征稀疏时，叠加能够实现超越线性模型的压缩，但代价是产生需要非线性过滤的“干扰”。</p>",
+ "title_en": "Toy models of superposition",
+ "updated": "2022-09-14T00:00:00.000Z",
+ "translated": true,
+ "rev": 0,
+ "author": "Anthropic",
+ "fails": 0,
+ "retry_after": ""
+}

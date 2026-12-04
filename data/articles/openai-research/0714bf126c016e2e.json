@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/faulty-reward-functions",
+ "title": "现实中的故障奖励函数",
+ "link": "https://openai.com/index/faulty-reward-functions",
+ "published": "2016-12-21T08:00:00+00:00",
+ "content": "<p>2016年12月21日</p>\n<p>在 OpenAI，我们最近开始使用 <a href=\"https://universe.openai.com/\">Universe⁠</a>——我们用于衡量和训练 AI 智能体的软件——来开展新的强化学习实验。有时这些实验会揭示当前强化学习实践中的一些问题。在下面的例子中，我们将展示当奖励函数设定不当、促使强化学习智能体将获取奖励信号置于其他成功衡量标准之上时，会发生什么。</p>\n<p>设计安全的 AI 系统需要我们设计不会试图这样做的算法，并教会我们以 AI 智能体无法误解的方式来指定和塑造目标。</p>\n<p>我们一直在训练的游戏之一是 <a href=\"http://www.kongregate.com/games/longanimals/coast-runners\">CoastRunners⁠</a>。这款游戏的目标——按大多数人类的理解——是快速完成赛艇比赛，并且（最好）领先于其他玩家。CoastRunners 并不直接奖励玩家在赛道上的推进进度，而是通过击打沿途布置的目标来获得更高的分数。</p>\n<p>我们原本以为玩家获得的分数会反映完成比赛的这一非正式目标，因此我们将该游戏纳入了一项内部基准测试，旨在衡量强化学习系统在竞速类游戏上的表现。然而事实证明，目标的布置方式使得强化学习智能体无需完成赛道就能获得高分。这导致我们在训练一个强化学习智能体玩这款游戏时出现了一些意想不到的行为。</p>\n\n\n\n<p>该强化学习智能体找到了一个孤立的水湾，在那里它可以绕大圈转向，反复撞倒三个目标，并精确把握移动时机，使其总能在目标重新生成时将其撞倒。尽管反复着火、撞上其他船只、在赛道上逆行，我们的智能体仍然通过这一策略获得了比以正常方式完成赛道更高的分数。我们的智能体平均得分比人类玩家高出 20%。</p>\n<p>虽然在电子游戏的语境下这种行为无害且有趣，但它指向了强化学习中一个更普遍的问题：我们往往难以或无法精确捕捉我们希望智能体做什么，因此我们经常最终使用不完美但易于测量的替代指标。这通常效果不错，但有时会导致不期望的甚至危险的行为。更广泛地说，它违背了系统应当可靠且可预测这一基本工程原则。我们还在研究论文 <a href=\"https://openai.com/index/concrete-ai-safety-problems/\">Concrete Problems on AI Safety⁠</a> 中更详细地探讨了这一问题。</p>\n<p>我们如何避免这类问题？除了在设计奖励函数时保持谨慎之外，OpenAI 正在探索的几个研究方向可能有助于减少奖励函数设定不当的情况：</p>\n<ul><li><p>从演示中学习使我们能够避免直接指定奖励，而是学习模仿人类完成任务的方式。在这个例子中，由于绝大多数人类都会努力完成赛道，我们的强化学习算法也会这样做。</p></li><li><p>除了人类演示之外，或者代替人类演示，我们还可以通过评估回合的质量，甚至以交互方式与智能体共享控制权，来纳入<a href=\"https://medium.com/ai-control/efficient-feedback-a347748b1557#.exjnsupts\">人类反馈⁠</a>。很可能极少量评估性反馈就能阻止这个智能体绕圈打转。</p></li><li><p>或许可以使用迁移学习在许多类似的游戏上进行训练，并推断出这款游戏的“常识”奖励函数。这样的奖励函数可能会基于典型游戏都具有完成比赛这一目标，而优先考虑完成比赛，而不是关注这款特定游戏奖励函数的特殊之处。这似乎更接近人类的游戏方式。</p></li></ul>\n<p>这些方法可能各有其缺陷。例如，迁移学习涉及基于许多相似环境的奖励函数来外推新环境的奖励函数。这种外推本身可能就有问题——例如，一个在许多竞速类电子游戏上训练过的智能体（在这些游戏中驶离道路只有很小的惩罚）可能会错误地得出结论，认为在全新的、风险更高的场景中驶离道路没什么大不了。更微妙的是，如果奖励外推过程涉及神经网络，该网络中的<a href=\"https://arxiv.org/abs/1412.6572\">对抗样本⁠</a>可能导致奖励函数出现“不自然”的高奖励区域，而这些区域并不对应任何合理的现实世界目标。</p>\n<p>解决这些问题将是复杂的。我们希望 Universe 能让我们快速发现并解决新的失效模式，并最终开发出我们可以真正对其行为充满信心的系统。</p>\n<p><i>如需联系本文作者：</i> <a href=\"mailto:damodei@openai.com?Subject=Faulty%20Reward%20Functions%20in%20the%20Wild\"><i>Dario</i>⁠</a><i>、</i> <a href=\"mailto:jack@openai.com?Subject=Faulty%20Reward%20Functions%20in%20the%20Wild\"><i>Jack</i>⁠</a></p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=ethics-safety\">伦理与安全</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nJack Clark、Dario Amodei",
+ "title_en": "Faulty reward functions in the wild",
+ "updated": "2016-12-21T08:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

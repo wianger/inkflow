@@ -1,0 +1,14 @@
+{
+ "id": "http://terrytao.wordpress.com/?p=18701",
+ "title": "精益魔法书",
+ "link": "https://terrytao.wordpress.com/2026/11/11/lean-grimoire/",
+ "published": "2026-11-12T02:36:00+00:00",
+ "content": "<p>早在七月，我就<a href=\"https://terrytao.wordpress.com/tag/applets/\">开始尝试</a>用现代编程智能体来构建一些数学可视化小程序。由于过去几个月里发生了极其繁忙的事情，我不得不把这些项目搁置一旁；但最近我抽出了一些时间，来推进当时启动的其中一个项目，即把我 2018 年制作的 Javascript 交互式教科书<a href=\"https://teorth.github.io/QED/\">《QED》</a>现代化，这本书<a href=\"https://terrytao.wordpress.com/2018/08/18/qed-version-2-0-an-interactive-text-in-first-order-logic/\">此前已在本博客上公布过</a>。这本教科书的目的是以“制作游戏”的形式教授命题逻辑和一阶逻辑，玩家需要运用各种逻辑规则，从给定的一组假设出发，推导出期望的结论。</p>\n<p>借助一个编程智能体，我<a href=\"https://teorth.github.io/tao-web/apps/grimoire.html\">重建了这个游戏</a>（我给它起的暂定名称是“Lean Grimoire”），并加入了许多新功能，例如可以选择显示与当前游戏状态对应的、正在构建中的 Lean 证明。纯属娱乐，我还添加了一个“奇幻模式”选项，其中各种游戏元素都用奇幻主题的文案来呈现（例如，数学命题变成“药水”，数学表达式变成“卷轴”，等等）。下面是一张典型的截图，其中玩家几乎已经完成了在给定 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mi>A</mi><mo>∧</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">A \\implies A \\wedge B</annotation></semantics></math> 的情况下对断言 <math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">A \\implies B</annotation></semantics></math> 的证明：</p>\n<figure><a href=\"https://terrytao.wordpress.com/wp-content/uploads/2026/11/image.png\"><img alt=\"\" height=\"1023\" src=\"https://terrytao.wordpress.com/wp-content/uploads/2026/11/image.png?w=825\" width=\"825\"/></a></figure>\n<p>我希望有人能对这个应用进行试玩测试，使它作为教授逻辑证明和/或 Lean 的工具更加实用。</p>",
+ "title_en": "Lean Grimoire",
+ "updated": "2026-11-12T02:36:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "Terence Tao",
+ "fails": 0,
+ "retry_after": ""
+}

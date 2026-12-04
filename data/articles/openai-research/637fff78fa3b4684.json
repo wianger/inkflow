@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/learning-sparse-neural-networks-through-l0-regularization",
+ "title": "通过L₀正则化学习稀疏神经网络",
+ "link": "https://openai.com/index/learning-sparse-neural-networks-through-l0-regularization",
+ "published": "2017-12-04T08:00:00+00:00",
+ "content": "<h2>摘要</h2>\n<p>我们提出一种面向神经网络的 L₀ 范数正则化的实用方法：在训练过程中通过促使权重变为精确的零来对网络进行剪枝。这种正则化之所以值得关注，是因为（1）它可以大幅加速训练和推理，（2）它可以改善泛化性能。AIC 和 BIC 这两个著名的模型选择准则，都是 L₀ 正则化的特例。然而，由于权重的 L₀ 范数不可微，我们无法将其直接作为正则项纳入目标函数。我们提出的解决方案是引入一组非负随机门，由这些门共同决定将哪些权重置为零。我们证明，有些出人意料的是，对于门上的某些分布，所得门控权重的期望 L₀ 范数关于分布参数是可微的。我们进一步为门提出了<em>硬具体</em>（hard concrete）分布，该分布通过“拉伸”一个二元具体分布（binary concrete distribution），再用硬 sigmoid 对其样本进行变换而得到。于是，门上分布的参数可以与原始网络参数联合优化。因此，我们的方法能够借助随机梯度下降直接而高效地学习模型结构，并以有原则的方式实现条件计算。我们开展了多项实验，以证明所得方法和正则器的有效性。</p>",
+ "title_en": "Learning sparse neural networks through L₀ regularization",
+ "updated": "2017-12-04T08:00:00+00:00",
+ "translated": true,
+ "rev": 1,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

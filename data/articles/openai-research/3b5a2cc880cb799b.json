@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/robots-that-learn",
+ "title": "会学习的机器人",
+ "link": "https://openai.com/index/robots-that-learn",
+ "published": "2017-05-16T07:00:00+00:00",
+ "content": "<p>2017年5月16日</p>\n<p><a href=\"https://arxiv.org/abs/1703.06907\">阅读论文（域随机化）</a></p>\n<p><a href=\"https://arxiv.org/abs/1703.07326\">阅读论文（单次模仿学习）</a></p>\n\n\n\n<h2>算法</h2>\n<p>上个月，我们展示了这款机器人的<a href=\"https://blog.openai.com/spam-detection-in-the-physical-world/\">早期版本⁠</a>，其中我们使用<a href=\"https://arxiv.org/abs/1703.06907\">域随机化⁠</a>训练了它的视觉系统，即向它展示具有各种颜色、背景和纹理的模拟物体，而不使用任何真实图像。</p>\n<p>现在，我们开发并部署了一种新算法——<a href=\"https://arxiv.org/abs/1703.07326\">单次模仿学习⁠</a>，允许人类通过在<a href=\"https://en.wikipedia.org/wiki/Virtual_reality\">VR⁠</a>中执行任务来传达如何完成一项新任务。给定单次演示，机器人就能从任意初始配置出发解决相同的任务。</p>\n<h2>总体流程</h2>\n<img alt=\"堆叠演示\" height=\"414\" src=\"https://images.ctfassets.net/kftzwdyauwt9/7c8cee91-0a4e-4a47-9ed2bd64af2c/9a783be91492634924703c801a653fbd/stacking_demo.gif?w=3840&amp;q=90&amp;fm=webp\" width=\"778\"/>\n<p>我们的系统可以从模拟器中提供的单次演示中学习一种行为，然后在现实中的不同设置下重现该行为。</p>\n<p>该系统由两个神经网络驱动：一个视觉网络和一个模仿网络。</p>\n<p>视觉网络接收来自机器人摄像头的图像，并输出表示物体位置的状态。与<a href=\"https://blog.openai.com/spam-detection-in-the-physical-world/\">之前⁠</a>一样，视觉网络使用数十万张带有不同光照、纹理和物体扰动的模拟图像进行训练。（视觉系统从未在真实图像上训练过。）</p>\n<p>模仿网络观察一次演示，对其进行处理以推断任务意图，然后从另一个初始配置出发完成该意图。因此，模仿网络必须将演示泛化到新的环境中。但模仿网络如何知道该如何泛化呢？</p>\n<p>网络从训练样本的分布中学习这一点。它在数十个不同任务上进行训练，每个任务有数千次演示。每个训练样本是一对执行相同任务的演示。网络会获得第一个演示的完整内容以及第二个演示中的单次观测。然后我们使用监督学习来预测演示者在那个观测时刻采取了什么动作。为了有效预测动作，机器人必须学会从第一个演示中推断出任务的相关部分。</p>\n<p>应用于积木堆叠时，训练数据由成对的轨迹组成，这些轨迹按照相同顺序将积木堆叠成相匹配的塔，但起始状态不同。通过这种方式，模仿网络学会匹配演示者的积木顺序和塔的大小，而不必关心塔的相对位置。</p>\n<h2>积木堆叠</h2>\n<p>创建按颜色分类的积木堆叠这一任务足够简单，我们能够在模拟中用脚本化策略解决它。我们使用脚本化策略为模仿网络生成训练数据。在测试时，模仿网络能够解析人类产生的演示，尽管它此前从未见过杂乱的人类数据。</p>\n<p>模仿网络对演示轨迹和表示积木位置的状态向量使用<a href=\"https://arxiv.org/abs/1409.0473\">软注意力⁠</a>，使系统能够处理可变长度的演示。它还对不同积木的位置执行注意力，使其能够模仿比以往所见更长的轨迹，并将积木堆叠成比其训练数据中任何演示都包含更多积木的配置。</p>\n<p>为了让模仿网络学习到稳健的策略，我们不得不向脚本化策略的输出中注入适量的噪声。这迫使脚本化策略演示在出错时如何恢复，从而教会模仿网络处理来自不完美策略的干扰。如果不注入噪声，模仿网络学到的策略通常无法完成堆叠任务。</p>\n<p>如果你想帮助我们构建这个机器人，欢迎<a href=\"https://openai.com/careers/\">加入我们⁠</a>，就在 OpenAI。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=simulated-environments\">模拟环境</a></li><li><a href=\"https://openai.com/research/index/?tags=robotics\">机器人技术</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nPeter Welinder, Bob McGrew, Jonas Schneider, Yan Duan, Josh Tobin, Rachel Fong, Alex Ray, Filip Wolski, Vikash Kumar, Jonathan Ho\n<h2>作者</h2>\nMarcin Andrychowicz, Bradly Stadie, Ankur Handa, Matthias Plappert, Erika Reinhardt, Pieter Abbeel, Greg Brockman, Ilya Sutskever, Jack Clark, Wojciech Zaremba",
+ "title_en": "Robots that learn",
+ "updated": "2017-05-16T07:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

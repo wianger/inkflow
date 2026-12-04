@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/efficient-training-of-language-models-to-fill-in-the-middle",
+ "title": "高效训练语言模型进行中间填充",
+ "link": "https://openai.com/index/efficient-training-of-language-models-to-fill-in-the-middle",
+ "published": "2022-07-28T07:00:00+00:00",
+ "content": "<p>2022年7月28日</p>\n<p><a href=\"https://arxiv.org/abs/2207.14255\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们表明，在对数据集应用一种简单的变换之后，自回归语言模型就能学会填充文本，这种变换只是将文档中间的一段文本移动到其末尾。尽管这种数据增强在近年来引起了广泛关注，但我们提供了大量证据表明，用这种方式变换过的大部分数据来训练模型，并不会损害原有的从左到右生成能力——这一点通过在广泛规模范围内进行的困惑度和采样评估得到了验证。鉴于训练模型进行中间填充（FIM）的有用性、简单性和高效性，我们建议未来的自回归语言模型默认采用 FIM 进行训练。为此，我们对关键超参数进行了一系列消融实验，例如数据变换频率、变换结构以及填充片段的选择方法。我们利用这些消融实验提出了强默认设置和训练 FIM 模型的最佳实践。我们已在 API 中发布了采用最佳实践训练的最佳填充模型，并发布了填充基准以助力未来研究。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=gpt\">GPT</a></li><li><a href=\"https://openai.com/research/index/?tags=language\">语言</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nMohammad Bavarian, Heewoo Jun, Nikolas Tezak, John Schulman, Christine McLeavey Payne, Jerry Tworek, Mark Chen",
+ "title_en": "Efficient training of language models to fill in the middle",
+ "updated": "2022-07-28T07:00:00+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}

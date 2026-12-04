@@ -1,0 +1,14 @@
+{
+ "id": "https://openai.com/index/concrete-ai-safety-problems",
+ "title": "具体的AI安全问题",
+ "link": "https://openai.com/index/concrete-ai-safety-problems",
+ "published": "2016-06-21T07:00:00+00:00",
+ "content": "<p>2016年6月21日</p>\n<p><a href=\"https://arxiv.org/abs/1606.06565\">阅读论文</a></p>\n<p>我们（与来自伯克利和斯坦福的研究人员一起）是今天这篇由 Google Brain 研究人员主导的论文的合著者，论文题为<a href=\"https://arxiv.org/abs/1606.06565\">《AI 安全中的具体问题》⁠</a>。该论文探讨了围绕确保现代机器学习系统按预期运行的诸多研究问题。</p>\n<p>我们（与来自伯克利和斯坦福的研究人员一起）是今天这篇由 Google Brain 研究人员主导的论文的合著者，论文题为<a href=\"https://arxiv.org/abs/1606.06565\">《AI 安全中的具体问题》⁠</a>。该论文探讨了围绕确保现代机器学习系统按预期运行的诸多研究问题。（这些问题非常实际，我们已经看到其中一些被整合进了 <a href=\"https://gym.openai.com/envs#safety\">OpenAI Gym⁠</a>。）</p>\n<p>推进 AI 不仅需要让 AI 系统更智能，还需要防止事故——也就是确保 AI 系统做人们真正希望它们做的事。机器学习社区对<a href=\"http://futureoflife.org/background/benefits-risks-of-artificial-intelligence/\">安全研究⁠</a>的关注日益增加，例如 <a href=\"https://deepmind.com/\">DeepMind⁠</a> 和 <a href=\"https://www.fhi.ox.ac.uk/\">FHI⁠</a> 最近发表的一篇<a href=\"https://intelligence.org/files/Interruptibility.pdf\">论文⁠</a>。尽管如此，许多机器学习研究人员仍在思考，如今究竟能开展多少安全研究。</p>\n<p>作者讨论了五个领域：</p>\n<ul><li><p><b>安全探索</b>。<a href=\"http://karpathy.github.io/2016/05/31/rl/\"><i>强化学习</i>⁠</a><i>（RL）智能体能否在不执行灾难性动作的情况下了解其环境？</i>例如，RL 智能体能否学会在环境中导航而从不从边缘跌落？</p></li><li><p><b>对分布偏移的鲁棒性</b>。<i>机器学习系统能否对数据分布的变化保持鲁棒，或至少优雅地失败？</i>例如，我们能否构建<a href=\"https://www.tensorflow.org/versions/r0.9/tutorials/deep_cnn/index.html\">图像分类器⁠</a>，使其在遇到新类型的图像时表达适当的不确定性，而不是自信地尝试使用其<a href=\"http://arxiv.org/abs/1412.6572\">可能不适用⁠</a>的已学模型？</p></li><li><p><b>避免负面副作用</b>。<i>我们能否改造 RL 智能体的</i><a href=\"https://webdocs.cs.ualberta.ca/~sutton/book/ebook/node9.html\"><i>奖励函数</i>⁠</a><i>，以避免对环境产生不良影响？</i>例如，我们能否构建一个机器人，让它移动物体时避免撞倒或损坏任何东西，而无需为每种可能的坏行为手动编写单独的惩罚项？</p></li><li><p><b>避免“奖励黑客”和“</b><a href=\"http://www.agroparistech.fr/mmip/maths/laurent_orseau/papers/ring-orseau-AGI-2011-delusion.pdf\"><b>wireheading</b>⁠</a><b>”</b>。<i>我们能否防止智能体“钻”其奖励函数的空子，例如通过扭曲其观测？</i>例如，我们能否训练一个 RL 智能体来最小化建筑物中脏表面的数量，而不让它为了避免寻找脏表面，或制造新的脏表面来清理？</p></li><li><p><b>可扩展的监督</b>。<i>RL 智能体能否高效地实现反馈代价非常高昂的目标？</i>例如，我们能否构建一个智能体，让它以用户最满意的方式打扫房间，尽管来自用户的反馈非常稀少，我们不得不在训练期间使用廉价的近似（如可见灰尘的存在）？廉价近似与我们真正关心的目标之间的偏差，是事故风险的一个重要来源。</p></li></ul>\n<p>这些问题中许多并不新鲜，但论文在前沿系统的背景下对它们进行了探讨。我们希望它们能激励更多人投身 AI 安全研究，无论是在 <a href=\"https://openai.com/careers/\">OpenAI⁠</a> 还是其他地方。</p>\n<p>我们尤其高兴能作为跨机构合作的一部分参与这篇论文。我们认为，广泛的 AI 安全合作将使每个人都能构建更好的机器学习系统。如果你有未来想要合作的论文，<a href=\"https://gitter.im/openai/research\">请告诉我们⁠</a>！</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=ethics-safety\">伦理与安全</a></li></ul>\n<h2>作者</h2>\nPaul Christiano, Greg Brockman",
+ "title_en": "Concrete AI safety problems",
+ "updated": "2016-06-21T07:00:00+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "OpenAI",
+ "fails": 0,
+ "retry_after": ""
+}
