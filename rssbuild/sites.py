@@ -408,7 +408,7 @@ FEEDS = [
     feed("thinking-machines", "Thinking Machines · Connectionism", "https://thinkingmachines.ai/blog/",
          Site("Thinking Machines", lister=list_page("https://thinkingmachines.ai/blog/", "/blog/", "article", 30))),
     feed("terence-tao", "陶哲轩 · What's new", "https://terrytao.wordpress.com/",
-         Site("Terence Tao", "https://terrytao.wordpress.com/feed/", math=True,
+         Site("Terence Tao", "https://terrytao.wordpress.com/feed/", math=True, dollars=False,  # math comes as latex images; $ is money
               drop=["#jp-post-flair", ".sharedaddy", ".jp-relatedposts"],
               # job ads, book and site notices, link-only posts
               reject=r"\bpositions?\b|\bpostdoc|\bnow available\b|\bopinion pieces\b|\bbook\b|\bworkshop\b",
