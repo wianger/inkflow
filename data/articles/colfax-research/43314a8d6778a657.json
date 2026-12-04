@@ -9,6 +9,6 @@
  "translated": false,
  "rev": 1,
  "author": "Colfax Research",
- "fails": 0,
- "retry_after": ""
+ "fails": 1,
+ "retry_after": "2026-12-05T22:01:17+00:00"
 }

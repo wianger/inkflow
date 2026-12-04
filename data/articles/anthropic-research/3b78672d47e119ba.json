@@ -9,6 +9,6 @@
  "translated": false,
  "rev": 0,
  "author": "Anthropic",
- "fails": 0,
- "retry_after": ""
+ "fails": 3,
+ "retry_after": "2026-12-08T21:53:52+00:00"
 }
