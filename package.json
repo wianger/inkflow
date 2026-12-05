@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "katex": "^0.16.47",
+    "katex": "^0.19.1",
     "vega": "^6.4.0",
     "vega-lite": "^6.5.0"
   }

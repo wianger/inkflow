@@ -48,6 +48,8 @@ const out = items.map(({ tex, display }) => {
       .replace(/^<span class="katex">/, "")
       .replace(/<\/span>$/, "")
       .replace(/<mtd class ?="(?:mtr-glue|mml-eqn-num)"><\/mtd>/g, "")
+      // A trailing \\ in align: KaTeX 0.19 keeps the empty last row (extra space below).
+      .replace(/<mtr>(?:<mtd[^>]*>(?:<mstyle[^>]*>)?<mrow><\/mrow>(?:<\/mstyle>)?<\/mtd>)+<\/mtr>(?=<\/mtable>)/g, "")
       .replace(/<(\/?)(mtable|mtr|mtd)\b([^>]*)>/g, alignCells());
   } catch (e) {
     process.stderr.write(`[tex2mml] ${e.message}\n`);
