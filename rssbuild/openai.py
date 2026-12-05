@@ -358,7 +358,7 @@ def vimeo_thumbnail(embed: str) -> str | None:
         r = niquests.get("https://vimeo.com/api/oembed.json", params={"url": embed, "width": "1280"}, timeout=20)
         r.raise_for_status()
         return r.json().get("thumbnail_url")
-    except (niquests.RequestException, ValueError):
+    except niquests.RequestException, ValueError:
         return None
 
 
@@ -502,7 +502,7 @@ def fetch_article(s, url: str) -> str:
         return parse_article(page_html(response), url)
     except NotArticle:
         raise
-    except (niquests.RequestException, LookupError):
+    except niquests.RequestException, LookupError:
         pass
 
     last = None

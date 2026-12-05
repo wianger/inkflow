@@ -77,7 +77,6 @@ class Site:
     lister: Callable[[object], list[Item]] | None = None  # for sites without a feed
     limit: int | None = 10  # only the newest N listed items are considered (None: all)
     selector: str | None = None  # take the body from the article page: the largest match
-    join: bool = False  # the body is split over several `selector` blocks: join them all
     extract: Callable[[dom.Node], str | None] | None = None  # the body from the article page, custom
     fetch: Callable[[object, Item], str] | None = None  # the finished body, site-specific (no tidy)
     date: str | None = None  # selector where the page writes its date, when it has no date markup
@@ -102,7 +101,7 @@ def _date(text: str) -> str:
     text = text.strip()
     try:
         return parsedate_to_datetime(text).isoformat()
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return datetime.fromisoformat(text.replace("Z", "+00:00")).isoformat()
 
 
@@ -187,15 +186,10 @@ def published_on(page: dom.Node, date_selector: str | None = None) -> str | None
     return page_date(dom.text(scope or page))
 
 
-def select_body(page: dom.Node, selector: str, join: bool = False) -> str | None:
-    """The largest block matching `selector`, or with `join` every outermost
-    match in page order."""
+def select_body(page: dom.Node, selector: str) -> str | None:
+    """The largest block matching `selector`."""
     found = page.css(selector)
-    if not found:
-        return None
-    if join:
-        return "".join(n.html or "" for n in dom.outermost(found))
-    return max(found, key=lambda n: len(n.text())).inner_html
+    return max(found, key=lambda n: len(n.text())).inner_html if found else None
 
 
 def fetch_page(s, site: Site, it: Item) -> str:
@@ -212,7 +206,7 @@ def fetch_page(s, site: Site, it: Item) -> str:
             last = e
             continue
         assert page is not None
-        body = site.extract(page) if site.extract else select_body(page, site.selector or "body", site.join)
+        body = site.extract(page) if site.extract else select_body(page, site.selector or "body")
         if body is None:
             last = LookupError(f"no {site.selector!r} on the page")
             continue

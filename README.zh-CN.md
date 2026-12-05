@@ -178,7 +178,7 @@ Fluent Reader 不支持自定义主题（[issue #335](https://github.com/yang991
 
 ## 🛠 本地开发
 
-需要 Python 3.12+、[uv](https://docs.astral.sh/uv/) 和 Node.js 24。
+需要 Python 3.14+、[uv](https://docs.astral.sh/uv/) 和 Node.js 24。
 
 ```bash
 npm ci                                       # KaTeX（公式）、Vega（图表）
@@ -216,7 +216,7 @@ feed("tri-dao", "Tri Dao", "https://tridao.me/blog/", GPUS,          # 文件名
 | `Site` 选项 | 作用 |
 |---|---|
 | `lister` | 没有 RSS 时列出文章的函数，例如 `list_page(index, link_prefix)` |
-| `selector` / `join` / `extract` | 从文章页取正文：最大的 `selector` 匹配、拼接全部匹配，或自定义函数 |
+| `selector` / `extract` | 从文章页取正文：最大的 `selector` 匹配，或自定义函数 |
 | `fetch` | 站点专用函数，直接返回处理好的正文（OpenAI） |
 | `date` | 页面没有日期标记时，写日期的位置 |
 | `accept` / `category` / `reject` | 按链接、RSS 分类、标题筛选 |

@@ -178,7 +178,7 @@ Fluent Reader has no custom themes ([issue #335](https://github.com/yang991178/f
 
 ## 🛠 Development
 
-Requires Python 3.12+, [uv](https://docs.astral.sh/uv/) and Node.js 24.
+Requires Python 3.14+, [uv](https://docs.astral.sh/uv/) and Node.js 24.
 
 ```bash
 npm ci                                       # KaTeX (math), Vega (charts)
@@ -216,7 +216,7 @@ feed("tri-dao", "Tri Dao", "https://tridao.me/blog/", GPUS,          # file name
 | `Site` option | Effect |
 |---|---|
 | `lister` | Without a feed: a function listing the articles, e.g. `list_page(index, link_prefix)` |
-| `selector` / `join` / `extract` | Take the body from the article page: the largest `selector` match, all matches joined, or a custom function |
+| `selector` / `extract` | Take the body from the article page: the largest `selector` match, or a custom function |
 | `fetch` | A site-specific function returning the finished body (OpenAI) |
 | `date` | Where the page writes its date, when it has no date markup |
 | `accept` / `category` / `reject` | Filter by link, feed category, title |

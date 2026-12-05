@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "墨流 Inkflow: full-text, Chinese-translated RSS feeds of long-form technical writing, with server-rendered math"
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "markdown-it-py>=3.0",
     "playwright>=1.48",
@@ -22,7 +22,7 @@ dev = [
 
 [tool.ruff]
 line-length = 130
-target-version = "py312"
+target-version = "py314"
 extend-exclude = ["*.md"]
 
 [tool.ruff.lint]

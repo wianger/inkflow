@@ -364,11 +364,6 @@ def _segments(root: Node) -> list[_Segment]:
 _KEEP = re.compile(r"<(pre|math|svg)\b.*?</\1>", re.S)
 
 
-def segment_sources(fragment: str) -> list[str]:
-    """What the model would be sent for an HTML fragment (for checks and tests)."""
-    return [s.source for s in _segments(dom.body(_KEEP.sub("<inkflow-keep></inkflow-keep>", fragment)))]
-
-
 def translate_html(fragment: str, glossary: str = "") -> str:
     # Code, formulas and charts are set aside untouched (exact bytes).
     kept: list[str] = []
