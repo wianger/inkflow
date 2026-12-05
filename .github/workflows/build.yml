@@ -14,6 +14,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write # delete the Pages artifact once deployed
 
 concurrency:
   group: build
@@ -95,3 +96,13 @@ jobs:
       - id: deploy_retry
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
+      # The site artifact (~20 MB) would otherwise count against the account's
+      # Actions storage for a day after every run; once deployed it is not needed.
+      - name: Delete the deployed artifact
+        if: steps.deploy.outcome == 'success' || steps.deploy_retry.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" -q '.artifacts[].id'); do
+            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id"
+          done
