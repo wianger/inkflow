@@ -87,12 +87,12 @@ class ApiRetryTest(unittest.TestCase):
 
     def test_client_errors_fail_at_once_and_temporary_ones_are_retried(self):
         with patch.dict("os.environ", {"DEEPSEEK_API_KEY": "k"}), patch.object(translate.time, "sleep"):
-            with patch.object(translate.requests, "post", return_value=self.reply(401)) as post:
+            with patch.object(translate.niquests, "post", return_value=self.reply(401)) as post:
                 with self.assertRaises(translate.TranslationError):
                     translate.translate_title("Hello")
             self.assertEqual(post.call_count, 1)
             with patch.object(
-                translate.requests, "post", side_effect=[self.reply(429), self.reply(503), self.reply(200)]
+                translate.niquests, "post", side_effect=[self.reply(429), self.reply(503), self.reply(200)]
             ) as post:
                 self.assertEqual(translate.translate_title("Hello"), "中文")
             self.assertEqual(post.call_count, 3)

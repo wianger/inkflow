@@ -78,6 +78,7 @@ def main() -> None:
 
     shutil.copytree(ROOT / "fonts", PUBLIC_DIR / "fonts", dirs_exist_ok=True)
     shutil.copy(ROOT / "assets" / "logo.svg", PUBLIC_DIR / "logo.svg")
+    shutil.copytree(ROOT / "assets" / "avif-test", PUBLIC_DIR / "avif-test", dirs_exist_ok=True)  # TEMP: AVIF check in NetNewsWire
     if pruned := snapshots.prune(contents):
         print(f"removed {pruned} unused snapshot files")
     snapshots.publish(PUBLIC_DIR)

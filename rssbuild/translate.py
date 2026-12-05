@@ -20,7 +20,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 
-import requests
+import niquests
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from .common import REPORT
@@ -87,7 +87,7 @@ def _chat(content: str, system: str, json_mode: bool) -> str:
             }
             if json_mode:
                 body["response_format"] = {"type": "json_object"}
-            r = requests.post(API_URL, headers={"Authorization": f"Bearer {key}"}, json=body, timeout=300)
+            r = niquests.post(API_URL, headers={"Authorization": f"Bearer {key}"}, json=body, timeout=300)
             if 400 <= r.status_code < 500 and r.status_code != 429:
                 raise TranslationError(f"DeepSeek request failed: HTTP {r.status_code}: {r.text[:200]}")
             r.raise_for_status()

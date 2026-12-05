@@ -19,7 +19,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
-import requests
+import niquests
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
 
@@ -357,10 +357,10 @@ VIDEO_NOTE = "▶ Watch the video"
 
 def vimeo_thumbnail(embed: str) -> str | None:
     try:
-        r = requests.get("https://vimeo.com/api/oembed.json", params={"url": embed, "width": 1280}, timeout=20)
+        r = niquests.get("https://vimeo.com/api/oembed.json", params={"url": embed, "width": 1280}, timeout=20)
         r.raise_for_status()
         return r.json().get("thumbnail_url")
-    except (requests.RequestException, ValueError):
+    except (niquests.RequestException, ValueError):
         return None
 
 
@@ -504,7 +504,7 @@ def fetch_article(s, url: str) -> str:
         return parse_article(response.text, url)
     except NotArticle:
         raise
-    except (requests.RequestException, LookupError):
+    except (niquests.RequestException, LookupError):
         pass
 
     last = None
@@ -523,7 +523,7 @@ def fetch_article(s, url: str) -> str:
             response = s.get("https://r.jina.ai/" + reader_url + "/", headers=headers, timeout=90)
             response.raise_for_status()
             return parse_reader_markdown(response.text, url) if attempt == 2 else parse_article(response.text, url)
-        except (requests.RequestException, LookupError) as e:  # incl. NotArticle: Reader may serve stale pages
+        except (niquests.RequestException, LookupError) as e:  # incl. NotArticle: Reader may serve stale pages
             last = e
             if attempt < 2:
                 time.sleep(10 * (attempt + 1))

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>墨流 · AVIF 测试</title>
+<link href="https://wianger.github.io/inkflow/"/>
+<link rel="self" href="https://wianger.github.io/inkflow/avif-test/avif-test.xml"/>
+<id>https://wianger.github.io/inkflow/avif-test/avif-test.xml</id>
+<updated>2026-12-05T18:51:27+00:00</updated>
+<entry>
+<title>AVIF 显示测试</title>
+<link href="https://wianger.github.io/inkflow/"/>
+<id>inkflow-avif-test-1</id>
+<published>2026-12-05T18:51:27+00:00</published>
+<updated>2026-12-05T18:51:27+00:00</updated>
+<author><name>墨流</name></author>
+<content type="html">&lt;p&gt;同一张图，上面是 WebP（现在用的），下面是 AVIF。三组都应显示两次；如果 AVIF 那张空白、破图、颜色或文字发糊，就说明有问题。&lt;/p&gt;&lt;h3&gt;图 1&lt;/h3&gt;&lt;p&gt;WebP：&lt;/p&gt;&lt;img src="https://wianger.github.io/inkflow/avif-test/2371c53ed2844cd4.webp" alt="WebP 1"&gt;&lt;p&gt;AVIF：&lt;/p&gt;&lt;img src="https://wianger.github.io/inkflow/avif-test/2371c53ed2844cd4.avif" alt="AVIF 1"&gt;&lt;h3&gt;图 2&lt;/h3&gt;&lt;p&gt;WebP：&lt;/p&gt;&lt;img src="https://wianger.github.io/inkflow/avif-test/b86db6d563cbdd0d.webp" alt="WebP 2"&gt;&lt;p&gt;AVIF：&lt;/p&gt;&lt;img src="https://wianger.github.io/inkflow/avif-test/b86db6d563cbdd0d.avif" alt="AVIF 2"&gt;&lt;h3&gt;图 3&lt;/h3&gt;&lt;p&gt;WebP：&lt;/p&gt;&lt;img src="https://wianger.github.io/inkflow/avif-test/c1e620467845c710.webp" alt="WebP 3"&gt;&lt;p&gt;AVIF：&lt;/p&gt;&lt;img src="https://wianger.github.io/inkflow/avif-test/c1e620467845c710.avif" alt="AVIF 3"&gt;</content>
+</entry>
+</feed>

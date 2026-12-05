@@ -6,11 +6,11 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
-    "requests>=2.31",
     "beautifulsoup4>=4.12",
     "markdown-it-py>=3.0",
     "playwright>=1.48",
     "pillow>=10.0",
+    "niquests>=3.21.3",
 ]
 
 [dependency-groups]

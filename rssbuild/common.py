@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 from xml.sax.saxutils import escape
 
-import requests
+import niquests
 from bs4 import BeautifulSoup, Comment, Tag
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -66,8 +66,8 @@ def is_paid_preview(html: str) -> bool:
     return bool(_SUBSTACK_PREVIEW.search(html.strip())) or 'class="paywall' in html
 
 
-def session() -> requests.Session:
-    s = requests.Session()
+def session() -> niquests.Session:
+    s = niquests.Session()
     s.headers["User-Agent"] = UA
     return s
 
@@ -83,7 +83,7 @@ class HTTPError(RuntimeError):
         self.status = status
 
 
-def get(s: requests.Session, url: str, tries: int = 3, **kw) -> requests.Response:
+def get(s: niquests.Session, url: str, tries: int = 3, **kw) -> niquests.Response:
     """GET, retrying only what may pass on its own: network errors, 429 and 5xx."""
     last: Exception | None = None
     for i in range(tries):
@@ -94,7 +94,7 @@ def get(s: requests.Session, url: str, tries: int = 3, **kw) -> requests.Respons
             last = HTTPError(r.status_code, url)
             if r.status_code != 429 and r.status_code < 500:
                 break
-        except requests.RequestException as e:
+        except niquests.RequestException as e:
             last = e
         if i < tries - 1:
             time.sleep(2 * (i + 1))

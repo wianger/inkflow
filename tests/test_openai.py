@@ -6,7 +6,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-import requests
+import niquests
 from bs4 import BeautifulSoup
 
 from rssbuild import openai
@@ -30,8 +30,8 @@ ARTICLE = f"""<html><main><article>
 </article></main></html>"""
 
 
-def response(status: int, body: str) -> requests.Response:
-    result = requests.Response()
+def response(status: int, body: str) -> niquests.Response:
+    result = niquests.Response()
     result.status_code = status
     result._content = body.encode()
     result.encoding = "utf-8"
