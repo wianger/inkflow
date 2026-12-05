@@ -3,12 +3,13 @@
  "title": "通过大型模型实现进化",
  "link": "https://openai.com/index/evolution-through-large-models",
  "published": "2022-06-17T07:00:00+00:00",
- "content": "<p>2022年6月17日</p>\n<p><a href=\"https://arxiv.org/abs/2206.08896\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>本文探讨的洞见是：经过代码生成训练的大型语言模型（LLM）能够大幅提升遗传编程（GP）中应用于程序的变异算子的有效性。由于此类 LLM 受益于包含序列性变更与修改的训练数据，它们能够近似模拟人类可能做出的改动。为凸显这种“通过大型模型进行演化”（ELM）的广泛意义，在主实验中，ELM 与 MAP-Elites 相结合，生成了数十万个功能性 Python 程序示例，这些程序能够输出在 Sodarace 领域中可行走的机器人——而原始 LLM 在预训练中从未见过该领域。这些示例随后有助于引导训练一个新的条件语言模型，使其能够针对特定地形输出合适的行走器。在一个此前零训练数据可用的领域中，能够引导出新模型并为给定上下文输出恰当产物，这一能力对开放性、深度学习和强化学习都具有重要意义。本文深入探讨了这些意义，希望借此激发由 ELM 开辟的新研究方向。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=gpt\">GPT</a></li><li><a href=\"https://openai.com/research/index/?tags=language\">语言</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li><li><a href=\"https://openai.com/research/index/?tags=exploration-game\">探索与游戏</a></li><li><a href=\"https://openai.com/research/index/?tags=multi-agent\">多智能体</a></li><li><a href=\"https://openai.com/research/index/?tags=simulated-environments\">仿真环境</a></li><li><a href=\"https://openai.com/research/index/?tags=robotics\">机器人学</a></li></ul>\n<h2>作者</h2>\nJoel Lehman, Jonathan Gordon, Shawn Jain, Kamal Ndousse, Cathy Yeh, Kenneth O. Stanley",
+ "content": "",
  "title_en": "Evolution through large models",
- "updated": "2022-06-17T07:00:00+00:00",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 481 < 600 characters (translated)"
 }

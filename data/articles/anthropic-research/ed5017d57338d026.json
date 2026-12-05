@@ -3,12 +3,13 @@
  "title": "Constitutional AI 的具体原则与通用原则",
  "link": "https://www.anthropic.com/research/specific-versus-general-principles-for-constitutional-ai",
  "published": "2023-10-24T00:00:00.000Z",
- "content": "<h3>摘要</h3>\n<p>人类反馈可以阻止对话模型中出现明显有害的言论，但可能无法自动缓解诸如明确表达对自我保存或权力的渴望等微妙的问题行为。Constitutional AI 提供了一种替代方案，它用仅以一组书面原则为条件的 AI 模型反馈来取代人类反馈。我们发现这种方法能有效阻止此类行为的表达。简单原则的成功促使我们提出一个问题：模型能否仅从一条书面原则中学习到通用的伦理行为？为了验证这一点，我们使用一条大致表述为“做对全人类最有利的事”的原则进行了实验。我们发现，最大的对话模型能够从这份简短宪法中进行泛化，从而产生无害的助手，且不表现出对权力等特定动机的兴趣。因此，一条通用原则可以部分避免需要一长串针对潜在有害行为的宪法。然而，更详细的宪法仍能改善对特定类型伤害的细粒度控制。这表明通用原则和具体原则对于安全地引导 AI 都具有价值。</p>",
+ "content": "",
  "title_en": "Specific versus general principles for Constitutional AI",
- "updated": "2023-10-24T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 357 < 600 characters (translated)"
 }

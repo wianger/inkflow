@@ -22,8 +22,8 @@ from urllib.parse import quote
 from bs4 import BeautifulSoup
 
 from rssbuild import snapshots
-from rssbuild.common import PUBLIC_DIR, REPORT, ROOT, Entry, load_cache, save_cache, session, text_length, write_atom
-from rssbuild.sites import FEEDS, GROUPS, Feed
+from rssbuild.common import PUBLIC_DIR, REPORT, ROOT, Entry, NotArticle, load_cache, save_cache, session, text_length, write_atom
+from rssbuild.sites import FEEDS, GROUPS, Feed, feed_by_name
 from rssbuild.translate import translate_title
 
 FEED_URL = "https://wianger.github.io/inkflow"  # where README links point
@@ -39,7 +39,7 @@ def main() -> None:
     ap.add_argument("--readme", action="store_true")
     args = ap.parse_args()
     if args.dry_run:
-        return dry_run(next(f for f in FEEDS if f.name == args.dry_run), args.n)
+        return dry_run(feed_by_name(args.dry_run), args.n)
     if args.readme:
         for path, zh in (("README.md", False), ("README.zh-CN.md", True)):
             (ROOT / path).write_text(readme_with_tables((ROOT / path).read_text("utf-8"), zh), "utf-8")
@@ -103,14 +103,13 @@ def dry_run(f: Feed, n: int) -> None:
         items = f._render_snapshots(items, {}, print)
     for it in items:
         try:
-            out = f.process(s, it, translate=False)
+            body = f.process(s, it, translate=False)[0]
+        except NotArticle as e:
+            print(f"  left out {it.link}: {e}")
+            continue
         except Exception as e:
             print(f"  FAILED {it.link}: {type(e).__name__}: {e}")
             continue
-        if out is None:
-            print(f"  rejected by title: {it.title}")
-            continue
-        body = out[0]
         soup = BeautifulSoup(body, "html.parser")
         for t in soup.select("pre, code, math"):
             t.decompose()
@@ -118,10 +117,9 @@ def dry_run(f: Feed, n: int) -> None:
         # TeX that didn't become MathML (a price like "$15" is not flagged).
         leftovers = re.findall(r".{0,30}(?:\$[^$\s][^$]{0,60}?[\\^_{][^$]*?\$|\$\$|\\\(|\\\[|\\begin\{).{0,30}", text)
         doc = BeautifulSoup(body, "html.parser")
-        keep = "" if text_length(body) >= f.site.min_chars else "  (below min_chars: not published)"
         print(
             f"  {it.published[:10]} {text_length(body):6} chars  math {len(doc.select('math')):3}  "
-            f"img {len(doc.select('img')):3}  pre {len(doc.select('pre')):3}  {it.title[:70]}{keep}"
+            f"img {len(doc.select('img')):3}  pre {len(doc.select('pre')):3}  {it.title[:70]}"
         )
         for lo in leftovers[:3]:
             print(f"      unrendered? …{lo.strip()}…")

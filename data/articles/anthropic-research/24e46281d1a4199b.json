@@ -3,12 +3,13 @@
  "title": "可解释性之梦",
  "link": "https://www.anthropic.com/research/interpretability-dreams",
  "published": "2023-05-24T00:00:00.000Z",
- "content": "<h3>摘要</h3>\n<p>我们当前的研究旨在为机制可解释性研究奠定基础。具体而言，我们专注于尝试解决<a href=\"https://transformer-circuits.pub/2022/toy_model/index.html\">叠加</a>这一挑战。在此过程中，重要的是始终牢记我们试图奠定基础的目标是什么。本文概述了这些激励性的愿景——即我们希望，若能克服当前的挑战，哪些令人期待的方向将成为可能。<br/><br/>我们力求阐明自己应对机制可解释性其他挑战（尤其是可扩展性）的愿景。由于我们一直聚焦于基础性问题，我们在长期路径上如何扩展可解释性并应对其他挑战，往往并不清晰。通过阐述这一愿景，我们希望阐明我们可能如何解决某些局限——例如分析大规模神经网络，这类问题乍看之下在机制性方法中似乎难以处理。</p>",
+ "content": "",
  "title_en": "Interpretability dreams",
- "updated": "2023-05-24T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 263 < 600 characters (translated)"
 }

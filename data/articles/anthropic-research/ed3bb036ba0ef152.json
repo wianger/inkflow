@@ -3,12 +3,13 @@
  "title": "评估语言模型决策中的歧视",
  "link": "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions",
  "published": "2023-12-07T00:00:00.000Z",
- "content": "<h3>摘要</h3>\n<p>随着语言模型（LM）的不断进步，人们越来越关注将其应用于高风险的社会决策，例如确定融资或住房资格。然而，它们在此类情境中潜在的歧视风险引发了伦理担忧，这促使我们需要更好的方法来评估这些风险。我们提出了一种方法，能够前瞻性地评估语言模型在广泛用例中潜在的歧视性影响，包括尚未部署的假设性用例。具体而言，我们使用一个语言模型生成决策者可能输入语言模型的大量潜在提示词，涵盖社会上 70 种多样化的决策场景，并系统地改变每个提示词中的人口统计信息。应用这一方法揭示了 Claude 2.0 模型在未施加干预的特定情境下存在正向歧视和负向歧视的模式。尽管我们不认可也不允许将语言模型用于我们所研究的高风险用例中的自动化决策，但我们展示了通过精心的提示词工程显著减少正向和负向歧视的技术，为在可能适用的用例中更安全地部署提供了路径。我们的工作使开发者和政策制定者能够在语言模型能力和应用持续扩展的过程中预见、衡量并应对歧视问题。我们在此处发布了数据集和提示词 <a href=\"https://huggingface.co/datasets/Anthropic/discrim-eval\">here</a>。</p>\n<h3>政策备忘录</h3>\n<p><a href=\"https://assets.claude.com/f0dfb70b9b309d7c52845f73da8d964140669ff7.pdf\">评估与缓解语言模型决策中的歧视政策备忘录</a></p>",
+ "content": "",
  "title_en": "Evaluating discrimination in language model decisions",
- "updated": "2023-12-07T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 451 < 600 characters (translated)"
 }

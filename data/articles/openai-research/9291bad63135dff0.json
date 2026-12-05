@@ -3,12 +3,13 @@
  "title": "神经语言模型的规模定律",
  "link": "https://openai.com/index/scaling-laws-for-neural-language-models",
  "published": "2020-01-23T08:00:00+00:00",
- "content": "<p>2020年1月23日</p>\n<p><a href=\"https://arxiv.org/abs/2001.08361\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们研究了语言模型在交叉熵损失上的经验缩放定律。损失随模型规模、数据集大小以及训练所用计算量呈幂律关系变化，部分趋势跨越了七个数量级以上。网络宽度或深度等其他架构细节在较大范围内影响极小。简单的方程刻画了过拟合对模型/数据集大小的依赖关系，以及训练速度对模型规模的依赖关系。这些关系使我们能够确定固定计算预算下的最优分配方案。更大的模型在样本效率上显著更高，因此，在计算效率最优的训练中，应当用相对适中的数据量训练非常大的模型，并在显著早于收敛时停止训练。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=compute-scaling\">计算缩放</a></li></ul>\n<h2>作者</h2>\nJared Kaplan, Sam McCandlish, Tom Henighan, Tom Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, Dario Amodei",
+ "content": "",
  "title_en": "Scaling laws for neural language models",
- "updated": "2020-01-23T08:00:00+00:00",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 365 < 600 characters (translated)"
 }

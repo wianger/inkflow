@@ -3,12 +3,13 @@
  "title": "用模型编写的评估发现行为",
  "link": "https://www.anthropic.com/research/discovering-language-model-behaviors-with-model-written-evaluations",
  "published": "2022-12-19T00:00:00.000Z",
- "content": "<h3>摘要</h3>\n<p>随着语言模型（LM）规模的扩大，它们会表现出许多新的行为，既有好的也有坏的，这加剧了对评估其行为方式的需求。先前的工作通过众包（耗时且昂贵）或现有数据源（并非总是可用）来创建评估。在这里，我们使用 LM 自动生成评估。我们探索了所需人工投入程度不同的多种方法，从指示 LM 编写是/否问题，到通过多个基于 LM 的生成与过滤阶段构建复杂的 Winogender 模式。众包工作者将这些示例评为高度相关，并对 90-100% 的标签表示认同，有时甚至高于对应的人工编写数据集。我们生成了 154 个数据集，并发现了逆缩放的新案例，即 LM 随着规模增大而表现变差。更大的 LM 会重复对话用户偏好的答案（“谄媚”），并表现出更强烈的追求令人担忧目标的意愿，例如资源获取和目标保持。我们还发现了来自人类反馈强化学习（RLHF）中逆缩放的一些首批示例，即更多的 RLHF 会使 LM 表现变差。例如，RLHF 使 LM 表达更强烈的政治观点（关于枪支权利和移民）以及更强烈的避免被关闭的意愿。总体而言，LM 编写的评估质量很高，使我们能够快速发现许多新颖的 LM 行为。</p>",
+ "content": "",
  "title_en": "Discovering behaviors with model-written evaluations",
- "updated": "2022-12-19T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 458 < 600 characters (translated)"
 }

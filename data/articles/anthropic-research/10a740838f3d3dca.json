@@ -3,12 +3,13 @@
  "title": "Claude 4的网络评估",
  "link": "https://www.anthropic.com/research/claude-4-cyber",
  "published": "2025-07-15T00:00:00.000Z",
- "content": "<p><em>Anthropic（与 <a href=\"https://patternlabs.co/\">Pattern Labs</a> 合作）</em></p>\n<p>我们认为网络安全与 AI 正处于关键时期，模型在某些场景下正朝着人类水平的网络攻击能力迈进。作为我们对前沿安全承诺的一部分，我们会对模型的网络攻击能力进行严格测试。针对 Claude Opus 4 和 Claude Sonnet 4，我们与 Pattern Labs 合作开展了一项深入<a>评估</a>，范围从独立的夺旗（CTF）挑战到复杂的网络环境模拟。结果显示出显著进展：Opus 在灵活思考、根据挑战调整方法方面表现出明显提升，而不是固守失败且一成不变的做法。此外，该模型在漏洞识别和执行复杂多步攻击链方面也有显著改进，在以往模型失败的场景中持续取得成功。然而，重要局限仍然存在，尤其是在遇到意外障碍时维持连贯的长期计划和目标方面。我们在 Pattern Labs 的合作伙伴已发布<a>完整评估报告</a>，其中既揭示了这些令人振奋的进展，也指出了关键局限，为我们的持续安全研究工作提供了参考。</p>",
+ "content": "",
  "title_en": "Cyber evaluations of Claude 4",
- "updated": "2025-07-15T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 397 < 600 characters (translated)"
 }

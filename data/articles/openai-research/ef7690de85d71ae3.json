@@ -3,12 +3,13 @@
  "title": "多智能体群体中基于环境的组合语言的涌现",
  "link": "https://openai.com/index/emergence-of-grounded-compositional-language-in-multi-agent-populations",
  "published": "2017-03-15T07:00:00+00:00",
- "content": "<p>2017年3月15日</p>\n<p><a href=\"https://arxiv.org/abs/1703.04908\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>通过捕捉大规模语料库中的统计模式，机器学习已在自然语言处理领域取得了显著进展，包括机器翻译、问答和情感分析。然而，要让智能体与人类进行智能交互，仅仅捕捉统计模式是不够的。在本文中，我们研究在多智能体群体中，基于现实基础（grounded）的组合性语言能否以及如何作为实现目标的手段而涌现。为此，我们提出了一个多智能体学习环境和若干学习方法，促成了基本组合性语言的涌现。这种语言表现为智能体随着时间发出的抽象离散符号流，但仍具有连贯的结构，拥有确定的词汇和语法。我们还观察到，在语言交流不可用时，会出现指点、引导等非语言交流方式。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li><li><a href=\"https://openai.com/research/index/?tags=multi-agent\">多智能体</a></li></ul>\n<h2>作者</h2>\nIgor Mordatch, Pieter Abbeel",
+ "content": "",
  "title_en": "Emergence of grounded compositional language in multi-agent populations",
- "updated": "2017-03-15T07:00:00+00:00",
- "translated": true,
- "rev": 2,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 315 < 600 characters (translated)"
 }

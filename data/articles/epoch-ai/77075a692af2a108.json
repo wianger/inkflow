@@ -10,5 +10,6 @@
  "rev": 2,
  "author": "Epoch AI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": ""
 }

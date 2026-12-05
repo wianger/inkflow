@@ -10,5 +10,6 @@
  "rev": 0,
  "author": "Sebastian Raschka",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": ""
 }

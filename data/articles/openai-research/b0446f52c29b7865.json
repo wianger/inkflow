@@ -3,12 +3,13 @@
  "title": "指令层级：训练LLM优先处理特权指令",
  "link": "https://openai.com/index/the-instruction-hierarchy",
  "published": "2024-04-19T19:00:00+00:00",
- "content": "<p>2024年4月19日</p>\n<p><a href=\"https://arxiv.org/abs/2404.13208\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>当今的大语言模型容易受到提示词注入、越狱等攻击，攻击者可以借此用自己的恶意提示词覆盖模型的原始指令。在本研究中，我们认为这些攻击的主要漏洞之一在于：大语言模型往往将系统提示词（例如来自应用开发者的文本）与来自不可信用户和第三方的文本视为同等优先级。为解决这一问题，我们提出了一种指令层级机制，明确规定了当不同优先级的指令发生冲突时模型应如何表现。随后，我们提出了一种数据生成方法，用以展示这种层级化的指令遵循行为，该方法教会大语言模型有选择地忽略低优先级指令。我们将该方法应用于 GPT‑3.5，结果表明它能大幅提升鲁棒性——即便对于训练中未见过的攻击类型也是如此——同时对标准能力的损害极小。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=gpt\">GPT</a></li><li><a href=\"https://openai.com/research/index/?tags=language\">语言</a></li><li><a href=\"https://openai.com/research/index/?tags=reasoning-policy\">推理与策略</a></li><li><a href=\"https://openai.com/research/index/?tags=ethics-safety\">伦理与安全</a></li></ul>\n<h2>作者</h2>\n<p><a href=\"https://arxiv.org/search/cs?searchtype=author&amp;query=Wallace,+E\">Eric Wallace⁠</a></p>\n<p><a href=\"https://arxiv.org/search/cs?searchtype=author&amp;query=Xiao,+K\">Kai Xiao⁠</a></p>\n<p><a href=\"https://arxiv.org/search/cs?searchtype=author&amp;query=Leike,+R\">Reimar Leike⁠</a></p>\n<p><a href=\"https://arxiv.org/search/cs?searchtype=author&amp;query=Weng,+L\">Lilian Weng⁠</a></p>\n<p><a href=\"https://arxiv.org/search/cs?searchtype=author&amp;query=Heidecke,+J\">Johannes Heidecke⁠</a></p>\n<p><a href=\"https://arxiv.org/search/cs?searchtype=author&amp;query=Beutel,+A\">Alex Beutel⁠</a></p>",
+ "content": "",
  "title_en": "The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions",
- "updated": "2024-04-19T19:00:00+00:00",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 400 < 600 characters (translated)"
 }

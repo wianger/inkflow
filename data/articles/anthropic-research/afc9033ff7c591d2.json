@@ -5,10 +5,11 @@
  "published": "2024-10-16T00:00:00.000Z",
  "content": "",
  "title_en": "Dictionary learning features as classifiers",
- "updated": "2024-10-16T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
- "fails": 5,
- "retry_after": "2026-12-18T19:29:04+00:00"
+ "fails": 0,
+ "retry_after": "",
+ "excluded": "article body is (nearly) empty"
 }

@@ -3,12 +3,13 @@
  "title": "可解释且具教学意义的示例",
  "link": "https://openai.com/index/interpretable-and-pedagogical-examples",
  "published": "2017-11-02T07:00:00+00:00",
- "content": "<p>2017年11月2日</p>\n<p><a href=\"https://arxiv.org/abs/1711.00694\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>教师会有意挑选信息量最大的示例展示给学生。然而，如果教师和学生都是神经网络，教师网络学到的示例虽然在教学上对学生有效，但通常难以解释。我们表明，以迭代方式而非联合方式训练学生和教师，可以产生可解释的教学策略。我们从两方面评估可解释性：(1) 衡量教师涌现出的策略与各领域中直观策略的相似度；(2) 开展人类实验，评估教师的策略在教导人类方面的有效性。我们表明，教师网络学会了选择或生成可解释的、具有教学意义的示例，用以教授基于规则、概率、布尔和层级的概念。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=language\">语言</a></li></ul>\n<h2>作者</h2>\nSmitha Milli, Pieter Abbeel, Igor Mordatch",
+ "content": "",
  "title_en": "Interpretable and pedagogical examples",
- "updated": "2017-11-02T07:00:00+00:00",
- "translated": true,
- "rev": 1,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 283 < 600 characters (translated)"
 }

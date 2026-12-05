@@ -3,12 +3,13 @@
  "title": "理解大型语言模型的能力、局限与社会影响",
  "link": "https://openai.com/index/understanding-the-capabilities-limitations-and-societal-impact-of-large-language-models",
  "published": "2021-02-04T08:00:00+00:00",
- "content": "<p>2021年2月4日</p>\n<p><a href=\"https://arxiv.org/abs/2102.02503\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>2020年10月14日，来自 OpenAI、斯坦福以人为本人工智能研究院及其他多所大学的研究人员齐聚一堂，围绕 GPT‑3 相关的开放研究问题展开讨论。GPT‑3 是当时已公开披露的最大规模稠密语言模型。本次会议遵循查塔姆研究所规则（Chatham House Rules）。与会者来自计算机科学、语言学、哲学、政治学、传播学、网络政策等多个研究领域。总体而言，讨论围绕两个核心问题展开：1）大语言模型的技术能力与局限是什么？2）大语言模型的广泛使用会带来哪些社会影响？本文按上述两个主题对讨论内容进行了详细总结。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=gpt\">GPT</a></li><li><a href=\"https://openai.com/research/index/?tags=ethics-safety\">伦理与安全</a></li><li><a href=\"https://openai.com/research/index/?tags=community-collaboration\">社区与协作</a></li><li><a href=\"https://openai.com/research/index/?tags=language\">语言</a></li></ul>\n<h2>作者</h2>\nAlex Tamkin, Miles Brundage, Jack Clark, Deep Ganguli",
+ "content": "",
  "title_en": "Understanding the capabilities, limitations, and societal impact of large language models",
- "updated": "2021-02-04T08:00:00+00:00",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 329 < 600 characters (translated)"
 }

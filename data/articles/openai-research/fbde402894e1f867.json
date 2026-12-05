@@ -3,12 +3,13 @@
  "title": "通过Q-集成进行UCB探索",
  "link": "https://openai.com/index/ucb-exploration-via-q-ensembles",
  "published": "2017-06-05T07:00:00+00:00",
- "content": "<p>2017年6月5日</p>\n<p><a href=\"https://arxiv.org/abs/1706.01502\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们展示了如何利用一组 Q* 函数集成，在深度强化学习中实现更有效的探索。我们基于 bandit 设定中成熟的算法，并将其适配到 Q-learning 设定中。我们提出了一种基于置信上界（UCB）的探索策略。实验表明，我们的方法在 Atari 基准测试上取得了显著提升。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=exploration-game\">探索与游戏</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nRichard Chen、Szymon Sidor、Pieter Abbeel、John Schulman",
+ "content": "",
  "title_en": "UCB exploration via Q-ensembles",
- "updated": "2017-06-05T07:00:00+00:00",
- "translated": true,
- "rev": 2,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 202 < 600 characters (translated)"
 }

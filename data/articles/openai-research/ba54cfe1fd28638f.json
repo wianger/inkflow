@@ -3,12 +3,13 @@
  "title": "扰动类型之间的对抗鲁棒性迁移",
  "link": "https://openai.com/index/transfer-of-adversarial-robustness-between-perturbation-types",
  "published": "2019-05-03T07:00:00+00:00",
- "content": "<p>2019年5月3日</p>\n<p><a href=\"https://arxiv.org/abs/1905.01034\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们研究了深度神经网络在不同扰动类型之间对抗鲁棒性的迁移问题。尽管对抗样本方面的大部分工作都集中在<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>L</mi><mi mathvariant=\"normal\">∞</mi></msub></mrow><annotation encoding=\"application/x-tex\"> L_∞ </annotation></semantics></math>和<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>L</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\"> L_2 </annotation></semantics></math>有界扰动上，但这些扰动并未涵盖攻击者可用的所有扰动类型。本工作针对在ImageNet的100类子集上进行对抗训练的模型，评估了5种不同类型的32种攻击。我们的实证结果表明，要在扰动类型之间理解对抗鲁棒性是否发生迁移，有必要在广泛的扰动规模范围内进行评估。我们进一步证明，针对一种扰动类型的鲁棒性并不总能推出对其他扰动类型的鲁棒性，有时甚至可能损害对其他扰动类型的鲁棒性。鉴于这些结果，我们建议对抗防御的评估应在多样化的扰动类型和规模上进行。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=ethics-safety\">伦理与安全</a></li></ul>\n<h2>作者</h2>\nDaniel Kang、Yi Sun、Tom Brown、Dan Hendrycks、Jacob Steinhardt",
+ "content": "",
  "title_en": "Transfer of adversarial robustness between perturbation types",
- "updated": "2019-05-03T07:00:00+00:00",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 346 < 600 characters (translated)"
 }

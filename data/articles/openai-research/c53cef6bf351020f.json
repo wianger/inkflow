@@ -3,12 +3,13 @@
  "title": "第三人称模仿学习",
  "link": "https://openai.com/index/third-person-imitation-learning",
  "published": "2017-03-06T08:00:00+00:00",
- "content": "<p>2017年3月6日</p>\n<p><a href=\"https://arxiv.org/abs/1703.01703\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>强化学习（RL）使得训练能够在复杂且不确定的环境中实现复杂目标的智能体成为可能。强化学习的一个关键难点在于为智能体指定一个用于优化的奖励函数。传统上，强化学习中的模仿学习被用来克服这一问题。然而，迄今为止的模仿学习方法往往要求以第一人称视角提供演示：即向智能体提供一系列状态以及它本应采取的动作的说明。这种方法虽然强大，但受限于收集第一人称演示这一相对困难的问题。人类通过从第三人称演示中学习来解决这一问题：他们观察其他人执行任务，推断出任务内容，然后自己完成相同的任务。</p>\n<p>在本文中，我们提出了一种无监督第三人称模仿学习的方法。这里的第三人称指的是：训练智能体在简单环境中正确实现一个简单目标，而提供给它的演示来自教师从不同视角实现同一目标的过程；无监督则指的是智能体仅接收这些第三人称演示，而不会被提供教师状态与学生状态之间的对应关系。我们方法的核心洞见在于，可以利用领域混淆（domain confusion）的最新进展来获得领域无关的特征，而这些特征在训练过程中至关重要。为验证我们的方法，我们报告了在质点域、reacher域和倒立摆中从第三人称演示进行学习的成功实验。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=robotics\">机器人学</a></li></ul>\n<h2>作者</h2>\nBradly Stadie、Pieter Abbeel、Ilya Sutskever",
+ "content": "",
  "title_en": "Third-person imitation learning",
- "updated": "2017-03-06T08:00:00+00:00",
- "translated": true,
- "rev": 2,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 546 < 600 characters (translated)"
 }

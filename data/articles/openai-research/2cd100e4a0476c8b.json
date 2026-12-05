@@ -3,12 +3,13 @@
  "title": "领域随机化与生成模型在机器人抓取中的应用",
  "link": "https://openai.com/index/domain-randomization-and-generative-models-for-robotic-grasping",
  "published": "2017-10-17T07:00:00+00:00",
- "content": "<h2>摘要</h2>\n<p>得益于算法改进和数据可用性的提升，基于深度学习的机器人抓取已取得显著进展。然而，最先进的模型通常仅在少至数百或数千个独特物体实例上训练，因此泛化能力往往成为一项挑战。</p>\n<p>在本工作中，我们探索了一种新颖的数据生成流水线，用于训练深度神经网络执行抓取规划，该流水线将域随机化的思想应用于物体合成。我们生成数百万个独特的、非真实的程序化生成物体，并训练深度神经网络在这些物体上执行抓取规划。由于给定物体的成功抓取分布可能高度多模态，我们提出了一种自回归抓取规划模型，该模型将场景的传感器输入映射到可能抓取的概率分布上。该模型使我们能够在测试时高效地采样抓取（或完全避免采样）。</p>\n<p>我们在仿真和真实世界中评估了我们的模型架构和数据生成流水线。我们发现，尽管仅在随机物体上训练，在仿真测试时仍能在先前未见过的真实物体上达到&gt;90% 的成功率。我们还展示了在仅使用随机仿真物体训练的情况下，真实世界抓取尝试达到 80% 的成功率。</p>\n<ul>\n<li><a href=\"https://openai.com/research/index/?tags=generative-models\">生成模型</a></li>\n<li><a href=\"https://openai.com/research/index/?tags=robotics\">机器人学</a></li>\n</ul>\n<h2>作者</h2>\n<p>Josh Tobin, Lukas Biewald, Yan Duan, Marcin Andrychowicz, Ankur Handa, Vikash Kumar, Bob McGrew, Jonas Schneider, Peter Welinder, Wojciech Zaremba, Pieter Abbeel</p>",
+ "content": "",
  "title_en": "Domain randomization and generative models for robotic grasping",
- "updated": "2017-10-17T07:00:00+00:00",
- "translated": true,
- "rev": 1,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 557 < 600 characters (translated)"
 }

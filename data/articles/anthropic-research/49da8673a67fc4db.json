@@ -3,12 +3,13 @@
  "title": "衡量可扩展监督的进展",
  "link": "https://www.anthropic.com/research/measuring-progress-on-scalable-oversight-for-large-language-models",
  "published": "2022-11-04T00:00:00.000Z",
- "content": "<h3>摘要</h3>\n<p>开发安全且有用的通用人工智能系统，需要我们在可扩展监督这一问题上取得进展：即如何监督那些在大多数与当前任务相关的技能上可能超越我们的系统。这一问题的实证研究并不简单，因为我们目前还没有在能力上广泛超越人类的系统。本文讨论了我们思考这一问题的主要方式之一，并重点探讨如何对其进行实证研究。我们首先提出一种实验设计，其核心是那些人类专家能够成功、但无辅助的人类和当前通用人工智能系统均会失败的任务。随后，我们展示了一个概念验证实验，旨在验证该实验设计的一个关键特征，并通过两个问答任务——MMLU 和限时 QuALITY——证明其可行性。在这些任务上，我们发现，通过与一个不可靠的大语言模型对话助手进行聊天交互——这是一种用于可扩展监督的简单基线策略——人类参与者的表现大幅优于模型单独表现，也大幅优于他们自身无辅助时的表现。这些结果是一个令人鼓舞的信号，表明可扩展监督有望借助现有模型进行研究，也进一步支持了近期关于大语言模型能够有效帮助人类完成困难任务的发现。</p>",
+ "content": "",
  "title_en": "Measuring progress on scalable oversight",
- "updated": "2022-11-04T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 430 < 600 characters (translated)"
 }

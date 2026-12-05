@@ -3,12 +3,13 @@
  "title": "G.R.H. 博学家",
  "link": "https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/",
  "published": "2026-11-25T05:29:41+00:00",
- "content": "<p><em>[本文是 <a href=\"https://sites.math.duke.edu/~as1813/\">Anurag Sahai</a>、<a href=\"https://williamsawin.com/\">Will Sawin</a> 和 <a href=\"https://personal.math.ubc.ca/~lior/\">Lior Silberman</a> 的客座文章——T.]</em></p>\n<p>上周五，Levent Alpöge 宣布了一份 Lean 证书，其中包含广义黎曼猜想的证明。自那以后，围绕验证该证书、从中提取人类可理解的证明以及简化 Lean 证书本身，出现了大量活动。</p>\n<p>这似乎自然提示了一个 Polymath 式项目，包含若干相互关联的目标。这些目标自然会拆分为许多子项目，因为该证明似乎涉及数论内外的一系列数学领域。</p>\n<ul>\n<li>将世界各地不同的努力汇聚到同一平台之下，以便我们共享进展，而不是重复劳动。</li>\n<li>获得 RH 和 GRH 的人类可读、可理解的证明。</li>\n<li>理解并厘清相关文献。</li>\n<li>进一步探索计算机证明中蕴含的数学进展，并着眼于该论证更一般的版本。</li>\n</ul>\n<p>我们希望取得足够多的成果，以证明发表一篇或多篇综述或研究文章是合理的（按照传统，这类文章会以化名发表），但在这一进程的早期阶段讨论任何细节都为时过早。</p>\n<p>如果您希望参与贡献，请加入公共论坛 <a href=\"https://rh-polymath.zulipchat.com/\">https://rh-polymath.zulipchat.com</a>。该论坛将公开，所有讨论都会被保留，且无需登录即可查看。</p>",
+ "content": "",
  "title_en": "G.R.H. Polymath",
- "updated": "2026-11-25T05:29:41+00:00",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Terence Tao",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 463 < 800 characters (translated)"
 }

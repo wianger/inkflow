@@ -3,12 +3,13 @@
  "title": "电路更新 — 2023年5月",
  "link": "https://www.anthropic.com/research/circuits-updates-may-2023",
  "published": "2023-05-24T00:00:00.000Z",
- "content": "<h3>摘要</h3>\n<p>我们报告 Anthropic 可解释性团队正在发展中的一些想法，这些想法可能对积极从事该领域研究的人员有所帮助。其中一些是新兴的研究方向，我们预计在未来几个月内会发表更多相关成果。另一些则是我们希望分享的小观点，因为我们不太可能专门为此撰写论文。</p>",
+ "content": "",
  "title_en": "Circuits Updates — May 2023",
- "updated": "2023-05-24T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 123 < 600 characters (translated)"
 }

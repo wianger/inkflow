@@ -3,12 +3,13 @@
  "title": "收集人类反馈",
  "link": "https://openai.com/index/gathering-human-feedback",
  "published": "2017-08-03T07:00:00+00:00",
- "content": "<p>2017年8月3日</p>\n<p><a href=\"https://github.com/nottombrown/rl-teacher\">查看代码</a></p>\n<p>RL-Teacher 是我们所提出的接口的开源实现，用于通过偶尔的人类反馈而非手工设计的奖励函数来训练 AI。其底层技术是为迈向安全 AI 系统而开发的，但也适用于奖励难以明确指定的强化学习问题。</p>\n加载中...\n<p>该版本包含三个主要组件：</p>\n<ul><li><p>一个<a href=\"https://github.com/nottombrown/rl-teacher/blob/master/rl_teacher/teach.py\">奖励预测器</a>，可接入任意智能体，学习预测人类会认可的智能体可采取的动作。</p></li><li><p>一个<a href=\"https://github.com/nottombrown/rl-teacher/tree/master/agents\">示例智能体</a>，通过由奖励预测器指定的函数进行学习。RL-Teacher 内置了三种预集成算法，包括 <a href=\"https://blog.openai.com/openai-baselines-ppo/\">OpenAI Baselines PPO</a>。</p></li><li><p>一个<a href=\"https://github.com/nottombrown/rl-teacher/tree/master/human-feedback-api\">Web 应用</a>，人类可通过它提供反馈，从而产生用于训练奖励预测器的数据。</p></li></ul>\n<p>整个系统由不到 1,000 行 Python 代码组成（不包括智能体）。设置好 Web 服务器后，你可以通过运行以下命令来启动实验：</p>\n<h4>Bash</h4>\n<code><pre><code>1&#36; python rl_teacher/teach.py -p human --pretrain_labels 175 -e Reacher-v1 -n human-175</code></pre></code>\n<p>人类可以通过一个简单的 Web 界面（如上所示）提供反馈，该界面可以在本地运行（不推荐）或在单独的机器上运行。完整文档可在项目的 <a href=\"https://github.com/nottombrown/rl-teacher\">GitHub 仓库</a>中获取。我们非常期待看到 AI 研究人员和工程师如何利用这项技术——如有任何实验结果，请<a href=\"mailto:jack@openai.com?Subject=RL_Teacher\">与我们联系</a>！</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=community-collaboration\">社区与协作</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nTom Brown, Dario Amodei, Paul Christiano",
+ "content": "",
  "title_en": "Gathering human feedback",
- "updated": "2017-08-03T07:00:00+00:00",
- "translated": true,
- "rev": 2,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 494 < 600 characters (translated)"
 }

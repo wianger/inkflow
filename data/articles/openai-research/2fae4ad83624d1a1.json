@@ -3,12 +3,13 @@
  "title": "面向图像机器人学习的不对称演员-评论家方法",
  "link": "https://openai.com/index/asymmetric-actor-critic-for-image-based-robot-learning",
  "published": "2017-10-18T07:00:00+00:00",
- "content": "<p>2017年10月18日</p>\n<h2>摘要</h2>\n<p>深度强化学习（RL）已被证明在许多序列决策领域中是一种强大的技术。然而，机器人学为强化学习带来了诸多挑战，其中最突出的是在物理系统上进行训练可能代价高昂且存在危险，这激发了人们利用物理模拟器学习控制策略的浓厚兴趣。尽管近期已有若干工作展示了将模拟环境中训练的策略迁移到真实世界的可喜成果，但这些工作往往未能充分利用模拟器带来的优势。在本研究中，我们利用模拟器中的全状态可观测性来训练更优的策略，这些策略仅以部分观测（RGBD 图像）作为输入。我们采用一种 actor-critic 训练算法来实现这一点：其中 critic 基于全状态进行训练，而 actor（即策略）则以渲染图像作为输入。我们在一系列模拟任务上通过实验表明，使用这种非对称输入能够显著提升性能。最后，我们将该方法与域随机化相结合，并展示了在抓取、推动和移动方块等多个任务上的真实机器人实验。我们在未使用任何真实世界数据训练的情况下实现了从模拟到真实世界的迁移。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=robotics\">机器人学</a></li></ul>\n<h2>作者</h2>\nLerrel Pinto, Marcin Andrychowicz, Peter Welinder, Wojciech Zaremba, Pieter Abbeel",
+ "content": "",
  "title_en": "Asymmetric actor critic for image-based robot learning",
- "updated": "2017-10-18T07:00:00+00:00",
- "translated": true,
- "rev": 2,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 500 < 600 characters (translated)"
 }

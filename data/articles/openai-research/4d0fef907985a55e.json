@@ -3,12 +3,13 @@
  "title": "PixelCNN++：通过离散化逻辑混合似然及其他修改改进 PixelCNN",
  "link": "https://openai.com/index/pixelcnn-plus-plus",
  "published": "2017-01-19T08:00:00+00:00",
- "content": "<p>2017年1月19日</p>\n<p><a href=\"https://arxiv.org/abs/1701.05517\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>PixelCNN 是近期提出的一类强大的生成模型，具有可处理似然。本文讨论我们对 PixelCNN 的实现，代码发布于 <a href=\"https://github.com/openai/pixel-cnn\">此 https URL⁠</a>。我们的实现相对原始模型做了若干修改，既简化了模型结构，也提升了性能。1）我们在像素上使用离散化逻辑混合似然，而非 256 路 softmax，我们发现这样可以加速训练。2）我们以整像素为条件，而非 R/G/B 子像素，从而简化了模型结构。3）我们使用下采样来高效捕捉多分辨率下的结构。4）我们引入了额外的短路连接，以进一步加速优化。5）我们使用 dropout 对模型进行正则化。最后，我们在 CIFAR-10 上给出了当前最优的对数似然结果，以证明这些修改的有效性。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=generative-models\">生成模型</a></li></ul>\n<h2>作者</h2>\nTim Salimans, Andrej Karpathy, Xi Chen, Durk Kingma",
+ "content": "",
  "title_en": "PixelCNN++: Improving the PixelCNN with discretized logistic mixture likelihood and other modifications",
- "updated": "2017-01-19T08:00:00+00:00",
- "translated": true,
- "rev": 2,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 358 < 600 characters (translated)"
 }

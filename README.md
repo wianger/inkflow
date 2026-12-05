@@ -107,12 +107,12 @@ AI labs, researchers' blogs, GPU engineering, podcast transcripts and investment
 <details>
 <summary><b>Coverage and filtering rules</b></summary>
 
-**Coverage**: each source starts from its latest few articles (mostly 10; 6 for Transformer Circuits and two of the podcasts; everything for Anthropic, OpenAI and Scientific Spaces) and keeps accumulating. Feeds have no size limit: every article ever processed stays in its feed.
+**Coverage**: each source starts from its latest articles and keeps accumulating. Feeds have no size limit: every article ever published stays in its feed.
 
 **Original full text only**:
 - Abstract-plus-PDF paper pages and system cards are left out (OpenAI, Anthropic).
 - Paid Substack posts carry only their opening in RSS and are left out.
-- Product launches, job posts, book and event notices, sponsored posts and media reposts are filtered by per-source title rules (`reject` in `rssbuild/sites.py`); entries with too little text are dropped (`min_chars`).
+- Product launches, job posts, book and event notices, sponsored posts and media reposts are filtered by per-source title rules (`reject` in `rssbuild/sites.py`); articles with too little text are left out (`min_chars`, measured on the original before translating, so nothing is translated in vain).
 - The NVIDIA blog is filtered by post category (`category`), keeping GPU programming and performance.
 - The vLLM and LMSYS blogs skip day-0 model support notes, event recaps and partnership announcements.
 - Filtered entries stay in the cache; relaxing a rule brings them back.
@@ -136,7 +136,7 @@ flowchart LR
 
 - **Schedule**: GitHub Actions runs daily at 08:17 Beijing time, with a fallback run at 14:47. Pushes and manual `build feeds` runs trigger it too.
 - **Incremental**: processed articles are cached in `data/articles/<feed>/`, one JSON file per article, committed back by Actions. Only new articles are fetched and translated.
-- **Retries**: an article that fails to fetch or translate is retried after 1, 2, 4, 8, then every 14 days. Only network errors, 429 and 5xx are retried within a run. If one site is unreachable, only that site is skipped.
+- **Retries**: an article that fails to fetch or translate is retried after 1, 2, 4, 8, then every 14 days. Only network errors, 429 and 5xx are retried within a run. An article that is left out (title rule, empty page, too short) is recorded with the reason and never retried; bumping the site's `rev` reconsiders it. If one site is unreachable, only that site is skipped.
 - **Build report**: each run's page on GitHub Actions lists, per feed, the articles added and the ones that failed, and the translation model that answered.
 
 <details>
@@ -219,7 +219,7 @@ feed("tri-dao", "Tri Dao", "https://tridao.me/blog/", GPUS,          # file name
 | `fetch` | A site-specific function returning the finished body (OpenAI) |
 | `date` | Where the page writes its date, when it has no date markup |
 | `accept` / `category` / `reject` | Filter by link, feed category, title |
-| `min_chars` | Leave out entries with less text |
+| `min_chars` | Leave out articles with less text (original, before translating) |
 | `drop` / `cut` | Remove page components; cut from a given paragraph on (e.g. legal disclaimers) |
 | `math` / `dollars` | Render LaTeX; `dollars` also reads `$...$` as math (off for sites that write prices) |
 | `snapshot` / `snapshot_svg` | Script-drawn figures via headless browser: screenshot, or export SVG |

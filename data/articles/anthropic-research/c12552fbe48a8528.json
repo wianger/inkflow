@@ -3,12 +3,13 @@
  "title": "测量LLM中的主观全局意见",
  "link": "https://www.anthropic.com/research/towards-measuring-the-representation-of-subjective-global-opinions-in-language-models",
  "published": "2023-06-29T00:00:00.000Z",
- "content": "<h3>摘要</h3>\n<p>大型语言模型（LLM）可能无法公平地呈现全球范围内关于社会议题的多元观点。本文构建了一个定量框架，用于评估模型生成的回答与哪些群体的意见更为相似。我们首先构建了一个数据集 GlobalOpinionQA，该数据集由跨国调查中的问题与答案组成，这些调查旨在捕捉不同国家在全球议题上的多元观点。接着，我们定义了一个指标，用于量化 LLM 生成的调查回答与人类回答之间在给定国家条件下的相似度。借助该框架，我们在一个通过 Constitutional AI 训练、以有帮助、诚实、无害为目标的 LLM 上开展了三项实验。在默认情况下，LLM 的回答往往更接近某些人群的意见，例如来自美国以及部分欧洲和南美国家的人群，这凸显了潜在偏见的存在。当我们提示模型考虑某一特定国家的视角时，回答会转向更接近所提示人群的意见，但也可能反映出有害的文化刻板印象。当我们将 GlobalOpinionQA 中的问题翻译为目标语言时，模型的回答并不一定最接近该语言使用者的意见。我们公开发布该数据集，供他人使用并在此基础上继续研究。数据位于<a href=\"https://huggingface.co/datasets/Anthropic/llm_global_opinions\">此 URL</a>。我们还提供了交互式可视化，位于<a href=\"https://llmglobalvalues.anthropic.com/\">此 URL</a>。</p>",
+ "content": "",
  "title_en": "Measuring subjective global opinions in LLMs",
- "updated": "2023-06-29T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 474 < 600 characters (translated)"
 }

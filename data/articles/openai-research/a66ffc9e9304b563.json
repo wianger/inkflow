@@ -3,12 +3,13 @@
  "title": "关于通过元强化学习学习探索的一些思考",
  "link": "https://openai.com/index/some-considerations-on-learning-to-explore-via-meta-reinforcement-learning",
  "published": "2018-03-03T08:00:00+00:00",
- "content": "<p>2018年3月3日</p>\n<p><a href=\"https://arxiv.org/abs/1803.01118\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们研究元强化学习中的探索问题。提出了两种新的元强化学习算法：E-MAML 和 E-RL²。我们在一个名为“Krazy World”的新环境以及一组迷宫环境中展示了结果。我们表明，在探索至关重要的任务上，E-MAML 和 E-RL² 表现出更好的性能。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nBradly Stadie、Ge Yang、Rein Houthooft、Xi Chen、Yan Duan、Yuhuai Wu、Pieter Abbeel、Ilya Sutskever",
+ "content": "",
  "title_en": "Some considerations on learning to explore via meta-reinforcement learning",
- "updated": "2018-03-03T08:00:00+00:00",
- "translated": true,
- "rev": 1,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 225 < 600 characters (translated)"
 }

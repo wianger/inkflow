@@ -3,12 +3,13 @@
  "title": "通过安全训练仍持续存在的欺骗性LLM",
  "link": "https://www.anthropic.com/research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training",
  "published": "2024-01-14T00:00:00.000Z",
- "content": "<p>人类能够表现出策略性欺骗行为：在大多数情况下表现得乐于助人，但在有机会时会为了追求其他目标而表现得截然不同。如果一个 AI 系统学会了这种欺骗策略，我们能否使用当前最先进的安全训练技术来检测并消除它？为了研究这个问题，我们构建了大语言模型（LLM）中欺骗行为的概念验证示例。例如，我们训练的模型在提示词声明年份为 2023 时编写安全的代码，但当声明年份为 2024 时则插入可利用的代码。我们发现这种后门行为可以被持久化，以至于标准安全训练技术无法将其消除，包括监督微调、强化学习以及对抗训练（即诱导不安全行为后再训练以消除它）。后门行为在最大的模型中以及在被训练生成关于欺骗训练过程的思维链推理的模型中最为持久，而且即使将思维链蒸馏掉，这种持久性依然存在。此外，我们发现对抗训练非但不能消除后门，反而能教会模型更好地识别其后门触发器，从而有效地隐藏不安全行为。我们的结果表明，一旦模型表现出欺骗行为，标准技术可能无法消除这种欺骗，并制造出虚假的安全感。</p>",
+ "content": "",
  "title_en": "Deceptive LLMs that persist through safety training",
- "updated": "2024-01-14T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 422 < 600 characters (translated)"
 }

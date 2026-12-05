@@ -3,12 +3,13 @@
  "title": "基于动力学随机化的机器人控制仿真到现实迁移",
  "link": "https://openai.com/index/sim-to-real-transfer-of-robotic-control-with-dynamics-randomization",
  "published": "2017-10-18T07:00:00+00:00",
- "content": "<p>2017年10月18日</p>\n<p><a href=\"https://arxiv.org/abs/1710.06537\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>仿真环境是训练智能体的理想场所，因为它们能提供丰富的数据来源，并缓解训练过程中的某些安全问题。但智能体在仿真中形成的行为往往针对仿真器的特性。由于建模误差，在仿真中成功的策略可能无法迁移到现实世界的对应场景中。本文展示了一种弥合这一“现实差距”的简单方法。通过在训练过程中对仿真器的动力学进行随机化，我们能够制定出适应截然不同动力学的策略，包括与策略训练时所基于的动力学存在显著差异的情形。这种适应性使策略无需在物理系统上进行任何训练，即可泛化到现实世界的动力学中。我们在使用机械臂的物体推动任务上演示了该方法。尽管完全在仿真中训练，我们的策略在部署到真实机器人上时仍能保持相近的性能水平，能够可靠地将物体从随机初始配置移动到期望位置。我们探究了各种设计决策的影响，并表明所得策略对显著的校准误差具有鲁棒性。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=simulated-environments\">仿真环境</a></li><li><a href=\"https://openai.com/research/index/?tags=robotics\">机器人技术</a></li></ul>\n<h2>作者</h2>\nXue Bin Peng、Marcin Andrychowicz、Wojciech Zaremba、Pieter Abbeel",
+ "content": "",
  "title_en": "Sim-to-real transfer of robotic control with dynamics randomization",
- "updated": "2017-10-18T07:00:00+00:00",
- "translated": true,
- "rev": 2,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 440 < 600 characters (translated)"
 }

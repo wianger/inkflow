@@ -9,6 +9,7 @@
  "translated": false,
  "rev": 0,
  "author": "",
- "fails": 1,
- "retry_after": "2026-12-05T22:10:42+00:00"
+ "fails": 0,
+ "retry_after": "",
+ "excluded": "empty article body (retired post)"
 }

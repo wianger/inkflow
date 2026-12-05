@@ -3,12 +3,13 @@
  "title": "PaperBench：评估AI复现AI研究的能力",
  "link": "https://openai.com/index/paperbench",
  "published": "2025-04-02T10:15:00+00:00",
- "content": "<p>2025年4月2日</p>\n<p><a href=\"https://arxiv.org/abs/2504.01848\">阅读论文</a></p>\n<p><a href=\"https://github.com/openai/preparedness/tree/main/project/paperbench\">查看代码</a></p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li><li><a href=\"https://openai.com/research/index/?tags=2025\">2025</a></li></ul>\n<h2>作者</h2>\nGiulio Starace, Oliver Jaffe, Dane Sherburn, James Aung, Chan Jun Shern, Leon Maksin, Rachel Dias, Evan Mays, Benjamin Kinsella, Wyatt Thompson, Johannes Heidecke, Mia Glaese, Tejal Patwardhan, OpenAI",
+ "content": "",
  "title_en": "PaperBench: Evaluating AI’s Ability to Replicate AI Research",
- "updated": "2025-04-02T10:15:00+00:00",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 200 < 600 characters (translated)"
 }

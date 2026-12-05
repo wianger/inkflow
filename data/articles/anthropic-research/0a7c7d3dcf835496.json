@@ -3,12 +3,13 @@
  "title": "Transformer电路的数学框架",
  "link": "https://www.anthropic.com/research/a-mathematical-framework-for-transformer-circuits",
  "published": "2021-12-22T00:00:00.000Z",
- "content": "<h4><br/></h4>",
+ "content": "",
  "title_en": "A mathematical framework for Transformer Circuits",
- "updated": "2021-12-22T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 0 < 600 characters (translated)"
 }

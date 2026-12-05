@@ -3,12 +3,13 @@
  "title": "用于自动定理证明的生成式语言建模",
  "link": "https://openai.com/index/generative-language-modeling-for-automated-theorem-proving",
  "published": "2020-09-07T07:00:00+00:00",
- "content": "<p>2020年9月7日</p>\n<p><a href=\"https://arxiv.org/abs/2009.03393\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们探索了基于 transformer 的语言模型在自动定理证明中的应用。这项工作的动因在于一种可能性：与人类相比，自动定理证明器的一个主要局限——生成原创的数学项——或许可以通过语言模型的生成能力来解决。我们提出了一个面向 Metamath 形式化语言的自动证明器与证明助手 GPT‑f，并分析了其性能。GPT‑f 找到了新的简短证明，并被收录进 Metamath 主库；据我们所知，这是基于深度学习的系统首次贡献出被形式数学社区采纳的证明。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=gpt\">GPT</a></li><li><a href=\"https://openai.com/research/index/?tags=language\">Language</a></li></ul>\n<h2>作者</h2>\nStanislas Polu, Ilya Sutskever",
+ "content": "",
  "title_en": "Generative language modeling for automated theorem proving",
- "updated": "2020-09-07T07:00:00+00:00",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 269 < 600 characters (translated)"
 }

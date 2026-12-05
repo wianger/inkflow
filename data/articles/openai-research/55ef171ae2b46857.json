@@ -3,12 +3,13 @@
  "title": "MLE-bench：在机器学习工程中评估机器学习智能体",
  "link": "https://openai.com/index/mle-bench",
  "published": "2024-10-10T10:00:00+00:00",
- "content": "<p>2024 年 10 月 10 日</p>\n<p><a href=\"https://arxiv.org/abs/2410.07095\">阅读论文</a></p>\n<p>我们推出 MLE-bench，这是一个用于衡量 AI 智能体在机器学习工程方面表现的基准。为此，我们从 Kaggle 精选了 75 个与机器学习工程相关的竞赛，构建了一组多样化的高难度任务，用于考察训练模型、准备数据集、运行实验等真实世界中的机器学习工程技能。我们借助 Kaggle 公开的排行榜，为每个竞赛建立了人类基线。我们使用开源的智能体脚手架（agent scaffold）在本基准上评估了多个前沿语言模型，发现表现最好的配置——OpenAI 的 o1‑preview 搭配 AIDE 脚手架——在 16.9% 的竞赛中至少达到了 Kaggle 铜牌的水平。除主要结果外，我们还研究了面向 AI 智能体的多种资源扩展形式，以及预训练数据污染带来的影响。我们<a href=\"https://github.com/openai/mle-bench/\">开源了基准代码⁠</a>，以推动未来关于理解 AI 智能体机器学习工程能力的研究。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=o1\">o1</a></li><li><a href=\"https://openai.com/research/index/?tags=software-engineering\">软件与工程</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li><li><a href=\"https://openai.com/research/index/?tags=reasoning-policy\">推理与策略</a></li></ul>\n<h2>作者</h2>\n Chan Jun Shern、Neil Chowdhury、Oliver Jaffe、James Aung、Dane Sherburn、Evan Mays、Giulio Starace、Kevin Liu、Leon Maksin、Tejal Patwardhan、Lilian Weng、Aleksander Madry",
+ "content": "",
  "title_en": "MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering",
- "updated": "2024-10-10T10:00:00+00:00",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 526 < 600 characters (translated)"
 }

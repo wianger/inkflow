@@ -3,12 +3,13 @@
  "title": "无外力欧拉奇点、无外力纳维-斯托克斯奇点与广义黎曼假设",
  "link": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/",
  "published": "2026-11-20T17:19:00+00:00",
- "content": "<p>显然，这些结果会被其他媒体广泛报道，但我会在这里按目前结果被“消化”的程度从高到低依次说明：</p>\n<ul>\n<li>Levent Alpöge、Tristan Buckmaster 和 Matei Coiculescu 在大量 AI 辅助下，写出了一份<a href=\"https://cims.nyu.edu/~tristanb/cc.pdf\">关于三维无外力不可压缩 Euler 方程有限时间爆破的人类可读证明</a>，并<a href=\"https://github.com/mcoiculescu/EulerBlowupPublic\">在 Lean 中完成了形式化</a>。</li>\n<li>Levent Alpöge 和 Tristan Buckmaster 同样在大量使用 AI 的情况下，生成了<a href=\"https://github.com/tristanbuckmaster/navier-stokes/\">关于三维无外力不可压缩 Navier-Stokes 方程有限时间爆破的证明，同样附有 Lean 形式化</a>。这里的论文在技术上是人类可读的，证明的总体策略也大致清晰（沿着通往该结果的一条预期路径：先用数值方法构造一个近似离散自相似解，再用严格的微扰理论将其转化为精确解）；但要形成一份规范、专业撰写的证明，还需要更多工作。</li>\n<li>Levent Alpöge 使用一个内部 AI 模型，生成了一个（篇幅巨大的）仅含 Lean 的广义 Riemann 假设证明。<a href=\"https://leanprover.zulipchat.com/#narrow/channel/113488-general/topic/Discussion.3A.20Alp.C3.B6ge.20Proves.20the.20Riemann.20Hypothesis\">这个 Lean Zulip 讨论帖</a>大概是跟进验证该证明、并提取其证明策略的最佳去处（从最初的分析看，该证明似乎用到了 Langlands 纲领与算术几何现代发展的全部威力）。（更新：Lean 讨论帖的版主现在只把讨论集中在证明中与 Lean 相关的方面。）我想消化过程会需要一些时间，不过至少在这个案例中，我们有一位人类作者可以沟通，以协助完成这项任务。</li>\n</ul>\n<p>关于前两项结果，另见<a href=\"https://mastodon.social/@tristanbuckmaster/117649035783718539\">Buckmaster 的 Mastodon 帖子</a>。</p>",
+ "content": "",
  "title_en": "Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis",
- "updated": "2026-11-20T17:19:00+00:00",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Terence Tao",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 611 < 800 characters (translated)"
 }

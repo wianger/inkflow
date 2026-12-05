@@ -40,6 +40,7 @@ class Entry:
     author: str = ""
     fails: int = 0  # consecutive failed attempts
     retry_after: str = ""  # ISO 8601: don't try again before this
+    excluded: str = ""  # why the article is left out for good (title rule, empty or too short)
 
     def failed(self) -> None:
         """Back off 1, 2, 4, 8, 14, 14, ... days after consecutive failures."""
@@ -69,6 +70,11 @@ def session() -> requests.Session:
     s = requests.Session()
     s.headers["User-Agent"] = UA
     return s
+
+
+class NotArticle(LookupError):
+    """The page is there but holds no article worth publishing (a stub, an
+    abstract, a retired post): leaving it out is final, not a failure."""
 
 
 class HTTPError(RuntimeError):

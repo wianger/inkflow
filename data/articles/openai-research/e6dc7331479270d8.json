@@ -3,12 +3,13 @@
  "title": "对神经网络策略的对抗性攻击",
  "link": "https://openai.com/index/adversarial-attacks-on-neural-network-policies",
  "published": "2017-02-08T08:00:00+00:00",
- "content": "<p>2017年2月8日</p>\n<p><a href=\"https://arxiv.org/abs/1702.02284\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>众所周知，机器学习分类器容易受到对抗者恶意构造的输入的影响，从而被迫产生错误分类。这类对抗样本已在计算机视觉应用领域得到广泛研究。在本工作中，我们表明对抗攻击在针对强化学习中的神经网络策略时同样有效。具体而言，我们证明现有的对抗样本构造技术可用于显著降低已训练策略在测试时的性能。我们的威胁模型考虑能够对策略的原始输入引入微小扰动的对抗者。针对白盒和黑盒设置下的一类对抗样本攻击，我们刻画了不同任务和训练算法下的脆弱程度。无论所学任务或训练算法如何，我们都能观察到性能的显著下降，即使对抗扰动很小且不会干扰人类感知。视频可在<a href=\"http://rll.berkeley.edu/adversarial\">此 http URL⁠</a>获取。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=ethics-safety\">伦理与安全</a></li></ul>\n<h2>作者</h2>\nSandy Huang、Nicolas Papernot、Ian Goodfellow、Yan Duan、Pieter Abbeel",
+ "content": "",
  "title_en": "Adversarial attacks on neural network policies",
- "updated": "2017-02-08T08:00:00+00:00",
- "translated": true,
- "rev": 2,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 357 < 600 characters (translated)"
 }

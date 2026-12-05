@@ -23,7 +23,7 @@ import requests
 from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
 
-from .common import clean_html, get
+from .common import NotArticle, clean_html, get
 from .mathml import render_math
 
 NAME = "openai-research"
@@ -463,8 +463,8 @@ def parse_article(html: str, url: str) -> str:
     for tag in article.find_all(["div", "span", "section", "article"]):
         tag.unwrap()
     text = article.get_text(" ", strip=True)
-    if len(text) < 200:
-        raise LookupError(f"empty or incomplete article body in {url}")
+    if len(text) < 200:  # the page itself, without a body (e.g. a retired post)
+        raise NotArticle(f"empty article body in {url}")
     # Error pages (e.g. a 500 served through Reader) are long enough to pass the
     # length check because of the site's navigation and footer; never cache them.
     if _ERROR_PAGE.search(text[:3000]):
@@ -507,6 +507,8 @@ def fetch_article(s, url: str) -> str:
         response = s.get(url + "/", timeout=30)
         response.raise_for_status()
         return parse_article(response.text, url)
+    except NotArticle:
+        raise
     except (requests.RequestException, LookupError):
         pass
 
@@ -526,7 +528,7 @@ def fetch_article(s, url: str) -> str:
             response = s.get("https://r.jina.ai/" + reader_url + "/", headers=headers, timeout=90)
             response.raise_for_status()
             return parse_reader_markdown(response.text, url) if attempt == 2 else parse_article(response.text, url)
-        except (requests.RequestException, LookupError) as e:
+        except (requests.RequestException, LookupError) as e:  # incl. NotArticle: Reader may serve stale pages
             last = e
             if attempt < 2:
                 time.sleep(10 * (attempt + 1))

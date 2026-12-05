@@ -10,5 +10,6 @@
  "rev": 1,
  "author": "Elm Wealth",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": ""
 }

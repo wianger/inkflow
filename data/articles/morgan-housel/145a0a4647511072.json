@@ -10,5 +10,6 @@
  "rev": 0,
  "author": "",
  "fails": 0,
- "retry_after": "9999"
+ "retry_after": "",
+ "excluded": "title matches the reject rule"
 }

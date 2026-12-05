@@ -3,12 +3,13 @@
  "title": "大型语言模型中的道德自我纠正",
  "link": "https://www.anthropic.com/research/the-capacity-for-moral-self-correction-in-large-language-models",
  "published": "2023-02-15T00:00:00.000Z",
- "content": "<h3>摘要</h3>\n<p>我们检验了这样一个假设：经过基于人类反馈的强化学习（RLHF）训练的语言模型，在被指示的情况下，具备“道德自我纠正”的能力——即避免产生有害输出。我们在三个不同的实验中发现了有力证据支持这一假设，每个实验分别揭示了道德自我纠正的不同侧面。我们发现，道德自我纠正能力在模型参数达到 22B 时开始出现，并且通常随着模型规模的增大和 RLHF 训练的加强而提升。我们认为，在这一规模水平上，语言模型获得了两种可用于道德自我纠正的能力：（1）它们能够遵循指令；（2）它们能够学习关于伤害的复杂规范性概念，例如刻板印象、偏见和歧视。因此，它们能够遵循指令，避免某些类型的道德有害输出。我们认为，我们的结果让我们对于训练语言模型遵守伦理原则的能力持谨慎乐观态度。</p>\n<h3>政策备忘录</h3>\n<p><a href=\"https://assets.claude.com/d14f58fe8f611858bc37ff8686bbda71e4927ce6.pdf\">道德自我纠正政策备忘录</a></p>",
+ "content": "",
  "title_en": "Moral self-correction in large language models",
- "updated": "2023-02-15T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 340 < 600 characters (translated)"
 }

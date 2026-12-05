@@ -3,12 +3,13 @@
  "title": "RL²：通过慢速强化学习实现快速强化学习",
  "link": "https://openai.com/index/rl2",
  "published": "2016-11-09T08:00:00+00:00",
- "content": "<p>2016年11月9日</p>\n<p><a href=\"https://arxiv.org/abs/1611.02779\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>深度强化学习（deep RL）已能成功自动学习复杂行为；然而，其学习过程需要大量试错。相比之下，动物仅需少量试错即可学会新任务，这得益于它们对世界的先验知识。本文旨在弥合这一差距。我们没有设计一种“快速”的强化学习算法，而是提出将其表示为一个循环神经网络（RNN），并从数据中学习该算法。在我们提出的方法 RL² 中，算法被编码在 RNN 的权重中，这些权重通过一个通用（“慢速”）RL 算法缓慢学习得到。该 RNN 接收典型 RL 算法会接收的所有信息，包括观测、动作、奖励和终止标志；并且在给定的马尔可夫决策过程（MDP）中，它能在多个回合之间保持其状态。RNN 的激活值存储了“快速”RL 算法在当前（此前未见的）MDP 上的状态。我们在小规模和大规模问题上对 RL² 进行了实验评估。在小规模方面，我们训练它求解随机生成的多臂老虎机问题和有限 MDP。经过训练后，RL² 在新 MDP 上的表现接近具有最优性保证的人类设计算法。在大规模方面，我们在基于视觉的导航任务上测试了 RL²，并表明它可以扩展到高维问题。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nYan Duan, John Schulman, Xi Chen, Peter L. Bartlett, Ilya Sutskever, Pieter Abbeel",
+ "content": "",
  "title_en": "RL²: Fast reinforcement learning via slow reinforcement learning",
- "updated": "2016-11-09T08:00:00+00:00",
- "translated": true,
- "rev": 2,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 532 < 600 characters (translated)"
 }

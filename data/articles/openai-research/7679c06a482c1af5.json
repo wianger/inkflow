@@ -3,12 +3,13 @@
  "title": "用于分层强化学习的随机神经网络",
  "link": "https://openai.com/index/stochastic-neural-networks-for-hierarchical-reinforcement-learning",
  "published": "2017-04-10T07:00:00+00:00",
- "content": "<p>2017 年 4 月 10 日</p>\n<p><a href=\"https://arxiv.org/abs/1704.03012\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>近年来，深度强化学习取得了许多令人瞩目的成果。然而，稀疏奖励或长时序任务仍然构成重大挑战。为解决这些重要问题，我们提出了一个通用框架：首先在预训练环境中学习有用的技能，然后利用已获得的技能在下游任务中更快地学习。我们的方法融合了内在动机和分层方法的一些优势：有用技能的学习由单一的代理奖励引导，其设计对下游任务所需的领域知识要求极低。随后，在这些技能之上训练一个高层策略，显著改善探索能力，并能够应对下游任务中的稀疏奖励。为了高效地预训练大量技能，我们使用随机神经网络并结合信息论正则化器。实验表明，这种组合能够以样本高效的方式有效学习广泛且可解释的技能，并能在各类下游任务中一致地显著提升学习性能。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nCarlos Florensa, Yan Duan, Pieter Abbeel",
+ "content": "",
  "title_en": "Stochastic Neural Networks for hierarchical reinforcement learning",
- "updated": "2017-04-10T07:00:00+00:00",
- "translated": true,
- "rev": 2,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 357 < 600 characters (translated)"
 }

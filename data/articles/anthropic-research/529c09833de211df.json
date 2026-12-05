@@ -3,12 +3,13 @@
  "title": "迈向单义性",
  "link": "https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning",
  "published": "2023-10-05T00:00:00.000Z",
- "content": "<h3>摘要</h3>\n<p>在我们最新的论文<a href=\"https://transformer-circuits.pub/2023/monosemantic-features\"><em>Towards Monosemanticity: Decomposing Language Models With Dictionary Learning</em></a>中，我们提出了证据表明存在比单个神经元更好的分析单元，并且我们构建了一套机制，使我们能够在小型 transformer 模型中找到这些单元。这些单元被称为特征（features），对应于神经元激活的模式（线性组合）。这为将复杂的神经网络分解为我们能够理解的部分提供了一条路径，并建立在先前在神经科学、机器学习和统计学中解释高维系统的努力之上。在一个 transformer 语言模型中，我们将一个具有 512 个神经元的层分解为 4000 多个特征，这些特征分别代表 DNA 序列、法律语言、HTTP 请求、希伯来语文本、营养声明等等诸多内容。当孤立地观察单个神经元的激活时，这些模型特性中的大多数都是不可见的。</p>",
+ "content": "",
  "title_en": "Towards monosemanticity",
- "updated": "2023-10-05T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 375 < 600 characters (translated)"
 }

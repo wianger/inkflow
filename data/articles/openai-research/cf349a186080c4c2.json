@@ -3,12 +3,13 @@
  "title": "教模型用语言表达其不确定性",
  "link": "https://openai.com/index/teaching-models-to-express-their-uncertainty-in-words",
  "published": "2022-05-28T07:00:00+00:00",
- "content": "<p>2022年5月28日</p>\n<p><a href=\"https://arxiv.org/abs/2205.14334\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们证明，GPT‑3 模型能够学会用自然语言表达对其自身答案的不确定性——且无需使用模型 logits。给定一个问题时，模型会同时生成答案和置信水平（例如“90% confidence”或“high confidence”）。这些置信水平映射为校准良好的概率。该模型在分布偏移下也能保持中等程度的校准，并且对其自身答案中的不确定性具有敏感性，而非模仿人类示例。据我们所知，这是首次有模型被证明能够用自然语言表达对其自身答案的校准不确定性。为测试校准，我们引入了 CalibratedMath 任务套件。我们将用语言表达的不确定性（“verbalized probability”）与从模型 logits 中提取的不确定性进行校准比较。两种不确定性都能在分布偏移下泛化校准。我们还提供了证据表明，GPT‑3 泛化校准的能力依赖于预训练的潜在表示，这些表示与其答案上的认知不确定性相关。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=gpt\">GPT</a></li><li><a href=\"https://openai.com/research/index/?tags=language\">Language</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">Learning Paradigms</a></li></ul>\n<h2>作者</h2>\nStephanie Lin、Jacob Hilton、Owain Evans",
+ "content": "",
  "title_en": "Teaching models to express their uncertainty in words",
- "updated": "2022-05-28T07:00:00+00:00",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 462 < 600 characters (translated)"
 }

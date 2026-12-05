@@ -27,7 +27,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup, Comment
 
 from . import openai
-from .common import REPORT, Entry, clean_html, get, is_paid_preview, now_iso, session, text_length
+from .common import REPORT, Entry, NotArticle, clean_html, get, is_paid_preview, now_iso, session, text_length
 from .mathml import render_math
 from .openai import svg_markup
 from .translate import GLOSSARIES, translate_article, translate_labels
@@ -84,7 +84,7 @@ class Site:
     accept: str | None = None  # regex the link must match
     category: str | None = None  # regex one of the item's feed categories must fully match
     reject: str | None = None  # regex on the original title: announcements, sponsored posts, reposts
-    min_chars: int = 0  # entries with less (translated) text stay out of the feed
+    min_chars: int = 0  # articles with less text (original, before translation) are left out
     snapshot: str | None = None  # selector of script-drawn figures: render the page and screenshot them
     snapshot_svg: bool = False  # export single-SVG figures as SVG (vector, translatable labels) instead
     rev: int = 0  # bump to rebuild this site's cached entries
@@ -320,16 +320,14 @@ class Feed:
     site: Site
     parallel: int = 2
 
-    def keep(self, e: Entry) -> bool:
-        return text_length(e.content) >= self.site.min_chars
-
     def ready(self, e: Entry, translate: bool) -> bool:
         """Published in the feed. Translated sources hold entries back until they
         are translated: readers keep the first version they see."""
-        return bool(e.content) and self.keep(e) and (e.translated or not translate or not self.site.translate)
+        return bool(e.content) and not e.excluded and (e.translated or not translate or not self.site.translate)
 
     def _done(self, e: Entry | None, translate: bool) -> bool:
-        return bool(e and e.content and e.rev >= self.site.rev and (e.translated or not translate or not self.site.translate))
+        """Nothing left to do (until the site's `rev` changes)."""
+        return bool(e and e.rev >= self.site.rev and (e.excluded or self.ready(e, translate)))
 
     def list_items(self, s) -> list[Item]:
         site = self.site
@@ -371,19 +369,19 @@ class Feed:
 
         def work(it: Item) -> None:
             try:
-                body = self.process(s, it, translate)
+                body, title, title_en = self.process(s, it, translate)
+            except NotArticle as ex:  # final: never retried, not a failure
+                log(f"[{self.name}] left out {it.link}: {ex}")
+                with lock:
+                    cache[it.id] = Entry(
+                        id=it.id, title=it.title, link=it.link, published=it.published, content="", excluded=str(ex), rev=site.rev
+                    )
+                return
             except Exception as ex:
                 log(f"[{self.name}] FAILED {it.link}: {type(ex).__name__}: {ex}")
                 with lock:
                     self._failed(cache, it, f"{type(ex).__name__}: {ex}")
                 return
-            if body is None:  # rejected once its title was known
-                with lock:
-                    cache[it.id] = Entry(
-                        id=it.id, title=it.title, link=it.link, published=it.published, content="", retry_after="9999"
-                    )
-                return
-            title, title_en = body[1], body[2]
             with lock:
                 prev = cache.get(it.id)
                 cache[it.id] = Entry(
@@ -392,8 +390,8 @@ class Feed:
                     title_en=title_en,
                     link=it.link,
                     published=it.published,
-                    content=body[0],
-                    updated=prev.updated if prev and prev.content == body[0] else now_iso(),
+                    content=body,
+                    updated=prev.updated if prev and prev.content == body else now_iso(),
                     translated=translate and site.translate,
                     rev=site.rev,
                     author=site.author,
@@ -405,9 +403,10 @@ class Feed:
             list(pool.map(work, todo))
         return cache
 
-    def process(self, s, it: Item, translate: bool) -> tuple[str, str, str] | None:
-        """(body, title, original title) of one article, or None when its title,
-        only known from the page, is rejected."""
+    def process(self, s, it: Item, translate: bool) -> tuple[str, str, str]:
+        """(body, title, original title) of one article. Raises NotArticle when it
+        is to be left out: title rejected (some titles are only known from the
+        page), no body, or too short. Length is checked before translating."""
         site = self.site
         if site.fetch:
             body = site.fetch(s, it)
@@ -420,9 +419,12 @@ class Feed:
                 raw = it.html
             body = tidy(raw, it.link, site.drop, site.math, site.cut, site.dollars)
         if site.reject and re.search(site.reject, it.title):
-            return None
-        if len(BeautifulSoup(body, "html.parser").get_text(strip=True)) < 200:
-            raise LookupError("article body is (nearly) empty")
+            raise NotArticle("title matches the reject rule")
+        n = text_length(body)
+        if n < 200:
+            raise NotArticle("article body is (nearly) empty")
+        if n < site.min_chars:
+            raise NotArticle(f"too short: {n} < {site.min_chars} characters")
         if not (translate and site.translate):
             return body, it.title, ""
         title_zh, body = translate_article(it.title, body, GLOSSARIES.get(self.group, ""))
@@ -556,7 +558,7 @@ FEEDS = [
         LABS,
         "研究与工程文章（官方无 RSS）",
         "Research and engineering posts (no official feed)",
-        Site("Anthropic", lister=list_anthropic, extract=anthropic_body, limit=None, min_chars=600),
+        Site("Anthropic", lister=list_anthropic, extract=anthropic_body, limit=None, min_chars=1500),
     ),  # abstract-only paper stubs: the full text lives on transformer-circuits.pub
     feed(
         "openai-research",
@@ -566,7 +568,7 @@ FEEDS = [
         "研究文章，交互图表还原为 SVG",
         "Research posts, interactive charts rebuilt as SVG",
         Site(
-            "OpenAI", lister=openai.list_items, fetch=openai.fetch_item, limit=None, reject=r"(?i)\bsystem card\b", min_chars=600
+            "OpenAI", lister=openai.list_items, fetch=openai.fetch_item, limit=None, reject=r"(?i)\bsystem card\b", min_chars=1500
         ),
     ),  # paper pages that are just an abstract and a PDF link
     feed(
@@ -641,7 +643,7 @@ FEEDS = [
         LABS,
         "《AI 2027》团队的 AI 时间线预测与政策研究",
         "AI timelines forecasts and policy research from the AI 2027 team",
-        Site("AI Futures Project", "https://blog.ai-futures.org/feed", limit=20, drop=SUBSTACK_DROP, min_chars=1200),
+        Site("AI Futures Project", "https://blog.ai-futures.org/feed", limit=20, drop=SUBSTACK_DROP, min_chars=3000),
     ),  # short posts only link out or announce surveys
     # Researchers' blogs
     feed(
@@ -729,7 +731,7 @@ FEEDS = [
             drop=["#jp-post-flair", ".sharedaddy", ".jp-relatedposts"],
             # job ads, book and site notices, link-only posts
             reject=r"\bpositions?\b|\bpostdoc|\bnow available\b|\bopinion pieces\b|\bbook\b|\bworkshop\b",
-            min_chars=800,
+            min_chars=2000,
         ),
     ),
     feed(
@@ -844,7 +846,7 @@ FEEDS = [
             limit=15,
             selector="article",
             math=True,
-            min_chars=1000,
+            min_chars=2500,
             drop=["header", "footer", ".lg\\:hidden"],
             reject=INFERENCE_PR,
         ),
@@ -862,7 +864,7 @@ FEEDS = [
             limit=15,
             selector="article",
             math=True,
-            min_chars=1000,
+            min_chars=2500,
             drop=["header", ".toc-mobile", "nav.toc"],  # some posts redirect to the Miles site (nav.toc)
             reject=INFERENCE_PR,
         ),

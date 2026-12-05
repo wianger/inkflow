@@ -3,12 +3,13 @@
  "title": "Transformer残差流中的特权基",
  "link": "https://www.anthropic.com/research/privileged-bases-in-the-transformer-residual-stream",
  "published": "2023-03-16T00:00:00.000Z",
- "content": "<h3>摘要</h3>\n<p>我们关于 Transformer 架构的数学理论表明，残差流中的各个坐标不应具有特殊意义（也就是说，基方向在某种意义上应当是“任意的”，并不比随机方向更有可能编码信息）。近期工作表明，这一观察在实践中并不成立。我们研究了这一现象，并初步得出结论：Adam 优化器中按维度进行的归一化是造成该效应的原因。<br/><br/>我们探讨了 Transformer 中另外两个明显的基依赖性来源：层归一化，以及有限精度浮点计算。我们确信可以排除这两者是所观察到的基对齐现象的来源。</p>",
+ "content": "",
  "title_en": "Privileged bases in the transformer residual stream",
- "updated": "2023-03-16T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 223 < 600 characters (translated)"
 }

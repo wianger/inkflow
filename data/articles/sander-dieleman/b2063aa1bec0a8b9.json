@@ -10,5 +10,6 @@
  "rev": 1,
  "author": "Sander Dieleman",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": ""
 }

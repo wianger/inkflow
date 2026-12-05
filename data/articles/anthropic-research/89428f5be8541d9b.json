@@ -3,12 +3,13 @@
  "title": "对语言模型进行红队测试以减少危害",
  "link": "https://www.anthropic.com/research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned",
  "published": "2022-08-22T00:00:00.000Z",
- "content": "<h3>摘要</h3>\n<p>我们描述了在语言模型红队测试方面的早期工作，旨在同时发现、度量并尝试减少其潜在的有害输出。我们有三项主要贡献。第一，我们研究了跨 3 种模型规模（2.7B、13B 和 52B 参数）和 4 种模型类型的红队测试扩展行为：纯语言模型（LM）；被提示为有帮助、诚实和无害的 LM；带拒绝采样的 LM；以及使用基于人类反馈的强化学习（RLHF）训练为有帮助且无害的模型。我们发现，随着规模增大，RLHF 模型越来越难以进行红队测试，而其他模型类型的趋势则随规模保持平稳。第二，我们发布了包含 38,961 次红队攻击的数据集，供他人分析和学习。我们提供了自己对数据的分析，并发现了各种有害输出，从冒犯性语言到更微妙有害的非暴力不道德输出不等。第三，我们详尽描述了我们的指令、流程、统计方法以及对红队测试的不确定性。我们希望这种透明度能加速我们作为一个社区共同合作的能力，以制定关于如何对语言模型进行红队测试的共享规范、实践和技术标准。</p>\n<h3>政策备忘录</h3>\n<p><a href=\"https://assets.claude.com/82564d4ec2451b2eed2e0796b7c658fc989f0c1a.pdf\">红队测试政策备忘录</a></p>",
+ "content": "",
  "title_en": "Red teaming language models to reduce harms",
- "updated": "2022-08-22T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 418 < 600 characters (translated)"
 }

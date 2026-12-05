@@ -3,12 +3,13 @@
  "title": "得快速学习：强化学习泛化能力的新基准",
  "link": "https://openai.com/index/gotta-learn-fast",
  "published": "2018-04-10T07:00:00+00:00",
- "content": "<p>2018年4月10日</p>\n<p><a href=\"https://arxiv.org/abs/1804.03720\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>在本报告中，我们提出了一个基于刺猬索尼克™电子游戏系列的新强化学习（RL）基准。该基准旨在衡量强化学习领域中迁移学习和少样本学习算法的性能。我们还提出了一些基线算法，并在新基准上对其进行了评估。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=exploration-game\">探索与游戏</a></li><li><a href=\"https://openai.com/research/index/?tags=learning-paradigms\">学习范式</a></li></ul>\n<h2>作者</h2>\nAlex Nichol, Vicki Pfau, Christopher Hesse, Oleg Klimov, John Schulman",
+ "content": "",
  "title_en": "Gotta Learn Fast: A new benchmark for generalization in RL",
- "updated": "2018-04-10T07:00:00+00:00",
- "translated": true,
- "rev": 1,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 185 < 600 characters (translated)"
 }

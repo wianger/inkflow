@@ -10,5 +10,6 @@
  "rev": 0,
  "author": "Ben Carlson",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": ""
 }

@@ -3,12 +3,13 @@
  "title": "权重归一化：一种加速深度神经网络训练的简单重参数化方法",
  "link": "https://openai.com/index/weight-normalization",
  "published": "2016-02-25T08:00:00+00:00",
- "content": "<p>2016年2月25日</p>\n<p><a href=\"https://arxiv.org/abs/1602.07868\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们提出权重归一化：一种对神经网络中权重向量的重新参数化方法，它将权重向量的长度与其方向解耦。通过这种方式重新参数化权重，我们改善了优化问题的条件数，并加快了随机梯度下降的收敛速度。我们的重新参数化方法受批归一化启发，但不会在小批量中的样本之间引入任何依赖关系。这意味着我们的方法也可以成功应用于 LSTM 等循环模型，以及深度强化学习或生成模型等对噪声敏感的应用，而批归一化在这些场景中不太适用。尽管我们的方法简单得多，但它仍然能提供完整批归一化的大部分加速效果。此外，我们方法的计算开销更低，允许在相同时间内执行更多优化步骤。我们在监督图像识别、生成建模和深度强化学习等应用中展示了该方法的有效性。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=exploration-game\">探索与游戏</a></li></ul>\n<h2>作者</h2>\nTim Salimans、Durk Kingma",
+ "content": "",
  "title_en": "Weight normalization: A simple reparameterization to accelerate training of deep neural networks",
- "updated": "2016-02-25T08:00:00+00:00",
- "translated": true,
- "rev": 2,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 344 < 600 characters (translated)"
 }

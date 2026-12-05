@@ -3,12 +3,13 @@
  "title": "宪法式AI：从AI反馈中实现无害性",
  "link": "https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback",
  "published": "2022-12-15T00:00:00.000Z",
- "content": "<h3>摘要</h3>\n<p>随着 AI 系统能力不断增强，我们希望借助它们来监督其他 AI。我们尝试了在没有任何人工标注有害输出的情况下，通过自我改进来训练一个无害 AI 助手的方法。唯一的人类监督来自一份规则或原则清单，因此我们将该方法称为“Constitutional AI”。该过程包括监督学习和强化学习两个阶段。在监督阶段，我们从初始模型中采样，然后生成自我批评与修订，再用修订后的回答对原始模型进行微调。在 RL 阶段，我们从微调后的模型中采样，使用一个模型评估两个样本中哪个更好，然后基于这个 AI 偏好数据集训练一个偏好模型。随后，我们以偏好模型作为奖励信号进行 RL 训练，即使用“RL from AI Feedback”（RLAIF）。最终，我们能够训练出一个无害但不回避的 AI 助手，它会通过解释自己的反对理由来回应有害查询。SL 和 RL 方法都可以利用思维链式推理来提升人类评判的性能以及 AI 决策的透明度。这些方法使得以更精确、且所需人工标注少得多的方式控制 AI 行为成为可能。</p>\n<h3>政策备忘录</h3>\n<p><a href=\"https://assets.claude.com/7512771452629584566b6303311496c262da1006.pdf\">Constitutional AI 政策备忘录</a></p>",
+ "content": "",
  "title_en": "Constitutional AI: Harmlessness from AI feedback",
- "updated": "2022-12-15T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 445 < 600 characters (translated)"
 }

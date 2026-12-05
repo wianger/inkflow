@@ -3,12 +3,13 @@
  "title": "基于时间片段模型的预测与控制",
  "link": "https://openai.com/index/prediction-and-control-with-temporal-segment-models",
  "published": "2017-03-12T08:00:00+00:00",
- "content": "<p>2017年3月12日</p>\n<p><a href=\"https://arxiv.org/abs/1703.04070\">阅读论文</a></p>\n<h2>摘要</h2>\n<p>我们提出了一种基于状态与动作时间片段上的深度生成模型来学习复杂非线性系统动力学的方法。与在单个离散时间步上运行的动力学模型不同，我们学习以过去状态、过去动作和规划的未来动作轨迹为条件的未来状态轨迹分布，以及动作轨迹上的潜在先验。我们的方法基于卷积自回归模型和变分自编码器。对于复杂的随机系统，它能在长时域上做出稳定且准确的预测，有效表达不确定性，并对碰撞、感官噪声和动作延迟的影响进行建模。学习到的动力学模型和动作先验可用于端到端、完全可微的轨迹优化和基于模型的策略优化，我们借此评估方法的性能和样本效率。</p>\n<ul><li><a href=\"https://openai.com/research/index/?tags=generative-models\">生成模型</a></li></ul>\n<h2>作者</h2>\nNikhil Mishra, Pieter Abbeel, Igor Mordatch",
+ "content": "",
  "title_en": "Prediction and control with temporal segment models",
- "updated": "2017-03-12T08:00:00+00:00",
- "translated": true,
- "rev": 2,
+ "updated": "",
+ "translated": false,
+ "rev": 0,
  "author": "OpenAI",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 313 < 600 characters (translated)"
 }

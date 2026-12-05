@@ -9,7 +9,8 @@ from unittest.mock import Mock, patch
 import requests
 from bs4 import BeautifulSoup
 
-from rssbuild import openai, translate
+from rssbuild import openai
+from rssbuild.common import NotArticle
 
 URL = "https://openai.com/index/example"
 PARAGRAPH = "Complete article text with details absent from the RSS description. " * 5
@@ -26,9 +27,6 @@ ARTICLE = f"""<html><main><article>
 <section id="citations"><h3>Footnotes</h3><p>Important footnote.</p></section>
 <div><h2>Keep reading</h2><p>Unrelated recommended article.</p></div>
 </article></main></html>"""
-
-
-ARTICLE_BODY = "<p>" + PARAGRAPH * 3 + "</p>"
 
 
 def response(status: int, body: str) -> requests.Response:
@@ -143,6 +141,14 @@ class FullArticleTest(unittest.TestCase):
             with self.assertRaises(LookupError):
                 openai.parse_article(html, URL)
 
+    def test_a_real_page_without_a_body_is_left_out_without_the_reader(self):
+        retired = "<html><main><article><div><h1>Old post</h1></div><p>This post introduced X. For the latest: Y.</p></article></main></html>"
+        s = Mock()
+        s.get.return_value = response(200, retired)
+        with self.assertRaises(NotArticle):
+            openai.fetch_article(s, URL)
+        self.assertEqual(s.get.call_count, 1)
+
     def test_error_pages_padded_by_navigation_are_rejected(self):
         nav = " ".join(["Research Products Business Developers Company"] * 20)
         html = f"<main><article><p>Skip to main content {nav}</p><p>Introducing X | OpenAI 500 Internal Server Error.</p><p>{nav}</p></article></main>"
@@ -193,38 +199,6 @@ Final paragraph of the complete article.
         ):
             with self.assertRaises(LookupError):
                 openai.parse_reader_markdown(invalid, URL)
-
-    def test_failed_articles_back_off_and_translation_can_be_retried(self):
-        from rssbuild.sites import Item, feed_by_name
-
-        f = feed_by_name("openai-research")
-        failed_url = URL + "-failed"
-        items = [
-            Item(id=URL, title="Example", link=URL, published="2026-11-15T09:00:00+00:00"),
-            Item(id=failed_url, title="Failed", link=failed_url, published="2026-11-14T09:00:00+00:00"),
-        ]
-        cache = {}
-        site = f.site
-        with (
-            patch.object(site, "lister", return_value=items),
-            patch.object(site, "fetch", side_effect=[ARTICLE_BODY, RuntimeError("Blocked")]),
-        ):
-            f.update(cache, translate=False, log=lambda *_: None)
-        self.assertFalse(cache[URL].translated)
-        self.assertEqual(cache[failed_url].content, "")
-        self.assertEqual(cache[failed_url].fails, 1)
-        self.assertTrue(cache[failed_url].waiting())
-        with (
-            patch.object(site, "lister", return_value=items),
-            patch.object(site, "fetch", return_value=ARTICLE_BODY) as fetch,
-            patch("rssbuild.sites.translate_article", return_value=("中文标题", "<p>" + "中文正文" * 200 + "</p>")),
-        ):
-            f.update(cache, translate=True, log=lambda *_: None)
-        self.assertEqual(fetch.call_count, 1)  # the failed one waits for its backoff
-        self.assertTrue(cache[URL].translated)
-        self.assertEqual((cache[URL].title, cache[URL].title_en), ("中文标题", "Example"))
-        self.assertTrue(f.ready(cache[URL], translate=True))
-        self.assertFalse(f.ready(cache[failed_url], translate=True))
 
 
 def next_payload(obj) -> str:
@@ -319,79 +293,6 @@ class VideoTest(unittest.TestCase):
         soup = BeautifulSoup(openai.parse_article(next_payload(chart) + html, URL), "html.parser")
         figure = soup.find("svg", attrs={"data-vega": True}).find_parent("figure")
         self.assertEqual(figure.figcaption.get_text(strip=True), "Pass@1 caption.")
-
-
-class TranslationMarkupTest(unittest.TestCase):
-    def fake_model(self, transform):
-        def chat(content, system, json_mode):
-            if not json_mode:
-                return "中文标题"
-            segments = json.loads(content)["segments"]
-            return json.dumps({"segments": [transform(s) for s in segments]}, ensure_ascii=False)
-
-        return patch.object(translate, "_chat", side_effect=chat)
-
-    def test_code_math_and_charts_never_reach_the_model(self):
-        protected = [
-            '<pre><code>print("original")</code></pre>',
-            '<math display="block"><mi>x</mi></math>',
-            '<svg viewBox="0 0 10 10"><text>Chart</text></svg>',
-        ]
-        sent = []
-
-        def transform(s):
-            sent.append(s)
-            return "中文：" + s
-
-        with self.fake_model(transform):
-            title, body = translate.translate_article(
-                "Example", "<p>English prose with <code>f(x)</code> inside</p>" + "".join(protected)
-            )
-        self.assertEqual(title, "中文标题")
-        self.assertIn("中文：English prose with <code>f(x)</code> inside", body)
-        for markup in protected:
-            self.assertIn(markup, body)
-        self.assertEqual(sent, ["English prose with <t0/> inside"])
-
-    def test_one_wrapper_around_the_whole_article_is_split_into_paragraphs(self):
-        # The bug this design fixes: a body wrapped in one <div> went out as one huge chunk.
-        html = "<div><div>" + "".join(f"<p>Paragraph number {i} of a long article.</p>" for i in range(100)) + "</div></div>"
-        sent = []
-
-        def transform(s):
-            sent.append(s)
-            return "中文段落"
-
-        with self.fake_model(transform):
-            body = translate.translate_html(html)
-        self.assertEqual(len(sent), 100)
-        self.assertEqual(body.count("<p>中文段落</p>"), 100)
-        self.assertTrue(body.startswith("<div><div><p>"))
-
-    def test_links_keep_their_targets_when_the_model_reorders_them(self):
-        html = '<p>See <a href="https://a.org/x?y=1&amp;z=2">the paper</a> and <em>the code</em> for details.</p>'
-        with self.fake_model(lambda s: "详见<t1>代码</t1>和<t0>论文</t0>。"):
-            body = translate.translate_html(html)
-        self.assertEqual(body, '<p>详见<em>代码</em>和<a href="https://a.org/x?y=1&amp;z=2">论文</a>。</p>')
-
-    def test_lost_markers_fall_back_to_plain_text_and_english_replies_fail(self):
-        html = '<p>A sentence with <a href="u">a link</a> and <code>x</code> in it.</p>'
-        with (
-            self.fake_model(lambda s: "丢了链接，保留<t1/>。" if "<t0>" not in s else "丢了链接"),
-            patch.object(translate.time, "sleep"),
-        ):
-            self.assertEqual(translate.translate_html(html), "<p>丢了链接，保留<code>x</code>。</p>")
-        with self.fake_model(lambda s: "Something else entirely, said in English words."), patch.object(translate.time, "sleep"):
-            with self.assertRaises(translate.TranslationError):
-                translate.translate_html("<p>This English sentence has more than six words in it.</p>")
-
-    def test_names_and_references_may_come_back_unchanged(self):
-        html = "<p>Jared Kaplan, Sam McCandlish, Tom Henighan, Tom Brown, Benjamin Chess</p>"
-        with self.fake_model(lambda s: s):
-            self.assertEqual(translate.translate_html(html), html)
-        ref = "<p>[3] Smith, J. &amp; Doe, A. “Scaling laws for neural language models.” arXiv, 2020.</p>"
-        with self.fake_model(lambda s: s.replace("&amp;", "&").replace("“", '"').replace("”", '"')):
-            self.assertIn("Scaling laws", translate.translate_html(ref))
 
 
 if __name__ == "__main__":

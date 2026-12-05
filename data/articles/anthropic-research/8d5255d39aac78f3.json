@@ -3,12 +3,13 @@
  "title": "问题分解提升推理忠实度",
  "link": "https://www.anthropic.com/research/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning",
  "published": "2023-07-18T00:00:00.000Z",
- "content": "<h3>摘要</h3>\n<p>随着大型语言模型（LLM）执行越来越困难的任务，验证其行为的正确性和安全性也变得更加困难。应对这一问题的一种方法是提示 LLM 将推理外显化，例如让它们在回答问题时生成逐步推理（思维链；CoT）。这种推理或许能让我们检查模型完成任务所经历的过程。然而，该方法依赖于所陈述的推理能够忠实反映模型实际的推理过程，而事实并非总是如此。为了提升 CoT 推理的忠实性，我们让模型通过将问题分解为子问题来生成推理。基于分解的方法在问答任务上取得了强劲的表现，有时接近 CoT 的水平，同时在若干近期提出的指标上提升了模型所陈述推理的忠实性。通过强制模型在彼此独立的上下文中回答更简单的子问题，我们大幅提升了模型生成推理相对于 CoT 的忠实性，同时仍获得了 CoT 的部分性能增益。我们的结果表明，提升模型生成推理的忠实性是可能的；持续改进或许能带来这样的推理——使我们得以验证 LLM 行为的正确性与安全性。</p>",
+ "content": "",
  "title_en": "Question decomposition improves reasoning faithfulness",
- "updated": "2023-07-18T00:00:00.000Z",
- "translated": true,
+ "updated": "",
+ "translated": false,
  "rev": 0,
  "author": "Anthropic",
  "fails": 0,
- "retry_after": ""
+ "retry_after": "",
+ "excluded": "too short: 390 < 600 characters (translated)"
 }

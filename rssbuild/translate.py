@@ -25,7 +25,7 @@ from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
 from .common import REPORT
 
-API_URL = os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com") + "/chat/completions"
+API_URL = "https://api.deepseek.com/chat/completions"
 MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-flash")
 BATCH_CHARS = 4000
 BATCH_ITEMS = 40
@@ -73,6 +73,8 @@ LABELS_PROMPT = """输入是 JSON：{"segments": [...]}，每一项是图表里�
 
 
 def _chat(content: str, system: str, json_mode: bool) -> str:
+    """One chat completion. Only what may pass on its own is retried: network
+    errors, 429, 5xx and malformed replies; a 4xx (bad key, bad request) fails at once."""
     key = os.environ["DEEPSEEK_API_KEY"]
     last: Exception | None = None
     for attempt in range(4):
@@ -86,11 +88,15 @@ def _chat(content: str, system: str, json_mode: bool) -> str:
             if json_mode:
                 body["response_format"] = {"type": "json_object"}
             r = requests.post(API_URL, headers={"Authorization": f"Bearer {key}"}, json=body, timeout=300)
+            if 400 <= r.status_code < 500 and r.status_code != 429:
+                raise TranslationError(f"DeepSeek request failed: HTTP {r.status_code}: {r.text[:200]}")
             r.raise_for_status()
             data = r.json()
             if data.get("model"):
                 REPORT.model(data["model"])
             return data["choices"][0]["message"]["content"].strip()
+        except TranslationError:
+            raise
         except Exception as e:
             last = e
             time.sleep(5 * (attempt + 1))
