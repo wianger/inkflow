@@ -19,9 +19,7 @@ from datetime import datetime, timedelta, timezone
 from html import escape
 from urllib.parse import quote
 
-from bs4 import BeautifulSoup
-
-from rssbuild import snapshots
+from rssbuild import dom, snapshots
 from rssbuild.common import PUBLIC_DIR, REPORT, ROOT, Entry, NotArticle, load_cache, save_cache, session, text_length, write_atom
 from rssbuild.sites import FEEDS, GROUPS, Feed, feed_by_name
 from rssbuild.translate import translate_title
@@ -112,16 +110,18 @@ def dry_run(f: Feed, n: int) -> None:
         except Exception as e:
             print(f"  FAILED {it.link}: {type(e).__name__}: {e}")
             continue
-        soup = BeautifulSoup(body, "html.parser")
-        for t in soup.select("pre, code, math"):
-            t.decompose()
-        text = soup.get_text(" ")
+        doc = dom.body(body)
+        counts = {tag: len(doc.css(tag)) for tag in ("math", "img", "pre")}
+        for node in doc.css("pre, code, math"):
+            if node.parent is not None:
+                node.decompose()
         # TeX that didn't become MathML (a price like "$15" is not flagged).
-        leftovers = re.findall(r".{0,30}(?:\$[^$\s][^$]{0,60}?[\\^_{][^$]*?\$|\$\$|\\\(|\\\[|\\begin\{).{0,30}", text)
-        doc = BeautifulSoup(body, "html.parser")
+        leftovers = re.findall(
+            r".{0,30}(?:\$[^$\s][^$]{0,60}?[\\^_{][^$]*?\$|\$\$|\\\(|\\\[|\\begin\{).{0,30}", doc.text(separator=" ")
+        )
         print(
-            f"  {it.published[:10]} {text_length(body):6} chars  math {len(doc.select('math')):3}  "
-            f"img {len(doc.select('img')):3}  pre {len(doc.select('pre')):3}  {it.title[:70]}"
+            f"  {it.published[:10]} {text_length(body):6} chars  math {counts['math']:3}  "
+            f"img {counts['img']:3}  pre {counts['pre']:3}  {it.title[:70]}"
         )
         for lo in leftovers[:3]:
             print(f"      unrendered? …{lo.strip()}…")

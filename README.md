@@ -188,8 +188,9 @@ uv run build.py --no-fetch                   # regenerate feeds from the cache o
 uv run build.py --only lilianweng            # update one feed
 uv run build.py --dry-run lilianweng -n 5    # try a feed: no translation, nothing saved
 uv run build.py --readme                     # regenerate the feed tables in both READMEs
-uv run python -m unittest discover -s tests  # tests
+uv run pytest                                # tests
 uv run ruff check . && uv run ruff format .  # lint and format
+uv run ty check                              # type check
 ```
 
 | Variable | Meaning | Default |
@@ -240,6 +241,7 @@ rssbuild/
   mathml.py           LaTeX → MathML (numbering, references, macros)
   translate.py        DeepSeek translation (segments, markers, validation, glossaries)
   common.py           article cache, fetching, HTML cleanup, Atom output, build report
+  dom.py              HTML tree helpers (selectolax)
   tex2mml.mjs         KaTeX batch renderer (called by mathml.py)
   vega2svg.mjs        Vega-Lite → SVG (called by openai.py)
 theme/                NetNewsWire theme 铅字
@@ -252,7 +254,7 @@ tests/                unit tests
 
 ## 🙏 Acknowledgements
 
-[KaTeX](https://katex.org/) · [Vega](https://vega.github.io/) · [Playwright](https://playwright.dev/) · [DeepSeek](https://www.deepseek.com/) · [NetNewsWire](https://netnewswire.com/) · [STIX Two](https://www.stixfonts.org/) · [uv](https://docs.astral.sh/uv/)
+[KaTeX](https://katex.org/) · [Vega](https://vega.github.io/) · [Playwright](https://playwright.dev/) · [selectolax](https://github.com/rushter/selectolax) · [niquests](https://github.com/jawah/niquests) · [DeepSeek](https://www.deepseek.com/) · [NetNewsWire](https://netnewswire.com/) · [STIX Two](https://www.stixfonts.org/) · [uv](https://docs.astral.sh/uv/)
 
 And thanks to every author who keeps writing long-form.
 

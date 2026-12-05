@@ -188,8 +188,9 @@ uv run build.py --no-fetch                   # 只用缓存重新生成订阅源
 uv run build.py --only lilianweng            # 只更新一个订阅源
 uv run build.py --dry-run lilianweng -n 5    # 试跑一个订阅源：不翻译，不保存
 uv run build.py --readme                     # 重新生成两份 README 里的订阅源表格
-uv run python -m unittest discover -s tests  # 测试
+uv run pytest                                # 测试
 uv run ruff check . && uv run ruff format .  # 代码检查与格式化
+uv run ty check                              # 类型检查
 ```
 
 | 环境变量 | 含义 | 默认值 |
@@ -240,6 +241,7 @@ rssbuild/
   mathml.py           LaTeX → MathML（编号、引用、宏）
   translate.py        DeepSeek 翻译（片段、标记、校验、术语表）
   common.py           文章缓存、抓取、HTML 清理、Atom 输出、构建报告
+  dom.py              HTML 树操作（selectolax）
   tex2mml.mjs         KaTeX 批量渲染（mathml.py 调用）
   vega2svg.mjs        Vega-Lite → SVG（openai.py 调用）
 theme/                NetNewsWire 主题「铅字」
@@ -252,7 +254,7 @@ tests/                单元测试
 
 ## 🙏 致谢
 
-[KaTeX](https://katex.org/) · [Vega](https://vega.github.io/) · [Playwright](https://playwright.dev/) · [DeepSeek](https://www.deepseek.com/) · [NetNewsWire](https://netnewswire.com/) · [STIX Two](https://www.stixfonts.org/) · [uv](https://docs.astral.sh/uv/)
+[KaTeX](https://katex.org/) · [Vega](https://vega.github.io/) · [Playwright](https://playwright.dev/) · [selectolax](https://github.com/rushter/selectolax) · [niquests](https://github.com/jawah/niquests) · [DeepSeek](https://www.deepseek.com/) · [NetNewsWire](https://netnewswire.com/) · [STIX Two](https://www.stixfonts.org/) · [uv](https://docs.astral.sh/uv/)
 
 感谢所有坚持写长文的作者。
 

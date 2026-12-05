@@ -24,10 +24,8 @@ from email.utils import parsedate_to_datetime
 from html import escape
 from urllib.parse import urljoin
 
-from bs4 import BeautifulSoup, Comment
-
-from . import openai
-from .common import REPORT, Entry, NotArticle, clean_html, get, is_paid_preview, now_iso, session, text_length
+from . import dom, openai
+from .common import REPORT, Entry, NotArticle, clean_html, get, is_paid_preview, now_iso, page_html, session, text_length
 from .mathml import render_math
 from .openai import svg_markup
 from .translate import GLOSSARIES, translate_article, translate_labels
@@ -80,7 +78,7 @@ class Site:
     limit: int | None = 10  # only the newest N listed items are considered (None: all)
     selector: str | None = None  # take the body from the article page: the largest match
     join: bool = False  # the body is split over several `selector` blocks: join them all
-    extract: Callable[[BeautifulSoup], str | None] | None = None  # the body from the article page, custom
+    extract: Callable[[dom.Node], str | None] | None = None  # the body from the article page, custom
     fetch: Callable[[object, Item], str] | None = None  # the finished body, site-specific (no tidy)
     date: str | None = None  # selector where the page writes its date, when it has no date markup
     accept: str | None = None  # regex the link must match
@@ -140,16 +138,16 @@ def feed_items(content: bytes) -> list[Item]:
         if link_el is None:
             link_el = it.find(f"{ATOM}link")
         link = link_el.get("href", "") if link_el is not None else ""
-        content = it.find(f"{ATOM}content")
-        if content is None:
-            content = it.find(f"{ATOM}summary")
+        body = it.find(f"{ATOM}content")
+        if body is None:
+            body = it.find(f"{ATOM}summary")
         items.append(
             Item(
                 id=(it.findtext(f"{ATOM}id") or link).strip(),
-                title="".join(it.find(f"{ATOM}title").itertext()).strip(),
+                title="".join(title_el.itertext()).strip() if (title_el := it.find(f"{ATOM}title")) is not None else "",
                 link=link,
                 published=_date(it.findtext(f"{ATOM}published") or it.findtext(f"{ATOM}updated") or ""),
-                html=(content.text or "") if content is not None else "",
+                html=(body.text or "") if body is not None else "",
                 categories=[c.get("term", "").strip() for c in it.findall(f"{ATOM}category")],
             )
         )
@@ -172,34 +170,32 @@ def page_date(text: str) -> str | None:
     return d.isoformat()
 
 
-def published_on(page: BeautifulSoup, date_selector: str | None = None) -> str | None:
+def published_on(page: dom.Node, date_selector: str | None = None) -> str | None:
     """A page's publication date: machine-readable markup first, then the
     first date written out in `date_selector` (or anywhere on the page)."""
-    meta = page.find("meta", property="article:published_time") or page.find("meta", itemprop="datePublished")
-    if meta and meta.get("content"):
-        c = meta["content"]
+    meta = page.css_first('meta[property="article:published_time"]') or page.css_first('meta[itemprop="datePublished"]')
+    if meta is not None and (c := meta.attrs.get("content")):
         return _date(c) if "T" in c else page_date(c.replace("-", "年", 1).replace("-", "月", 1))
-    m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', str(page))
+    m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', page.html or "")
     if m:
         return _date(m.group(1))
-    t = page.find("time", datetime=True)
-    m = re.search(r"(20\d\d)-(\d\d)-(\d\d)", t["datetime"]) if t and not date_selector else None
+    t = page.css_first("time[datetime]") if not date_selector else None
+    m = re.search(r"(20\d\d)-(\d\d)-(\d\d)", t.attrs.get("datetime") or "") if t is not None else None
     if m:
         return datetime(*map(int, m.groups()), tzinfo=UTC).isoformat()
-    scope = page.select_one(date_selector) if date_selector else None
-    return page_date((scope or page).get_text(" "))
+    scope = page.css_first(date_selector) if date_selector else None
+    return page_date(dom.text(scope or page))
 
 
-def select_body(soup: BeautifulSoup, selector: str, join: bool = False) -> str | None:
+def select_body(page: dom.Node, selector: str, join: bool = False) -> str | None:
     """The largest block matching `selector`, or with `join` every outermost
     match in page order."""
-    found = soup.select(selector)
+    found = page.css(selector)
     if not found:
         return None
     if join:
-        outer = [t for t in found if not any(p in found for p in t.parents)]
-        return "".join(t.decode() for t in outer)
-    return max(found, key=lambda t: len(t.get_text())).decode_contents()
+        return "".join(n.html or "" for n in dom.outermost(found))
+    return max(found, key=lambda n: len(n.text())).inner_html
 
 
 def fetch_page(s, site: Site, it: Item) -> str:
@@ -211,19 +207,22 @@ def fetch_page(s, site: Site, it: Item) -> str:
         if attempt:
             time.sleep(2 * attempt)
         try:
-            soup = BeautifulSoup(get(s, it.link).content, "html.parser")
+            page = dom.parse(page_html(get(s, it.link))).root
         except Exception as e:
             last = e
             continue
-        body = site.extract(soup) if site.extract else select_body(soup, site.selector or "body", site.join)
+        assert page is not None
+        body = site.extract(page) if site.extract else select_body(page, site.selector or "body", site.join)
         if body is None:
             last = LookupError(f"no {site.selector!r} on the page")
             continue
         if not it.title:
-            og = soup.find("meta", property="og:title")
-            it.title = og["content"].strip() if og and og.get("content") else soup.title.get_text(strip=True)
+            og = page.css_first('meta[property="og:title"]')
+            it.title = ((og.attrs.get("content") if og is not None else None) or dom.text(page.css_first("title"))).strip()
+            if not it.title:
+                raise LookupError("no title on the page")
         if not it.published:
-            it.published = published_on(soup, site.date) or ""
+            it.published = published_on(page, site.date) or ""
             if not it.published:
                 raise LookupError("no publication date on the page")
         return body
@@ -233,58 +232,54 @@ def fetch_page(s, site: Site, it: Item) -> str:
 # --- cleanup --------------------------------------------------------------------------
 
 
-def latex_images_to_tex(soup: BeautifulSoup) -> None:
+def latex_images_to_tex(root: dom.Node) -> None:
     """WordPress renders $latex ...$ as <img src=".../latex.php?..." alt="TeX">."""
-    for img in soup.find_all("img"):
-        if "latex.php" in (img.get("src") or ""):
-            tex = img.get("alt") or ""
-            display = "displaymath" in (img.get("class") or []) or "\\displaystyle" in tex
-            img.replace_with(f"\\[{tex}\\]" if display else f"\\({tex}\\)")
+    for img in root.css('img[src*="latex.php"]'):
+        tex = img.attrs.get("alt") or ""
+        display = "displaymath" in (img.attrs.get("class") or "").split() or "\\displaystyle" in tex
+        img.replace_with(f"\\[{tex}\\]" if display else f"\\({tex}\\)")
     # Distill-style <d-math block>…</d-math> (Transformer Circuits).
-    for dm in soup.find_all("d-math"):
-        tex = dm.get_text()
-        dm.replace_with(f"\\[{tex}\\]" if dm.has_attr("block") else f"\\({tex}\\)")
+    for dm in root.css("d-math"):
+        tex = dm.text()
+        dm.replace_with(f"\\[{tex}\\]" if "block" in dm.attrs else f"\\({tex}\\)")
     # WordPress KaTeX plugin: <span class="katex-eq" data-katex-display="false">TeX</span> (Colfax).
-    for sp in soup.select("span.katex-eq"):
-        tex = sp.get_text()
-        sp.replace_with(f"\\[{tex}\\]" if sp.get("data-katex-display") == "true" else f"\\({tex}\\)")
+    for sp in root.css("span.katex-eq"):
+        tex = sp.text()
+        sp.replace_with(f"\\[{tex}\\]" if sp.attrs.get("data-katex-display") == "true" else f"\\({tex}\\)")
+
+
+_STASH = re.compile(r"\ue000(\d+)\ue001")  # private-use characters: never in a page
 
 
 def tidy(html: str, base_url: str, drop: list[str], math: bool, cut: str | None = None, dollars: bool = False) -> str:
-    soup = BeautifulSoup(html, "html.parser")
-    for c in soup.find_all(string=lambda t: isinstance(t, Comment)):
-        c.extract()
+    root = dom.body(html)
+    for c in [n for n in root.traverse(include_text=True) if n.is_comment_node]:
+        c.decompose()
     for sel in COMMON_DROP + drop:
-        for t in soup.select(sel):
-            t.decompose()
+        for n in root.css(sel):
+            if n.parent is not None:
+                n.decompose()
     if cut:
-        mark = next(
-            (t for t in soup.find_all(["p", "h1", "h2", "h3", "h4", "div"]) if re.fullmatch(cut, t.get_text(" ", strip=True))),
-            None,
-        )
+        mark = next((n for n in root.css("p, h1, h2, h3, h4, div") if re.fullmatch(cut, dom.text(n))), None)
         if mark is not None:
-            for t in list(mark.find_all_next()):
-                t.decompose()
-            for t in list(mark.find_all_next(string=True)):
-                t.extract()
-            mark.decompose()
+            dom.remove_following(mark, root)
     if math:
-        latex_images_to_tex(soup)
-    # clean_html strips attributes, which MathML needs: keep formulas aside.
+        latex_images_to_tex(root)
+    # clean_html strips attributes, which MathML and charts need: keep them aside.
     kept: list[str] = []
-    for m in soup.find_all("math"):
-        for a in m.find_all("annotation"):
+    for m in root.css("math"):
+        for a in m.css("annotation"):
             a.decompose()
-        kept.append(str(m))
-        m.replace_with(f"\x00M{len(kept) - 1}\x00")
-    for svg in soup.find_all("svg", attrs={"data-chart": True}):  # exported chart (snapshots.py)
+        kept.append(m.html or "")
+        m.replace_with(f"\ue000{len(kept) - 1}\ue001")
+    for svg in root.css("svg[data-chart]"):  # exported chart (snapshots.py)
         kept.append(svg_markup(svg))
-        svg.replace_with(f"\x00M{len(kept) - 1}\x00")
-    clean_html(soup, base_url)
-    out = soup.decode_contents()
+        svg.replace_with(f"\ue000{len(kept) - 1}\ue001")
+    clean_html(root, base_url)
+    out = root.inner_html or ""
     if math:
         out = render_math(out, dollars)
-    out = re.sub(r"\x00M(\d+)\x00", lambda m: kept[int(m.group(1))], out)
+    out = _STASH.sub(lambda m: kept[int(m.group(1))], out)
     # Empty wrappers left behind by removed chrome.
     return re.sub(r"<(div|span|p)>\s*</\1>", "", out)
 
@@ -332,7 +327,11 @@ class Feed:
 
     def list_items(self, s) -> list[Item]:
         site = self.site
-        items = site.lister(s) if site.lister else feed_items(get(s, site.feed).content)
+        if site.lister:
+            items = site.lister(s)
+        else:
+            assert site.feed, f"{self.name}: a Site needs a feed or a lister"
+            items = feed_items(get(s, site.feed).content or b"")
         if site.accept:
             items = [i for i in items if re.search(site.accept, i.link)]
         if site.category:
@@ -469,10 +468,10 @@ def list_page(index: str, link_prefix: str) -> Callable[[object], list[Item]]:
     date and body come from each article page (Site.selector, Site.date)."""
 
     def lister(s) -> list[Item]:
-        listing = BeautifulSoup(get(s, index).content, "html.parser")
+        listing = dom.parse(page_html(get(s, index)))
         links: list[str] = []
-        for a in listing.select(f'a[href*="{link_prefix}"]'):
-            url = urljoin(index, a["href"]).split("#")[0]
+        for a in listing.css(f'a[href*="{link_prefix}"]'):
+            url = urljoin(index, a.attrs.get("href") or "").split("#")[0]
             if url.split(link_prefix, 1)[-1].strip("/") and url.rstrip("/") != index.rstrip("/") and url not in links:
                 links.append(url)
         return [Item(id=url, link=url) for url in links]
@@ -484,7 +483,7 @@ def list_lmsys(s) -> list[Item]:
     """LMSYS has no feed; its Next.js blog index embeds every post's slug,
     title and date as JSON (the <a> links there point at image folders)."""
     index = "https://www.lmsys.org/blog/"
-    chunks = re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', get(s, index).text)
+    chunks = re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', page_html(get(s, index)))
     text = "".join(json.loads(c) for c in chunks)  # each chunk is a JS string literal holding JSON
     items: list[Item] = []
     for m in re.finditer(r'"slug":"([^"]+)","title":("(?:[^"\\]|\\.)*")(?:(?!"slug").){0,2000}?"date":"([^"]+)"', text):
@@ -507,12 +506,12 @@ def list_anthropic(s) -> list[Item]:
     href = re.compile(r'href="(/research/[a-z0-9][a-z0-9-]*)"')
     paths: list[str] = []
     for page in (_ANTHROPIC + "/research", _ANTHROPIC + "/engineering"):
-        for p in href.findall(get(s, page).text):
+        for p in href.findall(page_html(get(s, page))):
             if _ANTHROPIC_PATH.match(p) and p not in paths:
                 paths.append(p)
     locs = re.findall(
         r"<loc>https://www\.anthropic\.com(/research/[^<]+)</loc>\s*(?:<lastmod>([^<]+)</lastmod>)?",
-        get(s, _ANTHROPIC + "/sitemap.xml").text,
+        page_html(get(s, _ANTHROPIC + "/sitemap.xml")),
     )
     for p, _ in sorted(locs, key=lambda x: x[1] or "", reverse=True):
         if _ANTHROPIC_PATH.match(p) and p not in paths:
@@ -520,18 +519,19 @@ def list_anthropic(s) -> list[Item]:
     return [Item(id=_ANTHROPIC + p, link=_ANTHROPIC + p) for p in paths]
 
 
-def anthropic_body(soup: BeautifulSoup) -> str | None:
-    body = soup.find(attrs={"data-article-body": True})
+def anthropic_body(page: dom.Node) -> str | None:
+    body = page.css_first("[data-article-body]")
     if body is None:
         return None
     extra = ""  # authors and acknowledgements live in a section after the body
-    for h in soup.find_all(["h2", "h3"]):
-        if h.get_text(strip=True) == "Acknowledgements":
-            rich = h.find_next(attrs={"data-component": "RichTextWrapper"})
-            if rich:
-                extra = "<h3>Acknowledgements</h3>" + rich.decode_contents()
+    pos = dom.order(page)
+    for h in page.css("h2, h3"):
+        if dom.text(h) == "Acknowledgements":
+            after = [r for r in page.css('[data-component="RichTextWrapper"]') if pos[r.mem_id] > pos[h.mem_id]]
+            if after:
+                extra = "<h3>Acknowledgements</h3>" + (after[0].inner_html or "")
             break
-    return body.decode_contents() + extra
+    return (body.inner_html or "") + extra
 
 
 INFERENCE_PR = (

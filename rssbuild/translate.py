@@ -21,9 +21,10 @@ from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 
 import niquests
-from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 
+from . import dom
 from .common import REPORT
+from .dom import Node
 
 API_URL = "https://api.deepseek.com/chat/completions"
 MODEL = os.environ.get("DEEPSEEK_MODEL", "deepseek-flash")
@@ -88,8 +89,9 @@ def _chat(content: str, system: str, json_mode: bool) -> str:
             if json_mode:
                 body["response_format"] = {"type": "json_object"}
             r = niquests.post(API_URL, headers={"Authorization": f"Bearer {key}"}, json=body, timeout=300)
-            if 400 <= r.status_code < 500 and r.status_code != 429:
-                raise TranslationError(f"DeepSeek request failed: HTTP {r.status_code}: {r.text[:200]}")
+            status = r.status_code or 0
+            if 400 <= status < 500 and status != 429:
+                raise TranslationError(f"DeepSeek request failed: HTTP {status}: {(r.text or '')[:200]}")
             r.raise_for_status()
             data = r.json()
             if data.get("model"):
@@ -202,21 +204,27 @@ _OPAQUE = {
 }
 # Subtrees never translated at all.
 _SKIP = {"pre", "script", "style", "math", "svg", "code", "template", "noscript"}
+_SKIP_CSS = ", ".join(sorted(_SKIP))
+_OPAQUE_CSS = ", ".join(sorted(_OPAQUE))
 _LETTERS = re.compile(r"[A-Za-z]{2,}")
 _CJK = re.compile(r"[一-鿿]")
+_SPACES = re.compile(r"[ \t\n\r\f]+")  # not \s: that would eat &nbsp;
 _MARK = re.compile(r"<(/?)t(\d+)\s*(/?)>")
 
 
-def _is_inline(node) -> bool:
-    return isinstance(node, NavigableString) or node.name in _INLINE or node.name in _OPAQUE
+def _is_text(node: Node) -> bool:
+    return node.is_text_node or node.is_comment_node
 
 
-def _has_block(tag: Tag) -> bool:
-    """Whether a block element sits inside `tag` (opaque parts not counted)."""
-    for c in tag.children:
-        if isinstance(c, Tag) and c.name not in _OPAQUE:
-            if not _is_inline(c) or _has_block(c):
-                return True
+def _is_inline(node: Node) -> bool:
+    return _is_text(node) or node.tag in _INLINE or node.tag in _OPAQUE
+
+
+def _has_block(node: Node) -> bool:
+    """Whether a block element sits inside `node` (opaque parts not counted)."""
+    for c in dom.elements(node):
+        if c.tag not in _OPAQUE and (not _is_inline(c) or _has_block(c)):
+            return True
     return False
 
 
@@ -224,36 +232,51 @@ def _prose(nodes) -> str:
     """The translatable text of some nodes: opaque parts (code, formulas, charts) left out."""
     out = []
     for c in nodes:
-        if isinstance(c, Comment):
+        if c.is_comment_node:
             continue
-        if isinstance(c, NavigableString):
-            out.append(str(c))
-        elif c.name not in _OPAQUE and c.name not in _SKIP:
-            out.append(_prose(c.children))
+        if c.is_text_node:
+            out.append(c.text())
+        elif c.tag not in _OPAQUE and c.tag not in _SKIP:
+            out.append(_prose(dom.children(c)))
     return "".join(out)
 
 
-class _Segment:
-    def __init__(self, wrapper: Tag):
-        self.wrapper = wrapper
-        self.marks: list[Tag] = []  # marker number -> original tag (inline: shallow; opaque: whole)
-        self.opaque: list[bool] = []
-        self.source = self._encode(wrapper)
+def _open_tag(node: Node) -> str:
+    attrs = "".join(f' {k}="{html.escape(v or "", quote=True)}"' for k, v in node.attributes.items())
+    return f"<{node.tag}{attrs}>"
 
-    def _encode(self, el: Tag) -> str:
+
+class _Segment:
+    """A run of inline content (text, links, emphasis, code...) translated as one."""
+
+    def __init__(self, run: list[Node]):
+        self.run = run
+        self.marks: list[str] = []  # marker number -> opening tag (inline) or whole markup (opaque)
+        self.closing: list[str] = []
+        self.opaque: list[bool] = []
+        # Whitespace at the ends of a run, between blocks, shows nowhere.
+        self.source = re.sub(" {2,}", " ", self._encode(run)).strip(" ")
+
+    def _encode(self, nodes: list[Node]) -> str:
         parts = []
-        for c in el.children:
-            if isinstance(c, Comment):
+        for c in nodes:
+            if c.is_comment_node:
                 continue
-            if isinstance(c, NavigableString):
-                parts.append(html.escape(str(c), quote=False))
+            if c.is_text_node:  # HTML collapses whitespace anyway (code is set aside)
+                parts.append(html.escape(_SPACES.sub(" ", c.text()), quote=False))
+                continue
+            if c.tag in _INLINE and not c.text().strip() and c.css_first(_OPAQUE_CSS) is None:
+                parts.append(" ")  # formatting around nothing but (non-breaking) spaces: no marker
                 continue
             n = len(self.marks)
-            self.marks.append(c)
-            if c.name in _INLINE and not c.find(_SKIP):
+            if c.tag in _INLINE and c.css_first(_SKIP_CSS) is None:
+                self.marks.append(_open_tag(c))
+                self.closing.append(f"</{c.tag}>")
                 self.opaque.append(False)
-                parts.append(f"<t{n}>{self._encode(c)}</t{n}>")
+                parts.append(f"<t{n}>{self._encode(dom.children(c))}</t{n}>")
             else:
+                self.marks.append(c.html or "")
+                self.closing.append("")
                 self.opaque.append(True)
                 parts.append(f"<t{n}/>")
         return "".join(parts)
@@ -291,59 +314,45 @@ class _Segment:
         kept = _LETTERS.findall(html.unescape(_MARK.sub(" ", zh)))
         return SequenceMatcher(None, words, kept, autojunk=False).ratio() >= 0.9
 
-    def apply(self, zh: str, soup: BeautifulSoup) -> None:
-        def build(text: str, parent: Tag, pos: int, stop: int | None) -> int:
-            while pos < len(text):
-                m = _MARK.search(text, pos)
-                if m is None:
-                    parent.append(NavigableString(html.unescape(text[pos:])))
-                    return len(text)
-                if m.start() > pos:
-                    parent.append(NavigableString(html.unescape(text[pos : m.start()])))
-                closing, n, void = m.group(1), int(m.group(2)), m.group(3)
-                if closing:
-                    return m.end()  # end of `stop` (validated nesting)
-                orig = self.marks[n]
-                if void:
-                    parent.append(orig)
-                    pos = m.end()
-                else:
-                    tag = soup.new_tag(orig.name, attrs=dict(orig.attrs))
-                    parent.append(tag)
-                    pos = build(text, tag, m.end(), n)
-            return pos
+    def markup(self, zh: str) -> str:
+        """The translation as HTML: markers back to the original tags (validated)."""
 
-        for m in self.marks:
-            m.extract()
-        self.wrapper.clear()
-        build(zh, self.wrapper, 0, None)
-        self.wrapper.unwrap()
+        def tag(m: re.Match) -> str:
+            closing, n, void = m.group(1), int(m.group(2)), m.group(3)
+            return self.marks[n] if void else (self.closing[n] if closing else self.marks[n])
+
+        out, pos = [], 0
+        for m in _MARK.finditer(zh):
+            out.append(html.escape(html.unescape(zh[pos : m.start()]), quote=False))
+            out.append(tag(m))
+            pos = m.end()
+        out.append(html.escape(html.unescape(zh[pos:]), quote=False))
+        return "".join(out)
+
+    def apply(self, zh: str) -> None:
+        dom.insert_html_before(self.run[0], self.markup(zh))
+        for c in self.run:
+            c.decompose()
 
 
-def _segments(root: Tag, soup: BeautifulSoup) -> list[_Segment]:
-    """Wrap every run of inline content that has English text in a <span> and
-    return them, in document order."""
+def _segments(root: Node) -> list[_Segment]:
+    """Every run of inline content that has English text, in document order."""
     out: list[_Segment] = []
 
-    def flush(run: list) -> None:
-        if not _LETTERS.search(_prose(run)):
-            return
-        wrapper = soup.new_tag("span")
-        run[0].insert_before(wrapper)
-        for c in run:
-            wrapper.append(c.extract())
-        out.append(_Segment(wrapper))
+    def flush(run: list[Node]) -> None:
+        if _LETTERS.search(_prose(run)):
+            out.append(_Segment(run))
 
-    def walk(el: Tag) -> None:
-        run: list = []
-        for c in list(el.children):
-            if _is_inline(c) and (isinstance(c, NavigableString) or c.name in _OPAQUE or not _has_block(c)):
+    def walk(el: Node) -> None:
+        run: list[Node] = []
+        for c in dom.children(el):
+            if _is_inline(c) and (_is_text(c) or c.tag in _OPAQUE or not _has_block(c)):
                 run.append(c)
                 continue
             if run:
                 flush(run)
                 run = []
-            if isinstance(c, Tag) and c.name not in _SKIP:
+            if not _is_text(c) and c.tag not in _SKIP:
                 walk(c)
         if run:
             flush(run)
@@ -355,17 +364,21 @@ def _segments(root: Tag, soup: BeautifulSoup) -> list[_Segment]:
 _KEEP = re.compile(r"<(pre|math|svg)\b.*?</\1>", re.S)
 
 
+def segment_sources(fragment: str) -> list[str]:
+    """What the model would be sent for an HTML fragment (for checks and tests)."""
+    return [s.source for s in _segments(dom.body(_KEEP.sub("<inkflow-keep></inkflow-keep>", fragment)))]
+
+
 def translate_html(fragment: str, glossary: str = "") -> str:
-    # Code, formulas and charts are set aside unparsed: the parser would
-    # lowercase SVG's camelCase attributes (viewBox).
+    # Code, formulas and charts are set aside untouched (exact bytes).
     kept: list[str] = []
 
     def keep(m: re.Match) -> str:
         kept.append(m.group(0))
         return f'<inkflow-keep n="{len(kept) - 1}"></inkflow-keep>'
 
-    soup = BeautifulSoup(_KEEP.sub(keep, fragment), "html.parser")
-    segs = _segments(soup, soup)
+    root = dom.body(_KEEP.sub(keep, fragment))
+    segs = _segments(root)
     if not segs:
         return fragment
     system = BASE_PROMPT + ("\n" + glossary if glossary else "")
@@ -391,8 +404,9 @@ def translate_html(fragment: str, glossary: str = "") -> str:
                 )
             zh_of[s.source] = zh
     for s in segs:
-        s.apply(zh_of[s.source], soup)
-    return re.sub(r'<inkflow-keep n="(\d+)"></inkflow-keep>', lambda m: kept[int(m.group(1))], soup.decode())
+        s.apply(zh_of[s.source])
+    out = root.inner_html or ""
+    return re.sub(r'<inkflow-keep n="(\d+)"></inkflow-keep>', lambda m: kept[int(m.group(1))], out)
 
 
 def translate_title(title: str) -> str:

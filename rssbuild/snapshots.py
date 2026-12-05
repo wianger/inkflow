@@ -16,11 +16,15 @@ import os
 import re
 from html import escape
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from .common import DATA_DIR
 
+if TYPE_CHECKING:
+    from playwright.sync_api import ViewportSize
+
 SNAPSHOT_DIR = DATA_DIR / "snapshots"
-VIEWPORT = {"width": 800, "height": 1200}
+VIEWPORT: ViewportSize = {"width": 800, "height": 1200}
 SETTLE_MS = 8000  # figures render after load; there is no reliable "done" signal
 
 # Mark target figures, hide captions, and hand back how many there are.

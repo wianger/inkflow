@@ -6,16 +6,18 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
-    "beautifulsoup4>=4.12",
     "markdown-it-py>=3.0",
     "playwright>=1.48",
     "pillow>=10.0",
     "niquests>=3.21.3",
+    "selectolax>=1.0.2",
 ]
 
 [dependency-groups]
 dev = [
+    "pytest>=9.2.0",
     "ruff>=0.17.6",
+    "ty>=1.2.0",
 ]
 
 [tool.ruff]
@@ -26,3 +28,8 @@ extend-exclude = ["*.md"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
 ignore = ["E501"]  # long regexes and HTML templates read better unwrapped
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

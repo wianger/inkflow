@@ -20,10 +20,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import niquests
-from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
 
-from .common import NotArticle, clean_html, get
+from . import dom
+from .common import NotArticle, clean_html, get, page_html
 from .mathml import render_math
 
 FEED_URL = "https://openai.com/news/rss.xml"
@@ -55,7 +55,7 @@ def article_url(url: str) -> str:
 def list_article_urls(s) -> set[str]:
     urls = set()
     for sitemap in SITEMAPS:
-        root = ET.fromstring(get(s, sitemap).content)
+        root = ET.fromstring(get(s, sitemap).content or b"")
         for loc in root.iter(_LOC):
             url = article_url(loc.text or "")
             if url:
@@ -67,14 +67,15 @@ def list_article_urls(s) -> set[str]:
 
 def list_articles(s) -> list[tuple[str, str, str]]:
     urls = list_article_urls(s)
-    root = ET.fromstring(get(s, FEED_URL).content)
+    root = ET.fromstring(get(s, FEED_URL).content or b"")
     articles = {}
     for item in root.iter("item"):
         url = article_url(item.findtext("link") or "")
-        if url not in urls:
+        date = item.findtext("pubDate")
+        if url not in urls or not date:
             continue
         title = (item.findtext("title") or "").strip()
-        published = parsedate_to_datetime(item.findtext("pubDate")).isoformat()
+        published = parsedate_to_datetime(date).isoformat()
         articles[url] = (url, title, published)
     if not articles:
         raise LookupError("no OpenAI Research articles matched the official RSS")
@@ -95,11 +96,11 @@ _HIDDEN_MARK = re.compile(r'<g\b[^>]*\brole-mark\b[^>]*?(\s*style="\s*opacity:\s
 _CSS_VAR_USE = re.compile(r"var\(\s*(--[\w-]+)\s*(?:,[^()]*)?\)")
 
 
-def page_chart_colors(soup) -> dict[str, str]:
+def page_chart_colors(page: dom.Node) -> dict[str, str]:
     colors = dict(_CHART_COLORS)
     seen = set()
-    for style in soup.find_all("style"):
-        for name, value in _CSS_VAR_DEF.findall(style.get_text()):
+    for style in page.css("style"):
+        for name, value in _CSS_VAR_DEF.findall(style.text()):
             if "chart" in name and name not in seen:  # first definition = light theme
                 seen.add(name)
                 colors[name] = value.strip()
@@ -123,42 +124,40 @@ CHART_MIN_WIDTH = 600  # px; narrower and the chart labels become unreadable
 _SIZING = re.compile(r"(?:^|;)\s*(?:(?:min-|max-)?width|height)\s*:[^;]*", re.I)
 
 
-def svg_markup(svg) -> str:
+def svg_markup(svg: dom.Node) -> str:
     """Charts are exported at a fixed pixel width (e.g. 900px). Scale them to the
     column, but no narrower than CHART_MIN_WIDTH: on a phone the chart scrolls
     sideways inside its own box, like a wide formula, instead of shrinking its
     labels to a few pixels. Small SVGs (icons) only get capped at the column."""
-    style = _SIZING.sub("", svg.get("style", "")).strip().strip(";")
+    attrs = svg.attrs
+    style = _SIZING.sub("", attrs.get("style") or "").strip().strip(";")
     style = style + ";" if style else ""
-    box = (svg.get("viewbox") or svg.get("viewBox") or "").replace(",", " ").split()
+    box = (attrs.get("viewBox") or attrs.get("viewbox") or "").replace(",", " ").split()
     try:
-        width = float(box[2]) if len(box) == 4 else float(svg.get("width", 0))
+        width = float(box[2]) if len(box) == 4 else float(attrs.get("width") or 0)
     except ValueError:
         width = 0
     if width < 400:
-        svg["style"] = style + "max-width:100%;height:auto"
-        return str(svg)
-    svg["style"] = style + f"width:100%;min-width:{min(width, CHART_MIN_WIDTH):.0f}px;max-width:{width:.0f}px;height:auto"
-    return f'<div class="chart-scroll" style="overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch">{svg}</div>'
+        attrs["style"] = style + "max-width:100%;height:auto"
+        return svg.html or ""
+    attrs["style"] = style + f"width:100%;min-width:{min(width, CHART_MIN_WIDTH):.0f}px;max-width:{width:.0f}px;height:auto"
+    return (
+        f'<div class="chart-scroll" style="overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch">{svg.html}</div>'
+    )
 
 
-def mark_missing_charts(article, url: str, note: str) -> None:
+def mark_missing_charts(article: dom.Node, url: str, note: str) -> None:
     """Some charts are drawn by page scripts only when scrolled into view, so the
     fetched page has just their caption. Point to the original instead."""
-    media = ("img", "svg", "math", "table", "video", "iframe", "picture", "canvas")
-    for figure in article.find_all("figure"):
-        if figure.find(lambda t: t.name in media or t.name.startswith("openai-figure-")):
+    media = "img, svg, math, table, video, iframe, picture, canvas"
+    for figure in article.css("figure"):
+        if figure.css_first(media) is not None or "<openai-figure-" in (figure.html or ""):
             continue
-        caption = figure.find("figcaption")
-        rest = (
-            figure.get_text(" ", strip=True).replace(caption.get_text(" ", strip=True), "")
-            if caption
-            else figure.get_text(" ", strip=True)
-        )
+        caption = figure.css_first("figcaption")
+        rest = dom.text(figure).replace(dom.text(caption), "") if caption is not None else dom.text(figure)
         if rest.strip():
             continue
-        p = BeautifulSoup(f'<p class="chart-missing"><a href="{escape(url)}">{escape(note)}</a></p>', "html.parser")
-        figure.insert(0, p)
+        dom.prepend_html(figure, f'<p class="chart-missing"><a href="{escape(url)}">{escape(note)}</a></p>')
 
 
 # Vega-Lite charts. The page draws them in the browser (lazily, when scrolled
@@ -306,16 +305,17 @@ def render_vega(items: list[dict]) -> list[str | None]:
     return json.loads(proc.stdout)
 
 
-def rebuild_vega_charts(soup, article, html: str) -> int:
+def rebuild_vega_charts(article: dom.Node, html: str) -> int:
     jobs = []
     for chart in page_vega_charts(html):
         config = chart["dotcomConfig"]
         # Some pages put the same id on the <figure> and on the placeholder inside
         # it; take the innermost, so the caption survives.
-        slot = next((t[-1] for t in (article.find_all(id=i) for i in chart["slots"]) if t), None)
-        if slot is None or any(slot is used for used, _, _ in jobs):
+        slot = next((t[-1] for t in (article.css(f'[id="{i}"]') for i in chart["slots"]) if t), None)
+        if slot is None or any(slot.mem_id == used.mem_id for used, _, _ in jobs):
             continue  # not in the article body, or a repeat of a chart already queued
         spec = theme_colors(dict(chart["vegaLiteSpec"]), config.get("theme"), config.get("dataColorTokens"))
+        assert isinstance(spec, dict)
         title = spec.pop("title", None)
         width = int(config.get("minWidth") or CHART_MIN_WIDTH)
         height = int(width / config["aspectRatio"]) if config.get("aspectRatio") else int(config.get("minHeight") or 400)
@@ -345,9 +345,7 @@ def rebuild_vega_charts(soup, article, html: str) -> int:
             text = " ".join(text) if isinstance(text, list) else text
             if text:
                 parts.append(f"<p><{tag}>{escape(text)}</{tag}></p>")
-        rendered = BeautifulSoup("".join(parts) + svg, "html.parser")
-        rendered.find("svg")["data-vega"] = "1"
-        slot.replace_with(rendered)
+        dom.replace_html(slot, "".join(parts) + re.sub(r"^<svg\b", '<svg data-vega="1"', svg.strip(), count=1))
         done += 1
     return done
 
@@ -357,19 +355,19 @@ VIDEO_NOTE = "▶ Watch the video"
 
 def vimeo_thumbnail(embed: str) -> str | None:
     try:
-        r = niquests.get("https://vimeo.com/api/oembed.json", params={"url": embed, "width": 1280}, timeout=20)
+        r = niquests.get("https://vimeo.com/api/oembed.json", params={"url": embed, "width": "1280"}, timeout=20)
         r.raise_for_status()
         return r.json().get("thumbnail_url")
     except (niquests.RequestException, ValueError):
         return None
 
 
-def rebuild_videos(article, html: str, url: str) -> int:
+def rebuild_videos(article: dom.Node, html: str, url: str) -> int:
     """Videos are mounted by script into empty [data-video-container] boxes; the
     payload has their embed URLs, in page order. Readers can't play them, so
     show the video's thumbnail linking to it."""
-    boxes = article.select("[data-video-container]")
-    twitch_boxes = article.select('[style*="--twitch-embed-aspect-ratio"]')
+    boxes = article.css("[data-video-container]")
+    twitch_boxes = article.css('[style*="--twitch-embed-aspect-ratio"]')
     if not boxes and not twitch_boxes:
         return 0
     try:
@@ -382,9 +380,7 @@ def rebuild_videos(article, html: str, url: str) -> int:
     if len(streams) == len(twitch_boxes):
         for box, (video, at) in zip(twitch_boxes, streams, strict=True):
             link = f"https://www.twitch.tv/videos/{video}" + (f"?t={at}" if at else "")
-            box.replace_with(
-                BeautifulSoup(f'<p data-video="1"><a href="{escape(link)}">{escape(VIDEO_NOTE)}</a></p>', "html.parser")
-            )
+            dom.replace_html(box, f'<p data-video="1"><a href="{escape(link)}">{escape(VIDEO_NOTE)}</a></p>')
             done += 1
     embeds = list(dict.fromkeys(e.replace("&amp;", "&") for e in re.findall(r'"videoEmbedUrl":"([^"]+)"', payload)))
     if not boxes or len(embeds) != len(boxes):
@@ -394,81 +390,83 @@ def rebuild_videos(article, html: str, url: str) -> int:
         link = f"https://vimeo.com/{m[1]}" + (f"/{m[2]}" if m[2] else "") if m else embed
         thumb = vimeo_thumbnail(embed) if m else None
         image = f'<img src="{escape(thumb)}" alt="">' if thumb else ""
-        video = BeautifulSoup(f'<p data-video="1"><a href="{escape(link)}">{image}{escape(VIDEO_NOTE)}</a></p>', "html.parser")
-        box.replace_with(video)
+        dom.replace_html(box, f'<p data-video="1"><a href="{escape(link)}">{image}{escape(VIDEO_NOTE)}</a></p>')
     return done + len(boxes)
 
 
 def parse_article(html: str, url: str) -> str:
-    soup = BeautifulSoup(html, "html.parser")
-    chart_colors = page_chart_colors(soup)
-    article = soup.select_one("main > article")
+    page = dom.parse(html).root
+    assert page is not None
+    chart_colors = page_chart_colors(page)
+    article = page.css_first("main > article")
     if article is None:
         raise LookupError(f"no article body in {url}")
 
     # The first block is a decorative hero. Keep its description and paper/code
     # links, while dropping artwork, the repeated title and audio/share controls.
-    hero = article.find(recursive=False)
-    if hero is not None and (hero.find("h1") or hero.select_one("[data-article-hero-actions]")):
-        lead = soup.new_tag("div")
-        for p in list(hero.select("[data-article-hero-copy-region] p")):
-            lead.append(p.extract())
-        for a in list(hero.find_all("a", href=True)):
-            if re.search(r"paper|github|\bcode\b|proof", a.get_text(" ", strip=True), re.I):
-                p = soup.new_tag("p")
-                p.append(a.extract())
-                lead.append(p)
-        hero.replace_with(lead)
+    hero = next(iter(dom.elements(article)), None)
+    if hero is not None and (hero.css_first("h1") or hero.css_first("[data-article-hero-actions]")):
+        copy = hero.css("[data-article-hero-copy-region] p")
+        lead = [p.html or "" for p in copy]
+        for a in hero.css("a[href]"):
+            if not any(dom.is_inside(a, p) for p in copy) and re.search(r"paper|github|\bcode\b|proof", dom.text(a), re.I):
+                lead.append(f"<p>{a.html}</p>")
+        dom.replace_html(hero, "<div>" + "".join(lead) + "</div>")
 
-    for child in list(article.find_all(recursive=False)):
-        headings = child.find_all(["h2", "h3"])
-        if any(h.get_text(" ", strip=True) in {"Keep reading", "Related articles"} for h in headings):
+    for child in dom.elements(article):
+        if any(dom.text(h) in {"Keep reading", "Related articles"} for h in child.css("h2, h3")):
             child.decompose()
-    rebuild_vega_charts(soup, article, html)
+    rebuild_vega_charts(article, html)
     rebuild_videos(article, html, url)
-    for tag in article.select("nav, button, [data-read-aloud-ui], .sr-only, .katex-html"):
-        tag.decompose()
+    for tag in article.css("nav, button, [data-read-aloud-ui], .sr-only, .katex-html"):
+        if tag.parent is not None:
+            tag.decompose()
 
-    for script in article.select('script[type^="math/tex"]'):
-        tex = script.get_text()
-        delimiters = (r"\[", r"\]") if "mode=display" in script["type"] else (r"\(", r"\)")
-        script.replace_with(delimiters[0] + tex + delimiters[1])
+    for script in article.css('script[type^="math/tex"]'):
+        delimiters = (r"\[", r"\]") if "mode=display" in (script.attrs.get("type") or "") else (r"\(", r"\)")
+        script.replace_with(delimiters[0] + script.text() + delimiters[1])
 
     # Preserve native MathML and chart SVGs through the shared HTML cleaner.
     # Small inline SVGs are link/control icons, rather than article figures.
     figures = []
-    for tag in list(article.find_all(lambda t: t.name in ("math", "svg") or t.has_attr("data-video"))):
-        if tag.parent is None:
-            continue
-        if tag.name == "svg" and not (tag.find("text") or tag.find_parent("figure")):
+    for tag in dom.outermost(article.css("math, svg, [data-video]")):
+        if tag.tag == "svg" and not (tag.css_first("text") or any(p.tag == "figure" for p in _ancestors(tag))):
             tag.decompose()
             continue
-        for script in tag.find_all("script"):
+        for script in tag.css("script"):
             script.decompose()
-        for element in [tag, *tag.find_all(True)]:
-            for attr in list(element.attrs):
-                if attr.lower().startswith("on"):
-                    del element[attr]
-        markup = svg_markup(tag) if tag.name == "svg" else str(tag)
+        for element in [tag, *dom.descendants(tag)]:
+            for attr in [a for a in element.attrs.keys() if a.lower().startswith("on")]:
+                del element.attrs[attr]
+        markup = svg_markup(tag) if tag.tag == "svg" else tag.html or ""
         figures.append(resolve_chart_colors(markup, chart_colors))
-        tag.replace_with(soup.new_tag(f"openai-figure-{len(figures) - 1}"))
+        n = len(figures) - 1
+        dom.replace_html(tag, f"<openai-figure-{n}></openai-figure-{n}>")
 
     mark_missing_charts(article, url, "Figure not available here: view it in the original article ↗")
     clean_html(article, url)
-    for tag in article.find_all(["div", "span", "section", "article"]):
-        tag.unwrap()
-    text = article.get_text(" ", strip=True)
+    article.unwrap_tags(["div", "span", "section"])  # not "article": that would unwrap the root itself
+    for nested in article.css("article"):  # css() includes the node itself
+        if nested.mem_id != article.mem_id:
+            nested.unwrap()
+    text = dom.text(article)
     if len(text) < 200:  # the page itself, without a body (e.g. a retired post)
         raise NotArticle(f"empty article body in {url}")
     # Error pages (e.g. a 500 served through Reader) are long enough to pass the
     # length check because of the site's navigation and footer; never cache them.
     if _ERROR_PAGE.search(text[:3000]):
         raise LookupError(f"error page instead of article body in {url}")
-    inner = "".join(str(c) for c in article.contents)
-    content = render_math(inner)
+    content = render_math(article.inner_html or "")
     for i, figure in enumerate(figures):
         content = content.replace(f"<openai-figure-{i}></openai-figure-{i}>", figure)
     return content
+
+
+def _ancestors(node: dom.Node):
+    p = node.parent
+    while p is not None:
+        yield p
+        p = p.parent
 
 
 def parse_reader_markdown(text: str, url: str) -> str:
@@ -501,7 +499,7 @@ def fetch_article(s, url: str) -> str:
     try:
         response = s.get(url + "/", timeout=30)
         response.raise_for_status()
-        return parse_article(response.text, url)
+        return parse_article(page_html(response), url)
     except NotArticle:
         raise
     except (niquests.RequestException, LookupError):
@@ -522,7 +520,8 @@ def fetch_article(s, url: str) -> str:
         try:
             response = s.get("https://r.jina.ai/" + reader_url + "/", headers=headers, timeout=90)
             response.raise_for_status()
-            return parse_reader_markdown(response.text, url) if attempt == 2 else parse_article(response.text, url)
+            text = page_html(response)
+            return parse_reader_markdown(text, url) if attempt == 2 else parse_article(text, url)
         except (niquests.RequestException, LookupError) as e:  # incl. NotArticle: Reader may serve stale pages
             last = e
             if attempt < 2:

@@ -7,12 +7,14 @@ import threading
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime, timedelta
+from html import escape as html_escape
 from pathlib import Path
 from urllib.parse import urljoin
 from xml.sax.saxutils import escape
 
 import niquests
-from bs4 import BeautifulSoup, Comment, Tag
+
+from .dom import Node, decode
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -89,16 +91,18 @@ def get(s: niquests.Session, url: str, tries: int = 3, **kw) -> niquests.Respons
     for i in range(tries):
         try:
             r = s.get(url, timeout=30, **kw)
-            if r.status_code == 200:
+            status = r.status_code or 0
+            if status == 200:
                 return r
-            last = HTTPError(r.status_code, url)
-            if r.status_code != 429 and r.status_code < 500:
+            last = HTTPError(status, url)
+            if status != 429 and status < 500:
                 break
         except niquests.RequestException as e:
             last = e
         if i < tries - 1:
             time.sleep(2 * (i + 1))
-    raise last  # type: ignore[misc]
+    assert last is not None
+    raise last
 
 
 # --- cache: data/articles/<feed>/<hash of id>.json, one file per article -----------
@@ -211,36 +215,36 @@ KEEP_ATTRS = {
 }
 
 
-def clean_html(root: Tag, base_url: str) -> None:
+def clean_html(root: Node, base_url: str) -> None:
     """Strip site chrome from an article body in place: scripts, buttons,
     inline SVG icons, styling attributes; make URLs absolute."""
-    # Comments (e.g. React's <!--$!--> streaming markers): str() of a Comment
-    # drops the <!-- --> and would leave "$!" in the text.
-    for c in root.find_all(string=lambda t: isinstance(t, Comment)):
-        c.extract()
-    for t in root.find_all(["script", "style", "button", "svg", "noscript", "iframe", "form", "input", "template"]):
-        t.decompose()
-    for pre in root.find_all("pre"):
-        code_text = pre.get_text()
-        pre.clear()
-        code = BeautifulSoup("", "html.parser").new_tag("code")
-        code.string = code_text
-        pre.append(code)
-        pre.attrs = {}
-    for t in root.find_all(True):
-        if t.name == "img":
-            src = t.get("src", "")
+    # Comments (e.g. React's <!--$!--> streaming markers) would leave text behind.
+    for c in [n for n in root.traverse(include_text=True) if n.is_comment_node]:
+        c.decompose()
+    for t in root.css("script, style, button, svg, noscript, iframe, form, input, template"):
+        if t.parent is not None:  # not inside one removed already
+            t.decompose()
+    for pre in root.css("pre"):
+        pre.inner_html = f"<code>{html_escape(pre.text(deep=True), quote=False)}</code>"
+    for t in root.traverse(include_text=False):
+        attrs = t.attrs
+        if t.tag == "img":
+            src = attrs.get("src") or ""
             if not src or src.startswith("data:"):  # lazy loading: a blank placeholder until scrolled to
-                src = t.get("data-src") or t.get("data-lazy-src") or src
+                src = attrs.get("data-src") or attrs.get("data-lazy-src") or src
             if src:
-                t["src"] = src
-        allowed = KEEP_ATTRS.get(t.name, set())
-        t.attrs = {k: v for k, v in t.attrs.items() if k in allowed}
+                attrs["src"] = src
+        allowed = KEEP_ATTRS.get(t.tag, set()) if t.mem_id != root.mem_id else set()
+        for k in [k for k in attrs.keys() if k not in allowed]:
+            del attrs[k]
         for attr in ("href", "src"):
-            if t.get(attr):
-                t[attr] = urljoin(base_url, t[attr])
-    if root.name:
-        root.attrs = {}
+            if attrs.get(attr):
+                attrs[attr] = urljoin(base_url, attrs[attr])
+
+
+def page_html(r: niquests.Response) -> str:
+    """A fetched page as text, in its declared charset."""
+    return decode(r.content or b"", r.headers.get("content-type"))
 
 
 def write_atom(path: Path, *, title: str, site: str, self_url: str, entries: list[Entry]) -> None:
