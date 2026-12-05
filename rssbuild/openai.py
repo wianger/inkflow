@@ -26,12 +26,7 @@ from markdown_it import MarkdownIt
 from .common import NotArticle, clean_html, get
 from .mathml import render_math
 
-NAME = "openai-research"
-TITLE = "OpenAI Research"
-SITE = "https://openai.com/research/index/"
 FEED_URL = "https://openai.com/news/rss.xml"
-FEED_LIMIT = None
-PARALLEL_ARTICLES = 3
 READER_INTERVAL = 3.1  # pace anonymous Reader requests across workers
 _reader_lock = threading.Lock()
 _reader_last_request = 0.0

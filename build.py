@@ -132,7 +132,7 @@ def grouped() -> list[tuple[str, list[Feed]]]:
 def write_theme(base: str) -> str:
     """NetNewsWire theme zip, installable via netnewswire://theme/add?url=<zip>.
     Themes can't ship font files, so fonts are served from this site."""
-    label, d = THEME
+    d = THEME[1]
     folder = f"{d.capitalize()}.nnwtheme"
     zip_path = PUBLIC_DIR / f"{folder}.zip"
     common = ROOT / "theme" / "common"

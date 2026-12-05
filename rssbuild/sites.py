@@ -47,6 +47,8 @@ SUBSTACK_DROP = [
     ".share-dialog",
     "source",
 ]
+PARALLEL_ARTICLES = 2  # per feed; each article's translation is itself parallel
+
 # Always dropped: KaTeX's visual HTML (its <math> twin is kept), heading anchors.
 COMMON_DROP = [".katex-html", "a.anchor", "a.headerlink", "a.heading-anchor"]
 
@@ -318,7 +320,6 @@ class Feed:
     desc: str  # one line, Chinese (subscribe page, README)
     desc_en: str  # one line, English (README)
     site: Site
-    parallel: int = 2
 
     def ready(self, e: Entry, translate: bool) -> bool:
         """Published in the feed. Translated sources hold entries back until they
@@ -399,7 +400,7 @@ class Feed:
             REPORT.ok(self.name)
             log(f"[{self.name}] {it.published[:10]} {title}")
 
-        with ThreadPoolExecutor(self.parallel) as pool:
+        with ThreadPoolExecutor(PARALLEL_ARTICLES) as pool:
             list(pool.map(work, todo))
         return cache
 

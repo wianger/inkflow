@@ -13,6 +13,7 @@ from rssbuild import openai
 from rssbuild.common import NotArticle
 
 URL = "https://openai.com/index/example"
+INDEX = "https://openai.com/research/index/"
 PARAGRAPH = "Complete article text with details absent from the RSS description. " * 5
 ARTICLE = f"""<html><main><article>
 <div><h1>Example</h1><div data-article-hero-copy-region><p>Article introduction.</p></div>
@@ -40,7 +41,7 @@ def response(status: int, body: str) -> requests.Response:
 class ResearchArticlesTest(unittest.TestCase):
     def test_urls_exclude_indexes_other_hosts_and_translations(self):
         self.assertEqual(openai.article_url(URL + "/?utm_source=rss#results"), URL)
-        for url in (openai.SITE, "https://openai.com/zh-Hans-CN/index/example/", "https://example.com/index/example/"):
+        for url in (INDEX, "https://openai.com/zh-Hans-CN/index/example/", "https://example.com/index/example/"):
             self.assertEqual(openai.article_url(url), "")
 
     def test_sitemaps_include_every_research_collection_without_duplicates(self):
@@ -48,7 +49,7 @@ class ResearchArticlesTest(unittest.TestCase):
             name = url.rstrip("/").rsplit("/", 1)[-1]
             xml = f"""<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
             <url><loc>https://openai.com/index/{name}/</loc></url>
-            <url><loc>{URL}/</loc></url><url><loc>{openai.SITE}</loc></url>
+            <url><loc>{URL}/</loc></url><url><loc>{INDEX}</loc></url>
             <url><loc>https://openai.com/zh-Hans-CN/index/{name}/</loc></url></urlset>"""
             return SimpleNamespace(content=xml.encode())
 
