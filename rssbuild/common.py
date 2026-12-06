@@ -247,25 +247,30 @@ def page_html(r: niquests.Response) -> str:
     return decode(r.content or b"", r.headers.get("content-type"))
 
 
+def _attr(value: str) -> str:
+    """Text for a double-quoted XML attribute."""
+    return escape(value, {'"': "&quot;"})
+
+
 def write_atom(path: Path, *, title: str, site: str, self_url: str, entries: list[Entry]) -> None:
     updated = max((e.updated or e.published for e in entries), default=now_iso())
     parts = [
         '<?xml version="1.0" encoding="utf-8"?>',
         '<feed xmlns="http://www.w3.org/2005/Atom">',
         f"<title>{escape(title)}</title>",
-        f'<link href="{escape(site)}"/>',
-        f'<link rel="self" href="{escape(self_url)}"/>',
+        f'<link href="{_attr(site)}"/>',
+        f'<link rel="self" href="{_attr(self_url)}"/>',
         f"<id>{escape(self_url)}</id>",
         f"<updated>{updated}</updated>",
     ]
     for e in entries:
         content = e.content
         if e.title_en:  # the original title heads the article, linked to it
-            content = f'<p class="inkflow-original"><a href="{escape(e.link)}">{escape(e.title_en)}</a></p>' + content
+            content = f'<p class="inkflow-original"><a href="{_attr(e.link)}">{escape(e.title_en)}</a></p>' + content
         parts += [
             "<entry>",
             f"<title>{escape(e.title)}</title>",
-            f'<link href="{escape(e.link)}"/>',
+            f'<link href="{_attr(e.link)}"/>',
             f"<id>{escape(e.id)}</id>",
             f"<published>{e.published}</published>",
             f"<updated>{e.updated or e.published}</updated>",

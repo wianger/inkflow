@@ -41,6 +41,12 @@ def test_atom_entries_without_a_title_do_not_break_the_feed():
     assert feed_items(atom)[0].title == ""
 
 
+def test_one_missing_or_unreadable_date_does_not_break_the_feed():
+    rss = RSS.replace(b"<pubDate>Tue, 03 Nov 2026 10:00:00 GMT</pubDate>", b"<pubDate>Mon, 32 Foo 2026</pubDate>")
+    assert feed_items(rss)[0].published == ""
+    assert feed_items(RSS.replace(b"<pubDate>Tue, 03 Nov 2026 10:00:00 GMT</pubDate>", b""))[0].published == ""
+
+
 def test_reject_filters_titles_and_cached_entries(monkeypatch):
     rss = b"""<?xml version="1.0"?><rss><channel>
 <item><title>Introducing Gemini 9</title><link>https://ex.com/g</link><pubDate>Tue, 03 Nov 2026 10:00:00 GMT</pubDate><description>x</description></item>

@@ -98,11 +98,17 @@ class Site:
 
 
 def _date(text: str) -> str:
+    """RFC 822 or ISO 8601 -> ISO 8601; "" when missing or unreadable (one bad
+    date must not fail the whole feed)."""
     text = text.strip()
     try:
         return parsedate_to_datetime(text).isoformat()
     except TypeError, ValueError:
+        pass
+    try:
         return datetime.fromisoformat(text.replace("Z", "+00:00")).isoformat()
+    except ValueError:
+        return ""
 
 
 def _parse_xml(content: bytes) -> ET.Element:
@@ -174,10 +180,11 @@ def published_on(page: dom.Node, date_selector: str | None = None) -> str | None
     first date written out in `date_selector` (or anywhere on the page)."""
     meta = page.css_first('meta[property="article:published_time"]') or page.css_first('meta[itemprop="datePublished"]')
     if meta is not None and (c := meta.attrs.get("content")):
-        return _date(c) if "T" in c else page_date(c.replace("-", "年", 1).replace("-", "月", 1))
+        if d := (_date(c) if "T" in c else page_date(c.replace("-", "年", 1).replace("-", "月", 1))):
+            return d
     m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', page.html or "")
-    if m:
-        return _date(m.group(1))
+    if m and (d := _date(m.group(1))):
+        return d
     t = page.css_first("time[datetime]") if not date_selector else None
     m = re.search(r"(20\d\d)-(\d\d)-(\d\d)", t.attrs.get("datetime") or "") if t is not None else None
     if m:
@@ -383,7 +390,8 @@ class Feed:
                     title=title,
                     title_en=title_en,
                     link=it.link,
-                    published=it.published,
+                    # A feed item without a date: first seen, kept on later updates.
+                    published=it.published or (prev.published if prev and prev.published else now_iso()),
                     content=body,
                     updated=prev.updated if prev and prev.content == body else now_iso(),
                     translated=translate and site.translate,

@@ -143,7 +143,7 @@ def test_original_title_heads_the_article_and_updated_is_the_content_change(tmp_
         id="i",
         title="中文 & 标题",
         title_en="Original <Title>",
-        link="https://ex.com/a?x=1&y=2",
+        link='https://ex.com/a?x=1&y="2"',  # a quote in a URL must not break the XML
         published="2026-01-01T00:00:00+00:00",
         content="<p>正文</p>",
         updated="2026-02-01T00:00:00+00:00",
@@ -154,11 +154,24 @@ def test_original_title_heads_the_article_and_updated_is_the_content_change(tmp_
     xml = path.read_text()
     parsed = feed_items(xml.encode())
     assert parsed[0].title == "中文 & 标题"
+    assert parsed[0].link == 'https://ex.com/a?x=1&y="2"'
     first = dom.body(parsed[0].html).css_first("p")
     assert attr(first, "class") == "inkflow-original"
     assert one(first, "a").text() == "Original <Title>"
     assert "<updated>2026-02-01T00:00:00+00:00</updated>\n<entry>" in xml  # feed: latest content change
     assert "<updated>2025-01-01T00:00:00+00:00</updated>" in xml  # entry never changed: published
+
+
+def test_undated_feed_items_keep_the_date_first_seen():
+    f, cache = lab(), {}
+    (it,) = items("Undated")
+    it.published = ""
+    run_once(f, [it], cache)
+    first = cache[it.id].published
+    assert first
+    cache[it.id].rev = -1  # force reprocessing
+    run_once(f, [Item(id=it.id, title="Undated", link=it.link)], cache)
+    assert cache[it.id].published == first
 
 
 def test_summary_lists_counts_failures_and_unreachable_sources():
