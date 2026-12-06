@@ -188,17 +188,11 @@ def test_summary_lists_counts_failures_and_unreachable_sources():
     assert "- **a** https://ex.com/x: HTTP 500" in md
 
 
-def test_broken_feeds_are_repaired():
-    rss = (
-        b"<?xml version='1.0'?><rss><channel><item><title>Q&A \x0b time</title><link>https://ex.com/q</link>"
-        b"<pubDate>Tue, 03 Nov 2026 10:00:00 GMT</pubDate></item></channel></rss>"
-    )
-    assert feed_items(rss)[0].title == "Q&A  time"
-
-
 def test_dates_from_time_elements_with_odd_formats():
     page = dom.body('<time datetime=">2026-11-11T08:00:00.0000000+00:00">Nov 11</time>')
     assert published_on(page) == "2026-11-11T00:00:00+00:00"
+    page = dom.body('<meta property="article:published_time" content="2026-11-05"><p>x</p>')
+    assert published_on(page) == "2026-11-05T00:00:00+00:00"
     page = dom.body('<p>Posted</p><div class="d">March 5, 2026</div>')
     assert published_on(page, ".d") == "2026-03-05T00:00:00+00:00"
 

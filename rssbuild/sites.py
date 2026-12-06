@@ -106,25 +106,15 @@ def _date(text: str) -> str:
     except TypeError, ValueError:
         pass
     try:
-        return datetime.fromisoformat(text.replace("Z", "+00:00")).isoformat()
+        d = datetime.fromisoformat(text.replace("Z", "+00:00"))
     except ValueError:
         return ""
-
-
-def _parse_xml(content: bytes) -> ET.Element:
-    try:
-        return ET.fromstring(content)
-    except ET.ParseError:
-        # Common breakage: a bare "&", control characters. Repair and try once more.
-        text = content.decode("utf-8", "replace")
-        text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", text)
-        text = re.sub(r"&(?!#\d+;|#x[0-9a-fA-F]+;|\w+;)", "&amp;", text)
-        return ET.fromstring(text.encode())
+    return (d if d.tzinfo else d.replace(tzinfo=UTC)).isoformat()
 
 
 def feed_items(content: bytes) -> list[Item]:
     """RSS 2.0 or Atom -> items, newest first as the feed lists them."""
-    root = _parse_xml(content)
+    root = ET.fromstring(content)
     items = []
     for it in root.iter("item"):
         link = (it.findtext("link") or "").strip()
@@ -160,19 +150,12 @@ def feed_items(content: bytes) -> list[Item]:
 
 
 _MONTH_DATE = re.compile(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}),? (20\d\d)\b")
-_CN_DATE = re.compile(r"(20\d\d)年(\d{1,2})月(\d{1,2})日?")
 
 
 def page_date(text: str) -> str | None:
-    """First "Mon D, YYYY" or "YYYY年M月D日" in the text, as ISO 8601 (UTC)."""
-    m, cn = _MONTH_DATE.search(text), _CN_DATE.search(text)
-    if cn and (not m or cn.start() < m.start()):
-        d = datetime(*map(int, cn.groups()), tzinfo=UTC)
-    elif m:
-        d = datetime.strptime(" ".join(m.groups()), "%b %d %Y").replace(tzinfo=UTC)
-    else:
-        return None
-    return d.isoformat()
+    """The first "Mon D, YYYY" in the text, as ISO 8601 (UTC)."""
+    m = _MONTH_DATE.search(text)
+    return datetime.strptime(" ".join(m.groups()), "%b %d %Y").replace(tzinfo=UTC).isoformat() if m else None
 
 
 def published_on(page: dom.Node, date_selector: str | None = None) -> str | None:
@@ -180,11 +163,8 @@ def published_on(page: dom.Node, date_selector: str | None = None) -> str | None
     first date written out in `date_selector` (or anywhere on the page)."""
     meta = page.css_first('meta[property="article:published_time"]') or page.css_first('meta[itemprop="datePublished"]')
     if meta is not None and (c := meta.attrs.get("content")):
-        if d := (_date(c) if "T" in c else page_date(c.replace("-", "年", 1).replace("-", "月", 1))):
+        if d := _date(c):
             return d
-    m = re.search(r'"datePublished"\s*:\s*"([^"]+)"', page.html or "")
-    if m and (d := _date(m.group(1))):
-        return d
     t = page.css_first("time[datetime]") if not date_selector else None
     m = re.search(r"(20\d\d)-(\d\d)-(\d\d)", t.attrs.get("datetime") or "") if t is not None else None
     if m:
