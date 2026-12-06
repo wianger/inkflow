@@ -191,7 +191,8 @@ def test_summary_lists_counts_failures_and_unreachable_sources():
 def test_dates_from_time_elements_with_odd_formats():
     page = dom.body('<time datetime=">2026-11-11T08:00:00.0000000+00:00">Nov 11</time>')
     assert published_on(page) == "2026-11-11T00:00:00+00:00"
-    page = dom.body('<meta property="article:published_time" content="2026-11-05"><p>x</p>')
+    page = dom.parse('<meta property="article:published_time" content="2026-11-05"><p>x</p>').root
+    assert page is not None
     assert published_on(page) == "2026-11-05T00:00:00+00:00"
     page = dom.body('<p>Posted</p><div class="d">March 5, 2026</div>')
     assert published_on(page, ".d") == "2026-03-05T00:00:00+00:00"
