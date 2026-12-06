@@ -133,7 +133,7 @@ _REPLACE = """(sel) => {
 }"""
 
 
-def _webp(png: bytes) -> bytes:
+def _avif(png: bytes) -> bytes:
     from PIL import Image, ImageChops
 
     im = Image.open(io.BytesIO(png)).convert("RGB")
@@ -144,12 +144,12 @@ def _webp(png: bytes) -> bytes:
         pad = 16
         im = im.crop((max(box[0] - pad, 0), max(box[1] - pad, 0), min(box[2] + pad, im.width), min(box[3] + pad, im.height)))
     out = io.BytesIO()
-    im.save(out, "WEBP", quality=85, method=6)
+    im.save(out, "AVIF", quality=60, speed=4)  # half the size of WebP at q85, no visible difference
     return out.getvalue()
 
 
 def _save(feed: str, data: bytes) -> str:
-    name = hashlib.sha1(data).hexdigest()[:16] + ".webp"
+    name = hashlib.sha1(data).hexdigest()[:16] + ".avif"
     path = SNAPSHOT_DIR / feed / name
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
@@ -193,7 +193,7 @@ class Snapshotter:
                         shots.append(exported)
                         continue
                     page.evaluate(_CAPTIONS, [i, True])
-                    shots.append(_save(feed, _webp(loc.screenshot(timeout=30_000))))
+                    shots.append(_save(feed, _avif(loc.screenshot(timeout=30_000))))
                     page.evaluate(_CAPTIONS, [i, False])
                 except Exception:
                     shots.append(None)
@@ -215,7 +215,7 @@ class Snapshotter:
         return re.sub(r'<snapshot-placeholder n="(\d+)"></snapshot-placeholder>', lambda m: figure(int(m.group(1))), html)
 
 
-_REF = re.compile(r"\bsnapshots/[\w.-]+/[\w.-]+\.webp\b")
+_REF = re.compile(r"\bsnapshots/[\w.-]+/[\w.-]+\.avif\b")
 
 
 def prune(contents) -> int:
