@@ -141,8 +141,8 @@ def write_theme(base: str) -> str:
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr(f"{folder}/Info.plist", (ROOT / "theme" / d / "Info.plist").read_bytes())
         z.writestr(f"{folder}/stylesheet.css", css)
-        for t in ("template.html", "template7.3.html"):
-            z.writestr(f"{folder}/{t}", (common / t).read_bytes())
+        # NetNewsWire 7.3+ reads template7.3.html (it has [[primary_media]] and [[enclosures]]).
+        z.writestr(f"{folder}/template7.3.html", (common / "template7.3.html").read_bytes())
     return "netnewswire://theme/add?url=" + quote(f"{base}/{zip_path.name}", safe="")
 
 
