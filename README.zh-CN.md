@@ -172,8 +172,8 @@ Fluent Reader 不支持自定义主题（[issue #335](https://github.com/yang991
 
 1. Fork 本仓库。
 2. 在 Settings → Secrets and variables → Actions 中添加 `DEEPSEEK_API_KEY`。
-3. 在 Settings → Pages 中，把 Source 设为 **GitHub Actions**。
-4. 在 Actions 页手动运行一次 `build feeds`。
+3. 在 Actions 页手动运行一次 `build feeds`，它会创建 `gh-pages` 分支。
+4. 在 Settings → Pages 中，把 Source 设为 **Deploy from a branch**，分支选 `gh-pages`，目录选 `/ (root)`。
 5. 打开 `https://<用户名>.github.io/<仓库名>/`，导入 OPML 或订阅需要的源。
 
 ## 🛠 本地开发

@@ -172,8 +172,8 @@ Fluent Reader has no custom themes ([issue #335](https://github.com/yang991178/f
 
 1. Fork this repository.
 2. Add `DEEPSEEK_API_KEY` under Settings → Secrets and variables → Actions.
-3. Under Settings → Pages, set Source to **GitHub Actions**.
-4. Run `build feeds` once from the Actions tab.
+3. Run `build feeds` once from the Actions tab; it creates the `gh-pages` branch.
+4. Under Settings → Pages, set Source to **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`.
 5. Open `https://<user>.github.io/<repo>/` and import the OPML or pick feeds.
 
 ## 🛠 Development

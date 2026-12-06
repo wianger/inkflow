@@ -12,9 +12,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
-  actions: write # delete the Pages artifact once deployed
 
 concurrency:
   group: build
@@ -73,36 +70,16 @@ jobs:
           for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done
           exit 1
 
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: public
-
-  # Deploying in a separate job (as GitHub's Pages template does) lets the
-  # artifact be fully registered first; in the same job deploy-pages sometimes
-  # reported "No artifacts named github-pages".
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
-    steps:
-      - id: deploy
-        continue-on-error: true
-        uses: actions/deploy-pages@v5
-      - if: steps.deploy.outcome == 'failure'
-        run: sleep 90
-      - id: deploy_retry
-        if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@v5
-      # The site artifact (~20 MB) would otherwise count against the account's
-      # Actions storage for a day after every run; once deployed it is not needed.
-      - name: Delete the deployed artifact
-        if: steps.deploy.outcome == 'success' || steps.deploy_retry.outcome == 'success'
+      # Pages serves the gh-pages branch: one commit, replaced every run, so the
+      # branch never grows. (Deploying through an Actions artifact counted
+      # against the account's artifact storage quota and got blocked by it.)
+      - name: Publish to gh-pages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for id in $(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" -q '.artifacts[].id'); do
-            gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id"
-          done
+          cd public
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "site"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" gh-pages
