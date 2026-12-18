@@ -113,8 +113,8 @@ AI labs, researchers' blogs, GPU engineering, podcast transcripts and investment
 - Paid Substack posts carry only their opening in RSS and are left out.
 - Product launches, job posts, book and event notices, sponsored posts and media reposts are filtered by per-source title rules (`reject` in `rssbuild/sites.py`); articles with too little text are left out (`min_chars`, measured on the original before translating, so nothing is translated in vain).
 - The NVIDIA blog is filtered by post category (`category`), keeping GPU programming and performance.
-- The vLLM and LMSYS blogs skip day-0 model support notes, event recaps and partnership announcements.
-- Filtered entries stay in the cache; relaxing a rule brings them back.
+- The vLLM and LMSYS blogs skip day-0 model support notes, version release announcements, event recaps and partnership announcements.
+- Articles dropped by a title rule are deleted from the cache; after the rule is relaxed, those still among the feed's newest items are fetched and translated again. Articles left out for being too short or empty keep a record with the reason; after lowering `min_chars`, bump the site's `rev` to reconsider them.
 
 **Not included**: SemiAnalysis is almost entirely paywalled. `*.substack.com` addresses such as Irrational Analysis and More Than Moore refuse GitHub Actions. Sites behind a login (Xueqiu, Zhihu) are not fetched.
 
