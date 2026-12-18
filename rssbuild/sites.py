@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
-from html import escape
+from html import escape, unescape
 from urllib.parse import urljoin
 
 from . import dom, openai
@@ -271,15 +271,18 @@ _SVG_TEXT = re.compile(r"(<(text|tspan)\b[^>]*>)([^<]*[A-Za-z]{2,}[^<]*)(</\2>)"
 def translate_chart_text(html: str) -> str:
     """Translate the labels inside exported charts (translate_html leaves SVG alone)."""
     charts = re.findall(r"<svg\b[^>]*data-chart[^>]*>.*?</svg>", html, flags=re.S)
-    labels = sorted({m.group(3).strip() for c in charts for m in _SVG_TEXT.finditer(c)})
+    # The labels come from markup: unescape them, or "R&amp;D" would be escaped again on the way back.
+    labels = sorted({unescape(m.group(3).strip()) for c in charts for m in _SVG_TEXT.finditer(c)})
     if not labels:
         return html
     zh = translate_labels(labels)
 
+    def label(m: re.Match) -> str:
+        text = zh.get(unescape(m.group(3).strip()))
+        return m.group(1) + (escape(text, quote=False) if text else m.group(3)) + m.group(4)
+
     def fix(chart: re.Match) -> str:
-        return _SVG_TEXT.sub(
-            lambda m: m.group(1) + escape(zh.get(m.group(3).strip(), m.group(3)), quote=False) + m.group(4), chart.group(0)
-        )
+        return _SVG_TEXT.sub(label, chart.group(0))
 
     return re.sub(r"<svg\b[^>]*data-chart[^>]*>.*?</svg>", fix, html, flags=re.S)
 

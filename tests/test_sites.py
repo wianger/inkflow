@@ -122,6 +122,16 @@ def test_chart_labels_translated_inside_exported_svg_only(monkeypatch):
     assert out.startswith("<p>Growth</p>")
 
 
+def test_chart_labels_with_entities_are_escaped_once(monkeypatch):
+    html = '<svg data-chart="1"><text>R&amp;D spend</text><text>Q2&nbsp;2025 &lt;1%</text></svg>'
+    calls = []
+    monkeypatch.setattr(sites, "translate_labels", lambda labels: calls.append(labels) or {"R&D spend": "R&D spend"})
+    out = sites.translate_chart_text(html)
+    assert calls == [["Q2\xa02025 <1%", "R&D spend"]]  # the model sees text, not markup
+    assert "<text>Q2&nbsp;2025 &lt;1%</text>" in out  # untranslated: left exactly as it was
+    assert "<text>R&amp;D spend</text>" in out  # echoed back by the model: escaped once
+
+
 # --- math ----------------------------------------------------------------------------
 
 
