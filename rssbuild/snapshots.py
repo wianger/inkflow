@@ -64,7 +64,7 @@ _EXPORT_SVG = r"""(i) => {
   const src = svgs[0], r = src.getBoundingClientRect();
   const PROPS = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-opacity', 'stroke-dasharray',
     'stroke-linecap', 'stroke-linejoin', 'opacity', 'font-family', 'font-size', 'font-weight', 'font-style',
-    'letter-spacing', 'text-anchor', 'dominant-baseline', 'visibility', 'transform'];
+    'letter-spacing', 'text-anchor', 'dominant-baseline', 'visibility'];
   const rgb = c => {
     const m = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/.exec(c);
     if (!m || (m[4] !== undefined && +m[4] === 0)) return null;
@@ -85,8 +85,6 @@ _EXPORT_SVG = r"""(i) => {
     for (const p of PROPS) {
       let v = cs.getPropertyValue(p);
       if (!v || v === 'none' && p !== 'fill' && p !== 'stroke') continue;
-      if (p === 'transform' && !el.getAttribute('transform') && v === 'none') continue;
-      if (p === 'transform') continue;  // the attribute already carries it
       if (p === 'font-family') continue;  // the site's web font isn't on the reader's device; set once below
       if ((p === 'fill' || p === 'stroke') && dark(v)) v = 'currentColor';
       // A light outline behind text is a halo against the page; on a dark page it's a blot.
@@ -170,7 +168,7 @@ class Snapshotter:
         self._browser.close()
         self._pw.stop()
 
-    def render(self, url: str, body: str, figures: str, feed: str, svg: bool = False) -> str:
+    def render(self, url: str, body: str, figures: str, feed: str, svg: bool) -> str:
         """The article body (`body` selector) as rendered in a browser, with
         each interactive figure (`figures` selector) replaced by a snapshot:
         the exported SVG when `svg` and the figure is a single SVG, otherwise

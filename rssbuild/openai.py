@@ -149,7 +149,7 @@ def svg_markup(svg: dom.Node) -> str:
     )
 
 
-def mark_missing_charts(article: dom.Node, url: str, note: str) -> None:
+def mark_missing_charts(article: dom.Node, url: str) -> None:
     """Some charts are drawn by page scripts only when scrolled into view, so the
     fetched page has just their caption. Point to the original instead."""
     media = "img, svg, math, table, video, iframe, picture, canvas"
@@ -160,7 +160,8 @@ def mark_missing_charts(article: dom.Node, url: str, note: str) -> None:
         rest = dom.text(figure).replace(dom.text(caption), "") if caption is not None else dom.text(figure)
         if rest.strip():
             continue
-        dom.prepend_html(figure, f'<p class="chart-missing"><a href="{escape(url)}">{escape(note)}</a></p>')
+        note = "Figure not available here: view it in the original article ↗"
+        dom.prepend_html(figure, f'<p class="chart-missing"><a href="{escape(url)}">{note}</a></p>')
 
 
 # Vega-Lite charts. The page draws them in the browser (lazily, when scrolled
@@ -308,7 +309,7 @@ def render_vega(items: list[dict]) -> list[str | None]:
     return json.loads(proc.stdout)
 
 
-def rebuild_vega_charts(article: dom.Node, html: str) -> int:
+def rebuild_vega_charts(article: dom.Node, html: str) -> None:
     jobs = []
     for chart in page_vega_charts(html):
         config = chart["dotcomConfig"]
@@ -334,7 +335,6 @@ def rebuild_vega_charts(article: dom.Node, html: str) -> int:
             }
         jobs.append((slot, title, job))
     svgs = render_vega([job for _, _, job in jobs])
-    done = 0
     for (slot, title, _), svg in zip(jobs, svgs, strict=True):
         if not svg:
             continue
@@ -349,8 +349,6 @@ def rebuild_vega_charts(article: dom.Node, html: str) -> int:
             if text:
                 parts.append(f"<p><{tag}>{escape(text)}</{tag}></p>")
         dom.replace_html(slot, "".join(parts) + re.sub(r"^<svg\b", '<svg data-vega="1"', svg.strip(), count=1))
-        done += 1
-    return done
 
 
 VIDEO_NOTE = "▶ Watch the video"
@@ -365,36 +363,33 @@ def vimeo_thumbnail(embed: str) -> str | None:
         return None
 
 
-def rebuild_videos(article: dom.Node, html: str, url: str) -> int:
+def rebuild_videos(article: dom.Node, html: str) -> None:
     """Videos are mounted by script into empty [data-video-container] boxes; the
     payload has their embed URLs, in page order. Readers can't play them, so
     show the video's thumbnail linking to it."""
     boxes = article.css("[data-video-container]")
     twitch_boxes = article.css('[style*="--twitch-embed-aspect-ratio"]')
     if not boxes and not twitch_boxes:
-        return 0
+        return
     try:
         payload = "".join(json.loads(f'"{m}"') for m in _NEXT_CHUNK.findall(html))
     except ValueError:
-        return 0
-    done = 0
+        return
     # Twitch past broadcasts: link to the video at the embedded timestamp.
     streams = re.findall(r'"data":\{"videoId":"(\d+)","time":"(\w*)"[^\n]{0,400}?"reactComponent":"TwitchDirectEmbed"', payload)
     if len(streams) == len(twitch_boxes):
         for box, (video, at) in zip(twitch_boxes, streams, strict=True):
             link = f"https://www.twitch.tv/videos/{video}" + (f"?t={at}" if at else "")
             dom.replace_html(box, f'<p data-video="1"><a href="{escape(link)}">{escape(VIDEO_NOTE)}</a></p>')
-            done += 1
     embeds = list(dict.fromkeys(e.replace("&amp;", "&") for e in re.findall(r'"videoEmbedUrl":"([^"]+)"', payload)))
     if not boxes or len(embeds) != len(boxes):
-        return done
+        return
     for box, embed in zip(boxes, embeds, strict=True):
         m = re.search(r"player\.vimeo\.com/video/(\d+)(?:\?h=(\w+))?", embed)
         link = f"https://vimeo.com/{m[1]}" + (f"/{m[2]}" if m[2] else "") if m else embed
         thumb = vimeo_thumbnail(embed) if m else None
         image = f'<img src="{escape(thumb)}" alt="">' if thumb else ""
         dom.replace_html(box, f'<p data-video="1"><a href="{escape(link)}">{image}{escape(VIDEO_NOTE)}</a></p>')
-    return done + len(boxes)
 
 
 def parse_article(html: str, url: str) -> str:
@@ -420,7 +415,7 @@ def parse_article(html: str, url: str) -> str:
         if any(dom.text(h) in {"Keep reading", "Related articles"} for h in child.css("h2, h3")):
             child.decompose()
     rebuild_vega_charts(article, html)
-    rebuild_videos(article, html, url)
+    rebuild_videos(article, html)
     for tag in article.css("nav, button, [data-read-aloud-ui], .sr-only, .katex-html"):
         if tag.parent is not None:
             tag.decompose()
@@ -446,7 +441,7 @@ def parse_article(html: str, url: str) -> str:
         n = len(figures) - 1
         dom.replace_html(tag, f"<openai-figure-{n}></openai-figure-{n}>")
 
-    mark_missing_charts(article, url, "Figure not available here: view it in the original article ↗")
+    mark_missing_charts(article, url)
     clean_html(article, url)
     article.unwrap_tags(["div", "span", "section"])  # not "article": that would unwrap the root itself
     for nested in article.css("article"):  # css() includes the node itself
