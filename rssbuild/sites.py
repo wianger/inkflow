@@ -719,7 +719,7 @@ FEEDS = [
             drop=["#jp-post-flair", ".sharedaddy", ".jp-relatedposts"],
             # job ads, book and site notices, link-only posts
             reject=r"\bpositions?\b|\bpostdoc|\bnow available\b|\bopinion pieces\b|\bbook\b|\bworkshop\b",
-            min_chars=2000,
+            min_chars=3000,  # notices and link lists (about 2,000 characters)
         ),
     ),
     feed(
@@ -791,6 +791,7 @@ FEEDS = [
             "https://research.colfax-intl.com/feed/",
             selector=".entry-content",
             math=True,
+            min_chars=1500,  # posts that only link to a talk or an external article
             rev=1,
             drop=[".sharedaddy", ".jp-relatedposts"],
         ),
@@ -988,7 +989,7 @@ FEEDS = [
         INVESTING,
         "因子与学术研究解读（进阶）",
         "Factor research, explained (advanced)",
-        Site("Alpha Architect", "https://alphaarchitect.com/feed/"),
+        Site("Alpha Architect", "https://alphaarchitect.com/feed/", min_chars=1500),  # video announcements
     ),
     feed(
         "elm-wealth",
