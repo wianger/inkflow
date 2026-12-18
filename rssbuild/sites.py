@@ -740,15 +740,6 @@ FEEDS = [
         "Nathan Lambert on post-training and open models",
         Site("Nathan Lambert", "https://www.interconnects.ai/feed", drop=SUBSTACK_DROP),
     ),
-    feed(
-        "horace-he",
-        "Thonk From First Principles · Horace He",
-        "https://www.thonking.ai/",
-        RESEARCHERS,
-        "从第一性原理理解深度学习系统",
-        "Deep learning systems from first principles",
-        Site("Horace He", "https://www.thonking.ai/feed", drop=SUBSTACK_DROP),
-    ),
     # GPUs and other accelerators
     feed(
         "chips-and-cheese",

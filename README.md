@@ -9,7 +9,7 @@
 AI labs, researchers' blogs, GPU engineering, podcast transcripts and investment memos: fetched in full, math pre-rendered, translated into Chinese, updated daily.
 
 [![build feeds](https://github.com/wianger/inkflow/actions/workflows/build.yml/badge.svg)](https://github.com/wianger/inkflow/actions/workflows/build.yml)
-![feeds](https://img.shields.io/badge/feeds-38-c8372d)
+![feeds](https://img.shields.io/badge/feeds-37-c8372d)
 ![python](https://img.shields.io/badge/python-3.11+-3776ab)
 [![license](https://img.shields.io/badge/license-MIT-2b2b2b)](LICENSE)
 
@@ -65,7 +65,6 @@ AI labs, researchers' blogs, GPU engineering, podcast transcripts and investment
 | [陶哲轩 · What's new](https://terrytao.wordpress.com/) | Mathematics research and notes, without notices | [`terence-tao.xml`](https://wianger.github.io/inkflow/terence-tao.xml) |
 | [Ahead of AI](https://magazine.sebastianraschka.com/) | Sebastian Raschka on LLM research | [`ahead-of-ai.xml`](https://wianger.github.io/inkflow/ahead-of-ai.xml) |
 | [Interconnects](https://www.interconnects.ai/) | Nathan Lambert on post-training and open models | [`interconnects.xml`](https://wianger.github.io/inkflow/interconnects.xml) |
-| [Thonk From First Principles · Horace He](https://www.thonking.ai/) | Deep learning systems from first principles | [`horace-he.xml`](https://wianger.github.io/inkflow/horace-he.xml) |
 
 ### GPUs and accelerators
 
