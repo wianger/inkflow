@@ -74,6 +74,17 @@ def test_rss_category_does_not_define_research_membership(monkeypatch):
     assert [(a[0], a[2]) for a in articles] == [(URL, "2026-11-15T09:00:00+00:00")]
 
 
+def test_a_bad_rss_date_skips_only_that_article(monkeypatch):
+    other = "https://openai.com/index/other"
+    feed = f"""<rss><channel>
+    <item><title>Bad date</title><link>{other}</link><pubDate>Mon, 32 Foo 2026</pubDate></item>
+    <item><title>Good</title><link>{URL}</link><pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate></item>
+    </channel></rss>"""
+    monkeypatch.setattr(openai, "list_article_urls", lambda s: {URL, other})
+    monkeypatch.setattr(openai, "get", lambda s, url: SimpleNamespace(content=feed.encode()))
+    assert [a[0] for a in openai.list_articles(None)] == [URL]
+
+
 # --- article pages -------------------------------------------------------------------
 
 

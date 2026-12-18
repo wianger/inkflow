@@ -74,8 +74,11 @@ def list_articles(s) -> list[tuple[str, str, str]]:
         date = item.findtext("pubDate")
         if url not in urls or not date:
             continue
+        try:
+            published = parsedate_to_datetime(date).isoformat()
+        except TypeError, ValueError:  # one bad date must not fail the whole feed
+            continue
         title = (item.findtext("title") or "").strip()
-        published = parsedate_to_datetime(date).isoformat()
         articles[url] = (url, title, published)
     if not articles:
         raise LookupError("no OpenAI Research articles matched the official RSS")
