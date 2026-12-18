@@ -1,4 +1,5 @@
 import json
+import re
 from unittest.mock import Mock
 
 import pytest
@@ -179,3 +180,22 @@ def test_distill_d_math():
     out = tidy("<p>x <d-math>a^2</d-math> and</p><d-math block>b</d-math>", "https://ex.com/", [], math=True)
     assert out.count("<math") == 2
     assert 'display="block"' in out
+
+
+def test_multiline_environments_number_each_row(monkeypatch):
+    sent = []
+
+    def fake(items, macros):
+        sent.extend(items)
+        return ["<math></math>"] * len(items)
+
+    monkeypatch.setattr("rssbuild.mathml._render_batch", fake)
+    render_math(
+        r"<p>\begin{align} a &= b \label{x} \\ c &= \begin{cases} 1 \\ 2 \end{cases} \nonumber \\ e &= f \label{y} \end{align}"
+        r"\begin{equation} g \end{equation}"
+        r"\begin{gather*} h \\ i \end{gather*}"
+        r"\begin{equation} j \eqref{x} \eqref{y} \end{equation}</p>"
+    )
+    tags = [re.search(r"\\tag\{([^}]*)\}", item["tex"]) for item in sent]
+    assert [t and t.group(1) for t in tags] == ["1–2", "3", None, "4"]  # \nonumber row and starred block: no number
+    assert r"\text{(1)} \text{(2)}" in sent[3]["tex"]  # labels point at their own rows

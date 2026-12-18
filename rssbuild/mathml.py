@@ -32,6 +32,26 @@ _NONUM_RE = re.compile(r"\\(nonumber|notag)\b")
 _REF_RE = re.compile(r"\\(eqref|ref)\{([^}]*)\}")
 
 
+def _rows(tex: str) -> list[str]:
+    """The rows of a multi-line environment: split at \\\\ outside braces and nested environments."""
+    rows, depth, start, i = [], 0, 0, 0
+    while i < len(tex):
+        if tex.startswith("\\begin{", i):
+            depth += 1
+        elif tex.startswith("\\end{", i):
+            depth -= 1
+        elif tex.startswith("\\\\", i) and depth == 0:
+            rows.append(tex[start:i])
+            start = i + 2
+        if tex[i] == "\\":
+            i += 2  # a command or an escaped character such as \{
+            continue
+        depth += {"{": 1, "}": -1}.get(tex[i], 0)
+        i += 1
+    rows.append(tex[start:])
+    return [r for r in rows if r.strip()]
+
+
 def _clean_tex(s: str) -> str:
     s = re.sub(r"<br\s*/?>", "\n", s, flags=re.I)  # a line break is whitespace: "\\quad<br>H" is not "\\quadH"
     s = re.sub(r"</?(p|span|em|strong|i|b)\b[^>]*>", "", s, flags=re.I)
@@ -152,16 +172,23 @@ def render_math(fragment: str, dollars: bool = False) -> str:
         if m.group("env"):
             env, star = m.group("env"), m.group("star")
             body = _clean_tex(m.group("envbody"))
-            tag = None
-            explicit = _TAG_RE.search(body)
-            if explicit:
-                tag = explicit.group(1)
-            elif not star and not _NONUM_RE.search(body if env == "equation" else ""):
-                counter += 1
-                tag = str(counter)
-            for lab in _LABEL_RE.findall(body):
-                if tag:
-                    labels[lab] = tag
+            # align, gather, eqnarray...: one number per row; equation and multline: one in all.
+            tags = []
+            for row in [body] if env in ("equation", "multline") else _rows(body):
+                explicit = _TAG_RE.search(row)
+                if explicit:
+                    row_tag = explicit.group(1)
+                elif star or _NONUM_RE.search(row):
+                    row_tag = None
+                else:
+                    counter += 1
+                    row_tag = str(counter)
+                if row_tag:
+                    tags.append(row_tag)
+                    for lab in _LABEL_RE.findall(row):
+                        labels[lab] = row_tag
+            # KaTeX takes one \tag per display: the block shows the range of its rows.
+            tag = f"{tags[0]}–{tags[-1]}" if len(tags) > 1 and all(t.isdigit() for t in tags) else ", ".join(tags) or None
             body = _TAG_RE.sub("", _LABEL_RE.sub("", body))
             body = _NONUM_RE.sub("", body)
             if env in ("align", "eqnarray", "alignat", "flalign"):
