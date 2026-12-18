@@ -175,6 +175,12 @@ Fluent Reader has no custom themes ([issue #335](https://github.com/yang991178/f
 3. Run `build feeds` once from the Actions tab; it creates the `gh-pages` branch.
 4. Under Settings → Pages, set Source to **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`.
 5. Open `https://<user>.github.io/<repo>/` and import the OPML or pick feeds.
+6. (Recommended) GitHub's scheduled runs are often hours late and now and then skipped. Create a daily job at 08:20 (Asia/Shanghai) on [cron-job.org](https://cron-job.org/) to start the build; the workflow's two schedules stay as a fallback. A run with nothing new costs almost nothing.
+   - URL: `https://api.github.com/repos/<user>/<repo>/actions/workflows/build.yml/dispatches`
+   - Method: `POST`, body: `{"ref":"main"}`
+   - Headers: `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`
+
+   Use a fine-grained GitHub token limited to this repository, with `Actions: Read and write`.
 
 ## 🛠 Development
 

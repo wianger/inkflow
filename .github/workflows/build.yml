@@ -2,8 +2,9 @@ name: build feeds
 
 on:
   schedule:
-    # GitHub may delay or silently drop scheduled runs, so there is a second
-    # slot as a fallback; a run with nothing new costs almost nothing.
+    # GitHub may delay or silently drop scheduled runs: the daily run is started
+    # by cron-job.org through workflow_dispatch (README, "Deploy your own"), and
+    # these two slots are the fallback. A run with nothing new costs almost nothing.
     - cron: "17 0 * * *" # 08:17 Beijing time
     - cron: "47 6 * * *" # 14:47 Beijing time (fallback)
   workflow_dispatch:

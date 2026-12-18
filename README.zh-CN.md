@@ -175,6 +175,12 @@ Fluent Reader 不支持自定义主题（[issue #335](https://github.com/yang991
 3. 在 Actions 页手动运行一次 `build feeds`，它会创建 `gh-pages` 分支。
 4. 在 Settings → Pages 中，把 Source 设为 **Deploy from a branch**，分支选 `gh-pages`，目录选 `/ (root)`。
 5. 打开 `https://<用户名>.github.io/<仓库名>/`，导入 OPML 或订阅需要的源。
+6. （建议）GitHub 的定时任务常常晚几个小时，偶尔整次不跑。在 [cron-job.org](https://cron-job.org/) 建一个每天 08:20（Asia/Shanghai）的任务来触发构建，工作流里的两个定时保留作后备。没有新文章的运行几乎不花钱。
+   - URL：`https://api.github.com/repos/<用户名>/<仓库名>/actions/workflows/build.yml/dispatches`
+   - 方法：`POST`，内容：`{"ref":"main"}`
+   - 请求头：`Authorization: Bearer <token>`、`Accept: application/vnd.github+json`
+
+   token 用 GitHub 的 fine-grained token，只选本仓库，权限为 `Actions: Read and write`。
 
 ## 🛠 本地开发
 
