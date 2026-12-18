@@ -193,8 +193,9 @@ class Snapshotter:
                         shots.append(exported)
                         continue
                     page.evaluate(_CAPTIONS, [i, True])
-                    shots.append(_save(feed, _avif(loc.screenshot(timeout=30_000))))
+                    shot = _save(feed, _avif(loc.screenshot(timeout=30_000)))
                     page.evaluate(_CAPTIONS, [i, False])
+                    shots.append(shot)  # only now: an error above must append exactly one entry, below
                 except Exception:
                     shots.append(None)
             html = page.evaluate(_REPLACE, body)
