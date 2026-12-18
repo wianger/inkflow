@@ -813,6 +813,7 @@ FEEDS = [
             math=True,
             dollars=True,
             drop=["header:has(> h1)", "nav"],
+            reject=r"^Apps$",  # the site's app list, dated year 1 in the feed
         ),
     ),
     # Inference engines: deep systems posts, minus day-0 model support notes and partner/event PR.
