@@ -1,0 +1,15 @@
+{
+ "id": "https://epoch.ai/data-insights/slay-the-spire-2-dread-mode",
+ "title": "GPT-6.3 Astra在Slay the Spire 2的Dread Mode中击败了普通人类玩家，但落后于顶尖人类",
+ "link": "https://epoch.ai/data-insights/slay-the-spire-2-dread-mode",
+ "published": "2026-12-17T00:00:00+00:00",
+ "content": "<div><p>GPT-6.3 Astra 在《Slay the Spire 2》（StS2）超高难度的 Dread Mode 中，使用所有角色时的胜率约为 17%。这大约是我们找到的<a href=\"https://www.twitch.tv/paparatto18\">顶尖人类玩家</a>胜率的一半，后者在 Dread Mode 发布后的 12 天内取得了 35% 的胜率，且所玩版本与模型相同。</p><figure><img src=\"https://wianger.github.io/inkflow/snapshots/epoch-ai/560a5a1a8801a2cc.avif\" alt=\"\"><p><a href=\"https://epoch.ai/data-insights/slay-the-spire-2-dread-mode\">查看交互版本 ↗</a></p></figure><p>相比之下，在更广泛的人类玩家样本中，平均胜率为 6.1%，该数据基于截至 2026 年 12 月 10 日上传至<a href=\"https://spire-codex.com/stats?bracket=solo%3Adread\">Spire Codex</a>的所有人类游戏记录。这一结果与我们的<a href=\"https://epoch.ai/benchmarks/spireclimb?view=graph&amp;tab=release-date\">SpireClimb benchmark</a>一致，该基准发现前沿 AI 模型在 Slay the Spire 上仍不及顶尖人类玩家。</p></div>",
+ "title_en": "GPT-6.3 Astra beats average human players in Slay the Spire 2's Dread Mode, but trails the top human",
+ "updated": "2026-12-18T05:29:48+00:00",
+ "translated": true,
+ "rev": 2,
+ "author": "Epoch AI",
+ "fails": 0,
+ "retry_after": "",
+ "excluded": ""
+}

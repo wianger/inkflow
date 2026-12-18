@@ -1,0 +1,15 @@
+{
+ "id": "https://transformer-circuits.pub/2026/december-update/index.html",
+ "title": "Circuits更新 — 2026年12月",
+ "link": "https://transformer-circuits.pub/2026/december-update/index.html",
+ "published": "2026-12-11T00:00:00+00:00",
+ "content": "<br><br>\n<p>我们汇报 Anthropic 可解释性团队的一些正在发展中的想法，这些想法可能对活跃在该领域的研究者有所帮助。其中一些是新兴的研究方向，我们预计未来几个月会发表更多成果；另一些则是我们想分享的小点，因为我们可能永远不会专门为它们写论文。</p>\n<p>我们希望大家把这些结果看作同事在实验室会议上花几分钟分享的一些想法或初步实验，而不是一篇成熟的论文。</p>\n\n<div>\n<p><span>新文章</span></p>\n<ul><li><a href=\"https://transformer-circuits.pub/2026/december-update/index.html#improving-nlas\">Anthropic Fellows Program：评估与改进自然语言自编码器</a></li></ul>\n</div>\n<br><br><br><hr><br><br><h2><a href=\"https://transformer-circuits.pub/2026/december-update/index.html#improving-nlas\">Anthropic Fellows Program：评估与改进自然语言自编码器</a></h2>\n<div>Marco Bazzani, Dan Mossing</div>\n<p>今年早些时候，我们推出了<a href=\"https://transformer-circuits.pub/2026/nla/index.html\">自然语言自编码器</a>（NLAs），这是一种为模型激活生成自然语言解释的方法。在一个由 Marco Bazzani 领导的 Anthropic Fellows Program 项目中，我们改进了 NLAs，使其能够整合来自多个 token 和多个层的信息。我们已在内部采用其中一些改进，并发现它们让 NLAs 显著更有用，例如减少了虚构内容。</p>\n<p>标准的 NLA 只读取单个层、单个 token 的一个激活，但有些信息在其他位置更容易获得。我们改进后的 NLA 会读取多个层的激活，并使用一个学习到的注意力层将前文上下文池化为额外输入。这两项改动使其解释对文本中的细微细节更加敏感，也是我们最推荐的改动。论文还介绍了另外两项在某些情况下可能有用的扩展，但我们尚未在内部采用：事实性监督，以及对在不同数量位置上取平均的激活进行训练。</p>\n<p>衡量改进是我们迭代方案时最困难的部分，因此我们还为 NLAs 构建了更高质量的评估。这些评估基于审计任务，测试 NLA 能否揭示潜在知识、识别模型是否被提示误导，并发现编造内容。在 Qwen3-8B 上，改进后的 NLA 在我们的大多数评估中优于原始方案。这些改进后的评估让我们得出结论：在最初大约 100 步之后，额外的 RL 回报会急剧递减。</p>\n<p><a href=\"https://www.lesswrong.com/posts/MPrF5Smyrkz98vMxB/evaluating-and-improving-natural-language-autoencoders\">完整文章</a>和<a href=\"https://arxiv.org/abs/2611.19507\">论文</a>包含更多细节和实验。我们还发布了<a href=\"https://github.com/safety-research/nla-release\">代码</a>。</p>\n",
+ "title_en": "Circuits Updates — December 2026",
+ "updated": "2026-12-18T05:31:04+00:00",
+ "translated": true,
+ "rev": 3,
+ "author": "Anthropic Interpretability",
+ "fails": 0,
+ "retry_after": "",
+ "excluded": ""
+}
