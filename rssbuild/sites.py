@@ -719,7 +719,7 @@ FEEDS = [
             drop=["#jp-post-flair", ".sharedaddy", ".jp-relatedposts"],
             # job ads, book and site notices, link-only posts
             reject=r"\bpositions?\b|\bpostdoc|\bnow available\b|\bopinion pieces\b|\bbook\b|\bworkshop\b",
-            min_chars=3000,  # notices and link lists (about 2,000 characters)
+            min_chars=4000,  # notices, link lists and guest announcements (2,000–3,900 characters)
         ),
     ),
     feed(
