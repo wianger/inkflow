@@ -518,7 +518,7 @@ def anthropic_body(page: dom.Node) -> str | None:
 
 INFERENCE_PR = (
     r"Day[- ]?0|Recap|Consortium|Partnership|Meetup|Security Update|\bLaunch(es)?\b|in Production\b"
-    r"|\bNIM\b|Hiring|Office Hours"
+    r"|\bNIM\b|Hiring|Office Hours|^Announcing \S+ v\d"  # version releases; other "Announcing" posts are technical
 )
 
 
@@ -551,7 +551,12 @@ FEEDS = [
         "研究文章，交互图表还原为 SVG",
         "Research posts, interactive charts rebuilt as SVG",
         Site(
-            "OpenAI", lister=openai.list_items, fetch=openai.fetch_item, limit=None, reject=r"(?i)\bsystem card\b", min_chars=1500
+            "OpenAI",
+            lister=openai.list_items,
+            fetch=openai.fetch_item,
+            limit=None,
+            reject=r"(?i:\bsystem card\b)|^Introducing GPT",
+            min_chars=1500,
         ),
     ),  # paper pages that are just an abstract and a PDF link
     feed(
@@ -567,7 +572,7 @@ FEEDS = [
             selector="main",
             drop=["section.section-cover", "section.section--grey", "video", ".video"],
             # product launches, not research
-            reject=r"\bGemini\b|\bGenie\b|\bis now available\b|\bVeo\b|\bImagen\b|\bcollaborat|\bpartner",
+            reject=r"\bGemini\b|\bGenie\b|\bis now available\b|\bVeo\b|\bImagen\b|\bLyria\b|\bNano Banana\b|\bcollaborat|\bpartner",
         ),
     ),
     feed(
