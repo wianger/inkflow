@@ -1,0 +1,15 @@
+{
+ "id": "https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42",
+ "title": "在AI时代，学习编程还值得吗？",
+ "link": "https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42",
+ "published": "2026-12-21T23:10:40+00:00",
+ "content": "<p>我最近受邀参加了一个读书会，他们正在读我的书 <em>Build a Reasoning Model (From Scratch)</em>。其中一位读者问我：“现在学编程还值得吗？”</p><p>不过，我向来不太敢给建议。我当年学编程时行之有效的方法，未必适用于今天刚起步的人。（我想我的意思是，我怕给出糟糕的建议。）</p><p>但在这个具体问题上，我的回答是肯定的。而且我自己也一直在用编码智能体，比如更新我的网站时。</p><p>一方面，我觉得能够<em>读懂</em>别人的代码非常有用。尽管我很喜欢画 LLM 架构图，但有时候，实现 attention sink 的那几行代码比整整一页文字加一张图更能说明问题。</p><ul><li><p><a href=\"https://sebastianraschka.com/blog/2026/learning-to-code-with-agents.html\">我关于借助智能体学习编程的简短笔记</a></p></li><li><p><a href=\"https://sebastianraschka.com/reasoning-from-scratch/\">Build a Reasoning Model (From Scratch)</a></p></li><li><p><a href=\"https://magazine.sebastianraschka.com/\">订阅 Ahead of AI</a></p></li></ul>",
+ "title_en": "Is It Still Worth Learning to Code in the Age of AI?",
+ "updated": "2026-12-22T06:45:18+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "Sebastian Raschka",
+ "fails": 0,
+ "retry_after": "",
+ "excluded": ""
+}

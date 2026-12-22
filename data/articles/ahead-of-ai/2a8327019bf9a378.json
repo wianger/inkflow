@@ -1,0 +1,15 @@
+{
+ "id": "https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3",
+ "title": "循环Transformer、DGX Spark上的Qwen4，以及开放权重差距",
+ "link": "https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3",
+ "published": "2026-12-21T22:53:28+00:00",
+ "content": "<p>你好，我是 Sebastian Raschka。欢迎收听 <em>Ahead of AI to Go</em> 的第一期节目！</p><p>我打算在这个播客上做一些尝试。不过作为开头，我想先讲几个来自我的 <em>Ahead of AI</em> 文章的简短技术小故事，说不定你可以在上班路上或散步时学到点什么。</p><p>举个例子，Qwen4 发布时，我以为自己很清楚在 DGX Spark 上运行它需要多少内存。我已经跑过 Qwen3.6，而且两个模型的名字里都有 35B-A3B。结果光是加载 Qwen4 就多花了大约 12 GB 内存，而我甚至还没输入提示词。</p><p>我还会聊到循环 Transformer，以及我是如何估算开放权重 LLM 与专有 LLM 之间的差距的。</p><p>说点更私人的事：我一直在尝试少做一些多任务处理。所以早上我会给自己泡杯茶，尽量用 45 分钟纯粹地阅读。（我确实有一个 AI 智能体帮我把文章放到电子阅读器上。）</p><p>你可以在我的 <a href=\"https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4\">December 2026 LLM Research Roundup</a> 中找到图表和测量数据。</p><ul><li><p><a href=\"https://sebastianraschka.com/llm-architecture-gallery/\">LLM Architecture Gallery</a> 和 <a href=\"https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/\">LLM Memory Calculator</a></p></li><li><p><a href=\"https://sebastianraschka.com/blog/2025/coding-the-kv-cache-in-llms.html\">Coding the KV Cache in LLMs</a></p></li><li><p><a href=\"https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and\">GPT-6 Astra, Looped Transformers, and Hidden Reasoning</a> 和 <a href=\"https://sebastianraschka.com/blog/2026/inkling-2-mini-base-looped-transformer.html\">Inkling 2 Mini</a></p></li><li><p><a href=\"https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html\">How far behind are open-weight models?</a> 和 <a href=\"https://sebastianraschka.com/blog/2026/kimi-k3-1-pro-vs-deepseek-v4-1-flash.html\">Kimi K3.1 Pro vs. DeepSeek V4.1 Flash</a></p></li><li><p><a href=\"https://magazine.sebastianraschka.com/\">Ahead of AI</a>、<a href=\"https://sebastianraschka.com/llms-from-scratch/\">Build a Large Language Model (From Scratch)</a> 和 <a href=\"https://sebastianraschka.com/reasoning-from-scratch/\">Build a Reasoning Model (From Scratch)</a></p></li></ul>",
+ "title_en": "Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap",
+ "updated": "2026-12-22T06:45:17+00:00",
+ "translated": true,
+ "rev": 0,
+ "author": "Sebastian Raschka",
+ "fails": 0,
+ "retry_after": "",
+ "excluded": ""
+}
