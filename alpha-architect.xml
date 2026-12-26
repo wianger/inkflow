@@ -1,0 +1,1782 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Alpha Architect</title>
+<link href="https://alphaarchitect.com/blog/"/>
+<link rel="self" href="https://wianger.github.io/inkflow/alpha-architect.xml"/>
+<id>https://wianger.github.io/inkflow/alpha-architect.xml</id>
+<updated>2026-12-24T00:25:33+00:00</updated>
+<entry>
+<title>基金经理隐藏的Facebook友谊至关重要</title>
+<link href="https://alphaarchitect.com/hidden-connections-fund-managers-facebook/"/>
+<id>https://alphaarchitect.com/?p=98434</id>
+<published>2026-12-23T16:00:00+00:00</published>
+<updated>2026-12-24T00:25:33+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/hidden-connections-fund-managers-facebook/"&gt;Fund Managers’ Hidden Facebook Friendships Matter&lt;/a&gt;&lt;/p&gt;&lt;h2&gt;为什么这对你很重要&lt;/h2&gt;
+
+
+
+&lt;p&gt;基金经理常把业绩归功于研究、行业知识和纪律。但想法也会通过友谊传播。&lt;/p&gt;
+
+
+
+&lt;p&gt;Manuel Ammann、Alexander Cochardt、Lauren Cohen 和 Stephan Heller 增加了一个转折：这些关系是否对公众可见？他们的结论是：“关系越隐蔽，相关交易信息的价值越大”，不过他们的数据无法显示朋友之间是否说了什么、说了什么。（相关：&lt;a href="https://alphaarchitect.com/insider-trading-by-executives-below-the-top/"&gt;高层以下高管的内幕交易&lt;/a&gt;。）&lt;/p&gt;
+
+
+
+&lt;p&gt;要点：&lt;/p&gt;
+
+
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;隐藏的关系，可见的回报。&lt;/strong&gt; 基金经理持有那些与自己存在完全隐藏友谊的公司的股票，在计入市场暴露、公司规模、价值和动量的模型之外，估计每月还有1.35%的收益（四因子alpha；t统计量3.54）。完全可见的友谊仅带来不显著的0.11%。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;越隐蔽，估计值越高。&lt;/strong&gt; 当双方名单都显示这层友谊时，估计的月度alpha为0.11%。当只有一方名单显示时，估计值为0.30%或0.56%，取决于哪一方的名单是私密的。当双方名单都不显示时，估计的alpha为1.35%。只有最后一个估计值在5%水平上统计显著异于零。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;这不是你可以照搬的策略。&lt;/strong&gt; 这些数字描述的是研究数据集中选定的持仓，而非整只基金或客户在扣除费用后获得的收益。&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2&gt;最重要的图表&lt;/h2&gt;
+
+
+
+&lt;p&gt;Alpha是在扣除股票收益的四个常见驱动因素后剩下的收益：整体市场、公司规模、价值与成长，以及动量。这里的“隐藏”是指好友名单不公开，人们出于许多普通原因会选择这样做；在研究中的个人资料里，好友名单公开的仅略超过一半。作者按可见性对基金经理与高管之间的Facebook友谊进行分类：&lt;strong&gt;完全可见&lt;/strong&gt;（双方好友名单均公开）、&lt;strong&gt;高管隐藏&lt;/strong&gt;（只有高管隐藏）、&lt;strong&gt;基金经理隐藏&lt;/strong&gt;（只有基金经理隐藏）和&lt;strong&gt;完全隐藏&lt;/strong&gt;（双方名单都不显示，但作者可以通过其他公开互动推断出友谊）。&lt;/p&gt;
+
+
+
+&lt;figure&gt;&lt;img width="1400" height="960" src="https://alphaarchitect.com/wp-content/uploads/2026/11/hidden-friendships-alpha-by-visibility-v2.webp" alt="Bar chart of monthly four-factor alpha by friendship visibility: fully visible 0.11% (t 0.43), officer hides 0.30% (t 1.12), manager hides 0.56% (t 1.81), fully hidden 1.35% (t 3.54). Only the fully hidden bar is statistically different from zero."&gt;&lt;/figure&gt;
+
+
+
+&lt;figure&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;友谊可见性&lt;/th&gt;&lt;th&gt;月度四因子alpha&lt;/th&gt;&lt;th&gt;t统计量&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;完全可见&lt;/td&gt;&lt;td&gt;0.11%&lt;/td&gt;&lt;td&gt;0.43&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;高管隐藏&lt;/td&gt;&lt;td&gt;0.30%&lt;/td&gt;&lt;td&gt;1.12&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;基金经理隐藏&lt;/td&gt;&lt;td&gt;0.56%&lt;/td&gt;&lt;td&gt;1.81&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;完全隐藏&lt;/td&gt;&lt;td&gt;1.35%&lt;/td&gt;&lt;td&gt;3.54&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+
+
+
+&lt;p&gt;&lt;em&gt;来源（图表）：Ammann、Cochardt、Cohen 和 Heller，“Hidden Alpha”，哈佛商学院工作论文（2024年6月版），表VI：关联公司的持有股票，按价值加权，1984年至2020年。t统计量将估计值与其统计不确定性进行比较；通常约2或以上是拒绝零效应的门槛。针对选定持仓的历史估计，未扣除成本和费用。&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;p&gt;这些结果是假设性结果，并不代表未来结果，也不代表任何投资者实际获得的回报。指数未经管理，不反映管理费或交易费用，且无法直接投资于指数。&lt;/p&gt;
+
+
+
+&lt;h2&gt;关键证据&lt;/h2&gt;
+
+
+
+&lt;h3&gt;4,198名基金经理、101,866名高管、3500万Facebook好友&lt;/h3&gt;
+
+
+
+&lt;p&gt;作者手动识别了4,198名基金经理（约占其研究范围内基金经理的42%）和101,866名公司高管的Facebook个人资料，然后将这些人关联到1984年至2020年的基金持仓和任职历史。这些友谊是在事后识别出来的，因此这不是实时交易信号。他们根据哪一方显示了友谊来对每段基金经理与高管之间的友谊进行分类。&lt;/p&gt;
+
+
+
+&lt;h3&gt;完全隐藏的友谊：每月alpha为1.35%&lt;/h3&gt;
+
+
+
+&lt;p&gt;在基金经理持有的关联公司股票上，四因子alpha为每月1.35%（t统计量3.54），按简单年化约为每年16.2%。&lt;/p&gt;
+
+
+
+&lt;h3&gt;随着友谊越来越难被看到，alpha上升：0.11%、0.30%、0.56%、1.35%&lt;/h3&gt;
+
+
+
+&lt;p&gt;随着友谊越来越难被看到，这一模式呈上升趋势，但中间两个估计值在统计上较弱（t统计量分别为1.12和1.81）。因此，结果并不能表明每一段私密友谊都能带来回报。但它们确实表明，仅研究公开网络可能会遗漏重要关系。&lt;/p&gt;
+
+
+
+&lt;h3&gt;持有与未持有：四因子alpha为每月1.19%&lt;/h3&gt;
+
+
+
+&lt;p&gt;对于完全隐藏的友谊关系，基金经理持有这些股票时的组合，减去其未持有同一批股票时的组合，四因子 alpha 为每月 1.19 个百分点（t 统计量 2.59）。如果基金经理只是与业绩优异公司的高管结交，那么无论是否持有，这些股票的表现都会很好。作者认为，这更符合信息解释，而非熟悉度启发式或选择效应。&lt;/p&gt;
+
+
+
+&lt;h3&gt;公司新闻日：每天约 6 个基点&lt;/h3&gt;
+
+
+
+&lt;p&gt;从 2000 年到 2020 年，alpha 集中在有公司特定新闻的日子。完全隐藏关系组在新闻日的四因子 alpha 约为每天 6 个基点（1 个基点等于 0.01%）。在无新闻日，收益与零无法区分。关联持仓在每个可见性层级上都获得了正的新闻日收益；在新闻日，完全隐藏关系股票与基金经理其他持仓之间的差距约为每天 4 个基点。作者没有发现后续反转。&lt;/p&gt;
+
+
+
+&lt;h3&gt;385 只指数基金：没有显著的友谊相关 alpha&lt;/h3&gt;
+
+
+
+&lt;p&gt;作者从 434 只指数基金出发，在 Facebook 上识别出基金经理后保留了 385 只。由于指数基金经理不能选股，可见性没有造成显著差异。拥有隐藏友谊的基金经理在其非关联持仓上也没有获得显著 alpha。&lt;/p&gt;
+
+
+
+&lt;h2&gt;如何向客户解释这一点&lt;/h2&gt;
+
+
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;追问优势的来源。&lt;/strong&gt;基金经理如何产生投资想法？这一过程是否可重复，且不依赖特定个人？&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;把突出持仓与整只基金分开看。&lt;/strong&gt;优势背后的持仓占用了多少资金？其余部分表现如何？扣除费用后还剩多少？&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;询问信息管理做法。&lt;/strong&gt;研究交流如何记录？与公司员工的关系如何监督？&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p&gt;如果客户问为什么，可以这样说：&lt;/p&gt;
+
+
+
+&lt;p&gt;“当基金经理业绩出色时，我们希望知道收益从何而来。这项研究发现，一些异常赚钱的投资与基金经理和公司高管之间的隐藏友谊有关。这并不意味着每一段私人友谊都涉及不当行为，也不意味着整只基金都能获得这些精选持仓所报告的收益。它确实意味着，我们应该超越过往业绩，追问基金经理如何获得投资想法、这种优势是否可重复，以及扣除成本后你还能剩下多少。”&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;要点：&lt;/strong&gt;强劲的业绩可能来自不可重复或不恰当的来源，因此要关注基金经理优势背后的流程，而不只是历史业绩。&lt;/p&gt;
+
+
+
+&lt;h2&gt;论文&lt;/h2&gt;
+
+
+
+&lt;p&gt;Manuel Ammann、Alexander Cochardt、Lauren Cohen 与 Stephan Heller，“Hidden Alpha”，&lt;em&gt;Journal of Financial Economics&lt;/em&gt;，第 178 卷（2026 年 4 月），文章编号 104225。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;a href="https://doi.org/10.1016/j.jfineco.2025.104225"&gt;&lt;em&gt;Journal of Financial Economics&lt;/em&gt;（DOI: 10.1016/j.jfineco.2025.104225）&lt;/a&gt; · &lt;a href="https://www.hbs.edu/faculty/Pages/item.aspx?num=63490"&gt;早期版本（Harvard Business School，2024 年 6 月），我们的数据在该版本中经过核对&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;摘要&lt;/strong&gt;（作者原话，工作论文版本）：&lt;/p&gt;
+
+
+
+&lt;blockquote&gt;
+&lt;p&gt;本文记录了基金经理与公司高管之间的隐蔽联系在金融市场中的核心作用，研究基于超过10万份人工识别的 Facebook 个人资料及其3500万名 Facebook 好友的庞大数据集。我们的发现揭示，在共同基金和上市公司的全体样本中，这些人之间的隐蔽联系与基金经理获得的规模最大、最显著的异常收益相关，平均每月为135个基点（年化 alpha 超过16%，t统计量=3.54）。与此形成鲜明对比的是，涉及公开可见联系的交易平均而言并未产生显著的异常收益。这种隐蔽联系溢价似乎不能归因于内生选择或熟悉关系；相反，基金经理表现出持续的择时能力，知道何时持有（以及何时回避）与其存在隐蔽关联的公司高管的股票。此外，联系越隐蔽，相关交易信息的价值越大。该溢价在无法进行战略性选股的指数基金中并不存在。它在不同行业、风格、时期和公司类型中均保持一致，至今仍具有强烈而持久的显著性。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/hidden-connections-fund-managers-facebook/"&gt;基金经理的隐藏 Facebook 好友关系至关重要&lt;/a&gt; 最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请方便时阅读 Alpha Architect 的 &lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>逢低买入在杠杆单一股票基金中持续存在</title>
+<link href="https://alphaarchitect.com/leveraged-etf-flows/"/>
+<id>https://alphaarchitect.com/?p=98357</id>
+<published>2026-12-21T16:00:00+00:00</published>
+<updated>2026-12-22T00:24:10+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/leveraged-etf-flows/"&gt;Dip Buying Persists in Leveraged Single-Stock Funds&lt;/a&gt;&lt;/p&gt;&lt;h2&gt;为什么这对你很重要&lt;/h2&gt;
+
+
+
+&lt;p&gt;杠杆单只股票 ETF 在 2022 年之前几乎不存在。到 2026 年 6 月 22 日，其规模已达 523 亿美元。今年 1 月，我们曾撰文讨论 &lt;a href="https://alphaarchitect.com/leveraged-single-stock-etfs/"&gt;杠杆单只股票 ETF 的隐藏风险&lt;/a&gt;：它们提供的杠杆是逐日重置的，而非长期有效。三位学者研究了哪些人在购买这类产品、以及在什么时候购买。标的股票下跌后，投资者对做多杠杆 ETF 的需求往往更强。&lt;/p&gt;
+
+
+
+&lt;p&gt;要点：&lt;/p&gt;
+
+
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;逆向：&lt;/strong&gt;杠杆 ETF 的资金流向与股票走势相反。当做多单只股票基金背后的股票下跌时，资金流入；上涨时，资金流出。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;不对称：&lt;/strong&gt;股价下跌 5% 对应净申购率上升约 1 个百分点，而上涨 5% 则对应净申购率下降 0.4 个百分点；对做多基金而言，亏损还能持续数日预测资金流向。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;散户：&lt;/strong&gt;这一模式随该股票的散户交易情况而变化。&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2&gt;最重要的图表&lt;/h2&gt;
+
+
+
+&lt;p&gt;下图展示做多基金在标的股票单日涨跌 5% 之后次日的资金流向：下跌与上涨的对比。&lt;/p&gt;
+
+
+
+&lt;figure&gt;&lt;img width="1200" height="630" src="https://alphaarchitect.com/wp-content/uploads/2026/10/leveraged-etf-flows-loss-vs-gain.webp" alt="Bar chart: long leveraged single-stock ETF flows react to losses more than twice as hard as gains. After a 5% drop in the stock, the net creation rate rises about 1 percentage point; after a 5% gain, it falls about 0.4 percentage point."&gt;&lt;figcaption&gt;来源：数据来自 Luo, Han &amp;amp; Zhang (2026) 表 5，SSRN 工作论文（未经同行评审）。由 Alpha Architect 重新绘制。&lt;/figcaption&gt;&lt;/figure&gt;
+
+
+
+&lt;p&gt;对做多基金来说，昨日亏损带来的资金流入，是昨日上涨导致的资金流出的两倍多。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;em&gt;这些结果是假设性结果，并非未来业绩的指标，也不代表任何投资者实际获得的回报。指数未经管理，且不反映管理费或交易费用，投资者也无法直接投资于指数。&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;h2&gt;关键证据&lt;/h2&gt;
+
+
+
+&lt;p&gt;作者追踪了 453 只美国杠杆单只股票 ETF（386 只做多、67 只反向），覆盖 246 只标的股票和存托凭证，时间从 2022 年 7 月到 2026 年 7 月，统计其每日的申购与赎回（流通份额变化）。其中大多数（384 只，占 84.8%）是普通的 2 倍做多产品。他们将每日资金流与标的股票昨日、2 至 5 日前、6 至 10 日前以及 11 至 21 日前的回报进行对比。&lt;/p&gt;
+
+
+
+&lt;h3&gt;1% 的上涨对应资金流减少 0.14 个百分点：逢低买入，再在更低处加仓&lt;/h3&gt;
+
+
+
+&lt;p&gt;对做多基金而言，标的股票昨日上涨 1%，对应今日资金流减少 0.14 个百分点。反向基金则呈现镜像关系（+0.34）。两类基金的投资者都是亏损后加仓、盈利后减仓。&lt;/p&gt;
+
+
+
+&lt;p&gt;按典型的单日波动（一个标准差，3.84%）计算，这意味着做多基金的资金流减少约 0.54 个百分点，反向基金则增加约 1.31 个百分点。做多基金的反应大约需要两个交易周才消退。&lt;/p&gt;
+
+
+
+&lt;p&gt;早先的研究已在杠杆 ETF 中发现这种逆向模式。&lt;/p&gt;
+
+
+
+&lt;h3&gt;杠杆 ETF 对亏损的资金流反应是盈利的两倍多&lt;/h3&gt;
+
+
+
+&lt;p&gt;下跌 5% 对应净申购率上升约 1 个百分点；上涨 5% 则对应下降 0.4 个百分点。&lt;/p&gt;
+
+
+
+&lt;p&gt;亏损还会持续发酵，就像卡在自动翻带上的 Walkman。2 至 5 个和 6 至 10 个交易日前的亏损仍能预测做多基金的资金流；同一时间窗口内的上涨则不能。到第 11 至 21 个交易日，两种效应都很小。反向基金只在昨日走势上表现出这种不对称，而且消退很快。&lt;/p&gt;
+
+
+
+&lt;h3&gt;散户买入变动 0.10，对应下跌后资金流入增加约 0.06 个百分点&lt;/h3&gt;
+
+
+
+&lt;p&gt;对做多基金而言，在标的股票下跌 1% 后，散户订单失衡（散户交易者净买入）每增加 0.10，对应资金流入增加约 0.06 个百分点。上涨 1% 后，则对应资金流出减少约 0.05 个百分点。反向基金中几乎没有这种现象。&lt;/p&gt;
+
+
+
+&lt;p&gt;作者无法看到是否是同一批人在交易这两类产品，因此称之为关联，而非机制。&lt;/p&gt;
+
+
+
+&lt;p&gt;注意事项：样本只有繁荣期的四年，且集中于 NVIDIA、Tesla 等股票；到 2026 年 7 月 30 日，资产规模已从 523 亿美元降至 300 亿美元；此外，资金流经由授权参与者完成，因此与散户之间的联系是间接的。&lt;/p&gt;
+
+
+
+&lt;h2&gt;如何向客户解释&lt;/h2&gt;
+
+
+
+&lt;p&gt;如果客户问起 2 倍单只股票基金，尤其是在股票刚下跌之后，可以用以下几点通俗易懂的说法：&lt;/p&gt;
+
+
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;“这些基金每天重置。”&lt;/strong&gt;它们提供的杠杆是逐日计算的，而非跨越数月或数年。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;“下跌后需求往往更强。”&lt;/strong&gt;当标的股票下跌时，下一个交易日对做多杠杆ETF的需求往往更高。新投资者首次买入和现有投资者加仓，都能解释这一模式。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;“这项研究关注的是需求，而非结果。”&lt;/strong&gt;它并未说明用杠杆抄底是否能带来收益。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;“这只是一项研究，且处于一个繁荣期。”&lt;/strong&gt;一篇为期四年的工作论文，未经同行评审，研究时期正值这些基金规模暴增后又萎缩。&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;要点：&lt;/strong&gt;对于做多单只股票的杠杆ETF，下跌比上涨更重要。甚至一两周前的下跌仍会体现在资金流中。&lt;/p&gt;
+
+
+
+&lt;h2&gt;论文&lt;/h2&gt;
+
+
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;作者：&lt;/strong&gt;Dan Luo（University of Tennessee at Chattanooga）、Yuqi Han（Wenzhou-Kean University）和 Yinge Zhang（University of Wyoming）&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;标题：&lt;/strong&gt;The Dynamics of Leveraged Demand: Evidence from Leveraged Single-Stock ETFs&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;引用：&lt;/strong&gt;Luo, D., Han, Y., and Zhang, Y. (2026). “The Dynamics of Leveraged Demand: Evidence from Leveraged Single-Stock ETFs.” Working paper, SSRN.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;状态：&lt;/strong&gt;工作论文（SSRN，发布于2026年10月5日）。未经同行评审；相关数字可能发生变化。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;链接：&lt;/strong&gt;&lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7554363"&gt;可在此处找到本文的一个版本&lt;/a&gt;&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;PDF：&lt;/strong&gt;&lt;a href="https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7554363&amp;amp;mirid=1"&gt;下载论文（PDF）&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;摘要&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;blockquote&gt;
+&lt;p&gt;我们利用2022年7月至2026年7月期间453只美国杠杆单只股票ETF的每日创设与赎回数据，研究净投资者需求如何随近期股票表现变化。资金流与近期标的股票表现呈反向关系，且对杠杆的需求对亏损尤为敏感。对于做多基金，亏损敏感性持续数个交易日，而收益敏感性则迅速消退。此外，做多基金针对收益和亏损的资金流敏感性会随标的股票在相同近期窗口内的散户订单不平衡而变化，这表明对杠杆单只股票敞口的需求具有状态依赖性，并与标的股票的散户交易相关。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/leveraged-etf-flows/"&gt;Dip Buying Persists in Leveraged Single-Stock Funds&lt;/a&gt; 最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请抽空阅读 Alpha Architect 的&lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>波动率管理能否驯服动量崩溃？来自发达市场和新兴市场的证据</title>
+<link href="https://alphaarchitect.com/volatility-management-momentum-crashes/"/>
+<id>https://alphaarchitect.com/?p=99162</id>
+<published>2026-12-18T16:01:00+00:00</published>
+<updated>2026-12-18T17:43:57+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/volatility-management-momentum-crashes/"&gt;Can Volatility Management Tame Momentum Crashes? Evidence from Developed and Emerging Markets&lt;/a&gt;&lt;/p&gt;&lt;p&gt;动量是金融领域最持久的异象之一，也是最难持有的异象之一：买入近期赢家、卖出近期输家，在不同时期、地区和资产类别中都产生了溢价，但这种溢价伴随着险恶的左尾——长时间稳定积累的收益可能在几个月内被抹平。Xuan Feng、Linghan Huang 和 Yu Su 是 2026 年 10 月研究“&lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7612298"&gt;Revisiting Momentum Crashes: Volatility Timing across Developed and Emerging Markets&lt;/a&gt;”的作者，他们利用截至 2026 年 4 月的数据重新审视了这一问题。他们提出：简单、完全事前的规则能否降低动量在发达市场和新兴市场中的崩盘风险？&lt;/p&gt;
+
+
+
+&lt;h2&gt;&lt;strong&gt;作者考察了什么&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p&gt;该研究使用 &lt;a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"&gt;Kenneth French Data Library&lt;/a&gt; 中发达市场和新兴市场的月度因子收益。动量序列（赢家减输家，即 WML）在发达市场始于 1990 年 11 月，在新兴市场始于 1990 年 1 月。两者均延续至 2026 年 4 月。&lt;/p&gt;
+
+
+
+&lt;p&gt;论文将三个常被混为一谈的问题区分开来：&lt;/p&gt;
+
+
+
+&lt;ol&gt;
+&lt;li&gt;下月动量收益与滞后的市场状况有何关系，具体而言，市场在过去 24 个月是否下跌（“熊市状态”），以及过去 12 个月的波动率有多高？&lt;/li&gt;
+
+&lt;li&gt;这些相同变量是否有助于识别崩盘概率？崩盘定义为 WML 收益处于最差 5% 的月份。&lt;/li&gt;
+
+&lt;li&gt;当包括缩放常数在内的每一项输入都只使用当时可获得的信息时，简单的波动率缩放规则能否改善下行结果？&lt;/li&gt;
+&lt;/ol&gt;
+
+
+
+&lt;p&gt;许多波动率择时研究使用全样本对策略进行标准化，这实际上悄悄使用了未来信息。本文中，缩放常数每月仅用过去数据更新，杠杆上限设为三倍，且该上限对两个市场和所有子时期都事先固定。作者还检验了一种更复杂的“动态”规则：每月根据此前的市场下跌和波动率预测动量收益，再据此确定仓位规模。&lt;/p&gt;
+
+
+
+&lt;h2&gt;&lt;strong&gt;主要发现&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;在两个市场中，动量都有盈利但容易崩盘。&lt;/strong&gt; 发达市场 WML 年化收益率为 6.85%，夏普比率为 0.53，最大回撤为 43.6%。新兴市场 WML 年化收益率为 10.24%，夏普比率为 0.98，最大回撤为 37.3%。两个序列的&lt;a href="https://en.wikipedia.org/wiki/Skewness"&gt;偏度&lt;/a&gt;都接近 -1。在控制五个 Fama-French 因子（市场[beta]、规模、价值、投资和盈利能力）后，年化 alpha 分别约为 8.5%（发达市场）和 9.9%（新兴市场），均高度显著。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;静态发达市场和新兴市场动量组合的回撤。&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;figure&gt;&lt;img width="1361" height="705" src="https://alphaarchitect.com/wp-content/uploads/2026/11/feng-huang-su-momentum-drawdowns.webp" alt="Line chart from Feng, Huang and Su (2026): drawdowns, in percent, of static developed-market and emerging-market momentum (winners minus losers) portfolios, 1990 to 2026. Developed-market drawdowns reach about −43% around 2001 and 2009; emerging-market drawdowns reach about −37% in 2009. Hypothetical results, gross of costs."&gt;&lt;/figure&gt;
+
+
+
+&lt;p&gt;&lt;em&gt;这些结果是假设性结果，并非未来结果的指标，也不代表任何投资者实际获得的收益。指数未经管理，不反映管理费或交易费用，且投资者无法直接投资于指数。&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;崩盘发生在反弹期间。&lt;/strong&gt; 发达市场表现最差的一个月是 2009 年 4 月，当时市场在经历约 44% 的 24 个月跌幅后上涨 11.4%，而 WML 亏损 24.3%。新兴市场 WML 在 2009 年 4 月和 5 月均亏损约 14%，而同期该市场每月上涨 17% 至 18%。这正是 &lt;a href="https://alphaarchitect.com/risk-of-momentum-crashes/"&gt;Daniel and Moskowitz&lt;/a&gt; 所描述的机制：市场下跌后，输家变成高 beta，因此急剧反弹会伤害空头端。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;熊市状态会提高崩盘频率，在发达市场尤其如此。&lt;/strong&gt; 在处于熊市状态之后的发达市场月份中，有 16.7% 发生了 5% 尾部事件，而其他情况下为 3.0%。新兴市场的对比为 8.6% 对 2.6%。熊市状态与波动率的交互项对发达市场动量收益显著为负，但对新兴市场在统计上不够精确。在新兴市场，同月反弹效应是更强的结果。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;预测性证据并不稳固。&lt;/strong&gt;回归模型的解释力很弱，调整后的 R² 约为 4%。发达市场交互项集中在 2008 年前的样本中（-3.12，t = -2.74），2010 年后几乎消失（-0.23，不显著）。当波动率按 24 个月而非 12 个月衡量时，该交互项也消失了。在采用仅基于滚动 60 个月阈值的更严格崩盘定义时，熊市系数和交互项系数的符号发生了变化。作者明确指出，不应将这些结果解读为稳定的预测规律。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;简单的波动率管理大幅降低了风险。&lt;/strong&gt;在发达市场，按滞后动量方差进行缩放后，平均收益率大致不变（6.52% 对 6.85%），但波动率从 12.85% 降至 7.54%。夏普比率从 0.53 升至 0.87，最大回撤从 43.6% 降至 10.7%，偏度从 -0.93 转为 +0.93。在新兴市场，夏普比率从 0.98 升至 1.29，最大回撤从 37.3% 降至 15.5%，不过其中很大一部分收益来自更高的平均收益率（15.65% 对 10.24%），同时波动率也略有上升。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;更复杂的规则并未胜出。&lt;/strong&gt;动态策略根据市场状况预测动量收益，其在发达市场的夏普比率低于简单的波动率缩放（0.82 对 0.87），回撤也深得多（-26.2% 对 -10.7%）。在新兴市场，两者的夏普比率接近（1.22 对 1.29），动态策略的最大回撤略小。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;2010 年后，这些好处逐渐消退。&lt;/strong&gt;在 2008 年前的发达市场，波动率管理将夏普比率从 0.72 提升至 1.12。2010 年后改善幅度很小，从 0.67 升至 0.72，且平均收益率下降。在 2010 年后的新兴市场，静态动量的夏普比率是三种方法中最高的（1.36，波动率管理为 1.29，动态策略为 1.21）。最大回撤仍有改善，但波动率管理版本仅略有改善（-14.5% 至 -12.9%）。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;em&gt;这些结果是假设性结果，并非未来结果的指标，也不代表任何投资者实际获得的收益。指数未经管理，不反映管理费或交易费用，且投资者无法直接投资于指数。&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;h2&gt;&lt;strong&gt;核心要点&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;ul&gt;
+&lt;li&gt;动量策略的崩盘风险是真实存在的，往往出现在市场经历长期下跌后反弹之时，而不是在恐慌本身期间。&lt;/li&gt;
+
+&lt;li&gt;&lt;a href="https://alphaarchitect.com/the-performance-of-volatility-managed-portfolios/"&gt;波动率缩放&lt;/a&gt;主要是一种风险控制工具。在发达市场，它降低了尾部风险，而平均收益率几乎没有变化（6.52% 对 6.85%）。不应将其视为额外收益的来源。&lt;/li&gt;
+
+&lt;li&gt;简单的规则胜过了更复杂的规则。&lt;/li&gt;
+
+&lt;li&gt;根据市场状态预测崩盘的证据对模型设定很敏感，并且在近期数据中更弱。投资者应警惕任何依赖这种关系保持稳定的策略。&lt;/li&gt;
+
+&lt;li&gt;所有结果均为未扣除交易成本、融资成本、税费和卖空限制的毛收益。在&lt;a href="https://alphaarchitect.com/momentum-emerging-markets/"&gt;新兴市场&lt;/a&gt;，摩擦可能更大，因此 15.65% 的受管理新兴市场收益率不应被解读为可实现的净收益。每月重新调整仓位还会增加换手，而论文并未对此计入成本。&lt;/li&gt;
+
+&lt;li&gt;作者建议将波动率管理视为风险治理流程中的一项输入，并定期审查，而不是将其作为永久规则。&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2&gt;&lt;strong&gt;对市场有效性的启示&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p&gt;这些结果从几个方面涉及了有效性争论。&lt;/p&gt;
+
+
+
+&lt;p&gt;第一，动量溢价在标准风险控制下依然存在。相对于五因子模型约 8.5% 至 9.9% 的 alpha，且 t 统计量高于 3.6，这些结果很难用常见因子解释。论文并未在行为学解释（反应不足、信息逐步扩散）与基于风险的解释（时变预期收益、商业周期暴露）之间选边站，并指出两者未必互斥。严重的负偏度和损失集中在反弹月份，与风险故事一致，因为一种在大多数月份带来回报、却在少数月份崩塌的溢价，正是投资者可能要求补偿才愿意持有的类型。&lt;/p&gt;
+
+
+
+&lt;p&gt;第二，崩盘预测的脆弱性正是有效市场所预示的。如果滞后的市场状态能够可靠地预测动量表现最差的月份，投资者就会加以利用，而这种关系也会随之削弱。2010年之后的证据较弱，与这一点相符，不过作者也正确地指出，数据无法确定其中的原因。对崩盘的更高警觉、更广泛的波动率目标管理以及因子投资的机构化，都是可能的解释。&lt;/p&gt;
+
+
+
+&lt;p&gt;第三，波动率管理的结果与纯粹的风险溢价观点并不完全吻合。如果动量溢价是对崩盘风险的补偿，那么将崩盘敞口降低70%而平均收益几乎不变，就会令人意外。在发达市场，全样本结果正是如此。本文的收益集中在2008年之前，在新兴市场2010年之后基本消失，并且未计入交易成本。因此，这些证据更符合一种随时间变化的模式——其中可能有一部分已被套利消解——而不是一种持续存在的免费午餐。&lt;/p&gt;
+
+
+
+&lt;p&gt;第四，套利限制仍然重要。动量的实施成本很高，尤其是在空头端和流动性较差的市场，而这些恰恰是毛收益最强的地方。看起来最具吸引力的新兴市场溢价，也最可能被成本和容量约束侵蚀。&lt;/p&gt;
+
+
+
+&lt;h2&gt;&lt;strong&gt;结论&lt;/strong&gt;&lt;/h2&gt;
+
+
+
+&lt;p&gt;本文并不声称发现了新的异象或可靠的崩盘预测工具。它的贡献在于一项透明的检验：动量的崩盘风险具有状态依赖性，简单的波动率缩放可以降低这种风险，而可预测性和缩放带来的好处都不是随时间稳定的。对投资者而言，实际启示是：在配置动量敞口时要考虑其崩盘风险，偏好简单规则而非复杂规则，并对忽视实施成本的毛收益回测保持怀疑。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;em&gt;Larry Swedroe 是18本投资书籍的作者或合著者，包括他的最新著作&lt;/em&gt; &lt;a href="https://www.amazon.com/Enrich-Your-Future-Successful-Investing/dp/1394245440"&gt;&lt;em&gt;Enrich Your Future&lt;/em&gt;&lt;/a&gt;&lt;em&gt;。他还作为投资策略教育者担任 RIAs 的顾问。数十年来，他一直帮助顾问和投资者将学术金融领域的证据应用于现实投资组合。本文仅用于信息和教育目的，不应被视为具体的投资、会计、法律或税务建议。&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/volatility-management-momentum-crashes/"&gt;Can Volatility Management Tame Momentum Crashes? Evidence from Developed and Emerging Markets&lt;/a&gt; 最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请抽空阅读 Alpha Architect 的 &lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>投资者讨厌尾部风险Beta……多谢“废话队长</title>
+<link href="https://alphaarchitect.com/tail-beta-fund-flows-once-bitten-twice-shy/"/>
+<id>https://alphaarchitect.com/?p=99158</id>
+<published>2026-12-16T16:00:00+00:00</published>
+<updated>2026-12-18T05:45:54+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/tail-beta-fund-flows-once-bitten-twice-shy/"&gt;Investors Hate Tail Risk Beta…Thanks Captain Obvious&lt;/a&gt;&lt;/p&gt;&lt;h2&gt;为什么这对你很重要&lt;/h2&gt;
+
+
+
+&lt;p&gt;基金投资者追逐过往收益，这早已不是新闻。但他们是否也会避开那些在全市场暴跌日暴露最大的基金，把钱转走？&lt;/p&gt;
+
+
+
+&lt;p&gt;Yong Chen 和 Wenting Dai 用美国 30 年的基金资金流数据，以及家庭经纪账户和海外基金的数据，检验了这一想法。&lt;/p&gt;
+
+
+
+&lt;p&gt;他们的结论是：是的，资金流“对基金收益的左尾行为负向敏感”，但由尾部行为驱动的资金流“不包含关于未来基金业绩的预测信息”。&lt;/p&gt;
+
+
+
+&lt;p&gt;这个结果对大多数人来说可能并不意外，但看到数据仍然令人欣慰。此外，对于投资于高尾部风险贝塔基金的顾问而言，这是一个重要的谈资。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;要点：&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;暴跌日暴露越高，资金流越弱。&lt;/strong&gt;在 1991 年至 2020 年的美国主动股票基金中，尾部贝塔最高十分位的基金每月吸引的新资金比最低十分位的基金少约 1.4 个百分点；在控制滞后资金流和近期业绩后，少约 0.9 至 1.0 个百分点。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;一朝被蛇咬，十年怕井绳。&lt;/strong&gt;在 1991–1996 年的经纪账户数据中，这一模式来自那些最近在市场下跌月份持有过高尾部贝塔基金的家庭。此后，他们投入任何高尾部贝塔基金的钱都更少。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;尾部驱动的资金流并未选出更好的基金。&lt;/strong&gt;与尾部贝塔相关的资金流部分，无法预测未来 1、3 或 12 个月的五因子 alpha；其余资金流部分则可以。该检验考察的是未来基金 alpha，因此并不能说明离开这些基金代价高昂，或留下来更好。&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2&gt;最重要的图表&lt;/h2&gt;
+
+
+
+&lt;p&gt;先给出两个定义。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;尾部贝塔&lt;/strong&gt;（Kelly and Jiang, 2014）衡量基金收益与全市场尾部状况的共同变动。作者每月使用低于合并第 5 百分位阈值的股票日收益构造一个共同尾部因子。他们通过一个也包含传统风险因子的回溯 60 个月回归，估计每只基金的载荷。尾部贝塔不同于基金自身的最差损失或回撤。该分析并不假设投资者会计算它；作者认为，相关的收益经历可能影响他们的选择。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;资金流&lt;/strong&gt;是剔除基金自身收益后，净新增资金占基金资产的百分比。样本中基金的平均月度资金流为 −0.20%（中位数 −0.60%）。&lt;/p&gt;
+
+
+
+&lt;figure&gt;&lt;img width="1200" height="630" src="https://alphaarchitect.com/wp-content/uploads/2026/11/chen-dai-tail-beta-deciles-1200x630-1.webp" alt="Bar chart from Chen and Dai (2026), Review of Finance, Table 2 Panel B, column 1. Next-month fund flow versus the lowest tail-beta decile, in percentage points per month, US active equity mutual funds, 1991 to 2020. Tail beta is a fund's sensitivity to market-wide crash days. Deciles 2 to 9: −0.28, −0.46, −0.55, −0.65, −0.77, −0.86, −1.01, −1.18; highest decile: −1.43. Controls for fund size, expense ratio and loads; adding lagged flow and five-factor alpha, the highest-decile gap is −1.01. Historical association, not a return."&gt;&lt;/figure&gt;
+
+
+
+&lt;p&gt;&lt;em&gt;来源：Chen and Dai (2026)，Review of Finance，表 2 Panel B 第 1 列。作者手稿日期为 2026 年 10 月 8 日。由 Alpha Architect 重新绘制。&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;p&gt;每根柱代表与最低尾部贝塔十分位相比，下月资金流的差距，并控制了基金规模、费用率和销售费用。差距逐级扩大，从第 2 十分位的每月 −0.28 个百分点扩大到最高十分位的 −1.43 个百分点。加入滞后资金流和五因子 alpha 作为控制变量后（第 4 列），最高十分位的差距为每月 −1.01 个百分点。&lt;/p&gt;
+
+
+
+&lt;h2&gt;关键证据&lt;/h2&gt;
+
+
+
+&lt;p&gt;核心样本是 1991 年 1 月至 2020 年 12 月的 3,587 只美国主动型国内股票共同基金。作者随后在折扣经纪商的家庭账户（1991–1996）、美国以外六个 G7 国家的基金（1995–2015）、零售和机构份额类别（2001–2020）以及独立管理账户中重复了该检验。&lt;/p&gt;
+
+
+
+&lt;h3&gt;每月 0.27 个百分点：基准关系&lt;/h3&gt;
+
+
+
+&lt;p&gt;尾部贝塔每高一个标准差，下月资金流就低 0.27 个百分点（t 统计量 7.52）；按作者的计算，这相当于每年约 3.25% 资产的资金流。以滞后资金流和 CAPM alpha 为控制变量时，估计值为 −0.27；以滞后资金流和五因子 alpha 为控制变量时为 −0.16。&lt;/p&gt;
+
+
+
+&lt;p&gt;这种负相关关系在 36 个月和 48 个月的估计窗口、其他 alpha 模型、基金固定效应、Fama–MacBeth 回归、宏观控制变量以及替代性下行度量（例如晨星评级下降两星或以上、最大回撤和下行波动率）下均成立。指数基金没有显著关系，右尾 beta 也没有。在控制晨星评级、五年平均业绩和波动率后，系数大约减半（−0.07 至 −0.14），但仍处于 1% 的显著性水平。而且平均值掩盖了大量差异：逐月系数大幅波动，并在许多月份为正。&lt;/p&gt;
+
+
+
+&lt;h3&gt;家庭为 −0.105，海外为 −0.072：并非美国基金数据独有的异常现象&lt;/h3&gt;
+
+
+
+&lt;p&gt;该券商数据库覆盖了 1991 年 1 月至 1996 年 11 月期间的约 78,000 个家庭；其中 32,199 个家庭至少有一个月持有共同基金。在家庭—基金分析中，尾部 beta 高一个标准差，与随后月度资金流低 0.096 至 0.105 个百分点相关，显著性水平为 5%。加入月份固定效应后，系数为 −0.047 至 −0.073，显著性水平为 1%。在美国以外的 G7 基金中，若不控制滞后资金流或业绩，估计值为 −0.072（1% 水平）；加入这些控制变量后为 −0.063 至 −0.067（5% 水平）。&lt;/p&gt;
+
+
+
+&lt;h3&gt;−0.125：一朝被蛇咬，十年怕井绳&lt;/h3&gt;
+
+
+
+&lt;p&gt;作者将满足以下条件的家庭称为“被咬过”：在过去 36 个月内，它曾在股市下跌的某个月持有尾部 beta 位于前十分之一的基金。被咬过家庭的尾部 beta 斜率比其他家庭负 0.125 至 0.140 个百分点；这一差异在 1% 水平上显著。没有这种经历的家庭，其斜率接近零且统计上不显著。作者还指出，过去的尾部损失“不是未来尾部损失的可靠预测指标”。&lt;/p&gt;
+
+
+
+&lt;p&gt;记忆会消退。对于过去 18 个月内发生的事件，斜率额外负 0.080 至 0.108 个百分点（5% 水平）；对于 19 至 36 个月前的事件，差异不显著。在美国基金中，过去五年的尾部 beta 有影响（−0.16 至 −0.23），而六至十年前的尾部 beta 没有影响。报告拥有“丰富”或“高”投资经验的家庭，其资金流与尾部 beta 的负相关关系更强：他们的斜率比其他家庭额外负 0.061 至 0.063 个百分点。&lt;/p&gt;
+
+
+
+&lt;h3&gt;新冠疫情暴发初期为 −0.15 至 −0.21：压力会强化这种联系&lt;/h3&gt;
+
+
+
+&lt;p&gt;按恐怖袭击数量排序，位于前十分之一的月份，尾部 beta 的额外效应为 −0.074 至 −0.094 个百分点。2020 年 2 月和 3 月，该效应为 −0.149 至 −0.213，作者称之为“急剧上升”。他们的解读是，压力事件会唤起对过去损失的记忆。&lt;/p&gt;
+
+
+
+&lt;h3&gt;零售类别为 −0.06 至 −0.09，机构类别不显著&lt;/h3&gt;
+
+
+
+&lt;p&gt;零售份额类别显示的尾部 beta 系数为 −0.062 至 −0.088（1% 水平）。机构份额类别为 −0.035 至 −0.064，统计上不显著。共同基金中正式的零售减机构差异仅在 10% 水平上显著。在按季度衡量的独立管理账户中，差距更明显：差异在 5% 水平上显著。&lt;/p&gt;
+
+
+
+&lt;h3&gt;0.006、0.009、0.009：尾部 beta 驱动的资金流不能预测 alpha&lt;/h3&gt;
+
+
+
+&lt;p&gt;在作者的检验中，基金资金流中由尾部 beta 解释的部分，不能预测基金在未来 1、3 或 12 个月的五因子 alpha；系数较小且统计上不显著。资金流的其余部分确实能预测更高的未来 alpha（系数为 0.014、0.019 和 0.041，均在 1% 水平上显著），作者将其归因于“聪明钱”效应。这是对未来基金 alpha 的检验，而不是对调仓投资者实际遭遇的检验。&lt;/p&gt;
+
+
+
+&lt;h2&gt;如何向客户解释这一点&lt;/h2&gt;
+
+
+
+&lt;p&gt;在配置之前，先了解基金在市场承压期间的表现，并在压力期过后重新审视预期。在本样本中，被归类为有过尾部损失经历的家庭，其基金尾部贝塔与后续资金流之间的负相关关系更强。另外，与尾部贝塔相关的资金流与未来基金 alpha 之间没有统计显著的关系。&lt;/p&gt;
+
+
+
+&lt;p&gt;一段简单的话术：“每只股票基金都会经历暴跌日。在我们投资之前，先看看这只基金在市场全面下跌时通常如何表现。如果它再次如此，问题在于基金本身是否发生了变化，而不是这次下跌是否让人感觉糟糕。”&lt;/p&gt;
+
+
+
+&lt;p&gt;要了解更多关于基金投资者会对什么做出反应，请参阅我们对&lt;a href="https://alphaarchitect.com/what-do-mutual-fund-investors-really-care-about/"&gt;共同基金投资者真正关心什么&lt;/a&gt;的总结。至于为什么单凭一次痛苦的回撤并不能说明一种策略如何，请参阅&lt;a href="https://alphaarchitect.com/even-great-investments-experience-massive-drawdowns/"&gt;即使伟大的投资也会经历巨大回撤&lt;/a&gt;。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;要点：&lt;/strong&gt;在样本中的主动股票基金里，较高的尾部贝塔与较低的后续资金流相关。家庭层面的证据与基于经历的解释相一致。与尾部贝塔相关的资金流并不能显著预测未来基金 alpha；该研究并未确定投资者是否从转换基金中获益。&lt;/p&gt;
+
+
+
+&lt;h2&gt;论文&lt;/h2&gt;
+
+
+
+&lt;p&gt;Yong Chen（Mays Business School, Texas A&amp;amp;M University）与 Wenting Dai（School of Finance, Nankai University），《损失的阴影：共同基金的尾部行为与投资者资金流》，Review of Finance，预出版文章，2026年11月30日在线发表。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;状态：&lt;/strong&gt;已通过同行评审。我们使用的数据来自作者日期为2026年10月8日的录用稿（SSRN 3709082）。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;a href="https://doi.org/10.1093/rof/rfag060"&gt;期刊版本&lt;/a&gt; · &lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3709082"&gt;工作论文（SSRN 3709082）&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;摘要&lt;/strong&gt;（作者原文，录用稿版本）：&lt;/p&gt;
+
+
+
+&lt;blockquote&gt;
+&lt;p&gt;我们记录到，即使在控制了基金表现和特征的常规衡量指标之后，共同基金资金流仍对基金收益的左尾行为呈负向敏感。除美国共同基金外，我们在个人家庭、非美国共同基金和独立管理账户中也发现了 consistent patterns。进一步分析表明，基金资金流对尾部行为的敏感性在以下情形中尤为明显：有过尾部损失经历的投资者、近期发生尾部事件之后、压力时期，以及散户而非机构投资者中。最后，由尾部行为驱动的资金流不包含关于未来基金表现的预测信息。总体而言，这些发现表明，基金投资者在选择基金时会纳入自身的投资经历。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/tail-beta-fund-flows-once-bitten-twice-shy/"&gt;投资者讨厌尾部风险贝塔……这还用说吗&lt;/a&gt; 最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请抽空阅读 Alpha Architect 的&lt;a href="https://alphaarchitect.com/disclosures"&gt;披露事项&lt;/a&gt;。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>ETF一篮子证券会影响债券价格吗？</title>
+<link href="https://alphaarchitect.com/bond-etf-baskets/"/>
+<id>https://alphaarchitect.com/?p=98356</id>
+<published>2026-12-14T16:00:00+00:00</published>
+<updated>2026-12-18T05:45:50+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/bond-etf-baskets/"&gt;Do ETF Baskets Move Bond Prices?&lt;/a&gt;&lt;/p&gt;&lt;h2&gt;为什么这与你息息相关&lt;/h2&gt;
+
+
+
+&lt;p&gt;每个对债券 ETF 持怀疑态度的人都有一个抛售末日故事：投资者逃离，ETF 被迫卖出，交易清淡的债券遭到重创。截至 2024 年底，债券 ETF 规模达 1.8 万亿美元，因此这个问题很重要：这一机制是放大压力还是吸收压力？（背景：&lt;a href="https://alphaarchitect.com/bond-etfs/"&gt;债券 ETF 如何让交易更便捷、成本更低&lt;/a&gt;。）&lt;/p&gt;
+
+
+
+&lt;p&gt;Danjie Liu 和 Li Ge 考察了 2017 年 1 月至 2023 年 12 月期间的 121 只美国公司债券 ETF，以观察申购与赎回机制如何体现在债券价格中。&lt;/p&gt;
+
+
+
+&lt;p&gt;他们的结论是：这一机制提供了“实质性但不完全的隔离保护”。&lt;/p&gt;
+
+
+
+&lt;p&gt;要点：&lt;/p&gt;
+
+
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;申购敞口与更高回报相伴。&lt;/strong&gt;大量进入申购篮子的债券，当日回报高出 1.75 个基点，次日高出 2.24 个基点。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;日常赎回几乎不产生影响。&lt;/strong&gt;一旦在同一日比较同一发行人的债券，赎回效应与零无法区分。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;大规模赎回只会留下短暂冲击。&lt;/strong&gt;在大规模赎回期间，ETF 持仓降幅异常大的债券，在事件日比同一发行人的可比债券表现低 2.52 个基点。到第二天，日回报差异已接近零。&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2&gt;最重要的图表&lt;/h2&gt;
+
+
+
+&lt;p&gt;让我们来解释一下这一机制。经纪交易商作为&lt;strong&gt;授权参与者&lt;/strong&gt;，向债券 ETF 交付一篮子债券以创设新份额，或在投资者赎回时交回份额并带走一篮子债券。篮子只包含基金的一部分持仓，因此同一批债券可能同时堆积在许多基金中。&lt;/p&gt;
+
+
+
+&lt;figure&gt;&lt;img width="1200" height="630" src="https://alphaarchitect.com/wp-content/uploads/2026/10/bond-etf-baskets-creation-vs-redemption.webp" alt="Bar chart from Liu and Ge (2026), Table 3, recreated by Alpha Architect. Going from no tilt to all-creation baskets is linked to corporate bond returns 1.75 basis points higher the same day and 2.24 basis points higher the next day. The matching redemption-basket estimates, +0.16 and −0.13 basis points, are not statistically significant. Historical associations, not an investable strategy."&gt;&lt;figcaption&gt;来源：Liu and Ge (2026)，表 3。工作论文。由 Alpha Architect 重新绘制。&lt;/figcaption&gt;&lt;/figure&gt;
+
+
+
+&lt;p&gt;该图展示了当一只债券大量出现在申购篮子而非赎回篮子中时，其回报如何变化。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;em&gt;每日公司债券回报的估计差异，单位为基点。这些历史关联并非可投资策略的回报，也不构成因果关系。&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;p&gt;上述结果为假设性结果，并非未来结果的指示，也不代表任何投资者实际获得的回报。指数无人管理，不反映管理费或交易费用，且投资者无法直接投资于指数。&lt;/p&gt;
+
+
+
+&lt;h2&gt;关键证据&lt;/h2&gt;
+
+
+
+&lt;p&gt;样本排除了主动管理型 ETF、持有其他 ETF 的 ETF，以及 Vanguard ETF，因为 Vanguard ETF 不向作者的数据源报告每日持仓。实际篮子不可观测，因此作者根据每只基金的份额和持仓变化推断每日篮子，并将每只债券与同一发行人的其他债券在同一日进行比较。这有助于剔除影响整个发行人的消息，从而不会因发行人某天表现不佳而把责任归咎于某只债券。&lt;/p&gt;
+
+
+
+&lt;h3&gt;申购篮子：当日 +1.75 个基点，次日 +2.24 个基点&lt;/h3&gt;
+
+
+
+&lt;p&gt;从没有申购倾斜到全部位于申购篮子，与当日回报高 1.75 个基点、次日回报高 2.24 个基点相关。对应的赎回估计值分别为 0.16 和 −0.13 个基点，在统计上与零无法区分。在加入同一发行人控制变量之前，赎回看起来是负面的；但一旦加入这些控制变量，这一负相关基本消失。令人意外的是赎回端。&lt;/p&gt;
+
+
+
+&lt;h3&gt;大规模赎回：某只债券退出 ETF 组合每达 10 个基点，对应 −2.53 个基点&lt;/h3&gt;
+
+
+
+&lt;p&gt;篮子计数说明一只债券离开的频率，而非数量。因此，作者还衡量了处于每日赎回最严重十分位的 ETF 对每只债券减持了多少。某只债券每多离开 10 个基点，与当日回报低 2.53 个基点、次日回报低 0.54 个基点相关。冲击随规模增大：敞口最高的 1% 债券当日比零敞口债券落后约 11 个基点。&lt;/p&gt;
+
+
+
+&lt;h3&gt;事件研究：−2.52 个基点，到第二天日度差距已消失&lt;/h3&gt;
+
+
+
+&lt;p&gt;在一项包含25,791个事件的匹配事件研究中，每只受重创债券都与同一发行人的相似债券配对（评级和可赎回性相同、到期日相差不超过一年、规模相近）。作者未发现统计显著的事前趋势差异（联合p = 0.589）。随后，事件日收益率为−2.52个基点，次日为+0.94个基点（部分反弹），到第二天为0.01个基点。这些是日收益率差异，因此反映的是每日差距收窄，而非论文未报告的累计价格恢复。剔除2020年3月2日至4月15日的新冠疫情恐慌期后，处理组债券在事件日仍跑输，幅度为1.81个基点（收益率差异为−1.81）。&lt;/p&gt;
+
+
+
+&lt;h2&gt;如何向客户解释&lt;/h2&gt;
+
+
+
+&lt;p&gt;当客户担心债券ETF会在抛售中大量抛售债券时，要区分两件事：在交易所卖出ETF份额，以及通过授权参与人赎回份额。在交易所卖出份额本身并不要求基金卖出债券。当授权参与人以实物方式赎回份额时，基金向该参与人交付一篮子债券，而不是将其抛向市场。在资金流出最严重的日子里，受冲击最严重的债券落后于同一发行人的同类债券百分之零点零几，而在本研究中，这一每日差距在两天内收敛。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;结论：&lt;/strong&gt;这些发现与“实物申赎机制提供了显著但不完全的隔离”相一致。创设伴随着更高的债券收益率；日常赎回则几乎不产生可察觉的影响。&lt;/p&gt;
+
+
+
+&lt;h2&gt;论文&lt;/h2&gt;
+
+
+
+&lt;p&gt;Danjie Liu 和 Li Ge，《从ETF篮子到债券价格：创设、赎回与价格压力》，SSRN工作论文7551378，2026年9月。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;状态：&lt;/strong&gt;工作论文；未经同行评审。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7551378"&gt;论文&lt;/a&gt; · &lt;a href="https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7551378"&gt;通过 SSRN 查看 PDF&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;摘要&lt;/strong&gt;（作者原话）：&lt;/p&gt;
+
+
+
+&lt;blockquote&gt;
+&lt;p&gt;债券ETF依赖创设和赎回篮子，而这些篮子只包含投资组合债券的一部分。当同一批债券在不同ETF的创设或赎回篮子中出现比例失衡时，这一特征可能产生不均衡的交易压力。本文研究ETF篮子失衡如何影响公司债券的日收益率。我们使用美国公司债券ETF的全面样本发现，篮子失衡与债券收益率正相关，且这种关系主要由创设活动驱动。创设失衡与当日及次日收益率呈强正相关；而一旦吸收共同的发行人-日冲击，赎回失衡几乎不存在可检测的负向收益关联。我们进一步考察与大幅ETF赎回相关的大规模债券层面ETF组合减持所带来的收益影响。更大的赎回敞口与更低的债券收益率相关，且随着敞口增加，这种负向关系变得更强。在一项匹配的双重差分事件研究中，高敞口债券在敞口开始前后跑输同一发行人的可比债券，且不存在事前趋势差异，收益差距迅速消散。结果表明，实物创设-赎回机制在ETF赎回与底层债券价格之间提供了显著但不完全的隔离：赎回篮子中的出现比例几乎不显示负向收益关联，而在严重赎回活动期间，大规模的债券层面组合减持则与暂时性的价格压力相关。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/bond-etf-baskets/"&gt;《ETF 篮子会推动债券价格吗？》&lt;/a&gt;最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请抽空阅读 Alpha Architect 的&lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>债券市场保护的成本</title>
+<link href="https://alphaarchitect.com/government-bond-diversification/"/>
+<id>https://alphaarchitect.com/?p=98473</id>
+<published>2026-12-09T16:00:00+00:00</published>
+<updated>2026-12-18T05:46:03+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/government-bond-diversification/"&gt;The Price of Bond-Market Protection&lt;/a&gt;&lt;/p&gt;&lt;h2&gt;为什么这对你很重要&lt;/h2&gt;
+
+
+
+&lt;p&gt;我们喜欢持有在股票下跌时上涨的债券这一想法。但对这种保护的价格——更低的预期收益——我们可能没那么热衷。&lt;/p&gt;
+
+
+
+&lt;p&gt;Matteo Leombroni、Carolin Pflueger 和 Adi Sunderam 在一篇新工作论文中研究了这一权衡。2000 年以前，11 年期美国国债（由联邦政府发行的债券）往往与股票同向变动。其未来一年的估计收益高于一年期美国国债。到 2000 年左右，它们开始更像一种保护工具，估计收益也降至低于这一短期替代品。&lt;/p&gt;
+
+
+
+&lt;p&gt;要点：&lt;/p&gt;
+
+
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;保护是有代价的。&lt;/strong&gt; 在股票表现不佳时能起作用的债券，可能提供更低的预期收益。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;角色可能改变。&lt;/strong&gt; 承诺偿还并不保证债券会在股票下跌时上涨。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;过去的模式不是交易规则。&lt;/strong&gt; 债券过去与股票的联动方式，几乎无法解释其在随后一年的实际额外收益。&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2&gt;最重要的图表&lt;/h2&gt;
+
+
+
+&lt;p&gt;首先，定义&lt;strong&gt;额外收益&lt;/strong&gt;：持有一只较长期限债券一年的收益，减去一年期美国国债的收益。额外收益为负意味着收益低于这一短期替代品。这不一定意味着亏钱。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;保护的价格：2000 年前后的 11 年期美国国债&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;figure&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;时期&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;债券相对股票的典型变动方向&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;未来一年的估计额外收益&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;2000 年以前&lt;/td&gt;&lt;td&gt;同向：增加了股市风险&lt;/td&gt;&lt;td&gt;为正&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2000 年左右发生变化后，尤其是 2010 年代&lt;/td&gt;&lt;td&gt;反向：提供保护&lt;/td&gt;&lt;td&gt;为负&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+
+
+
+&lt;p&gt;&lt;em&gt;来源：图 1，面板 A。这是总体模式，并非每个月都如此。在金融危机及其余波期间，估计额外收益在零附近波动。2023 年和 2024 年初，随着债券风险上升，它们再次转为正值。这些是估计值，不是实际收益，也不是获得保护的几率。&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;p&gt;作者的解读是：当较长期债券看起来更有助于抵御股市下跌时，投资者接受了低于一年期美国国债的预期收益。这是保险的价格，尽管它不会以手续费的形式出现在对账单上。&lt;/p&gt;
+
+
+
+&lt;h2&gt;关键证据&lt;/h2&gt;
+
+
+
+&lt;p&gt;这项美国研究涵盖 1988 年 1 月至 2024 年 3 月的预测，以及随后截至 2025 年 3 月的投资结果。研究跟踪剩余偿还期限为 3 年、6 年和 11 年的美国国债。&lt;/p&gt;
+
+
+
+&lt;p&gt;作者根据当前债券收益率和对未来收益率的专业预测来构建收益估计。&lt;strong&gt;收益率&lt;/strong&gt;将债券的承诺支付按其当前价格折算为年化回报。如果你提前卖出，它不一定是你实际获得的收益。债券与股票联动方式与其估计额外收益之间的联系，来自市场收益率&lt;strong&gt;而非&lt;/strong&gt;预测者对未来收益率的预期。&lt;/p&gt;
+
+
+
+&lt;h3&gt;44% 对 2%：预期收益不是到手的钱&lt;/h3&gt;
+
+
+
+&lt;p&gt;作者用过去五年的月度收益来衡量债券在多大程度上像股票。他们称之为&lt;strong&gt;债券—股票 beta&lt;/strong&gt;。它估计在剔除短期安全收益后，股票收益变动时债券收益通常变动多少。正值表示同向；负值表示反向。无论 beta 为正还是为负，都不能保证下一次抛售时会怎样。&lt;/p&gt;
+
+
+
+&lt;p&gt;一项检验将债券过去与股市的联动关系与其估计额外收益进行比较。另一项则将其与随后实际发生的额外收益进行比较。每项检验都在问：它能在多大程度上解释不同月份和不同债券之间的收益差异。两项检验都允许不同偿还日期的债券拥有不同的平均收益。&lt;/p&gt;
+
+
+
+&lt;figure&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;检验试图解释的收益&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;所解释的历史差异占比&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;估计额外收益&lt;/td&gt;&lt;td&gt;44%&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;随后实际发生的额外收益&lt;/td&gt;&lt;td&gt;2%&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+
+
+
+&lt;p&gt;&lt;em&gt;来源：表 II 第 2 列和表 VII 第 1 列。这些百分比描述检验对历史数据的拟合程度。它们不是投资收益、预测准确率，也不是债券会保护你的几率。&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;p&gt;作者发现，债券过去的股市表现与其估计的额外收益之间存在明确联系。但他们无法有把握地判断，这种过去的股市表现是否与次年实际的额外收益相关。在这个样本中，估计的额外收益本身确实包含关于后续收益的信息。较弱的结果只涉及单独使用过去的股市表现。&lt;/p&gt;
+
+
+
+&lt;p&gt;长期收益率的意外变化有助于解释估计额外收益与实际额外收益之间的差距。事后，作者减去了这些意外变化对收益的影响。与债券过去股市表现的联系重新显现，这在很大程度上是因为收益的计算方式。&lt;/p&gt;
+
+
+
+&lt;p&gt;在美国的一些检验中，作者考虑短期利率、增长和通胀的意外变化后，与实际额外收益的联系变得更加清晰。在这些特定检验中，当作者以不同方式衡量股市表现时，估计的联系强度保持相近。但这些衡量方式的选择会改变他们对存在联系的确信程度。&lt;/p&gt;
+
+
+
+&lt;p&gt;这些检验有助于事后解释发生了什么。我们中没有人能提前知道这些意外，因此这不是择时工具。&lt;/p&gt;
+
+
+
+&lt;h3&gt;十二个国家：相同的定价思路，更杂乱的实际结果&lt;/h3&gt;
+
+
+
+&lt;p&gt;这项国际研究涵盖包括美国在内的十二个发达国家，时间从1989年9月到2024年12月。一些国家的记录较短。&lt;/p&gt;
+
+
+
+&lt;p&gt;在每个国家内部，当债券—股票 beta 较高时，估计的额外收益往往也较高。一些国家的证据比其他国更强。这支持了这样一种观点：当债券增加股市风险时，投资者会要求更高的回报。&lt;/p&gt;
+
+
+
+&lt;p&gt;在十二个国家中，仅凭债券过去对股票的敏感度，几乎无法解释其次年已实现的额外收益。作者考虑短期利率的意外变化后，出现了正相关关系。当他们进一步纳入增长和通胀意外时，估计值仍为正，但证据的结论性较弱。剔除长期收益率意外变化对收益的影响后，强联系得以恢复，这在很大程度上是因为收益的计算方式。&lt;/p&gt;
+
+
+
+&lt;h2&gt;如何向客户解释这一点&lt;/h2&gt;
+
+
+
+&lt;p&gt;为每一项债券持仓明确其职责：&lt;/p&gt;
+
+
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;在已知日期需要的资金：&lt;/strong&gt;匹配还款日期，并考虑借款人是否有能力偿还。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;可能更早需要的资金：&lt;/strong&gt;考虑如果价格下跌后必须卖出会造成的损失。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;防范股票下跌的保护：&lt;/strong&gt;看看该债券与股票如何联动，以及你为了这种保护放弃了多少预期收益。&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p&gt;我们博客上2016年的一篇客座文章探讨了美国国债是否能提供&lt;a href="https://alphaarchitect.com/will-bonds-deliver-crisis-alpha-in-the-next-crisis/"&gt;“危机 alpha”&lt;/a&gt;，答案并不一致。这篇论文有助于解释这种保险的价格。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;要点：&lt;/strong&gt;弄清你的债券在承担什么职责，以及你为了获得它放弃了什么。获得偿还并不等同于获得股市保护。&lt;/p&gt;
+
+
+
+&lt;h2&gt;论文&lt;/h2&gt;
+
+
+
+&lt;p&gt;Matteo Leombroni、Carolin Pflueger 和 Adi Sunderam，《Risk and Return in Government Bonds》。NBER Working Paper 35973，2026年10月。DOI: 10.3386/w35973。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;状态：&lt;/strong&gt;工作论文；未经同行评审。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;a href="https://www.nber.org/papers/w35973"&gt;论文&lt;/a&gt; · &lt;a href="https://www.nber.org/system/files/working_papers/w35973/w35973.pdf"&gt;通过 NBER 获取 PDF&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;摘要&lt;/strong&gt;（作者原话）：&lt;/p&gt;
+
+
+
+&lt;blockquote&gt;
+&lt;p&gt;投资者持有政府债券所要求的补偿是否会随其风险而变化？我们利用市场收益率和专业人士对未来收益率的预测来衡量预期超额收益，结果表明其与一个标准风险指标紧密相关：债券相对于股票市场的 beta。在1988年至2024年美国国债按月份和期限构成的面板数据中，预期超额收益与债券—股票 beta 的相关性为67%。这种相关性由市场收益率的变动驱动，而非预测者的预期。已实现超额收益与 beta 的关系在单变量回归中较弱，但在控制货币政策和宏观经济预测误差后，其经济 magnitudes 和显著性都变得很大。1989年至2024年发达国家的国际面板数据也得到了类似结果。我们的发现表明，由债券风险变化驱动的风险溢价变动，解释了自20世纪80年代中期以来美国长期债券收益率的下降以及2020年以来的上升的一半以上。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/government-bond-diversification/"&gt;债券市场保护的价格&lt;/a&gt;最初发表于&lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请抽空阅读 Alpha Architect 的&lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>平均日回报为正可能掩盖亏损</title>
+<link href="https://alphaarchitect.com/leveraged-etf-performance/"/>
+<id>https://alphaarchitect.com/?p=98472</id>
+<published>2026-12-07T16:00:00+00:00</published>
+<updated>2026-12-18T05:46:05+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/leveraged-etf-performance/"&gt;A Positive Average Daily Return Can Hide a Loss&lt;/a&gt;&lt;/p&gt;&lt;h2&gt;为什么这对你很重要&lt;/h2&gt;
+
+
+
+&lt;p&gt;在本研究覆盖的时期内，XIV 的平均日收益率为正。它也在 2018 年 2 月崩盘，两周内下跌约 95%。这两种说法都成立，但原因是什么？&lt;/p&gt;
+
+
+
+&lt;p&gt;XIV 是一种交易所交易票据（ETN）：它是银行作出的付款承诺，而不是对基金的所有权。它的每日目标与短期 VIX 期货反向，后者是与股市波动预期挂钩的合约。它不是杠杆股票 ETF，但和杠杆 ETF 一样，每天都会重置到当日目标。&lt;/p&gt;
+
+
+
+&lt;p&gt;Chris Murray 和 Marco Sammon 用 XIV 来说明，为什么在判断杠杆交易所交易基金（ETF）时，平均日收益率可能会产生误导。这些基金在交易所交易，并通过借款或金融合约放大每日涨跌。一只以股票每日收益率两倍为目标的基金，每天都会调整持仓以维持该目标。它并不承诺在一个月或一年内实现该股票收益率的两倍。&lt;/p&gt;
+
+
+
+&lt;p&gt;关键要点：&lt;/p&gt;
+
+
+
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;要算实际到手的钱。&lt;/strong&gt; 平均日收益率为正，并不意味着这项投资赚了钱。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;每日并不等于长期。&lt;/strong&gt; 每日涨跌可能使杠杆基金最终的收益高于或低于其跟踪股票或指数收益率的两倍。&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;你的买入日期很重要。&lt;/strong&gt; 你的结果取决于你何时追加或取出资金，而不只是基金自成立以来的回报。&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;h2&gt;最重要的图表&lt;/h2&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;XIV ETN：实际美元与纸面上重复平均值的对比&lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;p&gt;这篇论文追踪了 XIV 从 2011 年 11 月到 2018 年 2 月 15 日的表现。从同样的 1 美元开始：&lt;/p&gt;
+
+
+
+&lt;figure&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;最初的 1 美元变成了什么？&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;期末价值&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;采用实际发生的每日收益率&lt;/td&gt;&lt;td&gt;$0.94&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;每天都重复使用简单平均日收益率（假设性计算，并非任何人实际赚到的钱）&lt;/td&gt;&lt;td&gt;$40.25&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+
+
+
+&lt;p&gt;&lt;em&gt;来源：Murray and Sammon (2026)，图 1 和第 6.3 节。第二行是假设性计算，并非投资者实际结果。&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;p&gt;上述结果是假设性结果，不是未来结果的指标，也不代表任何投资者实际获得的回报。指数未进行管理，也不反映管理费或交易费用，且投资者不能直接投资于指数。&lt;/p&gt;
+
+
+
+&lt;p&gt;要得到简单平均日收益率，只需把每日百分比收益率相加，再除以天数。对 XIV 来说，该平均值为正：0.234%。但你的资金并不会每天都赚到这个平均值。每一次涨跌都会作用于前一天留下的余额。这就是复利。&lt;/p&gt;
+
+
+
+&lt;p&gt;而 0.94 美元背后隐藏着一个惨烈的结局。按论文中的四舍五入数字，那最初的 1 美元到 2018 年 1 月底已增长到约 19.42 美元。2 月 1 日至 2 月 15 日约 95% 的亏损击中了这个大得多的余额，最终只剩下 0.94 美元。&lt;/p&gt;
+
+
+
+&lt;p&gt;截至 1 月底，XIV 的资产规模为 18.6 亿美元。假设这两周内没有净资金流入或流出，作者估计投资者损失了约 17.7 亿美元。&lt;/p&gt;
+
+
+
+&lt;p&gt;基金报告的总回报已经计入了过程中的涨跌。论文质疑的是研究中使用的另一种计算方法：把平均日收益率当成你每天都能赚到的收益。如果你在审阅回测或预测，请检查它采用的是哪种计算方式。&lt;/p&gt;
+
+
+
+&lt;h2&gt;关键证据&lt;/h2&gt;
+
+
+
+&lt;h3&gt;即使没有费用，100 美元也会变成 99.98 美元&lt;/h3&gt;
+
+
+
+&lt;p&gt;最简单的例子是：某只股票从 100 美元涨到 101 美元，又回到 100 美元。一只假设性基金每日获得股票当日百分比收益率的两倍。它在每日之间进行调整，使第二天的目标再次成为该股票日收益率的两倍。&lt;/p&gt;
+
+
+
+&lt;p&gt;该基金第一天上涨 2%，第二天则下跌约 1.98%。这一亏损作用于上涨后留下的更大余额。基金最终约为 99.98 美元。&lt;/p&gt;
+
+
+
+&lt;p&gt;把这两个收益率换成它们的简单平均值，计算结果反而最终约为 100.02 美元。差距很小。但除了计算方式之外没有改变任何东西，一笔亏损就变成了表面上的收益。&lt;/p&gt;
+
+
+
+&lt;h3&gt;100 美元可以变成 144 美元，而不是 142 美元&lt;/h3&gt;
+
+
+
+&lt;p&gt;人们很容易得出结论：每日重置总是有害。事实并非如此。&lt;/p&gt;
+
+
+
+&lt;p&gt;现在还是从 100 美元开始，让股票连续两天每天上涨 10%。它最终到 121 美元，涨幅 21%。基金每天上涨 20%，最终到 144 美元。把股票的 21 美元收益翻倍会得到 142 美元，所以基金最终高出 2 美元。&lt;/p&gt;
+
+
+
+&lt;p&gt;这两个都是论文中无费用、无借贷成本的示例，并非实际基金业绩。真实成本很重要。产品在大幅亏损后清盘的可能性也同样重要。教训是要跟踪每日涨跌，而不是简单地把股票整个期间的收益翻倍。&lt;/p&gt;
+
+
+
+&lt;h3&gt;十只基金：两条路径之间 49 亿美元的差距&lt;/h3&gt;
+
+
+
+&lt;p&gt;作者还跟踪了十只挂钩韩国股票和指数的杠杆基金，时间从 2024 年 1 月到 2026 年 9 月 1 日。截至 2026 年 6 月 22 日，投资者自开始以来的累计收益达到 348 亿美元。到 9 月 1 日，这一总额已变成 1.93 亿美元的亏损。该计算将基金每日回报应用于当天投入的资金。&lt;/p&gt;
+
+
+
+&lt;p&gt;在这里，作者使用的平均值与 XIV 示例中的不同。他们选取一个固定的每日收益率，使买入并持有的投资者最终余额与实际基金完全相同。然后，他们考察这条更平滑的路径对于中途追加或取出资金的投资者意味着什么。&lt;/p&gt;
+
+
+
+&lt;p&gt;这一比较保持每只基金的起始资金以及存入和取出资金的日期不变。存入使用相同的美元金额。取出则按基金余额的相同百分比进行，因此实际金额可能不同。&lt;/p&gt;
+
+
+
+&lt;p&gt;这条假设的平滑路径产生了 47.11 亿美元的投资者收益，而实际结果为 1.93 亿美元的亏损。差距约为 49 亿美元。基金从期初到期末的回报保持不变，但回报与资金进出在时间上的匹配方式变了。&lt;/p&gt;
+
+
+
+&lt;p&gt;这并不是对投资者错误的精确衡量。它展示的是每日涨跌如何影响这些选定基金中不同金额的资金。它并不表明每位投资者都亏了钱，也不表明亏损完全是由择时不当造成的。&lt;/p&gt;
+
+
+
+&lt;h2&gt;如何向客户解释这一点&lt;/h2&gt;
+
+
+
+&lt;p&gt;从账户出发，而不是从平均值出发：&lt;/p&gt;
+
+
+
+&lt;ul&gt;
+&lt;li&gt;持有整个期间的一美元变成了多少？&lt;/li&gt;
+
+
+
+&lt;li&gt;在考虑你追加和取出的资金后，你实际赚了或亏了多少？&lt;/li&gt;
+
+
+
+&lt;li&gt;是否计入了基金费用和借贷成本？还有哪些税费或其他成本？&lt;/li&gt;
+
+
+
+&lt;li&gt;你能承受过程中的亏损吗？&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p&gt;早期买入的人和接近高点买入的人，结果可能大不相同。关于每日目标的背景，请参见&lt;a href="https://alphaarchitect.com/leveraged-single-stock-etfs/"&gt;我们对杠杆单一股票 ETF 的讨论&lt;/a&gt;。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;要点：&lt;/strong&gt; 检查你投入的资金实际赚了多少，并把追加或取出资金的时点考虑进去。&lt;/p&gt;
+
+
+
+&lt;h2&gt;论文&lt;/h2&gt;
+
+
+
+&lt;p&gt;Chris Murray 和 Marco Sammon，“Measuring Longer-Horizon Leveraged ETF Performance.” SSRN 工作论文 7679821，作者手稿日期为 2026 年 10 月 28 日。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;状态：&lt;/strong&gt; 工作论文；未经同行评审。它是与作者配套论文&lt;em&gt;The Costs and Benefits of Leveraged ETFs&lt;/em&gt;分开的一篇独立说明。&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7679821"&gt;论文&lt;/a&gt; · &lt;a href="https://marcosammon.com/images/murray_sammon_note.pdf"&gt;作者 PDF&lt;/a&gt; · &lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7133021"&gt;配套论文&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;p&gt;&lt;strong&gt;摘要&lt;/strong&gt;（作者原话）：&lt;/p&gt;
+
+
+
+&lt;blockquote&gt;
+&lt;p&gt;许多投资者持有杠杆交易所交易基金（LETF）的时间超过一天。由于这类产品每日重置杠杆，其较长持有期的收益未必等于所标称的杠杆倍数乘以标的收益。我们借助一个收益恒等式来解释这一差距，该恒等式将收益分解为我们所称的凸性红利、波动率拖累和产品成本。我们还讨论了几种衡量 LETF 表现的常见方法，并指出这些方法可能如何导致对现实世界中 LETF 表现产生误导性的评估。我们建议用已实现的期末财富来评估事后表现，因为它衡量的是投入财富增长了多少。对于事前分析，我们建议用预期对数收益来量化资本随时间复利增长的速度。我们表明，通过将历史算术平均值复利来计算预期累计收益，可能把投资排名弄反，为亏钱的基金报告正收益，在预期收益超过借贷成本时暗示无限杠杆是最优的，并奖励那些会减少 LETF 财富的临时价格波动。我们论证，即使计量经济学家知道日收益的分布，预期期末财富也取决于模型是独立抽取每日收益，还是抽取月度或年度日收益区块，并且可能被少数几个在经济上不可行的赔付所主导。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/leveraged-etf-performance/"&gt;正的平均日收益可能掩盖亏损&lt;/a&gt; 最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请抽空阅读 Alpha Architect 的&lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>当所有人都追逐同一信号时，市场会变得更糟：关于异象交易与流动性的新证据</title>
+<link href="https://alphaarchitect.com/anomaly-trading/"/>
+<id>https://alphaarchitect.com/?p=98086</id>
+<published>2026-12-04T16:05:00+00:00</published>
+<updated>2026-12-04T22:06:50+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/anomaly-trading/"&gt;When Everyone Chases the Same Signal, Markets Get Worse: New Evidence on Anomaly Trading and Liquidity&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;学术金融文献记录了数百种“异象”——这些股票特征似乎能够预测超出标准风险模型所解释的回报。因此，每种异象都代表一种潜在交易策略。投资公司已经注意到这一点，围绕这些信号构建因子基金、量化策略和多空组合。Michael Cooper 和 Hanjun Kim 是 2026 年 8 月研究“&lt;a href="https://protect.checkpoint.com/v2/r01/___https:/papers.ssrn.com/sol3/papers.cfm?abstract_id=7260098___.YXAzOnNhcmFncmlsbG86Yzpnb29nbGVfbWFpbF9hdHRhY2htZW50OmMxMzFkNzE0NjFmYTM5NTc4NmU0MzUxNGRiMjYwZTMyOjc6MjJkMzoyYzAxYzcxYjA3NjVhMTJkYmI0MDVhYTdjZTMyNjU2N2VjZjVjYjc5YTllZmRhOGMxOGU5NjliZGFhNzA5Yjk4OnA6VDpO"&gt;Anomaly Exposure and Market Quality&lt;/a&gt;”的作者，他们提出了一个重要问题：当一只股票成为基于异象交易的磁石时，它的交易环境会发生什么变化？&lt;/p&gt;
+&lt;p&gt;他们的答案是，较高的异象暴露伴随着实实在在的成本——更宽的买卖价差、更高的波动率以及更严重的逆向选择。对于实施因子和异象策略的投资者而言，这直接影响到扣除成本后的预期收益。&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;作者考察了什么&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Cooper 和 Kim 使用了 Jensen、Kelly 和 Pedersen 广泛使用的 &lt;a href="https://protect.checkpoint.com/v2/r01/___https:/jkpfactors.com/___.YXAzOnNhcmFncmlsbG86Yzpnb29nbGVfbWFpbF9hdHRhY2htZW50OmMxMzFkNzE0NjFmYTM5NTc4NmU0MzUxNGRiMjYwZTMyOjc6Mzg1MzplMjgwYWViNGE0MzIzMDljMjIyYzMzMDlkYTAzMTRiM2IyMWUyMzZjMzg4MzhhYzA4Njc2YWM1YzFjMzA0ODdlOnA6VDpO"&gt;global factor dataset&lt;/a&gt; 中收录的 153 个异象特征，时间跨度为 1993 年至 2025 年 10 月。每个月，他们使用 NYSE 断点按这 153 个特征分别将股票分成十分位。一只股票的“LongExp”就是一个计数：在 153 个异象中，有多少个将该股票置于多头侧的极端十分位（即多空异象策略会买入的一侧）？“ShortExp”则是空头侧的计数。&lt;/p&gt;
+&lt;p&gt;在给定月份中，平均一只股票会出现在约 18 个异象的极端多头十分位和约 22 个异象的极端空头十分位中（总共可能有 153 个）——这意味着异象暴露集中在部分股票上，而不是均匀分布。&lt;/p&gt;
+&lt;p&gt;随后，他们将这一暴露指标与下个月的市场质量联系起来，使用高频 NYSE Trades and Quotes 数据构建报价价差、有效价差、已实现价差、深度、交易量、日内波动率，以及逆向选择和订单失衡的度量。核心回归控制了股票和时间固定效应，以及价格、规模、交易量和波动率，因此结果反映的是异象暴露与市场质量之间的增量关系，而不只是较大或较小股票的行为差异。&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;主要发现&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;异象暴露与显著更差的市场质量相关。无论多头暴露还是空头暴露，增加一个标准差，都会对应报价价差、有效价差和已实现价差大约扩大 13%–15%，日内波动率上升 26%–27%。作者指出，作为参照，这些幅度与微观结构文献中记录的知情交易和订单失衡事件前后的流动性效应相当，甚至更大。&lt;/p&gt;
+&lt;p&gt;这种效应并不只关乎看起来“特殊”的股票——它看起来具有因果性，而不只是相关性。作者最大的担忧是，异象暴露可能只是在捕捉风险更高或波动更大的公司的其他特征。他们用两种识别策略来解决这个问题。第一，他们分离出这样一些股票：这些股票纯粹因为某个异象从尚未发表变为已发表而机械性地获得对该异象的暴露——而其基础持仓和特征并未改变。第二，他们考察“边界”股票，即从比如第 9 十分位跨入第 10 十分位（一个极端十分位）的股票，而不是从分布中部跳入的股票——这种转变不应反映基本面的巨大变化。在这两种情形下，市场质量仍然恶化，这反驳了结果纯粹是风险更高的公司机械性地分入异象极端组的说法。&lt;/p&gt;
+&lt;p&gt;发表与否至关重要——影响巨大。这与先前的证据一致：投资者会从学术发表中了解异象（McLean 和 Pontiff 的著名发现是，已发表异象在发表后收益会衰减）。市场质量效应对已发表异象远大于尚未发表的异象——尤其是在多头侧：对已发表异象的暴露每增加一个标准差，买卖价差约扩大 23-25%，而未发表异象只有约 2-4%。&lt;/p&gt;
+&lt;p&gt;均衡暴露比偏斜暴露更糟。这是较新颖的发现之一。一只股票若同时在不同异象的多头与空头两侧都占据很大权重——信号真正模棱两可——其市场质量恶化幅度远大于明显偏多或偏空的股票。对于暴露最均衡的股票，多头暴露每增加一个标准差，报价价差约上升 23%，而暴露最不均衡的股票约为 9%。作者将此解读为：异象信号传递信息，而模棱两可或相互冲突的信号比清晰信号造成更多真正的不确定性（从而更多逆向选择）。&lt;/p&gt;
+&lt;p&gt;逆向选择——而非简单的订单失衡——似乎是主要机制。多头和空头暴露都会以具有经济意义的幅度提高逆向选择成本（相对于均值约 13%）。订单失衡模式则更为混杂——多头暴露实际上同时增加了买入和卖出订单流，而不是把成交量推向单一方向——这表明市场质量恶化并非简单的“所有人扎堆到一边”，而是反映了真实分歧以及给信号定价的困难。&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;投资者要点&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;对于运行或评估因子与异象策略的从业者，有几点影响尤为突出：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;对于拥挤的异象股票，&lt;a href="https://alphaarchitect.com/arbitrage-and-the-trading-costs-of-etfs/"&gt;交易成本&lt;/a&gt;在未明确建模流动性反馈的回测中很可能被低估。如果一只股票的异象暴露本身就扩大了你交易它所需支付的价差，那么在高暴露股票上实施策略的实际成本，会高于使用历史平均价差进行的回测所显示的水平——恰恰因为这些价差在一定程度上正是该策略本身会造成的拥挤的结果。&lt;/li&gt;
+&lt;li&gt;这提醒人们警惕那些将暴露集中于跨多个异象具有均衡多空信号的股票的策略，因为论文发现这些股票的市场质量恶化最严重——进而可能具有最高的实施成本。&lt;/li&gt;
+&lt;li&gt;发表效应的发现强化了一个熟悉的教训：发表后的异象收益在扣除成本后低于发表前，原因有两个而非一个。不仅错误定价会被套利消除（标准解释）；一旦信号广为人知并被广泛交易，交易摩擦本身也会恶化，从而进一步侵蚀剩余的溢价。&lt;/li&gt;
+&lt;li&gt;分散化和指数基金式实施可能有帮助。在我看来，将暴露分散到许多股票、避免集中押注的策略，应比集中式单一异象策略更少受到本文所识别的流动性惩罚，尽管论文并未直接检验这一点。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;&lt;strong&gt;对市场有效性和主动管理的启示&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;本文的发现正处于两个长期争论的有趣交叉点。&lt;/p&gt;
+&lt;p&gt;就市场效率而言，这些结果暗示异象文献中存在一种自我限制机制。随着异象被发表、更多资本追逐它们，两件事会同时发生：收益溢价收窄（McLean 和 Pontiff 等人已有充分记录），以及相关股票的交易成本上升（这是本文的新贡献）。这两股力量指向同一方向——随着时间推移侵蚀基于异象策略的扣除成本后盈利能力。这与市场“足够有效”的观点一致：被公开的无效率会被竞争消除；但它为这一叙事增加了一个微观结构维度：部分侵蚀并不只是价格向公允价值靠拢，还包括随着更多交易者试图利用同一信号，交易成本上升。&lt;/p&gt;
+&lt;p&gt;对主动管理而言，这些发现指向一个应当强化、而非削弱基于证据对复杂、集中策略持怀疑态度的标准论据的方向。如果更大且更不明确的异象敞口会产生更宽的买卖价差和更高的波动率，那么试图利用拥挤信号的主动管理者面对的就是一个移动靶：众多管理者交易同一异象的行为本身会削弱相关股票的流动性，从而提高门槛——管理者需要赚取多少扣除成本前的收益，才能在扣除成本后刚好打平。这是主动管理中经典容量约束问题的一个变体，只不过是从市场质量而非纯收益的角度来审视。&lt;/p&gt;
+&lt;p&gt;同样值得注意的是，这篇论文并未主张什么。作者并不是在说基于异象的投资毫无价值，也不是说所有异象敞口都不好；他们记录的是关于异象收益的讨论中 largely 缺席的一项成本，而这类讨论绝大多数聚焦于毛收益可预测性。一种异象策略是否值得追求，仍然取决于在扣除本文所量化的流动性成本之后，其毛溢价在实施后是否仍有吸引力。对于广为人知、交易活跃且多空拥挤程度较为均衡的异象，本文表明净收益数字可能比仅看毛收益的研究所暗示的更薄。&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Larry Swedroe 是 18 本投资书籍的作者或合著者，包括他的最新著作&lt;/em&gt; &lt;a href="https://protect.checkpoint.com/v2/r01/___https:/www.amazon.com/Enrich-Your-Future-Successful-Investing/dp/1394245440/ref=sr_1_1?crid=3RSLEXNWFJGYP&amp;amp;dib=eyJ2IjoiMSJ9.R1VwlsG9zUQwWdwscc3NP8mrjk7yvpOsc8gS-IQr_P9YMyeB6-FnVz5B0l6LyVkJ.cgZAa-TYyIIkglIdnidRW0U0kgBunicjH2ys3ENuj_E&amp;amp;dib_tag=se&amp;amp;keywords=enrich+your+future+larry+swedroe&amp;amp;qid=1784154596&amp;amp;sprefix=Enrich+Your+Future%2Caps%2C147&amp;amp;sr=8-1___.YXAzOnNhcmFncmlsbG86Yzpnb29nbGVfbWFpbF9hdHRhY2htZW50OmMxMzFkNzE0NjFmYTM5NTc4NmU0MzUxNGRiMjYwZTMyOjc6MDg3NDo5OTYwM2FmNzE2OWExMzhjMGZhYmY4MGQ1ZTQzNGNiMWI3YTkyODhjMWYwM2FjN2M2MGM3MjViZGMzNDIyYTM3OnA6VDpO"&gt;&lt;em&gt;Enrich Your Future&lt;/em&gt;&lt;/a&gt;&lt;em&gt;。他还作为投资策略教育者担任 RIAs 的顾问。他数十年来一直帮助顾问和投资者将学术金融领域的证据应用于现实世界的投资组合。本文仅用于信息和教育目的，不应被解释为具体的投资、会计、法律或税务建议。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/anomaly-trading/"&gt;当所有人都追逐同一个信号时，市场会变得更糟：关于异象交易与流动性的新证据&lt;/a&gt; 最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请抽空阅读 Alpha Architect 的 &lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>基础动量：趋势跟随者能从一种大多单向的商品信号中学到什么</title>
+<link href="https://alphaarchitect.com/commodity-basis-momentum-positive-signals/"/>
+<id>https://alphaarchitect.com/?p=98523</id>
+<published>2026-12-02T16:00:00+00:00</published>
+<updated>2026-12-02T16:00:00+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/commodity-basis-momentum-positive-signals/"&gt;Basis Momentum: What Trend Followers Can Learn From a Mostly One-Sided Commodity Signal&lt;/a&gt;&lt;/p&gt;&lt;h2&gt;为什么这对你很重要&lt;/h2&gt;
+&lt;p&gt;大多数多空信号被当作一个电灯开关来对待。向上意味着做多，向下意味着做空。非常简单。&lt;/p&gt;
+&lt;p&gt;但如果这个开关有一半根本没有接线呢？&lt;/p&gt;
+&lt;p&gt;这正是 Dennis Jung 和 Björn Uhl 针对一种名为“基差动量”（basis momentum）的商品信号所提出的观点，他们将其描述为商品期货回报最强的预测因子之一。&lt;/p&gt;
+&lt;p&gt;基差动量不是趋势跟踪。但它存在于相同的期货市场中，许多管理期货和商品策略会同时从多空两个方向运行其信号。如果你&lt;a href="https://alphaarchitect.com/what-is-trend-following-a-painful-journey-to-smarter-investing/"&gt;持有一只趋势跟踪基金&lt;/a&gt;，这篇论文提出的问题值得借鉴：空头头寸是否真的物有所值？&lt;/p&gt;
+&lt;p&gt;要点：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;价值由一侧承担。&lt;/strong&gt; 在 1960 年至 2024 年的 43 个商品期货市场中，更强的正向读数预示着更高的下月回报。在零以下，读数的大小对全样本中的直接回报几乎没有预测价值。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;负向一侧没有可检测的增量价值。&lt;/strong&gt; 对于已经持有商品的投资者而言，负向一侧基本上没有增加任何价值，而将其剔除可将交易量减半。（在将各市场相互排名的标准版本中，空头一侧每年仍能赚取 3.33%。）&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;2010 年以来看起来更弱。&lt;/strong&gt; 在作者的主要测试中，两侧之间的差距已经收窄，且不具备统计可靠性，尽管其他衡量波动率的方法得出了不同结论。作者称其策略的收益是“信息的历史价值，而非对未来利润的预测”。除非另有说明，回测均为扣除成本前的结果。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;最重要的图表&lt;/h2&gt;
+&lt;p&gt;首先，什么是基差动量？&lt;/p&gt;
+&lt;p&gt;商品期货合约是约定在未来某一日期以设定价格买入某种商品的协议。每种商品都有多个在不同日期到期的合约。按到期日排列，它们的价格构成&lt;strong&gt;期货曲线&lt;/strong&gt;。基差动量比较的是最近合约与次近合约过去 12 个月的回报。如果最近合约的表现优于次近合约，信号即为正向。在经典的商品储存理论中，这正是近期供应趋紧时你所预期的情况。&lt;/p&gt;
+&lt;p&gt;Martijn Boons 和 Melissa Porras Prado 于 2019 年在《Journal of Finance》上让这一信号广为人知。Jung 和 Uhl 采用了他们的定义。每个市场的信号都是相对于其自身近期历史来衡量的，因此“一个单位”意味着该市场一个典型规模的读数。&lt;/p&gt;
+&lt;figure&gt;&lt;img alt="Jung 和 Uhl（2026）的柱状图。基差动量每上升一个单位，下月商品回报上升多少，正向信号与负向信号对比：1960 至 2024 年，0.059 对 0.002；1960 至 1999 年，0.087 对 0.011；2000 至 2024 年，0.040 对负 0.011；2010 至 2024 年，0.028 对 0.009。按通常标准，前三个时期两者之间的差距具有统计可靠性（t 值分别为 4.16、3.53 和 2.74），但在作者的主要测试中，2010 至 2024 年不具备统计可靠性（t 值为 0.82）。单位为各市场月度波动率的倍数；在中位数波动率 6.9% 下，0.059 约为每月 0.4%。" height="630" src="https://alphaarchitect.com/wp-content/uploads/2026/11/basis-momentum-blog-1200x630-1.webp" width="1200"/&gt;&lt;/figure&gt;
+&lt;p&gt;该图展示了信号每上升一个单位时下月回报上升多少，并按信号的正负号进行了拆分。&lt;/p&gt;
+&lt;figure&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;时期&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;正向信号&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;负向信号&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;差距在通常的 2 标准下是否可靠？（t 统计量）&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;1960 至 2024 年&lt;/td&gt;&lt;td&gt;0.059&lt;/td&gt;&lt;td&gt;0.002&lt;/td&gt;&lt;td&gt;是（4.2）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1960 至 1999 年&lt;/td&gt;&lt;td&gt;0.087&lt;/td&gt;&lt;td&gt;0.011&lt;/td&gt;&lt;td&gt;是（3.5）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2000 至 2024 年&lt;/td&gt;&lt;td&gt;0.040&lt;/td&gt;&lt;td&gt;−0.011&lt;/td&gt;&lt;td&gt;是（2.7）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2010 至 2024 年（与上一行重叠）&lt;/td&gt;&lt;td&gt;0.028&lt;/td&gt;&lt;td&gt;0.009&lt;/td&gt;&lt;td&gt;否（0.8）&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+&lt;p&gt;&lt;em&gt;来源：表 2。每个数字是信号每上升一个单位时下月回报的变化，以该市场自身月度波动率的倍数衡量。因此 0.059 约为一个月典型波动的 6%，而非 5.9% 的回报。早期年份有数据的市场较少（1960 至 1999 年一列有 36 个市场）。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;换算成回报：对于波动率处于典型水平（每月 6.9%）的市场，一个单位的正向信号将预期回报提高了每月 0.40%。一个单位的负向信号仅将其提高了 0.01%。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;t 统计量&lt;/strong&gt;衡量的是结果相对于其噪声偏离零的程度。研究人员通常以 2 左右为标准。由于已经测试了如此多的商品信号，作者设定了更严格的标准 3。全样本差距以 4.2 通过了这一标准。2000 至 2024 年的差距（2.7）仅通过了通常的标准。图表中的“Gap t”标签展示的正是这些相同的 t 统计量。&lt;/p&gt;
+&lt;h2&gt;关键证据&lt;/h2&gt;
+&lt;h3&gt;两类信息：价差两个方向都有，方向性仅正向有效&lt;/h3&gt;
+&lt;p&gt;在全样本中，正向和负向的基差动量读数都有助于预测最近合约相对于次近合约在接下来一个月的表现。更强的正向读数还预示着前三个合约更高的直接回报。读数低于零的程度对投资者而言几乎无法说明这些直接回报，但它仍然为日历价差携带了信息。&lt;/p&gt;
+&lt;h3&gt;仅正向规则：夏普比率为 0.85，而双边版本为 0.63&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;夏普比率&lt;/strong&gt;是每单位风险的回报。越高越好。&lt;/p&gt;
+&lt;p&gt;作者对 1990 年 2 月至 2024 年 6 月的简单规则进行了回测，未计入成本。所谓“只做多”规则，是在信号为正时按信号强度建多仓，否则不入场。其夏普比率为 0.85，而通常的双边版本为 0.63，对所有市场持有多头则为 0.43。其交易频率约为双边版本的一半。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;回测的三点注意事项。&lt;/strong&gt; 作者是在看到数据形态之后才选择以零为分界点。相对于双边版本 0.22 的夏普比率提升并不具备统计显著性。而且该规则只做多（或空仓），因此其收益的一部分来自普通商品溢价。尽管如此，在剔除双边信号和纯多头头寸所能解释的部分之后，它每月仍增加 0.33%（t 统计量为 3.3）。学术界将这种无法解释的收益称为&lt;strong&gt;alpha&lt;/strong&gt;。对每个市场的头寸设置上限会削减该 alpha，但不会将其消除：当上限为某市场等额资本份额的五倍时，alpha 为每月 0.18%（t 统计量为 2.8）。&lt;/p&gt;
+&lt;h3&gt;计入成本后为 0.71&lt;/h3&gt;
+&lt;p&gt;按每单位交易 10 个基点，加上每次展期（从即将到期的合约移仓至下一合约）的两条腿计算，只做多规则的夏普比率降至 0.71。双边版本降至 0.35。&lt;/p&gt;
+&lt;p&gt;上述结果为假设性结果，并非未来结果的指标，也不代表任何投资者实际获得的回报。指数未经管理，不反映管理费或交易费，且投资者无法直接投资于指数。&lt;/p&gt;
+&lt;h3&gt;从每月 0.42% 降至 0.17%：2009 年之后优势似乎减弱&lt;/h3&gt;
+&lt;p&gt;两个斜率之间的差距在全样本中为 0.057，但自 2010 年以来为 0.018（t 统计量为 0.8）。作者拟合的策略对正、负读数分别设定仓位，截至 2009 年其 alpha 为每月 0.42%，自 2010 年以来为 0.17%。0.17% 在统计上与零无显著差异，但这一降幅本身在统计上也不可靠。若按表面数值理解，这些数字将正斜率的下降（从 0.088 降至 0.012）归因于标普 GSCI 指数中的 24 个市场。在其他市场中，斜率几乎没有变化。两组变化之间的差异不具备统计显著性。&lt;/p&gt;
+&lt;p&gt;公平地说，2010 至 2024 年差距的 95% 置信区间（−0.025 至 0.061）仍包含全样本的 0.057，因此关于结构性断点的证据同样噪声较大。而若采用 24 个月或 36 个月的波动率窗口来衡量，2010 至 2024 年差距的 t 统计量分别为 3.2 和 3.0，其强度主要来自 2020 至 2024 年。&lt;/p&gt;
+&lt;h2&gt;如何向客户解释这一点&lt;/h2&gt;
+&lt;p&gt;如果你使用管理期货或商品策略，向管理人询问空头头寸是否物有所值是完全合理的。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;结论：&lt;/strong&gt; 基差动量在商品绝对收益中的价值历史上来自正信号，但这一优势自 2010 年以来似乎已经减弱，因此应将其视为向管理人提出的更尖锐的问题，而非一条新的交易规则。&lt;/p&gt;
+&lt;h2&gt;论文&lt;/h2&gt;
+&lt;p&gt;Dennis Jung 与 Björn Uhl，“The Asymmetry of Basis Momentum in Commodity Futures.” SSRN 工作论文 7688304，2026 年 11 月版本，发布于 2026 年 11 月 13 日。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;状态：&lt;/strong&gt; 工作论文；未经同行评审。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7688304"&gt;论文&lt;/a&gt; · &lt;a href="https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7688304"&gt;通过 SSRN 获取 PDF&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;摘要&lt;/strong&gt;（作者原话）：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;基差动量是商品期货收益的领先预测指标，通常作为对称的多空信号进行交易。我们表明，其正负两种符号携带不同的信息。在 1960 至 2024 年的 43 个商品期货市场中，正基差动量之后收益上升，而负基差动量之后平均而言收益并未下降：在中位波动率下，一单位正信号使预期月收益提高 0.40%，一单位负信号提高 0.01%，两个斜率之间的差异 t 统计量为 4.2。该信号携带两类信息。两种符号都以相似的斜率预测前两个合约之间的价差，而只有正信号能预测曲线的水平，即各合约共享的收益。一个其设定中不含分割或折点的神经网络恢复了相同的形态，而两个斜率即可概括其发现。在机会集中，价值由正侧承载，针对负信号的短头寸不获得溢价。该模式无法由波动率或临时价格压力解释，且符合仓储理论，即曲线前端的收紧预示稀缺。水平与价差之间的对比在 2010 年之后依然存在，而绝对斜率之间的差异则收窄。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/commodity-basis-momentum-positive-signals/"&gt;Basis Momentum: What Trend Followers Can Learn From a Mostly One-Sided Commodity Signal&lt;/a&gt; 最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请随时阅读 Alpha Architect 的&lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>噪声交易者很重要！家庭偏差如何体现在股价中</title>
+<link href="https://alphaarchitect.com/household-biases-stock-prices/"/>
+<id>https://alphaarchitect.com/?p=98522</id>
+<published>2026-11-30T11:02:08+00:00</published>
+<updated>2026-11-30T11:02:08+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/household-biases-stock-prices/"&gt;Noise Traders Matter! How Household Biases Show Up in Stock Prices&lt;/a&gt;&lt;/p&gt;&lt;h2&gt;为什么这对你很重要&lt;/h2&gt;
+&lt;p&gt;以下是怀疑论者关于家庭偏差的论点。最有可能犯行为错误的投资者是家庭。家庭在股票市场中只占很小一部分。因此，他们的错误对价格影响不大。&lt;/p&gt;
+&lt;p&gt;毫无疑问，对吧？&lt;/p&gt;
+&lt;p&gt;别急。五位学者在挪威检验了这一观点，那里的研究者可以看到每只上市股票的持有者是谁。&lt;/p&gt;
+&lt;p&gt;他们的结论是：家庭，尤其是存在偏差的家庭，&lt;strong&gt;“远非与价格无关的噪声”&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;要点：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;小持有者，大影响。&lt;/strong&gt;家庭持有挪威股票市场约18%的份额。在作者偏好的分解中，当每只股票权重相同时，家庭解释了模型隐含的个股价格变动差异的33.4%（大公司权重更高时为22.0%）。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;偏差最大的家庭贡献了大部分效应。&lt;/strong&gt;在一项假设性检验中，对于四种被测量的行为中的三种，偏差最大的家庭解释了大部分家庭效应。而且“家庭”并不意味着规模小：在持有股票的家庭中，持股最多的10%拥有家庭持股的大部分。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;130个基点这个头条数字是一个“假设性”结果。&lt;/strong&gt;将20%的家庭资金从偏差最大的家庭转移到偏差最小的家庭，模型显示股票之间众所周知的收益差距每年缩小1.30个百分点，约为其平均规模的27%。这不是回测。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;最重要的图表&lt;/h2&gt;
+&lt;figure&gt;&lt;img alt="来自挪威股票模型的柱状图。在模型中，将20%的家庭资金从偏差最大转移到偏差最小的家庭，会使彩票偏好对应的异象收益差距每年缩小325个基点，过度自信为73个，处置效应为70个，外推为54个，平均为130.5个。须线显示约95%的范围。模型估计，不是回测。" height="630" src="https://alphaarchitect.com/wp-content/uploads/2026/11/household-biases-blog-1200x630-1.webp" width="1200"/&gt;&lt;/figure&gt;
+&lt;p&gt;先定义两个概念。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;异象&lt;/strong&gt;是指一组股票在历史上持续跑赢另一组股票的模式，且标准风险模型无法解释。便宜股票跑赢昂贵股票就是一个经典例子。&lt;strong&gt;异象价差&lt;/strong&gt;是两组股票之间的收益差距。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;基点&lt;/strong&gt;是百分之一的百分之一。因此130个基点就是1.30个百分点。&lt;/p&gt;
+&lt;p&gt;这张图回答一个问题。在每个财富区间内，将20%的家庭资金从偏差最大的家庭转移到偏差最小的家庭。在模型中，这些收益差距会缩小多少？&lt;/p&gt;
+&lt;figure&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;strong&gt;被测量的行为&lt;/strong&gt;&lt;/th&gt;&lt;th&gt;&lt;strong&gt;收益差距的缩小幅度（基点/年）&lt;/strong&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;彩票偏好&lt;/td&gt;&lt;td&gt;325&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;过度自信（频繁交易）&lt;/td&gt;&lt;td&gt;73&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;处置效应（卖出赢家、持有输家）&lt;/td&gt;&lt;td&gt;70&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;外推（追逐近期赢家）&lt;/td&gt;&lt;td&gt;54&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;四者平均&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;130.5&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+&lt;p&gt;&lt;em&gt;来源：表10。挪威的模型估计，2007年2月至2016年12月，投资组合中每只股票权重相等。平均值给每种行为四分之一的权重，无论每种行为涵盖多少个异象，因此彩票偏好拉高了平均值。图中的须线显示约95%的范围。对于处置效应和外推，该范围包含零。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;这些结果是假设性结果，不是未来结果的指标，也不代表任何投资者实际获得的回报。指数是非管理型的，不反映管理费或交易费，且无法直接投资于指数。&lt;/p&gt;
+&lt;p&gt;作者将该平均值四舍五入为130个基点。这是这些异象实际产生的平均差距的27%。&lt;/p&gt;
+&lt;p&gt;彩票偏好最为突出。这些家庭倾向于波动性大、类似彩票的股票。我们之前写过&lt;a href="https://alphaarchitect.com/lottery-preferences-and-anomalies/"&gt;彩票偏好与因子投资的关系&lt;/a&gt;。在这个模型中，这种倾向的贡献远远最大。&lt;/p&gt;
+&lt;h2&gt;关键证据&lt;/h2&gt;
+&lt;p&gt;所有权数据从2007年1月到2020年4月。股票池平均每月约120只股票。&lt;/p&gt;
+&lt;p&gt;作者无法直接观察偏差。他们测量了过去研究与偏差相关联的四种行为：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;过度自信：&lt;/strong&gt;频繁交易。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;彩票偏好：&lt;/strong&gt;倾向于波动性大、类似彩票的股票。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;处置效应：&lt;/strong&gt;卖出赢家而持有输家。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;外推：&lt;/strong&gt;将资金转向近期赢家。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;家庭与同一财富区间内的其他人进行比较，因此“有偏差”不仅仅意味着“富有”或“贫穷”。作者坦承这些是被测量的行为，而非偏差本身。&lt;/p&gt;
+&lt;p&gt;然后他们构建了学术界所称的需求系统。用通俗的话说：估计每个投资者群体的持仓在价格变化时如何反应，然后推算如果资金流动，价格会是什么样。&lt;/p&gt;
+&lt;h3&gt;18%的持有份额，约三分之一的价变差异&lt;/h3&gt;
+&lt;p&gt;每个月，一些股票涨得比其他股票多。利用该模型，作者研究了2007年2月至2020年3月期间，个股价格变动差异中有多少可以追溯到每个投资者群体。&lt;/p&gt;
+&lt;p&gt;在他们偏好的方法下，当每只股票权重相同时，家庭解释了33.4%；当大公司权重更高时为22.0%。这大约是其持有份额的1.9倍和1.2倍。第二种方法将大公司权重下的数字定为18.5%，大致等于其持有份额。机构解释的份额&lt;em&gt;低于&lt;/em&gt;其持有份额。&lt;/p&gt;
+&lt;p&gt;一个需要注意的地方：这里的“家庭”并不是指小型的经纪账户。在持股家庭中，持股规模最大的 10% 家庭持有全部家庭股票的 89.4%。&lt;/p&gt;
+&lt;h3&gt;偏差最大的家庭：在四项指标中的三项上贡献了大部分效应&lt;/h3&gt;
+&lt;p&gt;作者对每一组家庭施加一个假设性冲击。偏差最大的组是交易行为排名前三分之一、其余三项行为排名前五分之二的家庭。&lt;/p&gt;
+&lt;p&gt;当每只股票权重相同时，该组在四项行为中的三项上贡献了家庭效应的大部分（过度自信 69.9%，彩票偏好 89.8%，处置效应 61.2%；外推 46.7%）。当大公司权重更高时，则是四项中的两项。作者按各组持有资金规模调整后的比较也发现，偏差最大的组所起的作用超出其资金规模本身所能解释的程度，不过这一比较把假设性检验与历史数据混在了一起。&lt;/p&gt;
+&lt;h3&gt;18 项预测中有 16 项指向预期方向&lt;/h3&gt;
+&lt;p&gt;过往研究给出了具体预测。一个例子：经典理论认为过度自信的投资者会为“魅力股”（热门、昂贵的股票）支付过高价格，这有助于解释价值溢价：便宜股票跑赢昂贵股票。作者检验了 18 项此类预测。其中 16 项指向预期方向。10 项通过了更严格的检验，该检验考虑了同时进行多项检验的情况。&lt;/p&gt;
+&lt;h3&gt;安慰剂检验：整体为 −10.4 个基点&lt;/h3&gt;
+&lt;p&gt;一项好的检验：对那些理论&lt;em&gt;并未&lt;/em&gt;与各行为关联的异象做同样的计算。整体结果为每年 −10.4 个基点，在统计上与零无法区分。但并非处处持平：仅外推一项就达到 −50.9 个基点，不过这未能通过多重检验调整。&lt;/p&gt;
+&lt;h3&gt;发推之前先看四个注意事项&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;结果来自模型。&lt;/strong&gt;作者模拟了挪威家庭股票持有的一次变动。当作者改变关于价格变化如何影响预期收益、以及投资者如何应对风险的假设时，四项对异象价差的估计效应都保持为正。在关于投资者如何在股票之间替代的另一种假设下，外推估计会转为负值。在这些检验中，彩票偏好始终是估计贡献最大的因素。在另一项使用截至 2016 年数据的分析中，当每只股票权重相同时，家庭大约解释了模型隐含的个股价格变化差异的 21% 至 36%。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;每只股票权重相同。&lt;/strong&gt;异象组合给每只股票相同的权重。作者认为，在挪威按公司规模加权可能使组合的大部分集中在少数几家大公司上。作为基准，这些异象的美国版本在 2007 年 2 月至 2016 年 12 月期间，等权年收益为 3.61%，而按（有上限的）公司规模加权则为 1.76%。论文并未报告 130 个基点分析的规模加权版本。许多投资者持有的组合是按公司规模加权的，因此该结果可能无法直接对应到他们实际持有的资产上。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;这只是一个小市场。&lt;/strong&gt;约 120 只股票，且异象窗口截至 2016 年。数据很好，但不是美国市场。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;仅涉及家庭。&lt;/strong&gt;机构并未按偏差排序。作者指出，如果机构行为相同，整体经济效应可能更大。&lt;/p&gt;
+&lt;h2&gt;如何向客户解释这一点&lt;/h2&gt;
+&lt;p&gt;问问你的投资流程旨在防范哪些行为失误。&lt;/p&gt;
+&lt;p&gt;系统性投资者赚取的超额收益中，有一部分可能源于其他投资者犯下可预测的错误，比如交易过于频繁或追逐彩票型股票。挪威的一项新研究表明，这些错误会在股价上留下可测量的印记——至少在作者的模型中如此。它为一场由来已久的争论增添了证据：这些超额收益究竟是对承担风险的补偿，还是来自他人的错误。它并未终结这场争论，也不是一个交易信号。&lt;/p&gt;
+&lt;p&gt;实际的教训比这篇论文更古老。如果某个溢价是行为性的，那么总有人站在它的对立面。我们的职责是确保那个人不是我们。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;要点：&lt;/strong&gt;家庭在持股结构图上看起来很小，在价格中却显得更大，但 130 个基点的头条数字只是来自单一市场的模型估计，并非承诺。&lt;/p&gt;
+&lt;h2&gt;论文信息&lt;/h2&gt;
+&lt;p&gt;Carter Davis、Samuli Knüpfer、Jens Soerlie Kvaerner、Bahar Sen-Dogan 和 Petra Vokata，“Do Household Biases Matter for Asset Prices?” 工作论文，草稿日期为 2026 年 11 月 12 日。收录于 2026 年 11 月 13 日 NBER 行为金融会议的议程。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;状态：&lt;/strong&gt;工作论文；未经同行评审。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://conference.nber.org/agenda/simple_printable?conf_id=BFf26"&gt;会议议程&lt;/a&gt; · &lt;a href="https://conference.nber.org/conf_papers/f250894.pdf"&gt;打开 PDF&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;摘要&lt;/strong&gt;（作者原话）：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;我们将需求系统应用于挪威股票的完整持股记录，以量化家庭偏差对资产价格的重要性。家庭持有不到市场五分之一的份额，却贡献了高达三分之一的横截面收益方差。存在偏差的家庭——即在行为偏差的实证度量上得分较高的家庭——贡献了其中的大部分方差。通过将 20% 的财富从偏差最大的家庭重新配置到偏差最小的家庭来消除家庭偏差，可使异象价差平均每年收窄 130 个基点，即异象价差的 27%。因此，家庭偏差在均衡中对价格变动和预期收益都有影响。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/household-biases-stock-prices/"&gt;Noise Traders Matter! How Household Biases Show Up in Stock Prices&lt;/a&gt; 最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请随时阅读 Alpha Architect 的&lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>当内幕交易信号传到你这里时，阿尔法早已消失</title>
+<link href="https://alphaarchitect.com/insider-trading-signals/"/>
+<id>https://alphaarchitect.com/?p=98219</id>
+<published>2026-11-27T16:34:00+00:00</published>
+<updated>2026-11-27T16:34:00+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/insider-trading-signals/"&gt;When Insider Trading Signals Reach You, the Alpha is Already Gone&lt;/a&gt;&lt;/p&gt;&lt;p&gt;六十年的学术文献一致认为：合法的内幕交易携带信息。当公司内部人士在公开市场买入自家股票时，未来回报往往为正。多名内部人士同时进行的集中买入（cluster buying）更具预测性。这个信号是真实存在的——那么，为什么大多数投资者无法据此采取行动？&lt;/p&gt;
+&lt;p&gt;这正是 Tommi Johnsen 博士与合著者 Svetlana Shasharina 博士在 2026 年 5 月一项关于&lt;a href="https://tommijohnsen.substack.com/p/most-of-the-insider-trading-alpha?r=5jnw1h&amp;amp;utm_campaign=post&amp;amp;utm_medium=web&amp;amp;triedRedirect=true"&gt;内幕交易 alpha&lt;/a&gt; 的研究中试图探讨的核心问题。他们使用一套实时每日情绪分析流水线，覆盖全部九个 GICS 板块的 536 只美国上市股票，并新增了一条 SEC &lt;a href="https://www.investopedia.com/terms/f/form4.asp"&gt;Form 4&lt;/a&gt; 通道（当公司内部人士，如董事、高管或持股超过 10% 的股东，变更其持股时，必须提交 SEC Form 4），并观察了五天的输出结果（2026 年 5 月 19 日至 23 日）。尽管样本刻意保持较小规模——这只是一次合理性检查，而非最终结论——但研究发现直击要害，揭示了为什么内幕交易策略的执行难度远超学术文献所暗示的程度。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;作者考察了什么&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;该研究聚焦于从 SEC Form 4 文件中提取的两类内幕交易信号：集中买入（在滚动 20 天窗口内至少有兩名、三名或更多不同的内部人士买入）和大额单一董事购买（平均价值 100 万美元以上，且没有 10b5-1 计划——该法规允许上市公司内部人士为其持有的股票设立交易计划）。对于每个信号，作者测量了三个窗口内的超额收益——信号在流水线中出现的前一天、当天和次日——相对于 536 只股票池的横截面均值。&lt;/p&gt;
+&lt;p&gt;作者还针对学术筛选标准中的一个已知弱点，对集中买入的定义进行了压力测试，并为一起十亿美元级的 Form 4 交易——大众汽车集团（Volkswagen AG）以 10 亿美元收盘价收购 Rivian 股份——新增了一项上下文测试，以区分战略投资者行为与真正的高管层信心买入。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;主要发现&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;1. 标准集中买入筛选存在噪声问题。集中买入的广泛使用定义——两名、三名或更多不同的内部人士在短窗口内进行公开市场购买——将台积电（TSM）标记为强烈买入信号。经检查，28 笔内幕交易中有 27 笔在同一天以相同价格（71.82 美元）执行，单笔规模在 1,900 至 11,500 美元之间。这是员工股票购买计划（ESPP）分配的统计特征，而非独立的信心买入。金标准的“常规 vs. 机会性”学术筛选（&lt;a href="https://protect.checkpoint.com/v2/r01/___https:/papers.ssrn.com/sol3/papers.cfm?abstract_id=1692517___.YXAzOnNhcmFncmlsbG86Yzpnb29nbGVfbWFpbF9hdHRhY2htZW50OjJjNTUyODlkODgyYTg1ZTE4MzFlMjRmOWZmZmZlZTkxOjc6MjA2Yjo5NmE2NmY0ZWZhMGVhNWU1OWI5YzQxMGMwODdiZGUzOTA4Njc5NzllMjNkMzFiZjEzZjQzMzQzNWUxNWFiM2QzOnA6VDpO"&gt;Cohen-Malloy-Pomorski&lt;/a&gt;）并未捕捉到这一点。&lt;/p&gt;
+&lt;p&gt;作者提出了两项实用的补充措施：将单笔低于 10,000 美元的交易从集中买入计数中剔除，并拒绝任何 80% 以上买入共享相同日期和价格的集中买入。这使 TSM 从后续运行中被移除，同时保留了三个真正的集中买入（ONON、GEHC、SPGI）。&lt;/p&gt;
+&lt;p&gt;2. 集中买入信号的 alpha 在很大程度上被提前抢跑。这是该研究最重要的发现。在三个存活的集中买入标的中，前一日超额收益平均为 +1.61%，而当日和次日超额收益基本为零。&lt;/p&gt;
+&lt;p&gt;&lt;br/&gt;ONON 显示前一日超额收益 +2.63%，次日为 −0.80%。SPGI 录得前一日 +3.91%，之后为 −0.56%。这一模式与 2026 年 1 月 Omer Ozlen 和 Ozken Batumoglu 的研究&lt;a href="https://protect.checkpoint.com/v2/r01/___https:/papers.ssrn.com/sol3/papers.cfm?abstract_id=5966834___.YXAzOnNhcmFncmlsbG86Yzpnb29nbGVfbWFpbF9hdHRhY2htZW50OjJjNTUyODlkODgyYTg1ZTE4MzFlMjRmOWZmZmZlZTkxOjc6YmIwMTpmZWQzNjZjOTdmMTczZmRlYTkyNjE5MGIyY2NhOWVkMmY3NWI1MWE2ZDVjNmViODIyZDY3ZmMzMWY1NjFiOGY1OnA6VDpO"&gt;《内幕交易 alpha 的消亡：大部分回报发生在公开披露之前》&lt;/a&gt;的发现一致，该研究发现 70%–80% 的内幕交易 alpha 存在于交易日期与 Form 4 公开之间的窗口——而在这段时间内，普通投资者完全无法看到任何信息。&lt;/p&gt;
+&lt;p&gt;3. 大额单一董事购买的行为有所不同。集中买入在披露前已基本被定价，而大额自主性董事购买则将价格变动集中在提交文件当天本身。六笔平均价值超过 100 万美元的交易显示前一日超额收益 +0.80%、当日 +3.55%、次日 +0.74%。其中最突出的是 WGS——一笔 6,000 万美元的董事购买——当日超额收益 +4.00%。六笔中有五笔为正。&lt;/p&gt;
+&lt;p&gt;作者提供了一个合理的解释：单一的大额董事文件可能需要相关交易台花时间识别，而同一窗口内到达的多份 Form 4 文件则构成更显眼的公开事件，被套利的速度更快。这一结果揭示了一种学术文献未曾涉及的实用不对称性——单笔大额购买可能仍提供一个狭窄的、当日可操作的窗口。&lt;/p&gt;
+&lt;p&gt;4. 受益所有人交易需要单独处理。大众汽车以 10 亿美元收盘价收购 Rivian 股份的交易以 Form 4 形式提交，但不携带任何信息价值——该投资早在 18 个月前就已公开宣布。其回报模式反映的是一个已知事件在正式收盘时的重新定价（前一日 −2.81%、当日 −2.39%、次日 +4.27%），而非内幕信心。在任何 Form 4 模型中，将 10% 持股人交易与高管交易混在一起，都会引入不可消除的噪声。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;对市场效率的启示&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;有效市场假说（EMH）有三种形式。弱式有效假说认为价格反映了所有历史交易数据。半强式有效假说认为价格即时反映所有公开可得的信息。强式有效假说则认为价格反映了所有信息——包括内部人士掌握的私有信息。&lt;/p&gt;
+&lt;p&gt;研究结果表明，就公开可得的 Form 4 数据而言，市场的有效程度不止于&lt;a href="https://alphaarchitect.com/debunking-semi-strong-market-efficiency/"&gt;半强式有效&lt;/a&gt;——而它未达到完全有效的地方，仅存在于交易与申报之间一个狭窄且难以利用的窗口。市场似乎主要在内部人买入的信息公开&lt;em&gt;之前&lt;/em&gt;就已消化了其信息含量——这意味着，对于集群买入信号，价格表现得仿佛市场具备强式有效，尽管其机制并非内部人士自己利用私有信息进行交易。换言之，超额收益（alpha）确实存在，但它属于信息链条内部的人。&lt;/p&gt;
+&lt;p&gt;更可能的情况是，披露前的价格漂移反映了信息泄露与模式识别：期权市场活动、异常成交量、板块轮动信号，或者仅仅是多名内部人士买入所留下的、可被老练参与者察觉的申报前足迹。结果是，当 Form 4 文件进入 EDGAR 系统、由每日流水线筛出该信号时，市场早已完成了定价。&lt;/p&gt;
+&lt;p&gt;唯一的例外——董事个人的大额单笔买入——表明存在一种持续时间稍长的部分无效性，或许是因为单笔大额交易比多名高管协同的模式更难在申报前的噪音中被识别出来。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;给投资者的关键启示&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;基于集群信号的每日流水线太慢了。如果你运行的是在收盘时读取 Form 4 文件、在次日开盘时执行的策略，那么你入场时大部分 alpha 已被攫取。披露前漂移占 70–80% 这一发现意味着，你在系统性地迟到于一笔最佳时光已过的交易。&lt;/li&gt;
+&lt;li&gt;董事大额买入或许仍提供狭窄的优势。董事个人的高信心买入（比如 100 万美元以上、自主决定、无 10b5-1 计划）显示出显著的同日超额收益。该信号在披露时似乎略微滞后于市场——可能为行动迅速的投资者提供一个短暂的操作窗口。&lt;/li&gt;
+&lt;li&gt;筛选质量至关重要。不加修改地套用学术界的集群定义，会让 ESPP 配股和程序化薪酬事件污染信号。作者提出的补充条件——1 万美元的最低交易门槛和同日同价集中度规则——具有重要的实践意义，且尚未见于已发表的文献。&lt;/li&gt;
+&lt;li&gt;将高管交易与受益所有人交易区分开来。战略投资者为完成一笔 18 个月前旧交易而提交的 10 亿美元 Form 4 不携带任何增量信息。将其与高管买入混为一谈会扭曲任何收益分析。受益所有人（10%）的申报需要各自的分析框架。&lt;/li&gt;
+&lt;li&gt;集群的持续性是一个值得追踪的信号特征。事件型集群（高管在某一集中时段买入，随后逐渐淡出）与持续型集群（新的高管买入在数日内不断进入窗口）之间的区别，很可能是前瞻收益的有意义预测指标——但仍未经检验。ONON 的多日持续性与 SPGI 的单日事件应区别对待。&lt;/li&gt;
+&lt;li&gt;当内部人交易与新闻情绪相悖时，要加以留意。10 只 Form 4 信号强烈的股票中有 8 只也出现在同一流水线的新闻情绪板块中。有时信号一致，有时相互矛盾。WGS（内部人买入得到新闻印证）与 SHAK（内部人买入被新闻否定）指向相反方向。这种背离，在规模化之后，本身可能就是一个可交易的信号。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;结论&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;内部人交易的 alpha 是真实存在的——只是当你能够看到它时，它已不属于你。学术文献的历史回测建立在这样的样本之上：执行滞后不那么关键、信息扩散更慢、市场抢跑可观察申报模式的能力尚不发达。到了 2026 年，该信号依然存在——但主要是作为市场吸收信息之迅速的佐证，而非仅凭公开数据行事的投资者可依赖的优势。&lt;/p&gt;
+&lt;p&gt;对于老练的投资者而言，其含义指向几种选择：要么采用具备盘中执行能力的实时数据源，要么更聚焦于董事个人大额买入这一最后仅存的可利用窗口，要么从短期动量策略转向学术文献仍给出肯定答案的更长周期问题：平均而言，内部人士是否在良好的长期结果出现之前买入？本研究并未涉及这一问题——但它仍然悬而未决，且可能更具持久性。&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Larry Swedroe 是 18 本投资类图书的作者或合著者，包括其最新著作&lt;/em&gt;&lt;a href="https://protect.checkpoint.com/v2/r01/___https:/www.amazon.com/Enrich-Your-Future-Successful-Investing/dp/1394245440/___.YXAzOnNhcmFncmlsbG86Yzpnb29nbGVfbWFpbF9hdHRhY2htZW50OjJjNTUyODlkODgyYTg1ZTE4MzFlMjRmOWZmZmZlZTkxOjc6OWIxNDpjODMzMzAyMDhlMzlkNDQwZWM0ZDY3MzllOWY4ZmQ2NmQzYThlZDZiNzNhMDI4ODhhMTJlNDc4ZTY5M2M0ZTEzOnA6VDpO"&gt;《Enrich Your Future》&lt;/a&gt;&lt;em&gt;。他还作为投资策略教育者担任 RIA 的顾问。本文仅供信息与教育之用，不应被视为具体的投资、会计、法律或税务建议。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/insider-trading-signals/"&gt;《当内部人交易信号传到你手上时，Alpha 已经消失》&lt;/a&gt;最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请抽空阅读 Alpha Architect 的&lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>为什么更清晰的贷款披露胜过标准化合同</title>
+<link href="https://alphaarchitect.com/removing-the-fine-print/"/>
+<id>https://alphaarchitect.com/?p=98291</id>
+<published>2026-11-16T19:40:00+00:00</published>
+<updated>2026-11-16T19:40:00+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/removing-the-fine-print/"&gt;Why Clearer Loan Disclosure Beats a Standardized Contract&lt;/a&gt;&lt;/p&gt;&lt;p&gt;在2018年《消费者报告》针对美国成年人的一项调查中，约三分之二（64%）的受访者表示，他们认为自己支付的意外费用或隐藏费用比五年前更多。监管机构传统上通过两种方式应对这一问题：要求贷款机构提供更清晰的信息，或鼓励其提供标准化的金融产品。两种方式都旨在保护消费者，但哪一种才能真正改善财务结果？&lt;/p&gt;
+&lt;p&gt;更完善的贷款披露或许能帮助借款人理解自己签署的内容。而标准化则可能通过降低可选产品的复杂性来简化决策。然而，这两种方式都不能保证消费者做出更好的选择。上述美国调查针对的是服务费用而非贷款，但《金融经济学杂志》（&lt;em&gt;Journal of Financial Economics&lt;/em&gt;）的一项新研究利用智利银行消费贷款对这两种方式进行了检验。&lt;/p&gt;
+&lt;h2&gt;揭开细则：披露、标准化产品与消费者结果&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Sheisha Kulkarni, Santiago Truffa, Gonzalo Iberti&lt;/li&gt;
+&lt;li&gt;Journal of Financial Economics, November 2026, Vol. 185, Article 104353&lt;/li&gt;
+&lt;li&gt;本论文的一个版本可在&lt;a href="https://doi.org/10.1016/j.jfineco.2026.104353"&gt;此处&lt;/a&gt;获取&lt;/li&gt;
+&lt;li&gt;想阅读我们对学术金融论文的摘要？请查看我们的&lt;a href="https://alphaarchitect.com/category/architect-academic-insights/academic-research-insight/"&gt;学术研究洞察&lt;/a&gt;分类&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;关键学术洞察&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;更完善的披露可显著降低贷款拖欠率&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;作者考察了智利于2011年和2012年推出的消费贷款监管规定。第一项改革引入了披露更完善的标准化贷款合同，第二项改革则将披露要求扩展至所有消费贷款。&lt;/p&gt;
+&lt;p&gt;作者利用行政贷款数据和监管贷款规模阈值，比较了受不同要求约束的借款人。他们发现，更完善的披露使拖欠率降低了13.7个百分点，相对于约34%的平均拖欠率而言降幅达40%；同时使违约率降低了1.68个百分点，降幅达98%。相比之下，标准化没有产生总体效果。结果表明，让金融信息更易获取能够实质性提升借款人履行还款义务的能力。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;对许多借款人而言，披露比标准化更重要&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;本文的核心贡献之一，是将披露的效果与标准化金融产品的效果区分开来。&lt;/p&gt;
+&lt;p&gt;通过利用两项改革的实施时点，作者发现，在监管阈值附近，拖欠率的下降几乎全部归因于披露的改善。相比之下，标准化合同并未给该阈值附近的借款人带来显著的额外改善。这一区分之所以重要，是因为简化金融产品与改善金融信息未必是等效的干预措施。对于相对成熟的借款人而言，理解现有产品的条款可能比获得一个标准化替代方案更有价值。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;理解贷款成本有助于借款人避免逾期还款&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;为什么披露能改善还款行为？作者认为，更清晰的信息有助于借款人预判贷款的全部成本，包括额外费用和保险支出。当借款人了解自己实际的月度还款义务时，就能更有效地规划财务。作者未发现披露对初始贷款条款有影响，因此这一收益似乎特定于还款行为，而非借款人获得了更便宜的贷款。他们将还款表现的改善解读为证据，表明披露有助于借款人更好地理解自身的信贷义务。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;金融素养影响披露的有效性&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;该研究还揭示，披露并非对所有借款人都同等有益。作者以社区教育水平作为金融素养的代理变量，发现在受教育程度更高的社区，借款人从披露中获得的收益更大。这表明，获取信息只是有效金融决策的一部分。消费者还必须能够解读并运用这些信息。&lt;/p&gt;
+&lt;p&gt;一份详细的披露文件可能对有金融术语基础的人有帮助，但对不熟悉&lt;a href="https://alphaarchitect.com/financial-literacy/"&gt;利率、费用或还款计划&lt;/a&gt;的人则帮助有限。这些发现凸显了基于披露的监管的一个重要局限：提供信息并不一定能消除金融理解上的差异。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;标准化产品对金融素养较低的借款人可能更有价值&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;尽管标准化合同在监管阈值附近几乎没有额外效果，但作者在考察更广泛的借款人群体时发现了不同的结果。该阈值适用于相对较大额的贷款，这意味着阈值附近的借款人往往更富有、金融素养更高。当作者将分析扩展到该群体之外时，他们报告称，标准化产品对金融素养较低的借款人在拖欠率上表现出更大的效果。这表明，标准化可能对难以评估复杂金融合同的消费者有用。更广泛的启示是，金融监管可能需要兼顾消费者知识和经验的差异，而不是假定某一种方式对所有人都同样有效。&lt;/p&gt;
+&lt;h2&gt;对投资顾问的实践应用&lt;/h2&gt;
+&lt;p&gt;这些是智利消费贷款的研究结果，因此应将其视为关于沟通的启示，而非关于美国投资结果的证据。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;说明金融产品的总成本&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;研究发现，更清晰的信息披露改善了智利消费信贷的还款结果。对顾问而言，一个实用的启示是：不要只解释 headline 利率或宣传的产品特点。客户应当了解费用、还款计划、保险要求以及其他影响其财务承诺的成本。清晰解释总成本有助于客户做出更明智的决策，避免意外的财务压力。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;根据每位客户的知识水平调整财务沟通方式&lt;/strong&gt;&lt;br/&gt;作者发现，在受教育程度更高的社区（他们用来衡量金融素养的代理指标）中，借款人从信息披露中获得的收益更大。这表明，仅仅向客户提供详细的文件可能还不够。顾问应根据客户的金融知识和经验调整解释方式，在适当的时候使用通俗语言和实际例子。对于经验较少的客户，讨论金融产品如何运作可能比提供更多技术性信息更有用。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;帮助客户将信息转化为财务规划&lt;/strong&gt;&lt;br/&gt;研究表明，信息披露改善还款结果的部分原因是借款人能够更好地预见自己的财务义务。顾问可以将这一洞见应用于实践，把金融产品信息与客户的家庭预算和现金流规划联系起来。例如，与其只关注贷款的&lt;a href="https://alphaarchitect.com/fee-disclosures-can-improve-investor-decision-making/"&gt;利率或费用&lt;/a&gt;，顾问可以帮助客户理解月供如何影响可用收入和应急储蓄。目标是让金融信息转化为客户能够切实管理的决策。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;认识到更简单的产品可能更合适&lt;/strong&gt;&lt;br/&gt;研究表明，标准化产品对金融素养较低的借款人尤其有价值。&lt;br/&gt;对顾问而言，这凸显了在评估金融产品时考虑复杂性的重要性。&lt;/p&gt;
+&lt;p&gt;一个包含&lt;a href="https://alphaarchitect.com/do-mutual-funds-increase-disclosure-complexity-to-hide-fees/"&gt;大量条件、费用或嵌入特征&lt;/a&gt;的产品，可能让某些客户难以理解，即使相关信息已经披露。在这种情况下，更简单、更透明的替代方案可能有助于客户做出更明智的决策。目标不一定是消除复杂性，而是确保客户理解他们使用的产品。&lt;/p&gt;
+&lt;h2&gt;如何向客户解释这一点&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;“你是否曾经签了一份金融合同，后来却发现了一笔意料之外的费用或付款？这项研究表明，理解金融产品的细节可以带来实质性的差别。研究人员考察了智利消费贷款法规的变化。他们发现，当借款人获得关于贷款的更清晰信息时，他们错过还款的可能性大幅降低。有趣的是，仅仅提供标准化金融产品并没有给每个人带来同样的好处。金融经验更丰富的消费者尤其从更好的信息披露中受益，而更简单的产品似乎对其他借款人更有帮助。这个教训是：做出良好的财务决策不仅仅需要获得信息。你还需要理解这些信息对你的个人财务意味着什么。这正是财务建议的重要作用之一：帮助客户将复杂的金融术语转化为清晰、实用的决策。”&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;div&gt;
+&lt;figure&gt;&lt;img alt="一名男子看着手机，表情困惑。" height="300" src="https://alphaarchitect.com/wp-content/uploads/2026/11/confused-man-300x300.webp" width="300"/&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;h2&gt;摘要&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;隐藏费用可能扭曲消费者的决策。对此，监管机构历来采取两种做法：(a) 改进信息披露，使费用更加醒目；或 (b) 标准化产品，限制可以收取的费用。我们使用智利的行政数据和多阶段自然实验，分别识别信息披露和标准化对还款的影响。我们发现，信息披露使逾期率降低13.7个百分点（40%），使违约率降低1.68个百分点（98%），而标准化没有效果。我们没有发现对初始贷款条款的影响，这表明信息披露的效果特定于还款行为：具体而言，信息披露改善了借款人对自身信贷义务的理解。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/removing-the-fine-print/"&gt;为什么更清晰的贷款披露胜过标准化合同&lt;/a&gt;最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请方便时阅读 Alpha Architect 的&lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>流动性溢价真的消失了吗？</title>
+<link href="https://alphaarchitect.com/illiquidity-premium/"/>
+<id>https://alphaarchitect.com/?p=98336</id>
+<published>2026-11-13T15:29:00+00:00</published>
+<updated>2026-11-13T15:29:00+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/illiquidity-premium/"&gt;Is the Illiquidity Premium Really Gone?&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Greg Leonard 是 2026 年 8 月 SSRN 工作论文《&lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7308878"&gt;Revealing the Illiquidity Premium: The Role of Short Sale Constrained Stocks&lt;/a&gt;》的作者。他认为，美国股票市场中看似疲软的非流动性溢价在一定程度上是一个度量问题。溢价可能并未消失，而是被那些既缺乏流动性、做空成本又高的股票所掩盖。这是一篇尚未经过同行评审的工作论文，因此相关数字可能会发生变化。&lt;/p&gt;
+&lt;p&gt;其核心含义对投资者和研究者都很重要：非流动性与卖空约束不应被视为彼此独立的效应。借券成本高的股票往往流动性差，但它们的预期收益往往也偏低。若将它们与其他非流动性股票不加区分地混在一起，会使测得的非流动性溢价看起来比实际更小。&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;论文考察了什么&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;经济理论预测，投资者持有非流动性资产会要求更高的预期收益——如果快速卖出证券而不影响其价格是昂贵或困难的，投资者就应当为承担这种实施风险而要求补偿。&lt;/p&gt;
+&lt;p&gt;这种关系在许多市场中都出现过。然而，近期研究显示，股票市场的非流动性溢价——即非流动性股票相对于流动性股票的超额收益——已明显减弱甚至消失（参见例如&lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1099829"&gt;关于非流动性溢价的研究&lt;/a&gt;和&lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3257038"&gt;非流动性与股票收益&lt;/a&gt;）。&lt;/p&gt;
+&lt;p&gt;Leonard 重新审视了这一结论。他研究在 NYSE、Amex 和 Nasdaq 上市的美国普通股，使用：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Amihud 非流动性指标&lt;/strong&gt;，该指标通过将日收益绝对值除以美元交易量来近似衡量价格冲击。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;股票借券费率&lt;/strong&gt;，即借入股票以建立和维持空头头寸的成本。&lt;/li&gt;
+&lt;li&gt;月度组合排序，做多非流动性最高的五分位股票、做空流动性最高的五分位股票——即“非流动性减流动性”（IML）组合。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;其数据样本在广泛的非流动性溢价分析中覆盖 1964 年 7 月至 2022 年 3 月，股票借券费率数据则覆盖 2013 年 7 月至 2022 年 3 月。&lt;/p&gt;
+&lt;p&gt;论文将借券费率最高五分位的股票标记为“special”，意即其借券成本相对较高，因而受卖空约束更强。其余 80% 被称为一般抵押品股票。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;核心论点&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Leonard 的论证很直接：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;非流动性股票应获得更高的预期收益&lt;/strong&gt;，因为投资者要求为更高的交易成本和价格冲击获得补偿。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;难以做空的股票往往预期收益较低&lt;/strong&gt;，这与悲观投资者难以通过卖空表达负面观点的想法一致。&lt;/li&gt;
+&lt;li&gt;高借券费率股票在非流动性股票中所占比例过高。&lt;/li&gt;
+&lt;li&gt;因此，非流动性股票组合可能被难以做空的股票所污染，这些股票的低预期收益抵消了常规的非流动性溢价。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;在论文的近期样本中，IML 组合非流动性一端有 28% 的股票受到卖空约束，而流动性一端这一比例不足 1%。这种不对称意味着，高非流动性组合并不只是一篮子承担流动性风险或交易摩擦的股票；它还包含对卖空约束的集中暴露。&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;主要发现&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. 在控制卖空约束之前，近期非流动性溢价看似疲软&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;论文发现，从 2013 年 7 月到 2022 年 3 月，常规非流动性溢价为温和正值或负值，具体取决于样本和风险调整方式。&lt;/p&gt;
+&lt;p&gt;对于全部股票，等权做多非流动性最高、做空流动性最高的组合表现为：&lt;/p&gt;
+&lt;figure&gt;&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;指标&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;月度结果&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;IML 原始收益&lt;/td&gt;&lt;td&gt;-0.32%&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;FF5* alpha&lt;/td&gt;&lt;td&gt;0.17%&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;剔除受卖空约束股票后的 FF5* alpha&lt;/td&gt;&lt;td&gt;0.49%&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+&lt;p&gt;&lt;em&gt;上述结果为假设性结果，并非未来结果的指示，也不代表任何投资者实际获得的收益。指数为不受管理的指数，不反映管理费或交易费，且投资者无法直接投资于指数&lt;/em&gt;。&lt;/p&gt;
+&lt;p&gt;“FF5*”指的是剔除规模因子后的 Fama-French 五因子式调整；作者省略规模因子，是因为规模与 Amihud 非流动性指标密切相关（&lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2553889"&gt;规模是非流动性的代理变量&lt;/a&gt;）。&lt;/p&gt;
+&lt;p&gt;核心结果是，剔除借券费率最高的股票后，全股票样本的 FF5* 非流动性 alpha 从每月 0.17% 升至 0.49%。每月 0.33% 的提升在统计上显著。&lt;/p&gt;
+&lt;p&gt;这就是论文在全股票样本中的主要主张：在 2013 年 7 月至 2022 年 3 月的 105 个月中，剔除高借券费率股票后，FF5* 非流动性 alpha 从每月 0.17%（t = 0.87）升至 0.49%（t = 2.42）。0.33% 的提升（t = 3.53）是稳健的结果。在剔除微市值股票的样本中，剔除后的水平仅为 0.10%（t = 0.46），因此站得住脚的结果是这一变化本身，而非剩余的高溢价。&lt;/p&gt;
+&lt;figure&gt;&lt;img alt="等权重非流动性减流动性月度收益，全部股票，2013年7月至2022年3月：原始 IML −0.32%，FF5* 0.17%（t = 0.87），剔除高借券费股票后的 FF5* 0.49%（t = 2.42）。" height="516" src="https://alphaarchitect.com/wp-content/uploads/2026/10/all-stocks-1-1198x516.webp" width="1198"/&gt;&lt;figcaption&gt;来源：Leonard（工作论文），表 IV；由 Alpha Architect 重新绘制。&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p&gt;&lt;em&gt;上述结果为假设性结果，并不代表未来表现，也不代表任何投资者实际获得的回报。指数不受管理，不反映管理费或交易费用，投资者无法直接投资于指数&lt;/em&gt;。&lt;/p&gt;
+&lt;p&gt;月度等权重 IML，全部股票，2013年7月至2022年3月。FF5* 去掉了规模因子。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. 该效应并不局限于微盘股&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;一个合理的质疑是：涉及非流动性和借券成本的结果，可能只是反映了规模极小、投机性强的微盘证券。因此，Leonard 在剔除市值低于 NYSE 市值分界点第10百分位的股票后，重新进行了关键检验。&lt;/p&gt;
+&lt;p&gt;结果在方向上依然相似：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;在纳入全部非微盘股时，FF5* 非流动性 alpha 为每月 -0.18%。&lt;/li&gt;
+&lt;li&gt;剔除高借券费股票后，该数值升至 0.10%。&lt;/li&gt;
+&lt;li&gt;0.28% 的改善在统计上显著。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;尽管在剔除微盘股的样本中经济幅度更小，且由此得到的 0.10% alpha 单独来看并不具有统计显著性，但剔除受约束股票后的变化是显著的，这支持了更广泛的识别论证。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. 借券成本高的股票流动性明显更差&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;数据显示，借券费与非流动性之间存在显著关系。在全部股票中，Amihud 非流动性与借券费的秩相关系数为 0.47；剔除微盘股后，该系数仍为 0.27。&lt;a href="https://drive.google.com/file/d/1MTeRka3lJJo_6TU_0G3tllyN7FVSWXGw/view"&gt;下载论文（PDF）&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;特殊股票（借券费最高）往往还具有以下特征：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;规模更小。&lt;/li&gt;
+&lt;li&gt;波动性更高。&lt;/li&gt;
+&lt;li&gt;机构持股更少。&lt;/li&gt;
+&lt;li&gt;被做空程度更高。&lt;/li&gt;
+&lt;li&gt;价格对交易活动更敏感。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;在剔除微盘股的样本中，特殊股票的年化借券费中位数为 1.05%，而一般抵押品股票为 0.56%；在第90百分位，特殊股票的年化借券费达到 7.97%。&lt;/p&gt;
+&lt;p&gt;这种关联本身并不能证明因果关系。该论文的贡献在于提出并检验了借券成本可能加剧流动性的机制。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. 借券成本抬高了流动性提供者的库存成本&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;该模型区分了流动性提供者（如做市商或其他吸收临时订单失衡的交易者）承担的两种成本。&lt;/p&gt;
+&lt;p&gt;第一种是库存持有成本。如果流动性提供者承接了买单，它最终可能持有该股票的空头头寸。此时，更高的借券费会提高其在库存平仓之前持有该空头头寸的成本。&lt;/p&gt;
+&lt;p&gt;模型预测存在一种不对称性：高借券费应尤其提高为买单流提供流动性所需的补偿，因为正是在这种情况下流动性提供者会变成空头。&lt;/p&gt;
+&lt;p&gt;实证代理变量是一个短期&lt;a href="https://alphaarchitect.com/combining-reversals/"&gt;反转&lt;/a&gt;策略：买入近期输家、做空近期赢家。在剔除微盘股的样本中（表 V），在剔除高借券费股票之前，非流动性最高五分位的短期反转利润为每月 0.42%，其中 0.38% 来自空头端。剔除高借券费股票后，总反转利润降至 0.09%，空头端收益降至 0.06%。&lt;/p&gt;
+&lt;p&gt;同样在剔除微盘股的非流动性最高五分位中（表 VI）：这一结果在最不具流动性五分位中的特殊股票上尤为明显：&lt;/p&gt;
+&lt;figure&gt;&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;分组&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;FF5* alpha&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;反转收益&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;反转空头端&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;扣除借券费后的空头端&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;一般抵押品&lt;/td&gt;&lt;td&gt;0.13%&lt;/td&gt;&lt;td&gt;0.09%&lt;/td&gt;&lt;td&gt;0.06%&lt;/td&gt;&lt;td&gt;0.04%&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;特殊／高借券费&lt;/td&gt;&lt;td&gt;-0.80%&lt;/td&gt;&lt;td&gt;0.63%&lt;/td&gt;&lt;td&gt;0.51%&lt;/td&gt;&lt;td&gt;0.20%&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+&lt;p&gt;&lt;em&gt;上述结果为假设性结果，并不代表未来表现，也不代表任何投资者实际获得的回报。指数不受管理，不反映管理费或交易费用，投资者无法直接投资于指数&lt;/em&gt;。&lt;/p&gt;
+&lt;p&gt;所有数字均为月度数据。&lt;/p&gt;
+&lt;p&gt;换言之，高借券费股票表现出更强的短期反转，尤其是在空头端，而一旦扣除实际发生的借券成本，其中大部分收益便消失了。这与昂贵的空头库存构成重要摩擦的观点相一致。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;5. 借券成本还会增加逆向选择成本&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;第二条渠道是逆向选择。流动性提供者担心交易对手方可能是知情投资者。&lt;/p&gt;
+&lt;p&gt;该论文的模型预测，当一只股票做空成本变得更高时，仍然选择做空它的知情交易者必然拥有更负面的信号，才值得支付借券费。因此，难以借入的股票中的卖单可能携带更多不利信息。同样，当流动性提供者在撮合买单时变成空头，如果这些买单被证明是知情交易，更高的借券成本会放大其损失。&lt;/p&gt;
+&lt;p&gt;作者利用收益率和有符号订单失衡来估计即时和永久价格冲击。永久成分旨在分离价格冲击中与信息相关的部分。&lt;/p&gt;
+&lt;p&gt;在利用股票内部变异并控制规模、空头兴趣、分析师预测离散度、机构持股和被动持股后，年化借券费率每上升一个百分点，即时价格冲击上升0.197，永久价格冲击上升0.155（表VII，股票固定效应）。费率上升10个点将使永久冲击增加约1.55，而样本均值为1.85。论文报告全股票FF5*溢价每月上升0.33%（t = 3.53）；四舍五入后的0.17%和0.49%两个数字相差0.32。&lt;/p&gt;
+&lt;p&gt;这一证据与以下主张一致：难以借入的条件与更高的临时库存成本和更高的提供流动性的信息成本相关。&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;为何这与早期理论不同&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;一些经典模型预测卖空限制可以改善流动性。其逻辑是，如果限制主要是将知情的悲观交易者从市场中移除，做市商面临更少的逆向选择，从而可以报出更窄的买卖价差。&lt;/p&gt;
+&lt;p&gt;Leonard认为，这一逻辑适用于对某些交易者实施的禁令，但不一定适用于做市商或指定流动性提供者。它不太适用于正常的美国股票借贷，因为在其中任何仍持有空头的交易者通常最终必须借入股票并支付借券费。&lt;/p&gt;
+&lt;p&gt;这一区分很重要：&lt;/p&gt;
+&lt;figure&gt;&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;约束类型&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;预测的流动性效应&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;主要移除知情卖空者的卖空禁令&lt;/td&gt;&lt;td&gt;流动性可能改善，因为逆向选择可能下降&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;同样影响流动性提供者的更高借券成本&lt;/td&gt;&lt;td&gt;流动性可能恶化，因为库存和逆向选择成本上升&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+&lt;p&gt;论文的理论和实证焦点是第二种机制：现代股票市场中的普通借券成本，而非危机时期的直接卖空禁令。&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;历史解读&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;作者无法直接将借券费分析扩展到2013年之前，因为全面的股票借贷数据有限。相反，论文利用短期反转收益的不对称性作为间接信号，来判断非流动投资组合在历史上可能受卖空约束影响的程度。&lt;/p&gt;
+&lt;p&gt;证据表明，借券成本高的股票可能在更早的几十年中影响了非流动股票组合，但影响强度低于2013年后的样本。作者还指出，Regulation SHO及其后续修正——特别是减少了在不借券情况下维持空头头寸途径的措施——可能是借券成本与流动性之间联系随时间增强的原因。&lt;/p&gt;
+&lt;p&gt;这一历史讨论是提示性的而非结论性的。它是基于模型的诊断推断，而非使用早期借券费数据的直接检验。&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;投资者要点&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. “非流动”并非一个干净的独立因子&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;非流动性筛选可能无意中加载到难以且昂贵做空的股票上。这些公司可能因分歧、套利限制、投机需求或受限的悲观交易等原因而具有低预期收益。&lt;/p&gt;
+&lt;p&gt;因此，对于因子研究，原始的非流动性投资组合可能混合了两种相反效应：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;承担非流动性所获得的正预期收益补偿。&lt;/li&gt;
+&lt;li&gt;与卖空约束相关的负预期收益暴露。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;这种混合可能使测得的非流动性溢价显得微弱、不稳定或不存在。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. 借券费是经济上重要的条件变量&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;对于只做多投资者，借券数据可能仍然具有信息价值，即使他们自己不做空股票。高借券费可以标记出一个细分领域，在其中传统估值、流动性、动量、波动率或反转信号可能表现不同。&lt;/p&gt;
+&lt;p&gt;对于多空投资者，借券费更为直接。忽略融资和借券成本的总回测可能大幅高估可实施的alpha，尤其是对于做空难以借入股票中近期赢家的反转策略。&lt;/p&gt;
+&lt;p&gt;论文的特殊股票反转结果说明了这一点：空头端反转收益在扣除借券成本前为每月0.51%，但在实际费率调整后仅为0.20%。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. 将流动性度量与可交易性分开&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Amihud非流动性作为价格冲击的广泛代理是有用的，但它不等同于实施成本。稳健的投资流程应分别监控：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;买卖价差。&lt;/li&gt;
+&lt;li&gt;市场深度和预期价格冲击。&lt;/li&gt;
+&lt;li&gt;交易量和容量。&lt;/li&gt;
+&lt;li&gt;卖空可得性。&lt;/li&gt;
+&lt;li&gt;借券费和召回风险。&lt;/li&gt;
+&lt;li&gt;证券借贷供给。&lt;/li&gt;
+&lt;li&gt;拥挤或单边需求的可能性。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;论文附录中使用买卖价差的结果指向相同的大致方向：剔除高借券费股票会增强所有股票中估计的非流动性溢价。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. 该发现最适用于研究，而非即用型策略&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;论文使用等权重、每月再平衡的学术投资组合来估计溢价。这种设计适合识别预期收益差异，但并不自动成为可投资策略。&lt;/p&gt;
+&lt;p&gt;现实世界的实施可能面临重大摩擦：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;流动性最差的证券交易成本高昂。&lt;/li&gt;
+&lt;li&gt;等权配置会偏向规模较小的公司。&lt;/li&gt;
+&lt;li&gt;容量可能有限。&lt;/li&gt;
+&lt;li&gt;换手率和市场冲击可能较高。&lt;/li&gt;
+&lt;li&gt;卖空数据可能滞后、不完整，或许多投资者无法获取。&lt;/li&gt;
+&lt;li&gt;借券条件可能迅速变化，可卖空的券源可能完全消失。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;因此，恰当的结论并不是简单地“买入流动性差的股票，同时避开高费率股票”。而是：非流动性的预期收益效应应与卖空摩擦及实际实施成本一并评估。&lt;/p&gt;
+&lt;h2&gt;&lt;strong&gt;核心结论&lt;/strong&gt;&lt;/h2&gt;
+&lt;p&gt;Leonard 的论文为近期数据中股权非流动性溢价表现疲弱提供了一个有说服力的解释：流动性最差的投资组合中包含了比例过高的难以借入的股票，而这些股票在该样本中获得了异常低的风险调整后收益。&lt;/p&gt;
+&lt;p&gt;在剔除借券费率处于最高五分位的股票后，论文发现近期全股票非流动性 alpha 从每月 0.17% 上升至 0.49%。论文进一步提供证据表明，更高的借券成本会通过增加持有空头库存的成本以及流动性提供者面临的反向选择成本，从而恶化流动性。&lt;a href="https://drive.google.com/file/d/1MTeRka3lJJo_6TU_0G3tllyN7FVSWXGw/view"&gt;下载论文（PDF）&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;对投资者而言，更广泛的启示是：流动性风险、卖空约束和交易实施之间存在深层关联。任何试图衡量或获取非流动性溢价的尝试，都应明确考虑股票借券的成本与可得性——而不仅仅是成交量、买卖价差或价格冲击。&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Larry Swedroe 是 18 本投资类书籍的作者或合著者，包括其最新著作&lt;/em&gt; &lt;a href="https://www.amazon.com/Enrich-Your-Future-Successful-Investing/dp/1394245440/"&gt;&lt;em&gt;Enrich Your Future&lt;/em&gt;&lt;/a&gt;&lt;em&gt;。他还是 RIA 的投资策略教育顾问。数十年来，他一直帮助顾问和投资者将学术金融的证据应用于现实投资组合。本文仅供信息与教育目的，不应被视为具体的投资、会计、法律或税务建议。&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/illiquidity-premium/"&gt;Is the Illiquidity Premium Really Gone?&lt;/a&gt; 最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请随时阅读 Alpha Architect 的&lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>网络安全与金融稳定</title>
+<link href="https://alphaarchitect.com/cybersecurity/"/>
+<id>https://alphaarchitect.com/?p=98286</id>
+<published>2026-11-09T16:57:00+00:00</published>
+<updated>2026-11-09T16:57:00+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/cybersecurity/"&gt;Cybersecurity and Financial Stability&lt;/a&gt;&lt;/p&gt;&lt;p&gt;传统上，银行关注的是信用损失、流动性短缺和市场波动等金融风险。但随着金融机构日益依赖数字基础设施，另一种脆弱性来源正在浮现：网络安全。网络攻击最初可能看起来只是一个技术问题。&lt;/p&gt;
+&lt;p&gt;然而，当银行依赖互联的支付系统、云服务和第三方技术提供商时，影响一家机构的中断可能会蔓延到其他机构。最初的操作故障最终可能削弱人们对金融体系的信心。这引出了一个重要问题：个别银行在网络安全上的投入是否足以不仅保护自身，也保护更广泛的金融体系？而银行挤兑的威胁是否会改变银行愿意提供的保护程度？&lt;/p&gt;
+&lt;h2&gt;网络安全与金融稳定&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Anand, Duley and Gai&lt;/li&gt;
+&lt;li&gt;Review of Finance, 2026&lt;/li&gt;
+&lt;li&gt;本文的一个版本可在此处找到&lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4073158"&gt;here&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;想阅读我们对学术金融论文的摘要？请查看我们的&lt;a href="https://alphaarchitect.com/category/architect-academic-insights/academic-research-insight/"&gt;学术研究洞察&lt;/a&gt;类别&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;关键学术洞察&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;网络安全是一种公共品，最薄弱环节至关重要&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;银行日益依赖共享的数字基础设施。虽然这降低了成本，但也造成了超出个别机构范围的脆弱性。&lt;/p&gt;
+&lt;p&gt;攻破一家银行的攻击者可能利用共享服务中的弱点，从而可能扰乱其他机构。&lt;br/&gt;因此，网络安全类似于一种&lt;em&gt;最薄弱环节公共品&lt;/em&gt;。一家银行的投资可以保护其他银行，而一家机构防御不足则可能削弱整个网络。&lt;/p&gt;
+&lt;p&gt;这造成了一个问题：银行可能不会充分考虑其网络安全投资为更广泛金融体系带来的益处。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;银行有动力在网络安全上投资不足&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;作者指出了一个经典的经济学问题：搭便车。&lt;/p&gt;
+&lt;p&gt;由于网络安全投资使其他机构受益，银行可能倾向于部分依赖同行提供的保护。&lt;br/&gt;从个体角度看，这似乎是理性的。网络安全成本高昂，而且并非所有收益都归于进行投资的银行。&lt;br/&gt;然而从集体角度看，这些决策可能导致金融体系保护不足。&lt;/p&gt;
+&lt;p&gt;该模型表明，去中心化的网络安全决策可能产生低效结果。重要的是，这种低效并不总是表现为投资不足。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;银行挤兑的威胁可以鼓励加大网络安全投资&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;一个令人惊讶的发现是，银行挤兑的可能性可以鼓励银行加强网络安全防御。一次成功的网络攻击可能扰乱运营并削弱债权人信心。存款人或其他债权人可能通过提取资金或拒绝续期融资来做出反应。&lt;/p&gt;
+&lt;p&gt;预期到这些后果的银行有更强的动力来防范攻击。因此，作者识别出两种相反的力量：搭便车抑制网络安全投资，而挤兑威胁则鼓励投资。当展期风险足够高时，银行甚至可能在网络安全上的投资超过社会最优水平。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;网络安全与运营韧性不是一回事&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;该论文区分了防范网络攻击与限制其后果。&lt;/p&gt;
+&lt;p&gt;网络安全投资降低了成功入侵的可能性。运营韧性措施，如备份系统和恢复程序，帮助机构在攻击后继续运作。&lt;/p&gt;
+&lt;p&gt;银行必须在这两个目标之间分配资源。&lt;/p&gt;
+&lt;p&gt;该模型预测，更激烈的网络威胁可以鼓励加大对运营韧性的投资。相比之下，更高的展期风险会增强预防性网络安全的动力。&lt;/p&gt;
+&lt;p&gt;其含义很重要：防范攻击和为中断做准备是互补的目标，但它们会争夺有限的资源。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;金融监管有助于解决网络安全外部性&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;由于银行共享基础设施，它们的网络安全决策会相互影响。作者考察了监管如何帮助使个体激励与全系统的金融稳定相一致。潜在措施包括最低网络安全标准、过失规则、网络卫生要求，以及影响银行融资结构的监管规定。&lt;/p&gt;
+&lt;p&gt;该论文还强调了理解银行与技术提供商之间关联的重要性。绘制这些依赖关系图可以支持网络安全压力测试，并帮助监管者识别个别机构可能忽视的脆弱性。&lt;/p&gt;
+&lt;h2&gt;对投资顾问的实际应用&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;将网络安全纳入金融机构风险评估&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;金融机构分析传统上强调资本充足性、盈利能力、信用质量和流动性。&lt;br/&gt;这项研究表明，网络安全和运营韧性值得与这些指标一并关注。&lt;br/&gt;一家财务稳健的机构仍可能面临严重的运营脆弱性。&lt;/p&gt;
+&lt;p&gt;因此，评估金融行业投资的投资顾问应考虑网络安全治理、技术依赖关系和业务连续性安排。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;超越单个机构，关注共享技术提供商&lt;/strong&gt;&lt;br/&gt;投资组合多元化并不一定能消除对共享技术漏洞的暴露。不同的银行、托管机构和金融服务提供商可能依赖相同的数字基础设施。因此，影响关键提供商的中断可能同时波及多家机构。顾问应认识到这种潜在的集中度风险，尤其是在评估金融行业敞口时。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;评估对中断的准备情况，而不仅仅是预防&lt;/strong&gt;&lt;br/&gt;网络安全评估通常侧重于防止未经授权的访问。该论文强调了运营韧性同样重要的作用。开展机构尽职调查的顾问可以审查恢复程序、备份系统和业务连续性计划。相关问题不仅是机构能否阻止攻击，还在于当预防失败时，它能否继续运营。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;将网络风险视为潜在的金融稳定情景&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;网络攻击可能与传统金融风险相互作用。长时间的中断可能削弱信心、引发提款并造成流动性压力。对于参与投资组合构建或情景分析的顾问而言，这意味着应将网络相关的运营冲击与常规的市场和信用风险一并考虑。&lt;/p&gt;
+&lt;p&gt;目标不是预测网络引发的&lt;a href="https://alphaarchitect.com/tactically-adjusting-everything-in-a-financial-crisis-bad-idea/"&gt;金融危机&lt;/a&gt;，而是认识到技术中断可能如何放大现有的金融脆弱性。&lt;/p&gt;
+&lt;h2&gt;如何向客户解释这一点&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;“银行即使财务状况稳健，如果其技术停止运转，仍可能面临严重问题。如今，金融机构依赖相互连接的数字系统。因此，影响一家银行或技术提供商的网络攻击可能扰乱多家机构。这项研究解释了此类中断如何演变为金融问题。如果债权人失去信心，他们可能提取资金，从而可能造成流动性压力。该研究还说明了为什么网络安全需要合作。一家银行的安全决策可能影响其他机构的安全。对投资者而言，教训是金融稳定不仅取决于强劲的资产负债表，还需要安全的技术以及从中断中恢复的能力。”&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2&gt;论文中最重要的图表&lt;/h2&gt;
+&lt;p&gt;图1：银行在成功遭受网络攻击后的失败条件。&lt;/p&gt;
+&lt;div&gt;
+&lt;figure&gt;&lt;img alt="Figure 1 from Anand, Duley and Gai: failure conditions for a bank after a successful cyber attack." height="386" src="https://alphaarchitect.com/wp-content/uploads/2026/10/2026-10-21-17_14_24-ssrn-4073158.pdf-1-600x386.webp" width="600"/&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;em&gt;上述结果为假设性结果，并不预示未来表现，也不代表任何投资者实际获得的回报。指数不受管理，不反映管理费或交易费，且投资者无法直接投资于指数&lt;/em&gt;。&lt;/p&gt;
+&lt;h2&gt;摘要&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;网络风险使银行面临可能引发挤兑的运营中断。银行在选择其网络安全水平时，需要在防范攻击与在攻击成功后保持韧性之间进行权衡。网络安全是一项风险管理决策：它降低银行对不利结果的暴露，但会带来较低的资产负债表回报。均衡网络安全水平取决于失败是由资不抵债还是流动性不足驱动。当失败由资不抵债驱动时，银行和债权人的行为相互强化：更高的网络安全导致更高的债务负担，从而增强保护的动机。当失败由流动性不足驱动时，额外的网络安全会降低债务负担，从而消除银行私人的风险—回报权衡。社会最优的网络安全水平不同于私人选择，纠正性工具必须针对保护或韧性这两个边际之一。我们将模型扩展到系统范围的环境，其中网络安全是一种公共品，凸显了搭便车问题和有针对性的监管的必要性。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/cybersecurity/"&gt;网络安全与金融稳定&lt;/a&gt;最初发布于&lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请方便时阅读Alpha Architect的&lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>价值与动量仍然无处不在吗？</title>
+<link href="https://alphaarchitect.com/value-momentum-everywhere/"/>
+<id>https://alphaarchitect.com/?p=98232</id>
+<published>2026-11-06T16:57:32+00:00</published>
+<updated>2026-11-06T16:57:32+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/value-momentum-everywhere/"&gt;Are Value and Momentum Still Everywhere?&lt;/a&gt;&lt;/p&gt;&lt;blockquote&gt;
+&lt;p&gt;&lt;em&gt;我变得疯狂，伴随着漫长而可怕的清醒间歇。&lt;/em&gt; – 埃德加·爱伦·坡&lt;span&gt;&lt;a&gt;&lt;sup&gt;(1)&lt;/sup&gt;&lt;/a&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;长期以来，我们一直将价值和动量视为选股中的“主力”因子。数十年的学术研究——包括我们自己的研究——表明，从历史来看，买入便宜股票和买入赢家股票与更高的平均回报相关联。并非总是如此，也并非保证如此，但平均而言、在长期内确实如此。可以说，关于这一主题最稳健的学术论文来自 Asness、Moskowitz 和 Pedersen 的&lt;a href="https://www.aqr.com/Insights/Research/Journal-Article/Value-and-Momentum-Everywhere"&gt;&lt;em&gt;《无处不在的价值与动量》&lt;/em&gt;&lt;/a&gt;&lt;span&gt;&lt;a&gt;&lt;sup&gt;(2)&lt;/sup&gt;&lt;/a&gt;&lt;/span&gt;。值得注意的是，作者超越了选股范畴，并提供了证据表明这些因子在其样本期内也在股票指数、债券、货币和大宗商品上获得了正的平均回报。结论是什么？价值和动量似乎比此前展示的更为稳健。&lt;/p&gt;
+&lt;p&gt;但 2013 年已经是很久以前的事了。我们可以看一个相当不错的“样本外”检验。自论文发表以来，实证结果好坏参半，或者干脆说很糟糕——取决于你问谁。当然，可以预期发表后会出现一定程度的&lt;a href="https://alphaarchitect.com/performance-of-factors/"&gt;回报衰减&lt;/a&gt;。但在怀疑一个策略已被“套利”掉、或者它根本就不曾存在之前，人们能容忍多少衰减？&lt;/p&gt;
+&lt;h2&gt;自 2013 年以来检验无处不在的价值与动量&lt;/h2&gt;
+&lt;p&gt;在这篇文章中，我们将考察自《无处不在的价值与动量》发表以来因子组合的表现，评估 2013 年 7 月至 2026 年 7 月的回报窗口&lt;span&gt;&lt;a&gt;&lt;sup&gt;(3)&lt;/sup&gt;&lt;/a&gt;&lt;/span&gt;。为此，我们将分析以下价值、动量及组合投资组合：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;“无处不在”（多/空）&lt;/li&gt;
+&lt;li&gt;选股（多/空）&lt;/li&gt;
+&lt;li&gt;美国股票（多/空）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div&gt;
+&lt;figure&gt;&lt;img alt="Table of 50/50 value and momentum combination returns, volatility, Sharpe ratios and HAC t-statistics for the Everywhere, global stock selection and U.S. portfolios across research windows" height="644" src="https://alphaarchitect.com/wp-content/uploads/2026/10/image-3.webp" width="2292"/&gt;&lt;figcaption&gt;&lt;em&gt;来源：AQR Capital Management 和 Kenneth R. French 数据图书馆；Alpha Architect 计算。结果为假设性结果，并非未来结果的指标，也不代表任何投资者实际获得的回报。指数不受管理，不反映管理费或交易费用，且无法直接投资于指数&lt;/em&gt;。&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;p&gt;以及：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;美国股票（仅做多）&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div&gt;
+&lt;figure&gt;&lt;img alt="Table comparing U.S. long-only value, momentum and 50/50 portfolios with the Fama-French market, July 2013 to July 2026" height="650" src="https://alphaarchitect.com/wp-content/uploads/2026/10/image-4.webp" width="1674"/&gt;&lt;figcaption&gt;&lt;em&gt;来源：AQR Capital Management 和 Kenneth R. French 数据图书馆；Alpha Architect 计算。结果为假设性结果，并非未来结果的指标，也不代表任何投资者实际获得的回报。指数不受管理，不反映管理费或交易费用，且无法直接投资于指数&lt;/em&gt;。&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;关于数据的说明：&lt;/strong&gt;本文中的所有回报均为假设性结果，依据 AQR 公开的“无处不在的价值与动量”&lt;a href="https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Factors-Monthly"&gt;因子&lt;/a&gt;和&lt;a href="https://www.aqr.com/Insights/Datasets/Value-and-Momentum-Everywhere-Portfolios-Monthly"&gt;投资组合&lt;/a&gt;数据集以及 Kenneth French 的&lt;a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"&gt;数据图书馆&lt;/a&gt;计算得出&lt;span&gt;&lt;a&gt;&lt;sup&gt;(4)&lt;/sup&gt;&lt;/a&gt;&lt;/span&gt;。这些是论文中的投资组合：它们不反映管理费、交易成本或税费，均无法按呈现的方式买入，也没有任何投资者实际获得过这些回报。组合投资组合为 50% 价值加 50% 动量，每月再平衡。AQR 的回报已为超出国库券的超额回报，因此夏普比率为平均回报除以波动率。AQR 在每次更新时都会重建其完整历史，因此这些并非 2013 年发表时的确切投资组合，之后下载可能产生略有不同的数字。AQR 与 Alpha Architect 无关联，且未审查或认可本分析。第三方数据据信可靠，但其准确性不作保证。&lt;/p&gt;
+&lt;h2&gt;无处不在，同时发生&lt;/h2&gt;
+&lt;p&gt;我们首先考察“无处不在”投资组合的结果，该组合包含美国股票、英国股票、欧洲股票、日本股票、股票指数、债券、货币和大宗商品的混合。在论文发表之前&lt;span&gt;&lt;a&gt;&lt;sup&gt;(5)&lt;/sup&gt;&lt;/a&gt;&lt;/span&gt;，该多/空投资组合享有 5.58% 的平均年回报和 4.48% 的波动率，夏普比率为 1.25。发表之后，尽管回报略微为正，但年平均值降至 0.48%，波动率降至 2.36%，夏普比率为 0.20。自发表以来，50% 价值加 50% 动量的组合投资组合累计回报为 5.40%，其中动量回报为 10.71%，价值亏损 2.62%。&lt;/p&gt;
+&lt;div&gt;
+&lt;figure&gt;&lt;img alt="2013年7月至2025年1月，Everywhere多空价值、动量及50/50组合的累计收益折线图" height="846" src="https://alphaarchitect.com/wp-content/uploads/2026/10/Screenshot-2026-10-14-160703.webp" width="1782"/&gt;&lt;figcaption&gt;&lt;em&gt;来源：AQR Capital Management 与 Kenneth R. French Data Library；Alpha Architect 计算。上述结果为假设性结果，并非未来结果的指示，也不代表任何投资者实际获得的回报。指数为未管理指数，不反映管理费或交易费用，投资者无法直接投资于指数&lt;/em&gt;。&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;p&gt;价值的落后在2018-2020年的“量化寒冬”期间最为明显。在继续回顾的过程中，务必先留意数据中的模式，再形成任何结论。&lt;/p&gt;
+&lt;h2&gt;全球股票选择&lt;/h2&gt;
+&lt;p&gt;接下来，我们转向全球股票选择因子，考察四个股票市场：美国、英国、欧洲和日本。在论文发表之前，价值和动量组合平均每年获得6.34%的收益，波动率为5.37%，夏普比率为1.18。论文发表之后，平均年化收益降至区区2.11%，而波动率降至4.77%，夏普比率为0.44。组合组合的累计回报为29.87%，其中价值累计回报为-6.95%，动量则以60.69%的累计回报弥补了价值的糟糕亏损。&lt;/p&gt;
+&lt;div&gt;
+&lt;figure&gt;&lt;img alt="2013年7月以来全球股票选择多空价值、动量及50/50组合的累计收益折线图" height="1006" src="https://alphaarchitect.com/wp-content/uploads/2026/10/Screenshot-2026-10-14-162413.webp" width="1886"/&gt;&lt;figcaption&gt;&lt;em&gt;来源：AQR Capital Management 与 Kenneth R. French Data Library；Alpha Architect 计算。上述结果为假设性结果，并非未来结果的指示，也不代表任何投资者实际获得的回报。指数为未管理指数，不反映管理费或交易费用，投资者无法直接投资于指数&lt;/em&gt;。&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;p&gt;与“Everywhere”组合类似，2010年代末的表现出现了明显的拖累：价值录得负回报，而动量使组合组合保持正收益。&lt;/p&gt;
+&lt;h2&gt;美国因子&lt;/h2&gt;
+&lt;p&gt;转向美国，论文发表前的年化收益为5.94%，波动率为7.04%，夏普比率为0.84。论文发表后，收益降至1.22%，波动率也降至5.71%，夏普比率为0.21。组合组合的累计回报为14.92%，其中价值为-39.99%，动量为84.68%。&lt;/p&gt;
+&lt;div&gt;
+&lt;figure&gt;&lt;img alt="2013年7月以来美国多空价值、动量及50/50组合相对于市场超额收益的累计收益折线图" height="912" src="https://alphaarchitect.com/wp-content/uploads/2026/10/Screenshot-2026-10-14-165459.webp" width="1834"/&gt;&lt;figcaption&gt;&lt;em&gt;来源：AQR Capital Management 与 Kenneth R. French Data Library；Alpha Architect 计算。Mkt-RF 为市场相对短期国债的超额收益，仅供参考。多空组合为美元中性，因此各线条不能直接比较。上述结果为假设性结果，并非未来结果的指示，也不代表任何投资者实际获得的回报。指数为未管理指数，不反映管理费或交易费用，投资者无法直接投资于指数&lt;/em&gt;。&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;p&gt;这里的模式再次出现：价值受损最严重，跑输在2010年代末最为明显，而动量抵消了大部分损失。有趣的是，尽管美国因子落后程度大于全球股票选择组合，但动量尤其录得了比全球组合更强的回报。&lt;/p&gt;
+&lt;h2&gt;美国：仅做多&lt;/h2&gt;
+&lt;p&gt;最后，我们以一个更接近大多数投资者进行因子投资方式的组合作为结尾：仅做多美国股票。&lt;/p&gt;
+&lt;p&gt;在论文发表之前，一个由50%价值和50%动量构成的仅做多美国组合享有统计显著的 CAPM alpha 为3.03%（t=5.55）。论文发表后，alpha 衰减至统计不显著的-0.66%（t=-0.44）。&lt;/p&gt;
+&lt;p&gt;组合组合的 CAGR 为12.50%，而市场为14.24%。动量的复合年增长率为15.42%，价值为9.16%。&lt;/p&gt;
+&lt;p&gt;值得注意的是，50/50 组合相对于市场经历了27.21%的最大回撤，从2014年7月的峰值到2025年10月的谷底，而论文发表前样本中这一数字为较温和的8.47%。&lt;/p&gt;
+&lt;div&gt;
+&lt;figure&gt;&lt;img alt="2013年7月以来美国仅做多价值、动量、50/50组合及市场的累计总收益折线图" height="918" src="https://alphaarchitect.com/wp-content/uploads/2026/10/Screenshot-2026-10-14-165847.webp" width="1802"/&gt;&lt;figcaption&gt;&lt;em&gt;来源：AQR Capital Management 与 Kenneth R. French Data Library；Alpha Architect 计算。上述结果为假设性结果，并非未来结果的指示，也不代表任何投资者实际获得的回报。指数为未管理指数，不反映管理费或交易费用，投资者无法直接投资于指数&lt;/em&gt;。&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;p&gt;同样的模式在此依然成立：价值落后于市场，而动量承担了主要贡献。&lt;/p&gt;
+&lt;h2&gt;价值与动量是否依然无处不在？&lt;/h2&gt;
+&lt;p&gt;本文为论文发表后收益衰减的不断累积的证据又添一笔。虽然这对因子投资者而言令人担忧，但一个更实际的问题是：&lt;em&gt;我们是否还能预期未来因子溢价为正？&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;遗憾的是，本文不会给出这样的答案。&lt;/p&gt;
+&lt;p&gt;话虽如此，在本文的剩余部分，我们将给出三个理由，说明这些数据虽然令人担忧，但在我们看来，并不与原始论文的核心论点以及因子投资的历史论据相矛盾。&lt;/p&gt;
+&lt;h3&gt;1. “量化寒冬”的气穴&lt;/h3&gt;
+&lt;p&gt;承担风险是因子投资的核心。理论认为，投资者可以&lt;em&gt;预期&lt;/em&gt;因承担因子风险而获得更高回报，但并不&lt;em&gt;保证&lt;/em&gt;一定能获得，因为有时这些风险确实会显现。&lt;/p&gt;
+&lt;p&gt;在投资者可能经历的无数种回报路径中，2010年代末的&lt;a href="https://alphaarchitect.com/dark-winter-value-stocks/"&gt;“量化寒冬”&lt;/a&gt;正是这种风险的一次现实呈现。这段低谷期既是一份证据，也是一个警示，说明承担风险可能导致路径依赖。&lt;/p&gt;
+&lt;p&gt;自2020年初以来，全球选股因子的夏普比率为0.71，更接近其发表前的1.18。这个起始日期是我们自行选定的，而在回撤之后选择的任何起始日期都可能美化结果，因此这并不能证明已经复苏。其平均回报在统计上也不显著（t=1.40），因此无法区分这是暂时低迷还是永久性更低的溢价。不过，这仍暗示上述部分疲弱可能与一段艰难时期有关。简而言之，量化寒冬的损失或许更像是一堂关于路径依赖的课，而非对因子本身的控诉。&lt;/p&gt;
+&lt;h3&gt;2. 论点是否已经失效？&lt;/h3&gt;
+&lt;p&gt;&lt;em&gt;“Value and Momentum Everywhere”&lt;/em&gt;最重要的三项发现如下：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;价值与动量在全球各资产类别中均获得正的平均回报，并且……&lt;/li&gt;
+&lt;li&gt;它们与各资产类别中的对应策略呈正相关，但……&lt;/li&gt;
+&lt;li&gt;二者彼此之间呈负相关。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;该论文同时考察价值与动量。因此，在观察组合投资组合时，发表后的数据并不与这三项发现中的任何一项相矛盾。但若逐一考察各策略，第一项发现就显得较弱：16个单独的价值和动量策略中有7个在发表后平均回报为负，包括美国价值、日本动量和商品动量。&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;虽然三个多空价值与动量组合投资组合都取得了轻微正回报，但“everywhere”组合只有139个月度观测值，选股组合有157个月度观测值。样本如此之小，结果在统计上并不显著&lt;span&gt;&lt;a&gt;&lt;sup&gt;(6)&lt;/sup&gt;&lt;/a&gt;&lt;/span&gt;。坏消息是？这些正回报也可能只是噪声。好消息是？估计并不精确，因此更多数据仍可能使回报更接近发表前的结果。但同样也可能轻易确认衰减。话虽如此，这未必是“好”消息，也许只能算“有希望”的消息&lt;span&gt;&lt;a&gt;&lt;sup&gt;(7)&lt;/sup&gt;&lt;/a&gt;&lt;/span&gt;。&lt;/li&gt;
+&lt;li&gt;在全部四组投资组合中，情况都一样：价值表现糟糕，动量支撑了组合投资组合。每个因子在各资产类别之间也仍然同步变动。根据我们对AQR公开数据的计算，发表后八个资产类别的平均两两相关性为价值0.27、动量0.33，而原论文样本期内分别为0.16和0.23。&lt;span&gt;&lt;a&gt;&lt;sup&gt;(8)&lt;/sup&gt;&lt;/a&gt;&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;在全部八个资产类别中，价值与动量彼此之间仍保持负相关（发表后在-0.43至-0.67之间）。价值的大幅跑输是否让我们质疑自己所知的一切，并让我们小小地心惊肉跳了一下？是的。反过来，鉴于&lt;em&gt;事前&lt;/em&gt;预期二者负相关，动量是否抵消了这些损失？也是的。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3&gt;3. 风险故事的理由&lt;/h3&gt;
+&lt;p&gt;现在我们来看看造成我们所有痛苦的罪魁祸首：&lt;em&gt;价值&lt;/em&gt;。为什么价值在此期间&lt;a href="https://alphaarchitect.com/is-value-investing-dead/"&gt;表现如此糟糕&lt;/a&gt;？理论层出不穷：被动资金流、技术革命、利率、散户狂热、过度外推……风险！&lt;/p&gt;
+&lt;p&gt;如果价值的糟糕表现反映的是投资者因承担而获得报酬的风险，那么这种风险预期最终会得到回报，尽管没有时间表，也没有保证。这是本文未加检验的假设。原论文发现，融资流动性风险只能解释价值和动量行为的一部分，也无法解释50/50组合为何能获得溢价。美国价值跑输的同时，便宜股票与昂贵股票之间的估值差距扩大到接近纪录水平。&lt;span&gt;&lt;a&gt;&lt;sup&gt;(9)&lt;/sup&gt;&lt;/a&gt;&lt;/span&gt; 近期一些数据更令人鼓舞，但几年的较好表现并不能确认回归。如果历史可供借鉴，这里可能并没有什么异常之处：这一切或许只是风险在我们这个时代恰好如此演绎罢了。&lt;/p&gt;
+&lt;p&gt;如果您想了解我们如何计算这些数据，请见下面的数据文件。&lt;/p&gt;
+&lt;div&gt;&lt;a href="https://alphaarchitect.com/wp-content/uploads/2026/11/value_momentum_data.xlsx"&gt;下载&lt;/a&gt;&lt;/div&gt;
+&lt;div&gt; &lt;div&gt;&lt;p&gt;&lt;span&gt;参考文献&lt;/span&gt;&lt;span&gt;[+]&lt;/span&gt;&lt;span&gt;参考文献&lt;/span&gt;&lt;span&gt;[−]&lt;/span&gt;&lt;/p&gt;&lt;/div&gt; &lt;div&gt;&lt;table&gt;&lt;caption&gt;参考文献&lt;/caption&gt; &lt;tbody&gt;
+&lt;tr&gt; &lt;th&gt;&lt;a&gt;&lt;span&gt;↑&lt;/span&gt;1&lt;/a&gt;&lt;/th&gt; &lt;td&gt;Edgar Allan Poe，致 George W. Eveleth 的信，1848 年 1 月 4 日。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt; &lt;th&gt;&lt;a&gt;&lt;span&gt;↑&lt;/span&gt;2&lt;/a&gt;&lt;/th&gt; &lt;td&gt;Clifford S. Asness、Tobias J. Moskowitz 和 Lasse Heje Pedersen，“Value and Momentum Everywhere”，&lt;em&gt;Journal of Finance&lt;/em&gt; 68，第 3 期（2013 年）：929-985，&lt;span&gt;https://doi.org/10.1111/jofi.12021。&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt; &lt;th&gt;&lt;a&gt;&lt;span&gt;↑&lt;/span&gt;3&lt;/a&gt;&lt;/th&gt; &lt;td&gt;但“everywhere”组合除外，我们将其截止到 2025 年 1 月，即 AQR 的股票指数、债券、货币和商品序列结束之时。此后，AQR 的“everywhere”序列仅保留选股组合。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt; &lt;th&gt;&lt;a&gt;&lt;span&gt;↑&lt;/span&gt;4&lt;/a&gt;&lt;/th&gt; &lt;td&gt;AQR Capital Management，“Value and Momentum Everywhere: Factors, Monthly”和“Value and Momentum Everywhere: Portfolios, Monthly”，包含截至 2026 年 7 月的月度数据的数据集，访问于 2026 年 10 月 12 日。Kenneth R. French，Data Library，达特茅斯学院塔克商学院，访问于 2026 年 10 月 12 日。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt; &lt;th&gt;&lt;a&gt;&lt;span&gt;↑&lt;/span&gt;5&lt;/a&gt;&lt;/th&gt; &lt;td&gt;“发表前”指原论文的样本期：1972 年 1 月至 2011 年 7 月（选股组合为 1972 年 2 月）。该论文于 2013 年 6 月发表，因此 2011 年 8 月至 2013 年 6 月不属于这两个窗口中的任何一个。上表还展示了 2011 年 8 月及之后的结果。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt; &lt;th&gt;&lt;a&gt;&lt;span&gt;↑&lt;/span&gt;6&lt;/a&gt;&lt;/th&gt; &lt;td&gt;所有 t 统计量均使用 Newey-West（HAC）标准误，滞后 6 个月，与上表一致。对于“everywhere”组合，t=0.58。对于全球选股，t=1.24。对于美国选股，t=0.59。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt; &lt;th&gt;&lt;a&gt;&lt;span&gt;↑&lt;/span&gt;7&lt;/a&gt;&lt;/th&gt; &lt;td&gt;而且“有希望”已经是保守说法。具体到“everywhere”组合，尽管发表后的收益与零在统计上无法区分，但细心的读者会注意到，发表前的平均值比它们高出 4 个以上标准误。具体到某些资产类别，不能排除某些价值或动量指标设定有误、溢价从未存在过，或者它们与另一个变量相关。总体而言，这些发现在全球选股组合上的稳健性远好于“everywhere”组合。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt; &lt;th&gt;&lt;a&gt;&lt;span&gt;↑&lt;/span&gt;8&lt;/a&gt;&lt;/th&gt; &lt;td&gt;月度收益 28 个两两相关性的平均值，使用每对的重叠月份；非股票资产类别截止于 2025 年 1 月。该论文使用季度收益，并以不同方式对相关性分组，因此这只是粗略比较，并非对其表 II 的复现。&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt; &lt;th&gt;&lt;a&gt;&lt;span&gt;↑&lt;/span&gt;9&lt;/a&gt;&lt;/th&gt; &lt;td&gt;Cliff Asness，“&lt;a href="https://www.aqr.com/Insights/Perspectives/Is-Systematic-Value-Investing-Dead"&gt;Is (Systematic) Value Investing Dead?&lt;/a&gt;”，AQR Capital Management，2020 年 5 月。&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt; &lt;/table&gt; &lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/value-momentum-everywhere/"&gt;Are Value and Momentum Still Everywhere?&lt;/a&gt; 最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请抽空阅读 Alpha Architect 的&lt;a href="https://alphaarchitect.com/disclosures"&gt;披露声明&lt;/a&gt;。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>金融中介关系与公开市场准入</title>
+<link href="https://alphaarchitect.com/public-market-access/"/>
+<id>https://alphaarchitect.com/?p=98283</id>
+<published>2026-11-02T16:43:00+00:00</published>
+<updated>2026-11-02T16:43:00+00:00</updated>
+<author><name>Alpha Architect</name></author>
+<content type="html">&lt;p class="inkflow-original"&gt;&lt;a href="https://alphaarchitect.com/public-market-access/"&gt;Financial Intermediary Relationships and Public Market Access&lt;/a&gt;&lt;/p&gt;&lt;p&gt;金融市场的运转不仅依赖资本、信息和投资机会，也依赖各种关系。对风险投资公司而言，成功推动一家被投企业上市，可能需要与投资银行、承销商及其他金融中介机构多年协作。这些关系对年轻、创新型公司尤为重要。初创企业往往经营历史有限、未来盈利不确定、无形资产占比较大，在寻求进入公开市场时常常面临显著的信息壁垒。但这些关系究竟有多大价值？如果一家风险投资公司失去了与某家投资银行的关系，它能否直接另找一家承销商？还是说，这种关系中断会影响其将公司推向市场的能力，并最终削弱投资业绩？&lt;/p&gt;
+&lt;h2&gt;金融中介关系与公开市场准入&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Tuft and Yimfor&lt;/li&gt;
+&lt;li&gt;Review of Finance, 2026&lt;/li&gt;
+&lt;li&gt;本文的一个版本可在此处找到&lt;a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4414276"&gt;here&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;想阅读我们对学术金融论文的摘要？请查看我们的&lt;a href="https://alphaarchitect.com/category/architect-academic-insights/academic-research-insight/"&gt;Academic Research Insight&lt;/a&gt;类别&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;关键学术洞见&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;失去承销商关系会减少IPO活动&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;作者发现，风险投资公司（VC）与投资银行承销商之间既有关系的中断，会使VC的IPO退出减少约9.5%。为识别这一效应，他们利用承销商合并与关闭作为对既有业务关系而言看似外生的冲击。其双重差分分析将受这些冲击影响的风险投资公司与仍保留承销关系的公司进行比较。研究结果表明，既有关系提供的不仅是便利的金融服务渠道。它们帮助风险投资公司应对将被投企业推向公开市场的复杂过程，而失去这些关系会实质性减少成功的IPO退出。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;金融关系对投资业绩有可衡量的影响&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;其后果不止于IPO活动。作者发现，既有承销商关系的中断会使风险投资基金倍数降低约7.8%。这是一个重要结果，因为它将金融中介关系与投资结果直接联系起来。风险投资业绩常被归因于投资选择、运营专长或识别有潜力初创企业的能力。这项研究识别出另一个潜在的价值来源：VC公司的金融中介网络。能够接触可信赖的承销合作伙伴，有助于将成功的私募投资转化为已实现的退出，使这些关系成为风险投资业绩中具有经济意义的组成部分。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;规模较小的风险投资公司尤其脆弱&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;关系中断的影响在规模较小的风险投资公司以及接近需要退出投资阶段的基金中尤为明显。规模较大、成立较久的公司可能拥有更广的网络、更强的声誉，并在承销关系消失时有更多替代选择。规模较小的公司可能更难替换可信赖的合作伙伴，或与新投资银行建立可信度。同样，接近投资生命周期末期的基金在重建关系期间推迟退出的灵活性较低。研究结果表明，中介网络的经济价值部分取决于VC公司的规模、声誉及其在投资周期中的位置。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;个人关系与人力资本比机构名称更重要&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;该研究最有趣的发现之一涉及关系价值背后的机制。作者考察承销商合并后发现，当员工流失率较高时，关系中断的破坏性尤其大。这表明有价值的关系嵌入在具体个人身上，而非完全存在于金融机构内部。当经验丰富的银行家离开时，通过反复互动建立起来的信任、熟悉度和机构知识可能随之消失。作者还考虑了其他解释，包括承销商专业化和行业专长，但发现这些因素无法完全解释结果。证据指向关系专用性人力资本是公开市场准入的重要决定因素。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;金融中介网络可以影响公开市场准入&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;该研究强调了资本市场准入中一个常被忽视的维度：金融中介彼此之间的联系。风险投资公司和承销商履行不同职能，但它们之间的反复互动可以产生互补收益。既有关系可能降低信息不对称、促进尽职调查，并使IPO过程更高效。作者还指出，承销商可能在潜在IPO之前很久就与被投企业接触，在约15%的案例中充当交易促成者或后期投资者。这些发现表明，中介网络不仅影响哪些公司获得融资，也影响哪些公司成功从私人所有权过渡为公开所有权。&lt;/p&gt;
+&lt;h2&gt;对投资顾问的实践启示&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;超越历史回报评估风险投资管理人&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;该研究表明，风险投资管理人生成回报的能力不仅取决于挑选有前景的公司。与投资银行及其他中介机构的关系会影响被投企业能否成功进入公开市场。因此，在对风险投资基金进行尽职调查时，顾问应评估管理人的关系网络、其执行 IPO 的经验，以及其与承销机构关系的深度。历史回报可能无法充分体现这些联系的重要性——或其脆弱性。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;将中介集中度视为额外风险&lt;/strong&gt;&lt;br/&gt;分散化通常从投资、行业、地域和被投企业等维度来讨论。本文提出了另一个维度：跨金融中介关系的分散化。一家严重依赖少数承销合作伙伴的&lt;a href="https://alphaarchitect.com/venture-capital-funding/"&gt;风险投资&lt;/a&gt;管理人，如果这些机构发生合并、关闭或出现重大人员流失，可能面临额外的运营和退出相关风险。评估私募市场配置的顾问可以将中介集中度纳入对管理人风险的评估，尤其是在比较投资策略其他方面相似的经理人时。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;关注退出风险和基金成熟度&lt;/strong&gt;&lt;br/&gt;这些发现在评估接近退出阶段的风险投资基金时尤其相关。投资组合已成熟的基金可能依赖及时的 IPO 来实现投资收益并向投资者分配资本。重要承销关系的中断可能延迟或减少退出机会，进而可能影响流动性和基金业绩。因此，顾问不仅应评估底层被投企业的质量，还应评估管理人在变化的市场和机构环境下执行退出的能力。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;认识金融机构背后的人的重要性&lt;/strong&gt;&lt;br/&gt;本文强调了人力资本在金融中介中的重要性。与知名投资银行的既有关系，如果负责维护该关系的具体银行家离开了该机构，其价值可能会降低。这一洞见对尽职调查具有实际意义：顾问应考虑关键职业关系的稳定性、团队连续性，以及管理人如何应对重要服务提供商的人员变动。机构声誉固然重要，但维护这些关系的人可能同样重要。&lt;/p&gt;
+&lt;h2&gt;如何向客户解释这一点&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;p&gt;“风险投资者在其投资的公司取得成功并最终提供出售投资的机会时赚钱。实现这一点的一个重要方式是通过首次公开募股（IPO），即一家私营公司开始在股票市场交易。但让一家公司上市不仅仅需要拥有成功的业务，还需要与帮助筹备、评估和营销发行的投资银行合作。本研究发现，当风险投资公司失去与这些银行的既有关系时，它们将公司推向上市的能力会下降。研究人员估计 IPO 退出减少了 9.5%，风险投资基金倍数降低了 7.8%。这一教训是，风险投资管理人的关系网络可能是其投资策略的重要组成部分。在评估私募市场投资时，我们不仅应关注管理人挑选的公司，还应关注那些帮助将这些投资转化为已实现回报的关系和资源。”&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2&gt;论文中最重要的图表&lt;/h2&gt;
+&lt;p&gt;该图展示了承销商与风险投资公司之间的人员重叠程度，与承销商和风险投资公司共同参与的 IPO 交易数量之间的关系。我们使用 LinkedIn 数据，详细记录了 PitchBook 中列为风险投资公司高级合伙人的个人的从业经历。用于生成该图的数据集处于风险投资公司 (i) × 承销商 (j) 层面。X 轴显示在 i 公司的高级合伙人中，在加入该风险投资公司之前曾在 j 机构有从业经历的人数。Y 轴记录了由 i 公司投资、其 IPO 由承销商 j 承销的初创企业数量。我们通过对 X 值分箱取平均值来构建 Y 值，并将 X 值分为四个箱。柱状图周围的刻度线显示 95% 置信区间。&lt;/p&gt;
+&lt;div&gt;
+&lt;figure&gt;&lt;img alt="" height="268" src="https://alphaarchitect.com/wp-content/uploads/2026/10/2026-10-21-11_39_14-ssrn-4414276.pdf-400x268.webp" width="400"/&gt;&lt;/figure&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;em&gt;这些结果为假设性结果，并非未来结果的指标，也不代表任何投资者实际获得的回报。指数为无管理指数，不反映管理费或交易费用，且投资者无法直接投资于指数&lt;/em&gt;。&lt;/p&gt;
+&lt;h2&gt;摘要&lt;/h2&gt;
+&lt;blockquote&gt;
+&lt;h3&gt;&lt;/h3&gt;
+&lt;p&gt;我们提供了关于金融中介之间横向关系影响的新颖因果证据。具体而言，我们研究了由承销商合并和关闭导致的风险投资公司（VC）与投资银行承销商之间既有联系的 exogenous 丧失，如何影响 VC 将被投企业推向上市的能力。采用双重差分方法，我们表明这些中断使 VC 的 IPO 退出减少了 9.5%，基金倍数降低了 7.8%。这些发现凸显了关系专用性资本——尤其是人力资本——在促进资本市场准入方面的经济意义，并揭示了中介网络如何塑造 VC 业绩。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://alphaarchitect.com/public-market-access/"&gt;金融中介关系与公开市场准入&lt;/a&gt;最初发表于 &lt;a href="https://alphaarchitect.com"&gt;Alpha Architect&lt;/a&gt;。请抽空阅读 Alpha Architect 的&lt;a href="https://alphaarchitect.com/disclosures"&gt;信息披露&lt;/a&gt;。&lt;/p&gt;</content>
+</entry>
+</feed>

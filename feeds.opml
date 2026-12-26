@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head><title>墨流 Inkflow</title></head>
+  <body>
+    <outline text="AI 实验室" title="AI 实验室">
+      <outline type="rss" text="Anthropic Research" title="Anthropic Research" xmlUrl="https://wianger.github.io/inkflow/anthropic-research.xml" htmlUrl="https://www.anthropic.com/research"/>
+      <outline type="rss" text="OpenAI Research" title="OpenAI Research" xmlUrl="https://wianger.github.io/inkflow/openai-research.xml" htmlUrl="https://openai.com/research/index/"/>
+      <outline type="rss" text="Google DeepMind Blog" title="Google DeepMind Blog" xmlUrl="https://wianger.github.io/inkflow/deepmind.xml" htmlUrl="https://deepmind.google/blog/"/>
+      <outline type="rss" text="Thinking Machines · Connectionism" title="Thinking Machines · Connectionism" xmlUrl="https://wianger.github.io/inkflow/thinking-machines.xml" htmlUrl="https://thinkingmachines.ai/blog/"/>
+      <outline type="rss" text="Epoch AI" title="Epoch AI" xmlUrl="https://wianger.github.io/inkflow/epoch-ai.xml" htmlUrl="https://epoch.ai/"/>
+      <outline type="rss" text="Transformer Circuits" title="Transformer Circuits" xmlUrl="https://wianger.github.io/inkflow/transformer-circuits.xml" htmlUrl="https://transformer-circuits.pub/"/>
+      <outline type="rss" text="Hazy Research" title="Hazy Research" xmlUrl="https://wianger.github.io/inkflow/hazy-research.xml" htmlUrl="https://hazyresearch.stanford.edu/blog"/>
+      <outline type="rss" text="AI Futures Project" title="AI Futures Project" xmlUrl="https://wianger.github.io/inkflow/ai-futures-project.xml" htmlUrl="https://blog.ai-futures.org/"/>
+    </outline>
+    <outline text="研究者博客" title="研究者博客">
+      <outline type="rss" text="科学空间|Scientific Spaces" title="科学空间|Scientific Spaces" xmlUrl="https://wianger.github.io/inkflow/kexue.xml" htmlUrl="https://spaces.ac.cn/"/>
+      <outline type="rss" text="Lil&#x27;Log" title="Lil&#x27;Log" xmlUrl="https://wianger.github.io/inkflow/lilianweng.xml" htmlUrl="https://lilianweng.github.io/"/>
+      <outline type="rss" text="Sander Dieleman" title="Sander Dieleman" xmlUrl="https://wianger.github.io/inkflow/sander-dieleman.xml" htmlUrl="https://sander.ai/"/>
+      <outline type="rss" text="Francis Bach · Machine Learning Research Blog" title="Francis Bach · Machine Learning Research Blog" xmlUrl="https://wianger.github.io/inkflow/francis-bach.xml" htmlUrl="https://francisbach.com/"/>
+      <outline type="rss" text="Gregory Gundersen" title="Gregory Gundersen" xmlUrl="https://wianger.github.io/inkflow/gregory-gundersen.xml" htmlUrl="https://gregorygundersen.com/"/>
+      <outline type="rss" text="Andrej Karpathy" title="Andrej Karpathy" xmlUrl="https://wianger.github.io/inkflow/karpathy.xml" htmlUrl="https://karpathy.bearblog.dev/"/>
+      <outline type="rss" text="陶哲轩 · What&#x27;s new" title="陶哲轩 · What&#x27;s new" xmlUrl="https://wianger.github.io/inkflow/terence-tao.xml" htmlUrl="https://terrytao.wordpress.com/"/>
+      <outline type="rss" text="Ahead of AI" title="Ahead of AI" xmlUrl="https://wianger.github.io/inkflow/ahead-of-ai.xml" htmlUrl="https://magazine.sebastianraschka.com/"/>
+      <outline type="rss" text="Interconnects" title="Interconnects" xmlUrl="https://wianger.github.io/inkflow/interconnects.xml" htmlUrl="https://www.interconnects.ai/"/>
+    </outline>
+    <outline text="GPU 与加速器" title="GPU 与加速器">
+      <outline type="rss" text="Chips and Cheese" title="Chips and Cheese" xmlUrl="https://wianger.github.io/inkflow/chips-and-cheese.xml" htmlUrl="https://chipsandcheese.com/"/>
+      <outline type="rss" text="NVIDIA Technical Blog · GPU 编程" title="NVIDIA Technical Blog · GPU 编程" xmlUrl="https://wianger.github.io/inkflow/nvidia-technical-blog.xml" htmlUrl="https://developer.nvidia.com/blog/"/>
+      <outline type="rss" text="Colfax Research" title="Colfax Research" xmlUrl="https://wianger.github.io/inkflow/colfax-research.xml" htmlUrl="https://research.colfax-intl.com/"/>
+      <outline type="rss" text="Tri Dao" title="Tri Dao" xmlUrl="https://wianger.github.io/inkflow/tri-dao.xml" htmlUrl="https://tridao.me/blog/"/>
+      <outline type="rss" text="gau-nernst&#x27;s blog" title="gau-nernst&#x27;s blog" xmlUrl="https://wianger.github.io/inkflow/gau-nernst.xml" htmlUrl="https://gau-nernst.github.io/"/>
+      <outline type="rss" text="vLLM Blog" title="vLLM Blog" xmlUrl="https://wianger.github.io/inkflow/vllm-blog.xml" htmlUrl="https://vllm.ai/blog"/>
+      <outline type="rss" text="LMSYS Org Blog" title="LMSYS Org Blog" xmlUrl="https://wianger.github.io/inkflow/lmsys.xml" htmlUrl="https://www.lmsys.org/blog/"/>
+    </outline>
+    <outline text="播客文字稿" title="播客文字稿">
+      <outline type="rss" text="Dwarkesh Podcast" title="Dwarkesh Podcast" xmlUrl="https://wianger.github.io/inkflow/dwarkesh.xml" htmlUrl="https://www.dwarkesh.com/"/>
+      <outline type="rss" text="Conversations with Tyler" title="Conversations with Tyler" xmlUrl="https://wianger.github.io/inkflow/conversations-with-tyler.xml" htmlUrl="https://conversationswithtyler.com/"/>
+      <outline type="rss" text="80,000 Hours Podcast" title="80,000 Hours Podcast" xmlUrl="https://wianger.github.io/inkflow/80000-hours.xml" htmlUrl="https://80000hours.org/podcast/"/>
+    </outline>
+    <outline text="投资" title="投资">
+      <outline type="rss" text="Howard Marks · Memos" title="Howard Marks · Memos" xmlUrl="https://wianger.github.io/inkflow/howard-marks.xml" htmlUrl="https://www.oaktreecapital.com/insights/memos"/>
+      <outline type="rss" text="Musings on Markets" title="Musings on Markets" xmlUrl="https://wianger.github.io/inkflow/damodaran.xml" htmlUrl="https://aswathdamodaran.blogspot.com/"/>
+      <outline type="rss" text="Morgan Housel" title="Morgan Housel" xmlUrl="https://wianger.github.io/inkflow/morgan-housel.xml" htmlUrl="https://www.collaborativefund.com/blog/authors/morgan/"/>
+      <outline type="rss" text="Of Dollars And Data" title="Of Dollars And Data" xmlUrl="https://wianger.github.io/inkflow/of-dollars-and-data.xml" htmlUrl="https://ofdollarsanddata.com/"/>
+      <outline type="rss" text="A Wealth of Common Sense" title="A Wealth of Common Sense" xmlUrl="https://wianger.github.io/inkflow/a-wealth-of-common-sense.xml" htmlUrl="https://awealthofcommonsense.com/"/>
+      <outline type="rss" text="Cliff&#x27;s Perspectives · AQR" title="Cliff&#x27;s Perspectives · AQR" xmlUrl="https://wianger.github.io/inkflow/aqr-perspectives.xml" htmlUrl="https://www.aqr.com/Insights/Perspectives"/>
+      <outline type="rss" text="Verdad Research" title="Verdad Research" xmlUrl="https://wianger.github.io/inkflow/verdad.xml" htmlUrl="https://verdadcap.com/archive"/>
+      <outline type="rss" text="Alpha Architect" title="Alpha Architect" xmlUrl="https://wianger.github.io/inkflow/alpha-architect.xml" htmlUrl="https://alphaarchitect.com/blog/"/>
+      <outline type="rss" text="Elm Wealth" title="Elm Wealth" xmlUrl="https://wianger.github.io/inkflow/elm-wealth.xml" htmlUrl="https://elmwealth.com/"/>
+      <outline type="rss" text="Behavioural Investment" title="Behavioural Investment" xmlUrl="https://wianger.github.io/inkflow/behavioural-investment.xml" htmlUrl="https://behaviouralinvestment.com/"/>
+    </outline>
+  </body>
+</opml>
